@@ -55,7 +55,7 @@
       return [{key:'standard',label:'Cosmos Holo (Rebel Clash Blister)',printing:cosmos,requiresExactBaseQuote:true},
         {key:namedVariantKey(pixel),label:'Pixel Cosmos Holo (Sea & Sky)',printing:pixel}];
     }
-    if (rule === 'juniper') return [{key:'standard',label:'Holo (Professor Juniper)',printing:promoPrint('holo'),requiresExactBaseQuote:true}];
+    if (rule === 'juniper') return [{key:'standard',label:'Full Art Holo (Professor Juniper)',printing:promoPrint('holo'),requiresExactBaseQuote:true}];
     if (rule === 'willow') {
       const deck = promoPrint('holo');
       return [{key:'standard',label:'Non Holo (Pokémon GO Code)',printing:promoPrint('normal'),requiresExactBaseQuote:true},
@@ -116,18 +116,14 @@
     return rows.filter(row => row.key !== retired);
   };
 
-  // Keep the amount and marketplace together. Long names use a dedicated
-  // second line even if they just fit at one viewport size; short rows wrap
-  // the pair as a unit if the viewer gets narrower.
+  // All card-preview rows reserve the first line for the variant name.
+  // Put the price (or N/A) and its source together on the second line.
   const baseVariantLabelMarkup = getSetVariantLabelMarkup;
   getSetVariantLabelMarkup = function(label,price='',zoom=false) {
     if (!zoom || !price) return baseVariantLabelMarkup(label,price,zoom);
     const safe=escapeSetVariantHtml(label);
     const amount=price.replace('margin-left:.4em;','');
-    if (label.length>=28) {
-      return '<span class="tcg-variant-label-line">'+safe+'</span><span class="tcg-variant-price-line" style="display:block;line-height:1.1">'+amount+'</span>';
-    }
-    return '<span style="display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.4em"><span>'+safe+'</span><span class="tcg-variant-price-line" style="white-space:nowrap">'+amount+'</span></span>';
+    return '<span class="tcg-variant-label-line">'+safe+'</span><span class="tcg-variant-price-line" style="display:block;line-height:1.1">'+amount+'</span>';
   };
 
   async function fetchJson(url) {

@@ -46,6 +46,10 @@ test('variant viewer keeps the existing anniversary and Pokémon stamp keys and 
  assert.equal(ray[0].key,'standard');
  assert.equal(ray[0].requiresExactBaseQuote,true);
  assert.equal(ray[1].printing.foil,'pixel-cosmos');
+ const juniper=scope.getNamedCardVariantDefinitions(card('SWSH152',"Professor's Research"));
+ assert.deepEqual(Array.from(juniper,r=>[r.key,r.label,r.printing.type,r.requiresExactBaseQuote]),
+  [['standard','Full Art Holo (Professor Juniper)','holo',true]]);
+
  for(const [n,name,tag,label] of [['SWSH039','Pikachu','25th-celebration','Sequin Holo (25th Anniversary Stamp)'],
   ['SWSH149','Flareon V','player-rewards-program','Holo (Play! Pokémon Stamp)']]){
   const key=namedVariantKey(normaliseNamedPrinting({type:'holo',stamp:[tag]}));
@@ -106,7 +110,7 @@ test('Duraludon shows one EB Games row with the Canadian scan and preserves exis
  assert.equal(manifest.byVariant[card.id.toLowerCase()+':'+au],undefined);
  assert.equal(scope.getNamedCardVariantDefinitions({...card,id:'xy1-SWSH028'}).length,0);
  const migrationStart=source.indexOf('  const migratePromoVariantKeys');
- const migrationEnd=source.indexOf('  // Keep the amount and marketplace together.',migrationStart);
+ const migrationEnd=source.indexOf('  const baseVariantLabelMarkup',migrationStart);
  const oldKey=card.id+'__'+au, newKey=card.id+'__'+ca;
  const originalSet=new Set([oldKey,newKey]);
  Object.assign(scope,{
@@ -124,7 +128,7 @@ test('Duraludon shows one EB Games row with the Canadian scan and preserves exis
 
 });
 
-test('long viewer version labels keep the price and source together on their own line',()=>{
+test('all viewer version labels keep the price and source together on their own line',()=>{
  const asset='assets/variant-artwork/zoom-variant-artwork.js';
  const source=fs.readFileSync(fs.existsSync(asset)?asset:'../'+asset,'utf8');
  const scope={getSetVariantLabelMarkup:()=>'-unchanged-',escapeSetVariantHtml:s=>s.replaceAll('&','&amp;')};
@@ -133,6 +137,10 @@ test('long viewer version labels keep the price and source together on their own
  const get=scope.getSetVariantLabelMarkup;
  assert.match(get('Pixel Cosmos Holo (Sea & Sky)',markup,true),/Sea &amp; Sky\)<\/span><span class="tcg-variant-price-line" style="display:block;[^"]*"><span style="">£5.57 <abbr>TCGplayer<\/abbr>/);
  assert.match(get('Cosmos Holo (Rebel Clash Blister)',markup,true),/display:block/);
- assert.match(get('Cosmos Holo',markup,true),/flex-wrap:wrap/);
+
+ for (const name of ['Standard','Holo','Reverse Holo','Cosmos Holo','Full Art Holo (Professor Juniper)']) {
+  assert.match(get(name,markup,true),/<\/span><span class="tcg-variant-price-line" style="display:block;[^"]*"><span style="">£5.57 <abbr>TCGplayer<\/abbr>/);
+ }
+ assert.match(get('Non Holo','<span>N/A</span>',true),/<\/span><span class="tcg-variant-price-line"[^>]+><span>N\/A<\/span>/);
  assert.equal(get('Cosmos Holo',markup,false),'-unchanged-');
 });
