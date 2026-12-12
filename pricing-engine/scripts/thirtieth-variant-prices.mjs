@@ -100,6 +100,7 @@ export const swshPromoReviewSpecs = [
  ['221','Cyndaquil',2545,489390,'Cyndaquil - SWSH221 (Cosmos Holo)',printing('holo',null,'cosmos')],
  ['222','Oshawott',2545,594750,'Oshawott - SWSH222 (Cosmo Holo)',printing('holo',null,'cosmos')],
  ['029','Rayquaza',2374,619563,'Rayquaza - SWSH029 (Pixel Cosmos Holo)',printing('holo',null,'pixel-cosmos')],
+ ['167','Professor Burnet',2332,278685,'Professor Burnet - SWSH167 (2021)',printing('reverse','professor-program'),[664818,3108,'Professor Burnet','-holo'],'Reverse Holofoil'],
  ['152',"Professor's Research",2545,268709,"Professor's Research [Professor Juniper] - SWSH152",printing('holo',null),[611309,2916,"Professor's Research - Professor Juniper"],'Holofoil',true],
  ['178',"Professor's Research",2545,246275,"Professor's Research [Professor Willow] - SWSH178 (with Pokemon Go Code)",printing('normal',null),[569233,2916,"Professor's Research - Professor Willow"],'Normal',true],
  ['178',"Professor's Research",2545,278705,"Professor's Research [Professor Willow] - SWSH178",printing('holo',null),null,'Holofoil',true]
@@ -173,12 +174,13 @@ function applyReviewedVariantPrices(snapshot,previous,feed,now,{set,denominator,
   const data=feed?.[group], old=previous?.cards?.[id];
   let quote=null,keep=false;
   if(spec.cm && fresh(direct?.updated,now)){
-   const [cmId,expansionId,cmName]=spec.cm, product=direct.catalogue?.get(cmId), guide=direct.guide?.get(cmId);
+   const [cmId,expansionId,cmName,suffix='']=spec.cm, product=direct.catalogue?.get(cmId), guide=direct.guide?.get(cmId);
    if(product?.idProduct===cmId&&product.idExpansion===expansionId&&product.name===cmName&&guide?.idProduct===cmId){
-    const problem=trendProblem(guide.trend,guide.avg7,guide.avg30,guide.low);
-    const field=!problem?'trend':usableWeekly(guide.avg7,guide.avg30,guide.avg1,guide.low)?'avg7':null;
-    if(field)quote={amount:guide[field],currency:'EUR',source:field==='trend'?'Cardmarket trend':'Cardmarket 7-day avg',
-      updated:direct.updated,via:'Cardmarket daily extract',productId:cmId,fieldSuffix:'',field};
+    const read=field=>guide[field+suffix];
+    const problem=trendProblem(read('trend'),read('avg7'),read('avg30'),read('low'));
+    const field=!problem?'trend':usableWeekly(read('avg7'),read('avg30'),read('avg1'),read('low'))?'avg7':null;
+    if(field)quote={amount:read(field),currency:'EUR',source:field==='trend'?'Cardmarket trend':'Cardmarket 7-day avg',
+      updated:direct.updated,via:'Cardmarket daily extract',productId:cmId,fieldSuffix:suffix,field};
    }
   }
   if(!quote&&data&&fresh(data.updated,now)){

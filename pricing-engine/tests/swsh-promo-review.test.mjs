@@ -17,11 +17,14 @@ test('SWSH review distinguishes exact promo numbers, rejects stamp lookalikes an
   data.prices.push({productId:s.productId,subTypeName:s.bucket,marketPrice:5});
  }
  const r=applySwshPromoReviewPrices({cards},null,byGroup,null,now);
- assert.equal(r.swshPromoReviewedPrices,13);
+ assert.equal(r.swshPromoReviewedPrices,14);
  assert.equal(cards['swshp-SWSH149'].quote.amount,99);
  assert.equal(cards['swshp-SWSH149'].printingQuotes[0].quote.productId,475984);
  assert.deepEqual(cards['swshp-SWSH150'].printingQuotes,[]);
  assert.equal(cards['swshp-SWSH152'].quote.productId,268709);
+ assert.equal(cards['swshp-SWSH167'].quote.amount,99);
+ assert.equal(cards['swshp-SWSH167'].printingQuotes[0].quote.productId,278685);
+ assert.equal(cards['swshp-SWSH167'].printingQuotes[0].printing.type,'reverse');
  assert.equal(cards['swshp-SWSH178'].quote.productId,246275);
  assert.deepEqual(cards['swshp-SWSH178'].printingQuotes.map(x=>x.quote.productId),[246275,278705]);
  assert.equal(cards['swshp-SWSH029'].printingQuotes[0].printing.foil,'pixel-cosmos');
@@ -143,4 +146,42 @@ test('all viewer version labels keep the price and source together on their own 
  }
  assert.match(get('Non Holo','<span>N/A</span>',true),/<\/span><span class="tcg-variant-price-line"[^>]+><span>N\/A<\/span>/);
  assert.equal(get('Cosmos Holo',markup,false),'-unchanged-');
+});
+
+test('Professor Burnet’s verified Reverse Holo uses the exact Cardmarket foil market',()=>{
+ const updated='2026-12-12T18:00:00.000Z';
+ const id='swshp-SWSH167', base={amount:0.2,productId:749245};
+ const cards={[id]:{setId:'swshp',name:'Professor Burnet',number:'SWSH167',quote:base}};
+ const direct={updated,catalogue:new Map([[664818,{idProduct:664818,idExpansion:3108,name:'Professor Burnet'}]]),
+  guide:new Map([[664818,{idProduct:664818,trend:0.01,'trend-holo':15.06,'avg7-holo':15.99,'avg30-holo':12.09,'low-holo':7.99}]])};
+ assert.equal(applySwshPromoReviewPrices({cards},null,{},direct,updated).swshPromoReviewedPrices,1);
+ assert.equal(cards[id].quote,base);
+ const quote=cards[id].printingQuotes[0].quote;
+ assert.equal(quote.amount,15.06);
+ assert.equal(quote.fieldSuffix,'-holo');
+ assert.equal(quote.productId,664818);
+});
+
+test('Burnet and both stamped scans use the exact variant keys and preserve legacy ownership',()=>{
+ const folder=fs.existsSync('assets/variant-artwork/zoom-variant-artwork.js')?'assets/variant-artwork/':'../assets/variant-artwork/';
+ const source=fs.readFileSync(folder+'zoom-variant-artwork.js','utf8');
+ const manifest=JSON.parse(fs.readFileSync(folder+'manifest.json','utf8'));
+ const normaliseNamedPrinting=p=>({type:p.type,foil:p.foil||'',subtype:'',size:'standard',stamp:p.stamp||[]});
+ const namedVariantKey=p=>'v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));
+ const card={id:'swshp-SWSH167',number:'SWSH167',name:'Professor Burnet'};
+ const key=(type,stamp)=>namedVariantKey(normaliseNamedPrinting({type,stamp:[stamp]}));
+ const old=key('normal','professor-program'), corrected=key('reverse','professor-program');
+ const scope={normaliseNamedPrinting,namedVariantKey,getNamedCardVariantDefinitions:()=>[],
+  migrateNamedSetCardVariants:()=>false,getAvailableSetCardVariants:()=>[{key:old}],
+  getSetCardVariantKey:(_c,k)=>k,memSetCardVariants:new Set([old]),invalidateSetVariantOwnershipIndex:()=>{}};
+ vm.runInNewContext(source.slice(source.indexOf('  const swshPromoRules'),source.indexOf('  const baseVariantLabelMarkup')),scope);
+ const variants=scope.getAvailableSetCardVariants(card);
+ assert.deepEqual(Array.from(variants,r=>r.key),['standard',key('normal','25th-celebration'),corrected]);
+ assert.deepEqual(Array.from(variants,r=>r.label),['Non Holo','Non Holo (25th Anniversary Stamp)','Reverse Holo (Professor Program Stamp)']);
+ for(const [i,hash] of ['de248ecb81bf6669b9b11a9bd568b444','99d11f676b720452d7049c7b711759d8','b756f86dbaf875465900157b3ff50241'].entries()){
+  assert.equal(manifest.byVariant[card.id.toLowerCase()+':'+variants[i].key]?.image,'https://img.cardcorpus.com/s1/480/'+hash+'.avif');
+ }
+ assert.ok(scope.migrateNamedSetCardVariants(card));
+ assert.deepEqual([...scope.memSetCardVariants],[corrected]);
+ assert.equal(scope.migrateNamedSetCardVariants(card),false);
 });

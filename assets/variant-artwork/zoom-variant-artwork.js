@@ -13,6 +13,7 @@
     SWSH129:['Umbreon','umbreon'], SWSH149:['Flareon V','prize'],
     SWSH150:['Vaporeon V','prize'], SWSH151:['Jolteon V','prize'],
     SWSH152:["Professor's Research",'juniper'], SWSH178:["Professor's Research",'willow'],
+    SWSH167:['Professor Burnet','burnet'],
     SWSH195:['Leafeon VSTAR','prize'], SWSH197:['Glaceon VSTAR','prize'],
     SWSH220:['Rowlet','sheen'], SWSH221:['Cyndaquil','sheen'], SWSH222:['Oshawott','sheen']
   };
@@ -55,6 +56,13 @@
       return [{key:'standard',label:'Cosmos Holo (Rebel Clash Blister)',printing:cosmos,requiresExactBaseQuote:true},
         {key:namedVariantKey(pixel),label:'Pixel Cosmos Holo (Sea & Sky)',printing:pixel}];
     }
+    if (rule === 'burnet') {
+      const anniversary = normaliseNamedPrinting({type:'normal',stamp:['25th-celebration']});
+      const professor = normaliseNamedPrinting({type:'reverse',stamp:['professor-program']});
+      return [{key:'standard',label:'Non Holo',printing:promoPrint('normal')},
+        {key:namedVariantKey(anniversary),label:'Non Holo (25th Anniversary Stamp)',printing:anniversary},
+        {key:namedVariantKey(professor),label:'Reverse Holo (Professor Program Stamp)',printing:professor}];
+    }
     if (rule === 'juniper') return [{key:'standard',label:'Holo',printing:promoPrint('holo'),requiresExactBaseQuote:true}];
     if (rule === 'willow') {
       const deck = promoPrint('holo');
@@ -80,6 +88,17 @@
   const migratePromoVariantKeys = migrateNamedSetCardVariants;
   migrateNamedSetCardVariants = function(card) {
     let changed = false;
+    if (swshPromoRule(card) === 'burnet') {
+      // This is the same physical Professor Program copy, previously keyed as nonfoil.
+      const stamp=['professor-program'];
+      const saved = type => getSetCardVariantKey(card,namedVariantKey(normaliseNamedPrinting({type,stamp})));
+      const old = saved('normal'), corrected = saved('reverse');
+      if (old && corrected && memSetCardVariants.delete(old)) {
+        memSetCardVariants.add(corrected);
+        invalidateSetVariantOwnershipIndex();
+        changed=true;
+      }
+    }
     if (swshPromoRule(card) === 'duraludon') {
       const retired = getSetCardVariantKey(card,namedVariantKey(promoStamp('eb-games-australia')));
       const current = getSetCardVariantKey(card,namedVariantKey(promoStamp('eb-games')));
@@ -109,7 +128,7 @@
   getAvailableSetCardVariants = function(card) {
     // Do not let imported/previously saved unsupported options reappear.
     const sm=smReview(card);
-    if (swshPromoRule(card)==='umbreon' || sm) return getNamedCardVariantDefinitions(card);
+    if (['umbreon','burnet'].includes(swshPromoRule(card)) || sm) return getNamedCardVariantDefinitions(card);
     const rows = availablePromoVariants(card);
     if (swshPromoRule(card) !== 'duraludon') return rows;
     const retired = namedVariantKey(promoStamp('eb-games-australia'));
@@ -160,7 +179,7 @@
     if (Date.now() < assetsRetryAfter) return Promise.resolve({});
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
-    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=9', document.baseURI), {
+    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=10', document.baseURI), {
       signal:controller.signal, credentials:'same-origin'
     }).then(response => {
       if (!response.ok) throw new Error('Artwork index unavailable');
@@ -269,7 +288,7 @@
     // Reviewed default fronts prevent a generic provider image from
     // showing the logo of a different printing, including on adjacent cards.
     const reviewedDefault=String(card.id).toLowerCase()+':standard';
-    const mayHaveReviewedDefault=/^(?:smp-sm(?:04|127|128|170|190|198|199|200)|mep-(?:093|120)|swshp-swsh(?:029|152|178)):standard$/.test(reviewedDefault);
+    const mayHaveReviewedDefault=/^(?:smp-sm(?:04|127|128|170|190|198|199|200)|mep-(?:093|120)|swshp-swsh(?:029|152|167|178)):standard$/.test(reviewedDefault);
     const scanRequest=mayHaveReviewedDefault ? artworkManifest().then(manifest=>
       approvedImageUrl(manifest[reviewedDefault]?.image) ? manifest[reviewedDefault]
       : resolveCorpus(card,printing,true)) : resolveCorpus(card,printing,true);
