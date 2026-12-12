@@ -196,6 +196,10 @@
     "swshp-swsh013:v141:%5B%22holo%22%2C%22sequin%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
       "image": "https://tcgplayer-cdn.tcgplayer.com/product/232767_in_1000x1000.jpg",
       "reference": "https://www.tcgplayer.com/product/232767"
+    },
+    "basep-51:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pokemon-center-ny%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/de17eb78b3bc629d0fbd4e40c4da619f.avif",
+      "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/51"
     }
   }
 }
