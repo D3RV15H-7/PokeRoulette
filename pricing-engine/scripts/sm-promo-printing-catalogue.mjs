@@ -7,7 +7,7 @@ export const SM_PROMO_PRINTINGS={
  SM03:["Popplio",[["holo","water-web","","Water Web Holo"],["holo","sequin","","Sequin Holo"]]],
  // The generic Holo marketplace row has no independently documented release.
  // Keep its legacy selection separate from the confirmed Non Holo and Sequin.
- SM04:["Pikachu",[["holo","","","Holo (Unverified)"],["normal","","","Non Holo"],["holo","sequin","","Sequin Holo"]]],
+ SM04:["Pikachu",[["normal","","","Non Holo"],["holo","sequin","","Sequin Holo"]]],
  SM05:["Snorlax GX",[["holo","","","Holo"]]],
  SM06:["Rockruff",[["holo","cosmos","","Cosmos Holo"],["holo","sequin","","Sequin Holo"]]],
  SM07:["Pikipek",[["holo","cosmos","","Cosmos Holo"]]],
@@ -54,7 +54,7 @@ export const SM_PROMO_PRINTINGS={
  SM48:["Zygarde",[["holo","","pre-release","Holo · Stamp (Prerelease)"]]],
  SM49:["Bewear",[["holo","","pre-release","Holo · Stamp (Prerelease)"]]],
  SM50:["Tapu Koko GX",[["holo","","","Holo"]]],
- SM51:["Alolan Meowth",[["holo","cosmos","","Cosmos Holo"],["normal","","","Non Holo (Unverified)"]]],
+ SM51:["Alolan Meowth",[["holo","cosmos","","Cosmos Holo"]]],
  SM52:["Golisopod",[["holo","cosmos","","Cosmos Holo"]]],
  SM53:["Dhelmise",[["holo","cosmos","","Cosmos Holo"]]],
  SM54:["Lucario",[["holo","cosmos","","Cosmos Holo"]]],

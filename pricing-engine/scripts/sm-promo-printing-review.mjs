@@ -4,7 +4,6 @@ import {SM_PROMO_PRINTINGS} from './sm-promo-printing-catalogue.mjs';
 // A general Holofoil quote on its own cannot price a separate stamp or foil.
 const verified={
  SM04:[['Non Holo',147224,'Pikachu - SM04 (Target Non-Holo)','Normal']],
- SM51:[['Non Holo (Unverified)',139102,'Alolan Meowth - SM51','Normal']],
  SM170:[['Cosmos Holo',190940,'Detective Pikachu - SM170','Holofoil'],['Sheen Holo · Stamp (Detective Pikachu)',206823,'Detective Pikachu - SM170 (Stamped)','Holofoil']],
  SM190:[['Sheen Holo',189805,'Detective Pikachu - SM190','Holofoil'],['Water Web Holo · Stamp (Detective Pikachu)',196992,'Detective Pikachu - SM190 (Stamped)','Holofoil']],
  SM198:[['Cosmos Holo',188320,'Bulbasaur - SM198 (In-Store Event Promo)','Holofoil'],['Sheen Holo · Stamp (Detective Pikachu)',206824,'Bulbasaur - SM198 (Detective Pikachu Stamped)','Holofoil']],
@@ -37,8 +36,9 @@ export function applySmPromoPrintingReview(snapshot,previous,feed,now,trainerKit
   const ready=fresh(source?.updated,now)&&Array.isArray(source.products)&&Array.isArray(source.prices);
   const [base]=printings,baseProof=specs.some(r=>r[0]===base.label);
   // Never assign the old ambiguous market price to either numbered copy.
-  const prices=deckSpecs?[]:[...(card.printingQuotes||[])];
-  let main=deckSpecs?{quote:null,baseFinish:base.printing.type,rejectCachedQuote:true}:{};
+  const removedPrinting = number==='SM04'?key({type:'holo'}):number==='SM51'?key({type:'normal'}):null;
+  const prices=deckSpecs?[]:(card.printingQuotes||[]).filter(r=>!removedPrinting||key(r.printing)!==removedPrinting);
+  let main=(deckSpecs||number==='SM04')?{quote:null,baseFinish:base.printing.type,rejectCachedQuote:true}:{};
   for(const [label,productId,expectedName,bucket] of specs){
    const matched=printings.filter(r=>r.label===label);
    if(matched.length!==1)continue;

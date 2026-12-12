@@ -25,9 +25,23 @@
   };
   const promoPrint = (type,foil='') => normaliseNamedPrinting({type,foil});
   const promoStamp = token => normaliseNamedPrinting({type:'holo',stamp:[token]});
+  const smReview = card => {
+    const id=String(card?._tcgDexDetailId || card?.id || '').toLowerCase();
+    const number=String(card?.number || card?.localId || '').split('/')[0].toUpperCase();
+    return id==='smp-sm04' && number==='SM04' && card?.name==='Pikachu' ? 'launch-pikachu' :
+      id==='smp-sm51' && number==='SM51' && card?.name==='Alolan Meowth' ? 'alolan-meowth' : null;
+  };
   const reviewNamedVariants = getNamedCardVariantDefinitions;
   getNamedCardVariantDefinitions = function(card) {
     const rule = swshPromoRule(card);
+    const sm = smReview(card);
+    if (rule === 'umbreon' || sm === 'alolan-meowth')
+      return [{key:'standard',label:'Cosmos Holo',printing:promoPrint('holo','cosmos')}];
+    if (sm === 'launch-pikachu') {
+      const sequin=promoPrint('holo','sequin');
+      return [{key:'standard',label:'Non Holo',printing:promoPrint('normal'),requiresExactBaseQuote:true},
+        {key:namedVariantKey(sequin),label:'Sequin Holo',printing:sequin}];
+    }
     if (rule === 'duraludon') {
       // One collector-facing EB Games row with the verified Canadian scan.
       const gameStop = promoStamp('gamestop');
@@ -55,7 +69,6 @@
       let label = row.label;
       if (rule === 'pikachu' && hasStamp('25th-celebration')) label='Sequin Holo (25th Anniversary Stamp)';
       if (rule === 'prize' && hasStamp('player-rewards-program')) label='Holo (Play! Pokémon Stamp)';
-      if (rule === 'umbreon' && p?.type === 'normal' && !p.stamp.length) label='Non Holo (Unverified)';
       if (rule === 'sequin' && row.key !== 'standard' && p?.type === 'holo' && !p.stamp.length && (!p.foil || p.foil==='sequin')) label='Sequin Holo (General Mills)';
       if (rule === 'sheen' && row.key === 'standard') label='Sheen Holo';
       return label === row.label ? row : {...row,label};
@@ -76,14 +89,45 @@
         changed = true;
       }
     }
+    if (smReview(card)==='launch-pikachu') {
+      const standard=getSetCardVariantKey(card,'standard');
+      const launch=getSetCardVariantKey(card,namedVariantKey(promoPrint('normal')));
+      const prefix=standard?.split('__').slice(0,-1).join('__');
+      const marker=prefix && 'migrated_sm04_prints:'+prefix;
+      if (standard && launch && marker && !memSetCardVariants.has(marker)) {
+        // An old green tick meant an undocumented Holo, not the launch copy.
+        if (memSetCardVariants.delete(standard)) memSetCardVariants.add('archived_sm04_generic_holo:'+prefix);
+        if (memSetCardVariants.delete(launch)) memSetCardVariants.add(standard);
+        memSetCardVariants.add(marker);
+        invalidateSetVariantOwnershipIndex();
+        changed=true;
+      }
+    }
     return migratePromoVariantKeys(card) || changed;
   };
   const availablePromoVariants = getAvailableSetCardVariants;
   getAvailableSetCardVariants = function(card) {
+    // Do not let imported/previously saved unsupported options reappear.
+    const sm=smReview(card);
+    if (swshPromoRule(card)==='umbreon' || sm) return getNamedCardVariantDefinitions(card);
     const rows = availablePromoVariants(card);
     if (swshPromoRule(card) !== 'duraludon') return rows;
     const retired = namedVariantKey(promoStamp('eb-games-australia'));
     return rows.filter(row => row.key !== retired);
+  };
+
+  // Keep the amount and marketplace together. Long names use a dedicated
+  // second line even if they just fit at one viewport size; short rows wrap
+  // the pair as a unit if the viewer gets narrower.
+  const baseVariantLabelMarkup = getSetVariantLabelMarkup;
+  getSetVariantLabelMarkup = function(label,price='',zoom=false) {
+    if (!zoom || !price) return baseVariantLabelMarkup(label,price,zoom);
+    const safe=escapeSetVariantHtml(label);
+    const amount=price.replace('margin-left:.4em;','');
+    if (label.length>=28) {
+      return '<span class="tcg-variant-label-line">'+safe+'</span><span class="tcg-variant-price-line" style="display:block;line-height:1.1">'+amount+'</span>';
+    }
+    return '<span style="display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.4em"><span>'+safe+'</span><span class="tcg-variant-price-line" style="white-space:nowrap">'+amount+'</span></span>';
   };
 
   async function fetchJson(url) {
@@ -120,7 +164,7 @@
     if (Date.now() < assetsRetryAfter) return Promise.resolve({});
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
-    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=8', document.baseURI), {
+    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=9', document.baseURI), {
       signal:controller.signal, credentials:'same-origin'
     }).then(response => {
       if (!response.ok) throw new Error('Artwork index unavailable');
@@ -229,7 +273,7 @@
     // Reviewed default fronts prevent a generic provider image from
     // showing the logo of a different printing, including on adjacent cards.
     const reviewedDefault=String(card.id).toLowerCase()+':standard';
-    const mayHaveReviewedDefault=/^(?:smp-sm(?:127|128|170|190|198|199|200)|mep-(?:093|120)|swshp-swsh(?:029|152|178)):standard$/.test(reviewedDefault);
+    const mayHaveReviewedDefault=/^(?:smp-sm(?:04|127|128|170|190|198|199|200)|mep-(?:093|120)|swshp-swsh(?:029|152|178)):standard$/.test(reviewedDefault);
     const scanRequest=mayHaveReviewedDefault ? artworkManifest().then(manifest=>
       approvedImageUrl(manifest[reviewedDefault]?.image) ? manifest[reviewedDefault]
       : resolveCorpus(card,printing,true)) : resolveCorpus(card,printing,true);

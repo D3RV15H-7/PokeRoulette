@@ -106,7 +106,7 @@ test('Duraludon shows one EB Games row with the Canadian scan and preserves exis
  assert.equal(manifest.byVariant[card.id.toLowerCase()+':'+au],undefined);
  assert.equal(scope.getNamedCardVariantDefinitions({...card,id:'xy1-SWSH028'}).length,0);
  const migrationStart=source.indexOf('  const migratePromoVariantKeys');
- const migrationEnd=source.indexOf('  async function fetchJson',migrationStart);
+ const migrationEnd=source.indexOf('  // Keep the amount and marketplace together.',migrationStart);
  const oldKey=card.id+'__'+au, newKey=card.id+'__'+ca;
  const originalSet=new Set([oldKey,newKey]);
  Object.assign(scope,{
@@ -122,4 +122,17 @@ test('Duraludon shows one EB Games row with the Canadian scan and preserves exis
  assert.deepEqual([...originalSet],[newKey]);
  assert.equal(scope.migrateNamedSetCardVariants(card),false);
 
+});
+
+test('long viewer version labels keep the price and source together on their own line',()=>{
+ const asset='assets/variant-artwork/zoom-variant-artwork.js';
+ const source=fs.readFileSync(fs.existsSync(asset)?asset:'../'+asset,'utf8');
+ const scope={getSetVariantLabelMarkup:()=>'-unchanged-',escapeSetVariantHtml:s=>s.replaceAll('&','&amp;')};
+ vm.runInNewContext(source.slice(source.indexOf('  const baseVariantLabelMarkup'),source.indexOf('  async function fetchJson')),scope);
+ const markup='<span style="margin-left:.4em;">£5.57 <abbr>TCGplayer</abbr></span>';
+ const get=scope.getSetVariantLabelMarkup;
+ assert.match(get('Pixel Cosmos Holo (Sea & Sky)',markup,true),/Sea &amp; Sky\)<\/span><span class="tcg-variant-price-line" style="display:block;[^"]*"><span style="">£5.57 <abbr>TCGplayer<\/abbr>/);
+ assert.match(get('Cosmos Holo (Rebel Clash Blister)',markup,true),/display:block/);
+ assert.match(get('Cosmos Holo',markup,true),/flex-wrap:wrap/);
+ assert.equal(get('Cosmos Holo',markup,false),'-unchanged-');
 });
