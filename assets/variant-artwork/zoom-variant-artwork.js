@@ -55,7 +55,7 @@
       return [{key:'standard',label:'Cosmos Holo (Rebel Clash Blister)',printing:cosmos,requiresExactBaseQuote:true},
         {key:namedVariantKey(pixel),label:'Pixel Cosmos Holo (Sea & Sky)',printing:pixel}];
     }
-    if (rule === 'juniper') return [{key:'standard',label:'Full Art Holo (Professor Juniper)',printing:promoPrint('holo'),requiresExactBaseQuote:true}];
+    if (rule === 'juniper') return [{key:'standard',label:'Holo',printing:promoPrint('holo'),requiresExactBaseQuote:true}];
     if (rule === 'willow') {
       const deck = promoPrint('holo');
       return [{key:'standard',label:'Non Holo (Pokémon GO Code)',printing:promoPrint('normal'),requiresExactBaseQuote:true},

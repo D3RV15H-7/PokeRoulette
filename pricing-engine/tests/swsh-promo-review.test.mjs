@@ -48,7 +48,7 @@ test('variant viewer keeps the existing anniversary and Pokémon stamp keys and 
  assert.equal(ray[1].printing.foil,'pixel-cosmos');
  const juniper=scope.getNamedCardVariantDefinitions(card('SWSH152',"Professor's Research"));
  assert.deepEqual(Array.from(juniper,r=>[r.key,r.label,r.printing.type,r.requiresExactBaseQuote]),
-  [['standard','Full Art Holo (Professor Juniper)','holo',true]]);
+  [['standard','Holo','holo',true]]);
 
  for(const [n,name,tag,label] of [['SWSH039','Pikachu','25th-celebration','Sequin Holo (25th Anniversary Stamp)'],
   ['SWSH149','Flareon V','player-rewards-program','Holo (Play! Pokémon Stamp)']]){
