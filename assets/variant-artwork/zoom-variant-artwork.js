@@ -46,7 +46,7 @@
     if (isRapidashNyPromo(card)) {
       const stamp=normaliseNamedPrinting({type:'normal',stamp:['pokemon-center-ny']});
       return [{key:'standard',label:'Standard',printing:promoPrint('normal')},
-        {key:namedVariantKey(stamp),label:'Pokémon Center NY',printing:stamp}];
+        {key:namedVariantKey(stamp),label:'Stamp (Pokémon Center NY)',printing:stamp}];
     }
     if (arceusShiny(card)) return [{key:'standard',label:'Shiny Reverse Holo',
       printing:promoPrint('reverse'),requiresExactBaseQuote:true}];

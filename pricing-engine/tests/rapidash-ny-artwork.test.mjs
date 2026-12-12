@@ -13,7 +13,7 @@ test('Rapidash #51 preserves the stamp key and only the stamped option gets the 
  const scope={normaliseNamedPrinting,namedVariantKey,getNamedCardVariantDefinitions:()=>[],getAvailableSetCardVariants:()=>[],migrateNamedSetCardVariants:()=>false};
  vm.runInNewContext(src.slice(src.indexOf('  const swshPromoRules'),src.indexOf('  const baseVariantLabelMarkup')),scope);
  const card={id:'basep-51',number:'51',name:'Rapidash'};
- assert.deepEqual(Array.from(scope.getAvailableSetCardVariants(card),r=>[r.key,r.label]),[['standard','Standard'],[stamp,'Pokémon Center NY']]);
+ assert.deepEqual(Array.from(scope.getAvailableSetCardVariants(card),r=>[r.key,r.label]),[['standard','Standard'],[stamp,'Stamp (Pokémon Center NY)']]);
  assert.equal(manifest.byVariant['basep-51:'+stamp].image,'https://img.cardcorpus.com/s1/480/de17eb78b3bc629d0fbd4e40c4da619f.avif');
  assert.notEqual(manifest.byVariant['basep-51:standard']?.image,manifest.byVariant['basep-51:'+stamp].image);
  assert.equal(scope.getAvailableSetCardVariants({...card,id:'other-51'}).length,0);
