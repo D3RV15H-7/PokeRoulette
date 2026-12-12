@@ -17,7 +17,7 @@ test('SWSH review distinguishes exact promo numbers, rejects stamp lookalikes an
   data.prices.push({productId:s.productId,subTypeName:s.bucket,marketPrice:5});
  }
  const r=applySwshPromoReviewPrices({cards},null,byGroup,null,now);
- assert.equal(r.swshPromoReviewedPrices,14);
+ assert.equal(r.swshPromoReviewedPrices,16);
  assert.equal(cards['swshp-SWSH149'].quote.amount,99);
  assert.equal(cards['swshp-SWSH149'].printingQuotes[0].quote.productId,475984);
  assert.deepEqual(cards['swshp-SWSH150'].printingQuotes,[]);
@@ -184,4 +184,39 @@ test('Burnet and both stamped scans use the exact variant keys and preserve lega
  assert.ok(scope.migrateNamedSetCardVariants(card));
  assert.deepEqual([...scope.memSetCardVariants],[corrected]);
  assert.equal(scope.migrateNamedSetCardVariants(card),false);
+});
+
+test('Ponyta uses the blister price as main and keeps the cereal quote only on Sequin Holo',()=>{
+ const now='2026-12-12T22:00:00Z',id='swshp-SWSH013';
+ const old={amount:13.48,productId:549426,currency:'EUR',source:'Cardmarket trend'};
+ const cmName='Galarian Ponyta [Heal Pulse | Flop]';
+ const cards={[id]:{setId:'swshp',number:'SWSH013',name:'Galarian Ponyta',quote:old,printingQuotes:[{printing:{type:'holo'},quote:old}]}};
+ const direct={updated:now,catalogue:new Map([427111,549426].map(i=>[i,{idProduct:i,idExpansion:2916,name:cmName}])),
+  guide:new Map([[427111,{idProduct:427111,trend:6.7}],[549426,{idProduct:549426,trend:13.48}]])};
+ assert.equal(applySwshPromoReviewPrices({cards},null,{},direct,now).swshPromoReviewedPrices,2);
+ assert.equal(cards[id].quote.productId,427111);
+ assert.equal(cards[id].quote.amount,6.7);
+ assert.deepEqual(cards[id].printingQuotes.map(r=>[r.printing.foil,r.quote.productId]),[['cosmos',427111],['sequin',549426]]);
+});
+
+test('Ponyta displays only two verified finishes and does not assign old ticks to Sequin',()=>{
+ const folder=fs.existsSync('assets/variant-artwork/zoom-variant-artwork.js')?'assets/variant-artwork/':'../assets/variant-artwork/';
+ const source=fs.readFileSync(folder+'zoom-variant-artwork.js','utf8');
+ const manifest=JSON.parse(fs.readFileSync(folder+'manifest.json','utf8'));
+ const normaliseNamedPrinting=p=>({type:p.type,foil:p.foil||'',subtype:'',size:'standard',stamp:p.stamp||[]});
+ const namedVariantKey=p=>'v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));
+ const card={id:'swshp-SWSH013',number:'SWSH013',name:'Galarian Ponyta'};
+ const cosmos=namedVariantKey(normaliseNamedPrinting({type:'holo',foil:'cosmos'}));
+ const sequin=namedVariantKey(normaliseNamedPrinting({type:'holo',foil:'sequin'}));
+ const scope={normaliseNamedPrinting,namedVariantKey,getNamedCardVariantDefinitions:()=>[],
+  migrateNamedSetCardVariants:()=>false,getAvailableSetCardVariants:()=>[{key:cosmos}],
+  getSetCardVariantKey:(_c,k)=>k,memSetCardVariants:new Set([cosmos]),invalidateSetVariantOwnershipIndex:()=>{}};
+ vm.runInNewContext(source.slice(source.indexOf('  const swshPromoRules'),source.indexOf('  const baseVariantLabelMarkup')),scope);
+ const variants=scope.getAvailableSetCardVariants(card);
+ assert.deepEqual(Array.from(variants,r=>[r.key,r.label,r.printing.stamp.length]),[
+  ['standard','Cosmos Holo',0],[sequin,'Sequin Holo (General Mills)',0]]);
+ assert.equal(manifest.byVariant[card.id.toLowerCase()+':standard'].image,'https://img.cardcorpus.com/s1/480/00b9299c57389963a27bcd1edd87c499.avif');
+ assert.equal(manifest.byVariant[card.id.toLowerCase()+':'+sequin].image,'https://tcgplayer-cdn.tcgplayer.com/product/232767_in_1000x1000.jpg');
+ assert.ok(scope.migrateNamedSetCardVariants(card));
+ assert.deepEqual([...scope.memSetCardVariants],['standard']);
 });

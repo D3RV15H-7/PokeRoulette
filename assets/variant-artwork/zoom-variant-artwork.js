@@ -7,7 +7,7 @@
   // the displayed finish name does not define ownership or the marketplace bucket.
   const swshPromoRules = {
     SWSH010:['Gossifleur','sequin'], SWSH011:['Wooloo','sequin'],
-    SWSH012:['Morpeko','sequin'], SWSH013:['Galarian Ponyta','sequin'],
+    SWSH012:['Morpeko','sequin'], SWSH013:['Galarian Ponyta','ponyta'],
     SWSH028:['Duraludon','duraludon'], SWSH029:['Rayquaza','rayquaza'], SWSH039:['Pikachu','pikachu'],
     SWSH040:['Hatenna','sequin'], SWSH111:['Galarian Rapidash V','prize'],
     SWSH129:['Umbreon','umbreon'], SWSH149:['Flareon V','prize'],
@@ -56,6 +56,11 @@
       return [{key:'standard',label:'Cosmos Holo (Rebel Clash Blister)',printing:cosmos,requiresExactBaseQuote:true},
         {key:namedVariantKey(pixel),label:'Pixel Cosmos Holo (Sea & Sky)',printing:pixel}];
     }
+    if (rule === 'ponyta') {
+      const sequin=promoPrint('holo','sequin');
+      return [{key:'standard',label:'Cosmos Holo',printing:promoPrint('holo','cosmos'),requiresExactBaseQuote:true},
+        {key:namedVariantKey(sequin),label:'Sequin Holo (General Mills)',printing:sequin}];
+    }
     if (rule === 'burnet') {
       const anniversary = normaliseNamedPrinting({type:'normal',stamp:['25th-celebration']});
       const professor = normaliseNamedPrinting({type:'reverse',stamp:['professor-program']});
@@ -88,6 +93,17 @@
   const migratePromoVariantKeys = migrateNamedSetCardVariants;
   migrateNamedSetCardVariants = function(card) {
     let changed = false;
+    if (swshPromoRule(card) === 'ponyta') {
+      // The old blue Cosmos row and the displayed default Cosmos artwork
+      // are the same physical version. Do not turn either tick into a cereal copy.
+      const alias=getSetCardVariantKey(card,namedVariantKey(promoPrint('holo','cosmos')));
+      const base=getSetCardVariantKey(card,'standard');
+      if (alias && base && memSetCardVariants.delete(alias)) {
+        memSetCardVariants.add(base);
+        invalidateSetVariantOwnershipIndex();
+        changed=true;
+      }
+    }
     if (swshPromoRule(card) === 'burnet') {
       // This is the same physical Professor Program copy, previously keyed as nonfoil.
       const stamp=['professor-program'];
@@ -128,7 +144,7 @@
   getAvailableSetCardVariants = function(card) {
     // Do not let imported/previously saved unsupported options reappear.
     const sm=smReview(card);
-    if (['umbreon','burnet'].includes(swshPromoRule(card)) || sm) return getNamedCardVariantDefinitions(card);
+    if (['umbreon','burnet','ponyta'].includes(swshPromoRule(card)) || sm) return getNamedCardVariantDefinitions(card);
     const rows = availablePromoVariants(card);
     if (swshPromoRule(card) !== 'duraludon') return rows;
     const retired = namedVariantKey(promoStamp('eb-games-australia'));
@@ -179,7 +195,7 @@
     if (Date.now() < assetsRetryAfter) return Promise.resolve({});
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
-    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=10', document.baseURI), {
+    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=11', document.baseURI), {
       signal:controller.signal, credentials:'same-origin'
     }).then(response => {
       if (!response.ok) throw new Error('Artwork index unavailable');
@@ -196,7 +212,7 @@
     if (typeof value === 'string' && /^https:\/\/img\.cardcorpus\.com\/s1\/(?:240|480|960)\/[a-f0-9]{32}\.avif$/.test(value)) return value;
     // Only visually verified catalogue fronts for exact promo printings.
     if (typeof value === 'string' &&
-        /^https:\/\/tcgplayer-cdn\.tcgplayer\.com\/product\/(?:232764|475984|475992|476009|476015|489300|489306|278705|246275|268709|168212|168213|168246|168247|219066|219067|219106|219107|140165|161463|161464|161465|161466|190940|188320|188321|188322)_in_1000x1000\.jpg$/.test(value)) return value;
+        /^https:\/\/tcgplayer-cdn\.tcgplayer\.com\/product\/(?:232764|232767|475984|475992|476009|476015|489300|489306|278705|246275|268709|168212|168213|168246|168247|219066|219067|219106|219107|140165|161463|161464|161465|161466|190940|188320|188321|188322)_in_1000x1000\.jpg$/.test(value)) return value;
     // Exact English Canadian maple-leaf stamp, visually verified.
     if (value === 'https://heycoolbinder.com/api/thumbnail/var%3A40674?v=1791644608&w=720') return value;
     // Verified official Game On! and established Ace Trainer MEP 120 fronts.
@@ -288,7 +304,7 @@
     // Reviewed default fronts prevent a generic provider image from
     // showing the logo of a different printing, including on adjacent cards.
     const reviewedDefault=String(card.id).toLowerCase()+':standard';
-    const mayHaveReviewedDefault=/^(?:smp-sm(?:04|127|128|170|190|198|199|200)|mep-(?:093|120)|swshp-swsh(?:029|152|167|178)):standard$/.test(reviewedDefault);
+    const mayHaveReviewedDefault=/^(?:smp-sm(?:04|127|128|170|190|198|199|200)|mep-(?:093|120)|swshp-swsh(?:013|029|152|167|178)):standard$/.test(reviewedDefault);
     const scanRequest=mayHaveReviewedDefault ? artworkManifest().then(manifest=>
       approvedImageUrl(manifest[reviewedDefault]?.image) ? manifest[reviewedDefault]
       : resolveCorpus(card,printing,true)) : resolveCorpus(card,printing,true);

@@ -100,17 +100,31 @@ export const swshPromoReviewSpecs = [
  ['221','Cyndaquil',2545,489390,'Cyndaquil - SWSH221 (Cosmos Holo)',printing('holo',null,'cosmos')],
  ['222','Oshawott',2545,594750,'Oshawott - SWSH222 (Cosmo Holo)',printing('holo',null,'cosmos')],
  ['029','Rayquaza',2374,619563,'Rayquaza - SWSH029 (Pixel Cosmos Holo)',printing('holo',null,'pixel-cosmos')],
+ ['013','Galarian Ponyta',2545,206430,'Galarian Ponyta - SWSH013',printing('holo',null,'cosmos'),[427111,2916,'Galarian Ponyta [Heal Pulse | Flop]'],'Holofoil',true],
+ ['013','Galarian Ponyta',2374,232767,'Galarian Ponyta - SWSH013 (General Mills Promo)',printing('holo',null,'sequin'),[549426,2916,'Galarian Ponyta [Heal Pulse | Flop]'],'Holofoil',true],
  ['167','Professor Burnet',2332,278685,'Professor Burnet - SWSH167 (2021)',printing('reverse','professor-program'),[664818,3108,'Professor Burnet','-holo'],'Reverse Holofoil'],
  ['152',"Professor's Research",2545,268709,"Professor's Research [Professor Juniper] - SWSH152",printing('holo',null),[611309,2916,"Professor's Research - Professor Juniper"],'Holofoil',true],
  ['178',"Professor's Research",2545,246275,"Professor's Research [Professor Willow] - SWSH178 (with Pokemon Go Code)",printing('normal',null),[569233,2916,"Professor's Research - Professor Willow"],'Normal',true],
  ['178',"Professor's Research",2545,278705,"Professor's Research [Professor Willow] - SWSH178",printing('holo',null),null,'Holofoil',true]
 ].map(([suffix,name,group,productId,title,p,cm,bucket='Holofoil',resolveExact=false])=>({
  number:'SWSH'+suffix,name,group,productId,title,bucket,printing:{...p,stamp:p.stamp.filter(Boolean)},cm,resolveExact,
- main:resolveExact&&(suffix==='152'||p.type==='normal')
+ main:resolveExact&&(suffix==='152'||p.type==='normal'||(suffix==='013'&&p.foil==='cosmos'))
 }));
 export function applySwshPromoReviewPrices(snapshot,previous,feed,direct,now){
  const {priced,retained}=applyReviewedVariantPrices(snapshot,previous,feed,now,{
    set:'swshp',specs:swshPromoReviewSpecs,via:'verified exact Sword & Shield promo via TCGCSV',direct});
+ // The old generic Holo row used the cereal listing. Retire it so
+ // app-wide price checks do not count the same marketplace listing twice.
+ const pony=snapshot.cards['swshp-SWSH013'];
+ if(pony?.setId==='swshp'&&pony.number==='SWSH013'&&pony.name==='Galarian Ponyta'){
+  const rows=pony.printingQuotes||[];
+  if(rows.some(r=>r.printing?.type==='holo'&&r.printing.foil==='sequin'&&r.quote))
+   pony.printingQuotes=rows.filter(r=>!(identity(r.printing)===identity({type:'holo'})&&r.quote?.productId===549426));
+  if(pony.quote?.productId===549426){
+   pony.quote=null;
+   pony.rejectCachedQuote=true;
+  }
+ }
  return {swshPromoReviewedPrices:priced,swshPromoReviewedPricesRetained:retained};
 }
 
