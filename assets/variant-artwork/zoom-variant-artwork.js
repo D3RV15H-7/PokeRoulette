@@ -24,19 +24,16 @@
     return rule?.[0] === String(card?.name || '').replaceAll('’', "'") ? rule[1] : null;
   };
   const promoPrint = (type,foil='') => normaliseNamedPrinting({type,foil});
+  const promoStamp = token => normaliseNamedPrinting({type:'holo',stamp:[token]});
   const reviewNamedVariants = getNamedCardVariantDefinitions;
   getNamedCardVariantDefinitions = function(card) {
     const rule = swshPromoRule(card);
     if (rule === 'duraludon') {
-      // The old EB Games SKU is represented by the Canadian maple-leaf
-      // scan. Retain its existing key, quote and saved ticks. The Australian
-      // stamp is a separate printing and must not borrow the Canadian scan.
-      const stamp = token => normaliseNamedPrinting({type:'holo',stamp:[token]});
-      const canada = stamp('eb-games'), australia = stamp('eb-games-australia');
-      const gameStop = stamp('gamestop');
+      // One collector-facing EB Games row with the verified Canadian scan.
+      const gameStop = promoStamp('gamestop');
+      const ebGames = promoStamp('eb-games');
       return [{key:'standard',label:'Cosmos Holo',printing:promoPrint('holo','cosmos')},
-        {key:namedVariantKey(canada),label:'Stamp (EB Games Canada)',printing:canada},
-        {key:namedVariantKey(australia),label:'Stamp (EB Games Australia)',printing:australia},
+        {key:namedVariantKey(ebGames),label:'Stamp (EB Games)',printing:ebGames},
         {key:namedVariantKey(gameStop),label:'Stamp (GameStop)',printing:gameStop}];
     }
     if (rule === 'rayquaza') {
@@ -65,6 +62,30 @@
     });
   };
   const front = () => document.getElementById('tcgZoomImg');
+  // Fold any tick from the briefly separate Australian row into the one
+  // EB Games option, using the app's existing collection migration path.
+  const migratePromoVariantKeys = migrateNamedSetCardVariants;
+  migrateNamedSetCardVariants = function(card) {
+    let changed = false;
+    if (swshPromoRule(card) === 'duraludon') {
+      const retired = getSetCardVariantKey(card,namedVariantKey(promoStamp('eb-games-australia')));
+      const current = getSetCardVariantKey(card,namedVariantKey(promoStamp('eb-games')));
+      if (retired && current && memSetCardVariants.delete(retired)) {
+        memSetCardVariants.add(current);
+        invalidateSetVariantOwnershipIndex();
+        changed = true;
+      }
+    }
+    return migratePromoVariantKeys(card) || changed;
+  };
+  const availablePromoVariants = getAvailableSetCardVariants;
+  getAvailableSetCardVariants = function(card) {
+    const rows = availablePromoVariants(card);
+    if (swshPromoRule(card) !== 'duraludon') return rows;
+    const retired = namedVariantKey(promoStamp('eb-games-australia'));
+    return rows.filter(row => row.key !== retired);
+  };
+
   async function fetchJson(url) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(),6500);

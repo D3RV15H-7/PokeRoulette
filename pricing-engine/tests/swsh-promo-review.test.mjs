@@ -85,7 +85,7 @@ test('Rayquaza’s exact padded scan fills the ordinary card slot without changi
  }
 });
 
-test('Duraludon’s Canadian scan follows the legacy EB Games key and never the Australian row',()=>{
+test('Duraludon shows one EB Games row with the Canadian scan and preserves existing selections',()=>{
  const folder=fs.existsSync('assets/variant-artwork/zoom-variant-artwork.js')?'assets/variant-artwork/':'../assets/variant-artwork/';
  const source=fs.readFileSync(folder+'zoom-variant-artwork.js','utf8');
  const manifest=JSON.parse(fs.readFileSync(folder+'manifest.json','utf8'));
@@ -99,10 +99,27 @@ test('Duraludon’s Canadian scan follows the legacy EB Games key and never the 
  const r=scope.getNamedCardVariantDefinitions(card);
  const ca=namedVariantKey(normaliseNamedPrinting({type:'holo',stamp:['eb-games']}));
  const au=namedVariantKey(normaliseNamedPrinting({type:'holo',stamp:['eb-games-australia']}));
- assert.equal(r.length,4);
- assert.equal(r.find(row=>row.key===ca).label,'Stamp (EB Games Canada)');
- assert.equal(r.find(row=>row.key===au).label,'Stamp (EB Games Australia)');
+ assert.equal(r.length,3);
+ assert.equal(r.find(row=>row.key===ca).label,'Stamp (EB Games)');
+ assert.ok(!r.some(row=>row.key===au));
  assert.equal(manifest.byVariant[card.id.toLowerCase()+':'+ca].image,'https://heycoolbinder.com/api/thumbnail/var%3A40674?v=1791644608&w=720');
  assert.equal(manifest.byVariant[card.id.toLowerCase()+':'+au],undefined);
  assert.equal(scope.getNamedCardVariantDefinitions({...card,id:'xy1-SWSH028'}).length,0);
+ const migrationStart=source.indexOf('  const migratePromoVariantKeys');
+ const migrationEnd=source.indexOf('  async function fetchJson',migrationStart);
+ const oldKey=card.id+'__'+au, newKey=card.id+'__'+ca;
+ const originalSet=new Set([oldKey,newKey]);
+ Object.assign(scope,{
+  migrateNamedSetCardVariants:()=>false,
+  getAvailableSetCardVariants:()=>[...r,{key:au}],
+  getSetCardVariantKey:(c,k)=>c.id+'__'+k,
+  memSetCardVariants:originalSet,
+  invalidateSetVariantOwnershipIndex:()=>{}
+ });
+ vm.runInNewContext(source.slice(migrationStart,migrationEnd),scope);
+ assert.equal(scope.getAvailableSetCardVariants(card).length,3);
+ assert.equal(scope.migrateNamedSetCardVariants(card),true);
+ assert.deepEqual([...originalSet],[newKey]);
+ assert.equal(scope.migrateNamedSetCardVariants(card),false);
+
 });
