@@ -32,8 +32,16 @@
     return id==='smp-sm04' && number==='SM04' && card?.name==='Pikachu' ? 'launch-pikachu' :
       id==='smp-sm51' && number==='SM51' && card?.name==='Alolan Meowth' ? 'alolan-meowth' : null;
   };
+  const arceusShiny = card => {
+    const number=String(card?.number || card?.localId || '').split('/')[0].toUpperCase();
+    const name={SH10:'Bagon',SH11:'Ponyta',SH12:'Shinx'}[number];
+    const id=String(card?._tcgDexDetailId || card?.id || '').toLowerCase();
+    return !!name && card.name===name && id==='pl4-'+number.toLowerCase();
+  };
   const reviewNamedVariants = getNamedCardVariantDefinitions;
   getNamedCardVariantDefinitions = function(card) {
+    if (arceusShiny(card)) return [{key:'standard',label:'Shiny Reverse Holo',
+      printing:promoPrint('reverse'),requiresExactBaseQuote:true}];
     const rule = swshPromoRule(card);
     const sm = smReview(card);
     if (rule === 'umbreon' || sm === 'alolan-meowth')
@@ -93,6 +101,19 @@
   const migratePromoVariantKeys = migrateNamedSetCardVariants;
   migrateNamedSetCardVariants = function(card) {
     let changed = false;
+    if (arceusShiny(card)) {
+      const base=getSetCardVariantKey(card,'standard');
+      if (base) {
+        for (const k of ['holo','reverseHolo',namedVariantKey(promoPrint('reverse')),namedVariantKey(promoPrint('holo'))]) {
+          const old=getSetCardVariantKey(card,k);
+          if (old && memSetCardVariants.delete(old)) changed=true;
+        }
+        if (changed) {
+          memSetCardVariants.add(base);
+          invalidateSetVariantOwnershipIndex();
+        }
+      }
+    }
     if (swshPromoRule(card) === 'ponyta') {
       // The old blue Cosmos row and the displayed default Cosmos artwork
       // are the same physical version. Do not turn either tick into a cereal copy.
@@ -144,7 +165,7 @@
   getAvailableSetCardVariants = function(card) {
     // Do not let imported/previously saved unsupported options reappear.
     const sm=smReview(card);
-    if (['umbreon','burnet','ponyta'].includes(swshPromoRule(card)) || sm) return getNamedCardVariantDefinitions(card);
+    if (arceusShiny(card) || ['umbreon','burnet','ponyta'].includes(swshPromoRule(card)) || sm) return getNamedCardVariantDefinitions(card);
     const rows = availablePromoVariants(card);
     if (swshPromoRule(card) !== 'duraludon') return rows;
     const retired = namedVariantKey(promoStamp('eb-games-australia'));

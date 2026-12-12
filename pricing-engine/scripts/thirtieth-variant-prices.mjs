@@ -128,6 +128,36 @@ export function applySwshPromoReviewPrices(snapshot,previous,feed,direct,now){
  return {swshPromoReviewedPrices:priced,swshPromoReviewedPricesRetained:retained};
 }
 
+// Pokémon's Arceus checklist specifies one foil for SH10–SH12.
+export const arceusShinySpecs = [
+ ['SH10','Bagon',83700,278870,'Bagon Lv.15 [Star Barrier | Dragon Rage]'],
+ ['SH11','Ponyta',88291,278869,'Ponyta Lv.17 [Star Barrier | Blue Fire]'],
+ ['SH12','Shinx',89178,278872,'Shinx Lv.11 [Star Barrier | Payback]']
+].map(([number,name,productId,cmId,cmName])=>({
+ number,name,group:1391,productId,title:name+' (Shiny)',cm:[cmId,1565,cmName],
+ printing:{type:'reverse',foil:'',subtype:'',size:'standard',stamp:[]},
+ bucket:'Reverse Holofoil',main:true,resolveExact:true
+}));
+export function applyArceusShinyPrices(snapshot,previous,feed,direct,now){
+ for(const spec of arceusShinySpecs){
+  const id='pl4-'+spec.number,card=snapshot.cards[id],old=previous?.cards?.[id];
+  const exact=c=>c?.setId==='pl4'&&c.number===spec.number&&c.name===spec.name;
+  if(!exact(card))continue;
+  // The product-level Cardmarket series is for this sole printing. The
+  // parallel/foil column attached to the same SKU is not a second release.
+  const validQuote=q=>q&&valid(q.amount)&&fresh(q.updated,now)&&(
+   q.currency==='EUR'&&q.productId===spec.cm[0]&&q.fieldSuffix===''&&['Cardmarket trend','Cardmarket 7-day avg'].includes(q.source)||
+   q.currency==='USD'&&q.productId===spec.productId&&q.finishBucket===spec.bucket&&q.source==='TCGplayer market');
+  const quote=[card.quote,...(card.printingQuotes||[]).map(r=>r.quote),exact(old)?old.quote:null].find(validQuote)||null;
+  snapshot.cards[id]={...card,baseFinish:'reverse',quote,rejectCachedQuote:true,
+   printingQuotesVersion:Math.max(card.printingQuotesVersion||0,252),
+   printingQuotes:[{printing:spec.printing,quote,reason:quote?null:'verified_printing_quote_unavailable'}]};
+ }
+ const {priced}=applyReviewedVariantPrices(snapshot,previous,feed,now,{
+  set:'pl4',specs:arceusShinySpecs,via:'verified Arceus Shiny Reverse Holo via TCGCSV',direct});
+ return {arceusShinyPrices:priced};
+}
+
 const clean = s=>String(s||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim();
 const fresh = (stamp,now)=>{
  const age=Date.parse(now)-Date.parse(stamp);return age>=-3600000 && age<=7*86400000;
@@ -140,7 +170,7 @@ export async function fetchReviewedVariantPrices(fetchImpl=fetch,now=new Date().
   if(!res.ok)throw Error('TCGCSV '+res.status);
   return res;
  };
- const groups=[...new Set([...printings,...deltaReignPrintings,...perfectOrderStamps,...raichuDeckStamps,...pikachuDeckStamps,...swshPromoReviewSpecs].map(p=>p.group).concat(numberedSmPromoTrainerKitGroup))];
+ const groups=[...new Set([...printings,...deltaReignPrintings,...perfectOrderStamps,...raichuDeckStamps,...pikachuDeckStamps,...swshPromoReviewSpecs,...arceusShinySpecs].map(p=>p.group).concat(numberedSmPromoTrainerKitGroup))];
  const updated=get('/last-updated.txt').then(r=>r.text()).then(t=>t.trim()).catch(()=>null);
  const results=await Promise.all(groups.map(async group=>{
   try{
