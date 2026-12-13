@@ -15,14 +15,15 @@ test('reviewed stamp spellings should not loosen finish, error or staff checks',
   assert.equal(corpus.sourceSignature({...v,stamp:native+'-and-staff'},'english/wizards-black-star-promos'),'');
  }
 });
-test('upright and inverted movie versions have distinct exact sources, not the Standard illustration',()=>{
+test('the upright movie stamp is the base, with exact separate inverted and missing-stamp scans',()=>{
  const {byVariant}=read('manifest.json');
  const seen=new Set();
- for(const n of [2,3,4,5])for(const stamp of ['1st-movie','1st-movie-inverted']){
+ for(const n of [2,3,4,5])for(const stamp of ['1st-movie','1st-movie-inverted','missing-stamp-error']){
   const key='basep-'+n+':v141:'+encodeURIComponent(JSON.stringify(['normal','','','standard',[stamp]]));
   const {image}=byVariant[key];assert.match(image,/^https:\/\/img\.cardcorpus\.com\/s1\/480\/[a-f0-9]{32}\.avif$/);
   assert.ok(!seen.has(image));seen.add(image);
-  assert.notEqual(image,byVariant['basep-'+n+':standard']?.image);
+  if(stamp==='1st-movie') assert.equal(image,byVariant['basep-'+n+':standard']?.image);
+  else assert.notEqual(image,byVariant['basep-'+n+':standard']?.image);
  }
- assert.equal(seen.size,8);
+ assert.equal(seen.size,12);
 });

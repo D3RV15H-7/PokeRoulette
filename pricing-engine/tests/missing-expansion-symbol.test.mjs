@@ -3,7 +3,7 @@ import {runInNewContext} from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 const html=readFileSync('index.html','utf8');
-const names=['exactReviewedClassicNumber','isReviewedWizardsReverseOnly','reviewedJungleVariantNumber','isExcludedReviewedVariantPrinting','isExcludedReviewedVariantKey','canonicalJungleScratchPrinting','normaliseVariantToken','isMissingExpansionSymbolPrinting','isMissingSymbolSetVariant',
+const names=['getReviewedWizardsMovieNumber','isReviewedIvyPikachu','getReviewedWizardsPrintingOptions','isReviewedFossilAerodactyl','getReviewedFossilAerodactylOptions','isAerodactylGalaxyBaseAlias','exactReviewedClassicNumber','isReviewedWizardsReverseOnly','reviewedJungleVariantNumber','isExcludedReviewedVariantPrinting','isExcludedReviewedVariantKey','canonicalJungleScratchPrinting','normaliseVariantToken','isMissingExpansionSymbolPrinting','isMissingSymbolSetVariant',
   'isStoredSetVariantName','getOwnedSetCardVariants','isExcludedCardPrinting','normaliseNamedPrinting','namedVariantKey',
   'decodeNamedVariantKey','shouldKeepNamedPrinting','isExcludedJumboVariantOption','getAvailableSetCardVariants'];
 const source=names.map(name=>{

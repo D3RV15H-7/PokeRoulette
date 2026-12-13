@@ -59,7 +59,7 @@ async function client(){
  c.isCardCollected=card=>c.getCardOwnershipKeys(card).some(k=>c.memCardCol.has(k));c.isSetCardCollected=card=>c.calculateProfileStats().ownedCardKeys.has(c.getCardFingerprint(card));
  vm.createContext(c);
  vm.runInContext(html.slice(html.indexOf('const YELLOW_A_CARD_IDS ='),html.indexOf('const YELLOW_A_VIRTUAL_SET =')),c);
- for(const name of ['exactReviewedClassicNumber','isReviewedWizardsReverseOnly','reviewedJungleVariantNumber','isExcludedReviewedVariantPrinting','isExcludedReviewedVariantKey','canonicalJungleScratchPrinting','isYellowAAlternateCard','getYellowASplitOwnershipKey','isAmbiguousLegacyOwnershipKey','normaliseVariantToken','isMissingExpansionSymbolPrinting','isMissingSymbolSetVariant','isExcludedCardPrinting','normaliseNamedPrinting','decodeNamedVariantKey']){
+ for(const name of ['getReviewedWizardsMovieNumber','isReviewedIvyPikachu','getReviewedWizardsPrintingOptions','isReviewedFossilAerodactyl','getReviewedFossilAerodactylOptions','isAerodactylGalaxyBaseAlias','exactReviewedClassicNumber','isReviewedWizardsReverseOnly','reviewedJungleVariantNumber','isExcludedReviewedVariantPrinting','isExcludedReviewedVariantKey','canonicalJungleScratchPrinting','isYellowAAlternateCard','getYellowASplitOwnershipKey','isAmbiguousLegacyOwnershipKey','normaliseVariantToken','isMissingExpansionSymbolPrinting','isMissingSymbolSetVariant','isExcludedCardPrinting','normaliseNamedPrinting','decodeNamedVariantKey']){
   const start=html.indexOf('function '+name+'(');vm.runInContext(html.slice(start,html.indexOf('\n}',start)+2),c);
  }
  vm.runInContext(source,c);

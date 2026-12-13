@@ -6130,37 +6130,36 @@ function namedPrintingLabel(printing, baseType) {
   return [prefix, ...decorations].filter(Boolean).join(' · ');
 }
 function sortSetCardVariantDefinitions(card, definitions) {
-  // Green first, yellow next, then First Edition ahead of the other blues.
   const rank = option => {
     const label = String(option?.label || '').trim().toLowerCase();
     const p = option?.printing || decodeNamedVariantKey(option?.key);
-    if (option.key === 'standard') return 0;
-    const isCosmos = /cosmos/.test(label) || p?.foil === 'cosmos';
-    const isReverse = /reverse/.test(label) || option.key === 'reverseHolo' || p?.type === 'reverse' ||
+    if (option.key === 'standard') return [0,'',0,0];
+    const stamps = p?.stamp || [];
+    const stampName = label.match(/\bstamp\s*\(([^)]+)\)/)?.[1] || '';
+    const movie = stamps.find(stamp=>/^(?:1st|first)-movie(?:-inverted)?$/.test(stamp)) ||
+      stampName.match(/^(?:1st|first)[ -]movie(?:[ -]inverted)?$/)?.[0];
+    const foil = p?.foil || label.match(/\b(cosmos|galaxy)\s+holo(?:foil)?\b/)?.[1] || '';
+    const finish = foil === 'cosmos' ? 1 : foil === 'galaxy' ? 2 : foil ? 3 : 0;
+    const reverse = /reverse/.test(label) || option.key === 'reverseHolo' || p?.type === 'reverse' ||
       (typeof isRegularExpansionReverse === 'function' && isRegularExpansionReverse(card,p));
-    // Every reverse printing, including Cosmos Reverse and stamped
-    // reverses, precedes blue Non Holo, Cosmos Holo and other alternatives.
-    if (isReverse) {
-      const plainReverse = /^(?:reverse|reverse holo)$/i.test(label) && !p?.stamp?.length && !p?.foil && !p?.subtype;
-      return plainReverse ? 10 : 11;
+    const stamped = Boolean(stamps.some(stamp=>!reverse || stamp!=='set-logo') ||
+      stampName && (!reverse || !/^expansion card$/.test(stampName)) || /\b(?:prerelease|pre-release)\b/.test(label));
+    if (stamped) {
+      const first = stamps.includes('1st-edition') || /^1st edition$/.test(stampName);
+      return [60, first ? '0-first-edition' : movie ? '1-first-movie' :
+        stamps.filter(x=>x!=='1st-edition').join(' ') || stampName || label,
+        movie && /inverted/.test(movie) ? 1 : 0,finish];
     }
-    if (p?.stamp?.includes('1st-edition') || (!p && /\b(?:1st|first)[ -]edition\b/.test(label))) return 15;
-    if (/non[ -]?holo/.test(label) || (p?.type === 'normal' && !p.foil && !p.subtype && !p.stamp?.length)) return 20;
-    // Generic Holo precedes named foil finishes, regardless of spelling.
-    if ((!p && /^holo(?:foil)?$/.test(label)) ||
-        (p?.type === 'holo' && !p.foil && !p.subtype && !p.stamp?.length)) return 30;
-    if (isCosmos || p?.foil || /\bholo(?:foil)?\b/.test(label) && !/stamp/.test(label)) return 40;
-    const movie = p?.stamp?.find(stamp=>/^(?:1st|first)-movie(?:-inverted)?$/.test(stamp)) ||
-      label.match(/\b(?:1st|first)[ -]movie(?:[ -]inverted)?\b/)?.[0];
-    if (movie) return /inverted/.test(movie) ? 62 : 61;
-    if (p?.stamp?.length || /stamp|stamped|1st edition|prerelease|pre-release/.test(label)) return 60;
-    if (option.key === 'other') return 80;
-    return 50;
+    if (reverse) return [/^(?:reverse|reverse holo)$/.test(label) && !stamps.length && !p?.foil && !p?.subtype ? 10 : 11,'',0,finish];
+    if (/non[ -]?holo/.test(label) || p?.type === 'normal') return [20,'',0,finish];
+    if (p?.type === 'holo' || /\bholo(?:foil)?\b/.test(label)) return [30,'',0,finish];
+    return [option.key === 'other' ? 80 : 50,'',0,finish];
   };
-  return definitions.sort((a, b) => {
-    const rankDiff = rank(a) - rank(b);
-    if (rankDiff) return rankDiff;
-    return String(a?.label || '').localeCompare(String(b?.label || ''), undefined, { numeric: true, sensitivity: 'base' });
+  const compare=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'});
+  return definitions.sort((a,b)=>{
+    const x=rank(a), y=rank(b);
+    return x[0]-y[0] || compare(x[1],y[1]) || x[2]-y[2] || x[3]-y[3] ||
+      compare(String(a?.label||''),String(b?.label||''));
   });
 }
 function isSimpleStandardPrinting(printing) {
@@ -7012,10 +7011,47 @@ function getReviewedJungleEditionPair(card) {
   return n === '45' ? ['45','8e043847d55f05b22b6b72d2562ec892','937a9a8fbb44b7b82189a884bc3eab06']
     : n === '61' ? ['61','24245c1e065e63c35bb2c664812a7345','b8c9e99e443c18ee313fd64521160e75'] : null;
 }
+function getReviewedWizardsMovieNumber(card) {
+  return exactReviewedClassicNumber(card,'basep',{'2':'electabuzz','3':'mewtwo','4':'pikachu','5':'dragonite'},53);
+}
+function isReviewedIvyPikachu(card) {
+  return !!exactReviewedClassicNumber(card,'basep',{'1':'pikachu'},53);
+}
+function getReviewedWizardsPrintingOptions(card) {
+  const ivy=isReviewedIvyPikachu(card), movie=getReviewedWizardsMovieNumber(card);
+  if (!ivy && !movie) return null;
+  const printing = stamp=>normaliseNamedPrinting({type:'normal',stamp:stamp?[stamp]:[]});
+  const alt=(stamp,label)=>({key:namedVariantKey(printing(stamp)),label,printing:printing(stamp)});
+  return ivy ? [{key:'standard',label:'Standard',printing:printing('')},
+    alt('1st-edition-error','Stamp (1st Edition)'),alt('grey-star','Grey Star (Japan)')]
+    : [{key:'standard',label:'Stamp (1st Movie)',printing:printing('1st-movie')},
+       alt('1st-movie-inverted','Stamp (1st Movie Inverted)'),alt('missing-stamp-error','Missing Stamp Error')];
+}
+function isReviewedFossilAerodactyl(card) {
+  return !!exactReviewedClassicNumber(card,'base3',{'1':'aerodactyl'},62);
+}
+function getReviewedFossilAerodactylOptions(card) {
+  if (!isReviewedFossilAerodactyl(card)) return null;
+  const printing=(foil='',stamp=[])=>normaliseNamedPrinting({type:'holo',foil,stamp});
+  const alt=(p,label)=>({key:namedVariantKey(p),label,printing:p});
+  return sortSetCardVariantDefinitions(card,[
+    {key:'standard',label:'Holo',printing:printing()},
+    alt(printing('cosmos'),'Cosmos Holo (Test Print)'),
+    alt(printing('',['1st-edition']),'Stamp (1st Edition)'),
+    alt(printing('cosmos',['pre-release']),'Stamp (Prerelease) · Cosmos Holo'),
+    alt(printing('starlight',['pre-release']),'Stamp (Prerelease) · Starlight Holo')
+  ]);
+}
+function isAerodactylGalaxyBaseAlias(card,p) {
+  return isReviewedFossilAerodactyl(card) && p?.type === 'holo' && p.foil === 'galaxy' &&
+    !p.stamp?.length && !p.subtype && p.size === 'standard';
+}
 function isExcludedReviewedVariantPrinting(card, printing) {
   if (!printing) return false;
   const n = reviewedJungleVariantNumber(card);
-  if (n === '60') return printing.stamp?.some(s => /^(?:(?:gold|pikachu)-)?tail(?:-stamp)?$/.test(s)) ||
+  if (isReviewedFossilAerodactyl(card) && printing.type==='holo' && !printing.foil &&
+      !printing.subtype && printing.stamp?.join()==='pre-release') return true;
+  if (n === '60' || isReviewedIvyPikachu(card) || getReviewedWizardsMovieNumber(card)==='4') return printing.stamp?.some(s => /^(?:(?:gold|pikachu)-)?tail(?:-stamp)?$/.test(s)) ||
     /^(?:(?:gold|pikachu)-)?tail(?:-stamp)?$/.test(printing.subtype);
   return (n === '45' || n === '61') && printing.type === 'reverse';
 }
@@ -7033,13 +7069,15 @@ function canonicalJungleScratchPrinting(number,printing) {
 }
 function getNamedCardVariantDefinitions(card) {
   if (!card) return [];
+  const reviewedOptions = getReviewedWizardsPrintingOptions(card) || getReviewedFossilAerodactylOptions(card);
+  if (reviewedOptions) return reviewedOptions;
   if (isReviewedWizardsReverseOnly(card)) return [{key:'standard',label:'Reverse Holo',
     printing:normaliseNamedPrinting({type:'reverse'})}];
   const jungleNumber = reviewedJungleVariantNumber(card);
   if (jungleNumber === '45' || jungleNumber === '61') {
     const normal = normaliseNamedPrinting({type:'normal'});
     const first = normaliseNamedPrinting({type:'normal',stamp:['1st-edition']});
-    return [{key:'standard',label:'Standard (Unlimited)',printing:normal},
+    return [{key:'standard',label:'Standard',printing:normal},
       {key:namedVariantKey(first),label:'Stamp (1st Edition)',printing:first}];
   }
   const holon = typeof getHolonPhantomsNumber === 'function' ? getHolonPhantomsNumber(card) : 0;
@@ -7310,7 +7348,8 @@ function isExcludedJumboVariantOption(option) {
 function getAvailableSetCardVariants(card) {
   let definitions = getNamedCardVariantDefinitions(card).filter(option =>
     !isExcludedJumboVariantOption(option) && !isMissingSymbolSetVariant(option));
-  if (isReviewedWizardsReverseOnly(card) || ['45','61'].includes(reviewedJungleVariantNumber(card))) return definitions;
+  if (isReviewedWizardsReverseOnly(card) || getReviewedWizardsPrintingOptions(card) || isReviewedFossilAerodactyl(card) ||
+      ['45','61'].includes(reviewedJungleVariantNumber(card))) return definitions;
   if (typeof isMepCelebratoryFanfare120 === 'function' && isMepCelebratoryFanfare120(card)) return definitions;
   if (typeof getReviewedBwPromoOptions === 'function' && getReviewedBwPromoOptions(card)) return definitions;
   if (typeof getReviewedSunMoonPrintings === 'function' && getReviewedSunMoonPrintings(card)?.promo===true) return definitions;
@@ -7434,6 +7473,11 @@ function migrateNamedSetCardVariants(card) {
       const p = decodeNamedVariantKey(key);
       const reviewed = canonicalJungleScratchPrinting(jungleNumber,p);
       if (reviewed && reviewed !== p && namedVariantKey(reviewed) !== key) move(key,namedVariantKey(reviewed));
+    }
+  }
+  if (isReviewedFossilAerodactyl(card)) {
+    for (const key of getOwnedSetCardVariants(card)) {
+      if (isAerodactylGalaxyBaseAlias(card,decodeNamedVariantKey(key))) move(key,'standard');
     }
   }
   // Preserve stamps collected before the foil subtype was classified as
@@ -10003,7 +10047,10 @@ function getVerifiedVintageUnlimitedScan(card) {
 function getCardArtworkSources(card) {
   const fossil = getFossilEditionPair(card);
   const jungle = typeof getReviewedJungleEditionPair === 'function' && getReviewedJungleEditionPair(card);
-  const unlimited = fossil?.[2] || jungle?.[1] || getVerifiedVintageUnlimitedScan(card);
+  const movie = typeof getReviewedWizardsMovieNumber === 'function' && getReviewedWizardsMovieNumber(card);
+  const movieFront = movie && {'2':'ad4e4c29b964f0676db393cd866f796a','3':'9786f549387f0d8f21be0cb88d3dffcb',
+    '4':'d25efb7822b0dd653d633020bca100cc','5':'377f137e80c7c88d0c6bd9a473cb553d'}[movie];
+  const unlimited = fossil?.[2] || jungle?.[1] || movieFront || getVerifiedVintageUnlimitedScan(card);
   if (unlimited) {
     // All fallback sizes are the same Unlimited print. Never use the old
     // generic catalogue image here: it may show the 1st Edition stamp.
@@ -15540,6 +15587,8 @@ function selectedSetPriceKeys(card,aliases=[]){
           !p.foil && !p.subtype && !p.stamp.length && p.size === 'standard')) result.add('standard');
       continue;
     }
+    if ((getReviewedWizardsMovieNumber(card) && p?.type==='normal' && !p.foil && !p.subtype &&
+        p.size==='standard' && p.stamp?.join()==='1st-movie') || isAerodactylGalaxyBaseAlias(card,p)) key='standard';
     const scratch = canonicalJungleScratchPrinting(reviewedJungleVariantNumber(card),p);
     if (scratch && scratch !== p) key = namedVariantKey(scratch);
     if(risingIce){if(isRisingRivalsSolePrintingKey(key))result.add('standard');continue;}

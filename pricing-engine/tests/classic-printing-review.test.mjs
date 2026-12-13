@@ -66,3 +66,17 @@ test('Jungle First Edition uses the exact numbered bucket, not the base Cardmark
  assert.equal(snapshot.cards['base2-45'].quote,base);
  assert.equal(snapshot.cards['base2-45'].printingQuotes[0].quote.amount,9.66);
 });
+
+test('Wizards uses upright stamp for the numbered quote; foreign tails and ambiguous prerelease prices are not borrowed',()=>{
+ const market={productId:275421,source:'Cardmarket trend',amount:6};
+ const snapshot={cards:{'basep-1':card('basep',1,'Pikachu',[row({...normal,stamp:['pikachu-tail']})]),
+  'basep-2':card('basep',2,'Electabuzz',[row(normal,market)],market),
+  'base3-1':card('base3',1,'Aerodactyl',[row({...normal,type:'holo',stamp:['pre-release']},market)])}};
+ applyClassicPrintingReview(snapshot);
+ assert.deepEqual(snapshot.cards['basep-1'].printingQuotes,[]);
+ assert.deepEqual(snapshot.cards['basep-2'].printingQuotes.map(r=>r.printing.stamp),[
+  ['1st-movie'],['1st-movie-inverted'],['missing-stamp-error']]);
+ assert.deepEqual(snapshot.cards['basep-2'].printingQuotes.map(r=>r.quote),[market,null,null]);
+ assert.deepEqual(snapshot.cards['base3-1'].printingQuotes.map(r=>r.printing.foil),['cosmos','cosmos','starlight']);
+ assert.ok(snapshot.cards['base3-1'].printingQuotes.every(r=>!r.quote));
+});

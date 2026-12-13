@@ -6,7 +6,45 @@ const specs = [
 ];
 const plainReverse = {type:'reverse',foil:'',subtype:'',size:'standard',stamp:[]};
 const reverseExact = p => p?.type==='reverse' && !p.foil && !p.subtype && !p.stamp?.length && p.size==='standard';
+const stamp=(foil,tokens,type='normal')=>({type,foil,subtype:'',size:'standard',stamp:tokens});
+const stampMatches=(p,foil,token,type='normal')=>p?.type===type && p.foil===foil && !p.subtype &&
+ p.size==='standard' && p.stamp?.join()===token;
+const tail=p=>[p?.subtype,...(p?.stamp||[])].some(t=>/^(?:(?:gold|pikachu)-)?tail(?:-stamp)?$/.test(t));
+function applyReviewedPromoPrintings(snapshot) {
+ for(const [n,name] of [[1,'Pikachu'],[2,'Electabuzz'],[3,'Mewtwo'],[4,'Pikachu'],[5,'Dragonite']]) {
+  const id='basep-'+n, card=snapshot.cards[id];
+  if(card?.name!==name || card.setId!=='basep' || Number(card.number)!==n) continue;
+  const rows=card.printingQuotes||[];
+  if(n===1) {
+   snapshot.cards[id]={...card,printingQuotes:rows.filter(r=>!tail(r.printing))};
+   continue;
+  }
+  const count=(foil,token)=>rows.filter(r=>stampMatches(r.printing,foil,token));
+  const first=count('','1st-movie');
+  const base=Number(card.quote?.productId)===275419+n && card.quote.source?.startsWith('Cardmarket')
+   ? card.quote : first.length===1?first[0].quote:null;
+  const row=(token,known)=> {
+   const exact=count('',token);
+   const quote=known===undefined?(exact.length===1?exact[0].quote:null):known;
+   return {printing:stamp('',[token]),quote,reason:quote?null:'verified_printing_quote_unavailable'};
+  };
+  snapshot.cards[id]={...card,quote:base,printingQuotes:[row('1st-movie',base),
+    row('1st-movie-inverted'),row('missing-stamp-error')]};
+ }
+ const a=snapshot.cards['base3-1'];
+ if(a?.setId==='base3'&&Number(a.number)===1&&a.name==='Aerodactyl') {
+  const rows=a.printingQuotes||[];
+  const reviewed=rows.filter(({printing:p})=>!stampMatches(p,'','pre-release','holo') &&
+   !stampMatches(p,'galaxy','','holo'));
+  for(const [foil,token] of [['cosmos',''],['cosmos','pre-release'],['starlight','pre-release']]) {
+   if(!reviewed.some(r=>stampMatches(r.printing,foil,token,'holo')))
+    reviewed.push({printing:stamp(foil,token?[token]:[],'holo'),quote:null,reason:'verified_printing_quote_unavailable'});
+  }
+  snapshot.cards['base3-1']={...a,printingQuotes:reviewed};
+ }
+}
 export function applyClassicPrintingReview(snapshot) {
+ applyReviewedPromoPrintings(snapshot);
  for (const [set,number,name,productId] of specs) {
   const id=set+'-'+number, card=snapshot.cards[id];
   if (card?.setId!==set || card.name!==name ||

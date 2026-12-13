@@ -6,7 +6,7 @@ const h=readFileSync('index.html','utf8');
 const sort=h.slice(h.indexOf('function sortSetCardVariantDefinitions('),h.indexOf('function isSimpleStandardPrinting('));
 const lookup=h.slice(h.indexOf('function getVerifiedVintageUnlimitedScan('),h.indexOf('function getCardArtworkSources('));
 const v = {type:'holo',foil:'',subtype:'',stamp:[]};
-test('green, yellow, First Edition blue, other blues, without changing keys',()=>{
+test('base, unstamped variants, then stamps with First Edition first',()=>{
   const options=[
     {key:'cosmos',label:'Cosmos Holo',printing:{...v,foil:'cosmos'}},
     {key:'error',label:'Stamp (D Edition Error)',printing:{...v,stamp:['d-edition-error']}},
@@ -17,7 +17,7 @@ test('green, yellow, First Edition blue, other blues, without changing keys',()=
     {key:'non',label:'Non Holo',printing:{...v,type:'normal'}}];
   const sorted=runInNewContext(sort+'sortSetCardVariantDefinitions({},options).map(v=>v.key).join(" ")',
     {options,decodeNamedVariantKey:()=>null,isRegularExpansionReverse:(card,p)=>p?.foil==='fixture-reverse'});
-  assert.equal(sorted,'standard reverseHolo revFirst deckReverse first non cosmos error');
+  assert.equal(sorted,'standard reverseHolo deckReverse non cosmos revFirst first error');
 });
 test('default Unlimited lookup tolerates padded IDs and optional set, but checks English and card identity',()=>{
   const image='5f694b6f41bb78188b3c042a3850bd05';
@@ -54,4 +54,14 @@ test('plain Holo and upright First Movie come before their special versions',()=
   {key:'holo',label:'Holo',printing:v}];
  assert.equal(runInNewContext(sort+'sortSetCardVariantDefinitions({},options).map(v=>v.key).join(" ")',
   {options,decodeNamedVariantKey:()=>null}), 'standard holo galaxy normal flipped');
+});
+
+test('plain, Cosmos and Galaxy sort before stamps, and in the same order inside a stamp group',()=>{
+ const keys=['stamp-galaxy','galaxy','stamp-cosmos','holo','stamp-holo','cosmos','standard'];
+ const rows=keys.map(key=>{
+  const stamped=key.startsWith('stamp-'), foil=key.replace('stamp-','').replace(/^(?:standard|holo)$/,'');
+  return {key,label:key,printing:{...v,foil,stamp:stamped?['pre-release']:[]}};
+ });
+ assert.equal(runInNewContext(sort+'sortSetCardVariantDefinitions({},rows).map(v=>v.key).join(" ")',
+  {rows,decodeNamedVariantKey:()=>null}), 'standard holo cosmos galaxy stamp-holo stamp-cosmos stamp-galaxy');
 });
