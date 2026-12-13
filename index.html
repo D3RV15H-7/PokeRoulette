@@ -5351,7 +5351,7 @@ body.has-active #wheelWrap {
         <img class="tcg-zoom-img" alt="Previous card" />
       </div>
       <div class="flat-card-container tcg-carousel-card" data-offset="0">
-        <img class="tcg-zoom-img" id="tcgZoomImg" src="" alt="Card HD" onerror="handleTcgImageError(this)" />
+        <img class="tcg-zoom-img" id="tcgZoomImg" alt="Card HD" onerror="handleTcgImageError(this)" />
       </div>
       <div class="flat-card-container tcg-carousel-card" data-offset="1" role="button" tabindex="0" aria-label="Next card" onclick="navigateZoomCard(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateZoomCard(1);}" hidden>
         <img class="tcg-zoom-img" alt="Next card" />
@@ -7227,7 +7227,17 @@ function getNamedCardVariantDefinitions(card) {
     promoReverse || finish === 'reverse' ? 'reverse' : finish === 'holo' ? 'holo' : 'normal';
   const raw = card._namedVariantDetails || card._thirtiethPrintings || card.variants_detailed || card.variantsDetailed || [];
   let detailed = (Array.isArray(raw) ? raw : []).filter(shouldKeepNamedPrinting) .map(normaliseNamedPrinting).filter(Boolean);
-  detailed = detailed.concat(printingEvidence.map(normaliseNamedPrinting).filter(Boolean));
+  // The exact matched snapshot can supplement a card whose catalogue
+  // details have not loaded yet. Do not treat unresolved market rows as proof.
+  const exactAvailable = !detailed.length && card._sharedPriceMatched &&
+    card._sharedPriceMissingReason !== 'identity_conflict'
+    ? (card._printingQuotes || []).flatMap(row => {
+        if (!row?.quote || !row.printing || row.reason) return [];
+        const p = normaliseNamedPrinting(row.printing);
+        return p?.size === 'standard' ? [p] : [];
+      })
+    : [];
+  detailed = detailed.concat(printingEvidence.map(normaliseNamedPrinting).filter(Boolean), exactAvailable);
   const reviewedPrinting=typeof getReviewedPriceRuleV322==='function'?getReviewedPriceRuleV322(card):null;
   if(reviewedPrinting?.baseFinish==='holo')detailed=detailed.map(p=>p.type==='normal'&&!p.foil&&!p.subtype&&!p.stamp.length?{...p,type:'holo'}:p);
   if(!detailed.length) detailed=getAuditedStampedBasePrintings(card).map(normaliseNamedPrinting).filter(Boolean);
@@ -7265,7 +7275,7 @@ function getNamedCardVariantDefinitions(card) {
   // Multiple different base stamps remain separate pending review.
   const stampedBaseCandidates = detailed.filter(v => v.type === baseType &&
     v.size === 'standard' && v.stamp.length && !v.subtype);
-  const soleStampedBase = stampedBaseCandidates.length === 1 &&
+  const soleStampedBase = !exactAvailable.length && stampedBaseCandidates.length === 1 &&
     detailed.every(v => v.stamp.length) ? stampedBaseCandidates[0] : null;
   const basePrinting = preferredGoldBase || detailed.find(v => v.type === baseType && simple(v)) ||
     detailed.find(v => v.type === baseType && !v.stamp.length && !v.subtype && v.size === 'standard') ||
@@ -16332,6 +16342,21 @@ async function applyReviewedPriceCorrectionsV322(data,fetcher=fetchJsonWithRetry
   return changed?{...data,cards,htmlPriceCorrectionsVersion:327}:data;
 }
 
+async function fetchPublishedPriceSnapshot(){
+  const url=new URL('data/prices-v1.json',document.baseURI);
+  const deadline=Date.now()+23000;
+  for(let attempt=0;attempt<2;attempt++){
+    try {
+      const data=await fetchJsonWithRetry(url.href,{cache:'no-cache',timeoutMs:attempt?16000:6500,deadline},0);
+      if(validSharedPriceDocument(data))return data;
+    }catch(_){}
+    // A Pages edge can cache an empty or partial response under the normal
+    // URL. Retry once under a different cache key without discarding stored prices.
+    url.searchParams.set('fresh',String(Math.floor(Date.now()/60000)));
+  }
+  throw new Error('Published price snapshot unavailable');
+}
+
 async function loadSharedPrices(){
   if(sharedPriceRequest)return sharedPriceRequest;
   if(sharedPriceDocument&&Date.now()-sharedPriceFetchedAt<900000)return sharedPriceDocument;
@@ -16340,8 +16365,7 @@ async function loadSharedPrices(){
   sharedPriceRequest=(async()=>{
     if(!sharedPriceDocument){const cached=await readSharedPriceCache();if(validSharedPriceDocument(cached)){sharedPriceDocument=cached;applySharedPriceRates(cached);paintSharedProfileValues(cached);}}
     try{
-      const data=await fetchJsonWithRetry(new URL('data/prices-v1.json',document.baseURI).href,{cache:'no-cache',timeoutMs:20000,deadline:Date.now()+21000},0);
-      if(!validSharedPriceDocument(data))throw new Error('Initial shared snapshot not generated yet');
+      const data=await fetchPublishedPriceSnapshot();
       // Never roll back to an older deployment or replace good data with a bad response.
       if(!sharedPriceDocument||Date.parse(data.generatedAt)>=Date.parse(sharedPriceDocument.generatedAt))sharedPriceDocument=data;
       sharedPriceFetchedAt=Date.now();sharedPriceFetchError=false;

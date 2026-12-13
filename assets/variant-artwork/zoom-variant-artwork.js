@@ -490,8 +490,10 @@
       panel.className = 'variant-artwork-layer';
       panel.innerHTML = '<div class="variant-artwork-content"></div><span class="variant-artwork-label" aria-live="polite"></span>';
       slot.append(panel);
-      if (printings.length > 1) slot.classList.add('variant-artwork-eligible');
     }
+    // Card details can arrive after the large view opens. Update the
+    // gesture surface even when the same card already has a viewer panel.
+    slot.classList.toggle('variant-artwork-eligible', printings.length > 1);
     if (printings.length > 1) container.querySelectorAll('[data-printing-key]').forEach(row => {
       const index = printings.findIndex(p => p.key === row.dataset.printingKey);
       if (index < 0) return;
