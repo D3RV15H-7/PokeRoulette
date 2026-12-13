@@ -399,7 +399,14 @@
     const lookupId = reviewedW && key === namedVariantKey(wStampPrinting()) ? reviewedW[0]+'-'+reviewedW[2] :
       jungle && key === namedVariantKey(jungle.printing) ? jungle.id : card.id;
     const lookupKey = String(lookupId).toLowerCase() + ':' + key;
-    const fossilScan = getFossilFirstEditionScan(card,option);
+    const jungleEdition = typeof getReviewedJungleEditionPair === 'function' && getReviewedJungleEditionPair(card);
+    const p = option.printing || decodeNamedVariantKey(key);
+    const jungleScan = jungleEdition && p?.type === 'normal' && p.stamp?.join() === '1st-edition' &&
+      !p.foil && !p.subtype && p.size === 'standard'
+      ? {image:fossilEditionArtworkUrl(jungleEdition[2],480),
+        reference:'https://pennysleeve.app/sets/english/jungle/'+jungleEdition[0]+'?copy=first-edition-non-holo'}
+      : null;
+    const fossilScan = jungleScan || getFossilFirstEditionScan(card,option);
     const printing = cardCorpus?.uiPrinting(card,option,decodeNamedVariantKey);
     const showEntry = entry => {
       if (token !== epoch) return;

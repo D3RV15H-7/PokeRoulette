@@ -23,7 +23,19 @@ export function applyClassicPrintingReview(snapshot) {
    ]};
   } else {
    let reviewed=rows;
-   if(number==='45'||number==='61') reviewed=rows.filter(r=>r.printing?.type!=='reverse');
+   if(number==='45'||number==='61') {
+    const first=r=>r.printing?.type==='normal' && r.printing.size==='standard' &&
+      !r.printing.foil && !r.printing.subtype && r.printing.stamp?.join()==='1st-edition';
+    const sku=number==='45'?45148:45164;
+    const quotes=rows.filter(first).map(r=>r.quote).filter(q=>q?.source==='TCGplayer market' &&
+      Number(q.productId)===sku && q.finishBucket==='1st Edition' && q.currency==='USD' && q.amount>0);
+    // Cardmarket's general Jungle listing is not an edition-specific price.
+    // Keep a verified quote; otherwise expose a slot for the precise market bucket.
+    const quote=quotes.length===1?quotes[0]:null;
+    reviewed=rows.filter(r=>r.printing?.type!=='reverse'&&!first(r));
+    reviewed.push({printing:{...plainReverse,type:'normal',stamp:['1st-edition']},quote,
+      reason:quote?null:'verified_printing_quote_unavailable'});
+   }
    if(number==='60') reviewed=rows.filter(({printing:p})=>![p?.subtype,...(p?.stamp||[])]
     .some(t=>/^(?:(?:gold|pikachu)-)?tail(?:-stamp)?$/.test(t)));
    if(number==='9') {

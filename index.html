@@ -5077,7 +5077,7 @@ body.has-active #wheelWrap {
   }
 }
 </style>
-<link rel="stylesheet" href="assets/variant-artwork/zoom-variant-artwork.css?v=4">
+<link rel="stylesheet" href="assets/variant-artwork/zoom-variant-artwork.css?v=5">
 </head>
 <body data-app-build="v413"><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><filter id="dockArtworkAlpha433" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.8 2.8 2.8 0 -1.25" result="maskRaw"/><feComposite in="SourceGraphic" in2="maskRaw" operator="in"/></filter><clipPath id="navCropV234_dex" clipPathUnits="userSpaceOnUse"><rect x="67" y="145" width="157" height="242"/></clipPath><clipPath id="navCropV234_sets" clipPathUnits="userSpaceOnUse"><rect x="236" y="145" width="187" height="242"/></clipPath><clipPath id="navCropV234_battle" clipPathUnits="userSpaceOnUse"><rect x="424" y="171" width="182" height="202"/></clipPath><clipPath id="navCropV234_account" clipPathUnits="userSpaceOnUse"><rect x="608" y="145" width="184" height="242"/></clipPath><clipPath id="navCropV234_info" clipPathUnits="userSpaceOnUse"><rect x="790" y="145" width="194" height="242"/></clipPath><g id="navArtworkSheetV233"><image href="assets/embedded_images/286d38e5ecedb249.png" width="1024" height="572"/></g></defs></svg>
 <div class="viewport">
@@ -6146,7 +6146,13 @@ function sortSetCardVariantDefinitions(card, definitions) {
     }
     if (p?.stamp?.includes('1st-edition') || (!p && /\b(?:1st|first)[ -]edition\b/.test(label))) return 15;
     if (/non[ -]?holo/.test(label) || (p?.type === 'normal' && !p.foil && !p.subtype && !p.stamp?.length)) return 20;
-    if (isCosmos) return 40;
+    // Generic Holo precedes named foil finishes, regardless of spelling.
+    if ((!p && /^holo(?:foil)?$/.test(label)) ||
+        (p?.type === 'holo' && !p.foil && !p.subtype && !p.stamp?.length)) return 30;
+    if (isCosmos || p?.foil || /\bholo(?:foil)?\b/.test(label) && !/stamp/.test(label)) return 40;
+    const movie = p?.stamp?.find(stamp=>/^(?:1st|first)-movie(?:-inverted)?$/.test(stamp)) ||
+      label.match(/\b(?:1st|first)[ -]movie(?:[ -]inverted)?\b/)?.[0];
+    if (movie) return /inverted/.test(movie) ? 62 : 61;
     if (p?.stamp?.length || /stamp|stamped|1st edition|prerelease|pre-release/.test(label)) return 60;
     if (option.key === 'other') return 80;
     return 50;
@@ -7000,6 +7006,12 @@ function isReviewedWizardsReverseOnly(card) {
 function reviewedJungleVariantNumber(card) {
   return exactReviewedClassicNumber(card,'base2',{'9':'pinsir','45':'rhydon','60':'pikachu','61':'rhyhorn'},64);
 }
+function getReviewedJungleEditionPair(card) {
+  if (card?.language && !/^en(?:glish|[-_]|$)/i.test(card.language)) return null;
+  const n=reviewedJungleVariantNumber(card);
+  return n === '45' ? ['45','8e043847d55f05b22b6b72d2562ec892','937a9a8fbb44b7b82189a884bc3eab06']
+    : n === '61' ? ['61','24245c1e065e63c35bb2c664812a7345','b8c9e99e443c18ee313fd64521160e75'] : null;
+}
 function isExcludedReviewedVariantPrinting(card, printing) {
   if (!printing) return false;
   const n = reviewedJungleVariantNumber(card);
@@ -7024,6 +7036,12 @@ function getNamedCardVariantDefinitions(card) {
   if (isReviewedWizardsReverseOnly(card)) return [{key:'standard',label:'Reverse Holo',
     printing:normaliseNamedPrinting({type:'reverse'})}];
   const jungleNumber = reviewedJungleVariantNumber(card);
+  if (jungleNumber === '45' || jungleNumber === '61') {
+    const normal = normaliseNamedPrinting({type:'normal'});
+    const first = normaliseNamedPrinting({type:'normal',stamp:['1st-edition']});
+    return [{key:'standard',label:'Standard (Unlimited)',printing:normal},
+      {key:namedVariantKey(first),label:'Stamp (1st Edition)',printing:first}];
+  }
   const holon = typeof getHolonPhantomsNumber === 'function' ? getHolonPhantomsNumber(card) : 0;
   if (holon === 111 && card.name === 'Mew') {
     // Keep the two existing ownership keys. Always declare the exact artwork
@@ -7292,7 +7310,7 @@ function isExcludedJumboVariantOption(option) {
 function getAvailableSetCardVariants(card) {
   let definitions = getNamedCardVariantDefinitions(card).filter(option =>
     !isExcludedJumboVariantOption(option) && !isMissingSymbolSetVariant(option));
-  if (isReviewedWizardsReverseOnly(card)) return definitions;
+  if (isReviewedWizardsReverseOnly(card) || ['45','61'].includes(reviewedJungleVariantNumber(card))) return definitions;
   if (typeof isMepCelebratoryFanfare120 === 'function' && isMepCelebratoryFanfare120(card)) return definitions;
   if (typeof getReviewedBwPromoOptions === 'function' && getReviewedBwPromoOptions(card)) return definitions;
   if (typeof getReviewedSunMoonPrintings === 'function' && getReviewedSunMoonPrintings(card)?.promo===true) return definitions;
@@ -9984,7 +10002,8 @@ function getVerifiedVintageUnlimitedScan(card) {
 }
 function getCardArtworkSources(card) {
   const fossil = getFossilEditionPair(card);
-  const unlimited = fossil?.[2] || getVerifiedVintageUnlimitedScan(card);
+  const jungle = typeof getReviewedJungleEditionPair === 'function' && getReviewedJungleEditionPair(card);
+  const unlimited = fossil?.[2] || jungle?.[1] || getVerifiedVintageUnlimitedScan(card);
   if (unlimited) {
     // All fallback sizes are the same Unlimited print. Never use the old
     // generic catalogue image here: it may show the 1st Edition stamp.

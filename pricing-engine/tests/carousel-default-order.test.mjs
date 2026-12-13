@@ -44,3 +44,14 @@ test('the same default artwork hook is used on all five slots, independent of se
   const clear=code.slice(code.indexOf('const clear ='),code.indexOf('function paint('));
   assert.doesNotMatch(clear,/defaults\.delete|variant-default-ready/);
 });
+
+test('plain Holo and upright First Movie come before their special versions',()=>{
+ const options=[
+  {key:'flipped',label:'Stamp (1st Movie Inverted)',printing:{...v,type:'normal',stamp:['1st-movie-inverted']}},
+  {key:'galaxy',label:'Galaxy Holo',printing:{...v,foil:'galaxy'}},
+  {key:'standard',label:'Standard'},
+  {key:'normal',label:'Stamp (1st Movie)',printing:{...v,type:'normal',stamp:['1st-movie']}},
+  {key:'holo',label:'Holo',printing:v}];
+ assert.equal(runInNewContext(sort+'sortSetCardVariantDefinitions({},options).map(v=>v.key).join(" ")',
+  {options,decodeNamedVariantKey:()=>null}), 'standard holo galaxy normal flipped');
+});

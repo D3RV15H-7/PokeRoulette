@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {applyNumberedReversePrices} from '../scripts/numbered-reverse-prices.mjs';
 import {applyClassicPrintingReview} from '../scripts/classic-printing-review.mjs';
 
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
@@ -20,8 +21,8 @@ test('exact corrections remove only phantom rows and carry the exact CM price to
  applyClassicPrintingReview(snapshot);
  const out=snapshot.cards;
  assert.deepEqual(out['base2-9'].printingQuotes.map(r=>r.printing.stamp),[['1st-edition'],['scratch-error']]);
- assert.deepEqual(out['base2-45'].printingQuotes,[row(normal)]);
- assert.deepEqual(out['base2-61'].printingQuotes,[]);
+ assert.deepEqual(out['base2-45'].printingQuotes.map(r=>r.printing),[normal,{...normal,stamp:['1st-edition']}]);
+ assert.deepEqual(out['base2-61'].printingQuotes.map(r=>r.printing),[{...normal,stamp:['1st-edition']}]);
  assert.deepEqual(out['base2-60'].printingQuotes.map(r=>r.printing.stamp),[['wotc']]);
  assert.equal(out['basep-35'].baseFinish,'reverse');
  assert.equal(out['basep-35'].printingQuotes.length,1);
@@ -46,4 +47,22 @@ test('UI normalises the imported scratch alias without touching the ordinary Fir
  assert.equal(ctx.isExcludedReviewedVariantKey(card('base6',35,'Rhydon'),'reverseHolo'),false);
  assert.equal(ctx.isReviewedWizardsReverseOnly(card('basep',35,'Pichu')),true);
  assert.equal(ctx.isReviewedWizardsReverseOnly(card('basep',33,'Scizor')),false);
+});
+
+test('Jungle First Edition uses the exact numbered bucket, not the base Cardmarket quote',()=>{
+ const base={amount:1.09,currency:'EUR',source:'Cardmarket trend',productId:273842};
+ const normalFirst={...normal,stamp:['1st-edition']};
+ const rhydon=card('base2',45,'Rhydon',[row(normalFirst,base),row(reverse)],base);
+ const snapshot={cards:{'base2-45':rhydon}}, now='2026-12-13T21:00:00Z';
+ applyClassicPrintingReview(snapshot);
+ const t=snapshot.cards['base2-45'];
+ assert.equal(t.quote,base);
+ assert.equal(t.printingQuotes[0].quote,null);
+ applyNumberedReversePrices(snapshot,null,{base2:{updated:now,
+  products:[{productId:45148,name:'Rhydon',groupId:635,categoryId:3,extendedData:[{name:'Number',value:'45/64'}]}],
+  prices:[{productId:45148,subTypeName:'Unlimited',marketPrice:1.25},
+    {productId:45148,subTypeName:'1st Edition',marketPrice:9.66}]}},now);
+ applyClassicPrintingReview(snapshot);
+ assert.equal(snapshot.cards['base2-45'].quote,base);
+ assert.equal(snapshot.cards['base2-45'].printingQuotes[0].quote.amount,9.66);
 });
