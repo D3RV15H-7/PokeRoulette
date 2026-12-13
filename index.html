@@ -6102,7 +6102,8 @@ function variantDisplayName(value) {
   return names[value] || String(value || '').split('-').map(word => word ? word[0].toUpperCase() + word.slice(1) : '').join(' ');
 }
 function namedPrintingLabel(printing, baseType) {
-  if (isWStampPrinting(printing)) return 'W Stamp';
+  if (isWStampPrinting(printing)) return 'Stamp (W Stamp)';
+  if (printing.type==='holo' && printing.stamp?.join()==='scratch-error') return 'Scratch Error (1st Edition Holo)';
   if (printing.size === 'jumbo') return 'Jumbo';
   const type = printing.type === 'normal' ? (baseType === 'holo' ? 'Non Holo' : 'Standard')
     : printing.type === 'reverse' ? 'Reverse' : variantDisplayName(printing.type);
@@ -6959,6 +6960,20 @@ function migrateWStampOwnership() {
   }
   invalidateSetVariantOwnershipIndex();
 }
+// These three exact English Jungle variants have distinct, verified fronts.
+function getReviewedJungleArtworkVariant(card) {
+  const match = /^base2-0*(9|33|56)$/i.exec(String(card?.id || ''));
+  if (!match) return null;
+  const set = String(card.originalSetId || card.setId || card.set?.id || 'base2').toLowerCase();
+  if (set !== 'base2' || !new RegExp('^0*'+match[1]+'(?:/64)?$').test(String(card.printedNumber || card.number || card.localId || ''))) return null;
+  const [name, printing] = {
+    '9':['Pinsir',{type:'holo',stamp:['scratch-error']}],
+    '33':['Butterfree',{type:'normal',stamp:['d-edition-error']}],
+    '56':['Meowth',{type:'normal',subtype:'gold-border'}]
+  }[match[1]];
+  return String(card.name || '').toLowerCase() === name.toLowerCase()
+    ? {id:'base2-'+match[1],printing:normaliseNamedPrinting(printing)} : null;
+}
 function getNamedCardVariantDefinitions(card) {
   if (!card) return [];
   const holon = typeof getHolonPhantomsNumber === 'function' ? getHolonPhantomsNumber(card) : 0;
@@ -7178,6 +7193,8 @@ function getNamedCardVariantDefinitions(card) {
     if (!wStamp && legacy.wPromo && !detailed.some(v => v.stamp.includes('w-promo'))) add({type:baseType,stamp:['w-promo']});
   }
   if (wStamp) add(wStampPrinting());
+  const jungleArtwork = getReviewedJungleArtworkVariant(card);
+  if (jungleArtwork) add(jungleArtwork.printing);
   const reverse = smReview?.reverse ?? correction?.reverseHolo ?? card.variants?.reverseHolo;
   if (!anniversary && baseType !== 'reverse' && reverse && !detailed.some(v => v.type === 'reverse')) add({type:'reverse'});
   // A printed card may have a regular reverse and a distinct anniversary-stamped

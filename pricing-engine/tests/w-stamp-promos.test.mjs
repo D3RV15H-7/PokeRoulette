@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {applyWStampPrices,wStampSpecs} from '../scripts/thirtieth-variant-prices.mjs';
 
@@ -57,4 +57,26 @@ test('old standalone and alternate W ticks merge without ticking the unstamped b
   ].sort());
   assert.equal(vm.runInContext("getReviewedWStampPromo({id:'base2-060',name:'Pikachu',number:'60/64'})[0]",ctx),'base2');
   assert.equal(vm.runInContext("getReviewedWStampPromo({id:'base2-060',name:'Pikachu',number:'60/65'})",ctx),null);
+});
+
+test('W Stamp wording changes only display, and exact Jungle scans stay tied to the right numbered variant', () => {
+  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+  const local=new URL('../assets/variant-artwork/manifest.json',import.meta.url);
+  const manifest=JSON.parse(readFileSync(existsSync(local)?local:new URL('../../assets/variant-artwork/manifest.json',import.meta.url),'utf8')).byVariant;
+  const slice=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b));
+  const helpers=slice('const W_STAMP_PROMOS = ','function getNamedCardVariantDefinitions(');
+  const variant=slice('function normaliseNamedPrinting(','function variantDisplayName(');
+  const ctx={normaliseVariantToken:v=>String(v||''),isExcludedCardPrinting:()=>false};
+  vm.createContext(ctx);
+  const result=vm.runInContext(variant+helpers+`
+    [
+     [getReviewedJungleArtworkVariant({id:'base2-009',name:'Pinsir',number:'9/64'}),'0cd568b8bd344c2a697ab2ea682a2914'],
+     [getReviewedJungleArtworkVariant({id:'base2-33',name:'Butterfree',number:'33'}),'93a67d8caee0b8cc47d943a033e5e8b0'],
+     [getReviewedJungleArtworkVariant({id:'base2-56',name:'Meowth',number:'56'}),'d36fd685daebe1440224469f276dbbe0']
+    ].map(([x,hash])=>[x.id+':'+namedVariantKey(x.printing),hash])
+  `,ctx);
+  for(const [key,hash] of result) assert.ok(manifest[key]?.image.endsWith(hash+'.avif'));
+  assert.equal(vm.runInContext("getReviewedJungleArtworkVariant({id:'base2-25',name:'Pinsir',number:'25'})",ctx),null);
+  assert.equal(vm.runInContext("getReviewedJungleArtworkVariant({id:'base2-56',name:'Meowth',number:'56/110'})",ctx),null);
+  assert.match(html,/isWStampPrinting\(printing\)\) return 'Stamp \(W Stamp\)'/);
 });

@@ -1,6 +1,18 @@
 {
   "version": 1,
   "byVariant": {
+    "base2-9:v141:%5B%22holo%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22scratch-error%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/jungle/9?copy=first-edition-holo-scratch-error",
+      "image": "https://img.cardcorpus.com/s1/480/0cd568b8bd344c2a697ab2ea682a2914.avif"
+    },
+    "base2-33:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22d-edition-error%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/jungle/33?copy=first-edition-non-holo-d-edition-error",
+      "image": "https://img.cardcorpus.com/s1/480/93a67d8caee0b8cc47d943a033e5e8b0.avif"
+    },
+    "base2-56:v141:%5B%22normal%22%2C%22%22%2C%22gold-border%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/56",
+      "image": "https://img.cardcorpus.com/s1/480/d36fd685daebe1440224469f276dbbe0.avif"
+    },
     "base2-60:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22wotc%22%5D%5D": {
       "reference": "https://pennysleeve.app/sets/english/jungle/60?copy=first-edition-non-holo-w-stamp",
       "image": "https://img.cardcorpus.com/s1/480/2a530e859369c897e034dc39f4e6afdc.avif"

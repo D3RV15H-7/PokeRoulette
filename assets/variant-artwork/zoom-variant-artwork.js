@@ -227,7 +227,7 @@
     if (Date.now() < assetsRetryAfter) return Promise.resolve({});
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
-    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=16', document.baseURI), {
+    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=17', document.baseURI), {
       signal:controller.signal, credentials:'same-origin'
     }).then(response => {
       if (!response.ok) throw new Error('Artwork index unavailable');
@@ -395,7 +395,9 @@
     if (key === paintedKey) return;
     // Keep the last genuine art of this card until the new scan decodes.
     const reviewedW = typeof getReviewedWStampPromo === 'function' && getReviewedWStampPromo(card);
-    const lookupId = reviewedW && key === namedVariantKey(wStampPrinting()) ? reviewedW[0]+'-'+reviewedW[2] : card.id;
+    const jungle = typeof getReviewedJungleArtworkVariant === 'function' && getReviewedJungleArtworkVariant(card);
+    const lookupId = reviewedW && key === namedVariantKey(wStampPrinting()) ? reviewedW[0]+'-'+reviewedW[2] :
+      jungle && key === namedVariantKey(jungle.printing) ? jungle.id : card.id;
     const lookupKey = String(lookupId).toLowerCase() + ':' + key;
     const fossilScan = getFossilFirstEditionScan(card,option);
     const printing = cardCorpus?.uiPrinting(card,option,decodeNamedVariantKey);
