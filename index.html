@@ -6912,6 +6912,13 @@ function isMepCelebratoryFanfare120(card) {
 function getNamedCardVariantDefinitions(card) {
   if (!card) return [];
   const holon = typeof getHolonPhantomsNumber === 'function' ? getHolonPhantomsNumber(card) : 0;
+  if (holon === 111 && card.name === 'Mew') {
+    // Keep the two existing ownership keys. Always declare the exact artwork
+    // signatures, even before detailed variants load from the catalogue.
+    const booster = normaliseNamedPrinting({type:'holo'});
+    return [{key:'standard',label:'Non Holo (DVD Promo)',printing:normaliseNamedPrinting({type:'normal'})},
+      {key:namedVariantKey(booster),label:'Holo (Booster)',printing:booster}];
+  }
   if (holon >= 102 && holon <= 104) return [{key:'standard',label:'Holo',
     printing:normaliseNamedPrinting({type:'holo'}),requiresExactBaseQuote:true}];
 
@@ -23754,7 +23761,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=11"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=14"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=15"></script>
 </body>
 </html>
 
