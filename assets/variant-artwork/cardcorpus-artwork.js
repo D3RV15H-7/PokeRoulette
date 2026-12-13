@@ -113,6 +113,24 @@
     'english/ex-holon-phantoms','english/ex-crystal-guardians',
     'english/ex-dragon-frontiers','english/ex-power-keepers'
   ]);
+  // These five English booster releases sometimes append the ordinary
+  // printed code to the source ID. The code is not proof of foil: the
+  // unstamped card can carry it too. Keep the exception artwork-only.
+  const codedExBoosterSets = new Set([
+    'english/ex-team-rocket-returns','english/ex-deoxys','english/ex-emerald',
+    'english/ex-unseen-forces','english/ex-delta-species'
+  ]);
+  function codedExBooster(v, card, target) {
+    return codedExBoosterSets.has(target) && card.set === target && card.language === 'en' &&
+      /^[0-9]+\/[0-9]+$/.test(card.number?.printed || '') &&
+      v?.role === 'parallel' && v.finish === 'reverse_holo' &&
+      typeof v.serialCode === 'string' && /^[a-z0-9]{3}(?:-[a-z0-9]{3}){2}$/i.test(v.serialCode) &&
+      v.id === 'reverse-holo-' + v.serialCode.toLowerCase() &&
+      !v.stamp && !v.serialCodeVariantOf && !v.distributions?.length &&
+      !v.edition && !v.printRun && !v.editionMark && !v.eReaderStrip &&
+      card.variants.filter(o => o.role === 'parallel' && o.finish === 'reverse_holo' && !o.stamp).length === 1 &&
+      sourceSignature({...v,serialCode:undefined},target) === '["reverse","","",[]]';
+  }
   function sourceVariants(card, target) {
     return (card?.variants || []).map(v => {
       let key = sourceSignature(v,target);
@@ -173,9 +191,17 @@
       // These expansions' booster parallels carry the expansion logo even
       // when CardCorpus lists them as plain Reverse. Only the booster parallel.
       if (['["reverse","","",["set-logo"]]','["normal","","",["set-logo"]]',
-          '["holo","","",["set-logo"]]'].includes(key) && stampedExReverse.has(target))
-        candidates = variants.filter(({v,key:k}) => k === '["reverse","","",[]]' &&
-          v.role === 'parallel' && v.id === 'reverse-holo');
+          '["holo","","",["set-logo"]]'].includes(key) && stampedExReverse.has(target)) {
+        const plainReverse = '["reverse","","",[]]';
+        const otherStampRow = siblings.some(p => signature(p) !== key &&
+          ['["reverse","","",["set-logo"]]','["normal","","",["set-logo"]]',
+            '["holo","","",["set-logo"]]'].includes(signature(p)));
+        candidates = variants.flatMap(({v,key:k}) => {
+          if (k === plainReverse && v.role === 'parallel' && v.id === 'reverse-holo') return [{v,key:k}];
+          if (!otherStampRow && codedExBooster(v,card,target)) return [{v,key:plainReverse}];
+          return [];
+        });
+      }
     }
     if (candidates.length !== 1) return null;
     const {v,key:sourceKey} = candidates[0];

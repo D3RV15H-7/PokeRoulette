@@ -293,3 +293,32 @@ test('Perfect Order Gengar resolves each retailer and Core Memory retains its le
  assert.equal(art.prizePackScan([indexed([])],{...core,number:{printed:'071/088'}},normal),null);
  assert.match(art.prizePackScan([indexed([{id:'non-holo',role:'parallel',finish:'non_holo',stamp:'play_pokemon_stamp',picture:front(35)}])],core,normal).image,new RegExp(id(35)));
 });
+
+test('only unique, dedicated EX booster scans may use a code-suffixed Reverse ID', () => {
+  const set='english/ex-team-rocket-returns';
+  const reverse={id:'reverse-holo-j6q-aha-le8',role:'parallel',finish:'reverse_holo',
+    serialCode:'J6Q-AHA-LE8',picture:front(30)};
+  const base={id:'non-holo-j6q-aha-le8',role:'standard',finish:'non_holo',
+    serialCode:'J6Q-AHA-LE8',picture:front(29)};
+  const card={...row('29','Dark Arbok','29/109',[base,reverse]),set,language:'en'};
+  const stamp=option('reverse',['set-logo']);
+  const lookup=(c=card,p=stamp,s=[],target=set,d=false)=>art.matchScan(c,p,target,d,true,s);
+  assert.match(lookup().reference,/copy=reverse-holo-j6q-aha-le8$/);
+  assert.match(lookup().image,new RegExp(id(30)));
+  assert.equal(lookup(card,option('reverse')),null);
+  assert.equal(lookup(card,option('normal')),null);
+  assert.equal(lookup(card,stamp,[option('reverse')]),null);
+  assert.equal(lookup(card,stamp,[option('holo',['set-logo'])]),null);
+  assert.equal(lookup(card,stamp,[],'english/ex-holon-phantoms'),null);
+  assert.equal(lookup(card,stamp,[],set,true),null);
+  for (const patch of [{role:'special'},{stamp:'prerelease'},{serialCode:'AAAA-BBB-CCC'},
+    {serialCodeVariantOf:'reverse-holo'},{id:'reverse-holo-foo-bar-baz'},
+    {distributions:[{category:'product_promotion'}]},
+    {picture:front(29)},{picture:front(30,'non-holo')}]) {
+    assert.equal(lookup({...card,variants:[base,{...reverse,...patch}]}),null);
+  }
+  assert.equal(lookup({...card,variants:[base,reverse,{...reverse,id:'another-reverse'}]}),null);
+  const exact={id:'actual-stamped',role:'parallel',finish:'reverse_holo',
+    stamp:'ex_team_rocket_returns_stamp',picture:front(31)};
+  assert.match(lookup({...card,variants:[base,reverse,exact]}).image,new RegExp(id(31)));
+});
