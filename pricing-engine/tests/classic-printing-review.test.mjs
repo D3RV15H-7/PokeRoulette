@@ -101,3 +101,39 @@ test('UK scope hides Gold Tail across sets and retains originals and saved regio
  assert.equal(c.isExcludedReviewedVariantPrinting({id:'basep-24'},tail.printing),true);
  assert.equal(c.isExcludedReviewedVariantPrinting({id:'base2-60'},genuine.printing),false);
 });
+
+test('UK promo review leaves exact League quotes and removes Japan-only rows',()=>{
+ const normal={type:'normal',foil:'',subtype:'',size:'standard',stamp:[]};
+ const cosmos={...normal,type:'holo',foil:'cosmos'};
+ const exact={productId:85074,source:'TCGplayer market',finishBucket:'Holofoil',amount:62,currency:'USD'};
+ const doc={cards:{
+  'basep-8':card('basep',8,'Mew',[row(normal),row({...normal,subtype:'glossy'})]),
+  'basep-11':card('basep',11,'Eevee',[row({...normal,stamp:['jr-stamp-rally']}),row(cosmos)],exact),
+  'basep-12':card('basep',12,'Mewtwo',[row(normal),row({...normal,subtype:'japanese-card-stock'})]),
+  'other-11':card('other',11,'Eevee',[row({...normal,stamp:['jr-stamp-rally']})])
+ }};
+ applyClassicPrintingReview(doc);
+ assert.deepEqual(doc.cards['basep-8'].printingQuotes,[row(normal)]);
+ assert.deepEqual(doc.cards['basep-11'].printingQuotes,[{printing:cosmos,quote:exact,reason:null}]);
+ assert.deepEqual(doc.cards['basep-12'].printingQuotes,[row(normal)]);
+ assert.equal(doc.cards['other-11'].printingQuotes.length,1);
+});
+
+test('Fossil Zapdos retains its exact First Edition quote but not generic Unlimited pricing',()=>{
+ const holo={type:'holo',foil:'',subtype:'',size:'standard',stamp:[]};
+ const generic={amount:30,source:'Cardmarket trend'};
+ const first={amount:239,currency:'USD',source:'TCGplayer market',productId:44424,finishBucket:'1st Edition Holofoil'};
+ const doc={cards:{'base3-15':card('base3',15,'Zapdos',[
+  row(holo,generic),row({...holo,foil:'cosmos',subtype:'1999-copyright'}),
+  row({...holo,foil:'galaxy',stamp:['1st-edition']},first)
+ ],generic)}};
+ applyClassicPrintingReview(doc);
+ const z=doc.cards['base3-15'];
+ assert.equal(z.quote,null);
+ assert.deepEqual(z.printingQuotes.map(r=>r.printing.subtype),['','evolution-box-error','tempest-gift-box','']);
+ assert.deepEqual(z.printingQuotes.map(r=>r.quote),[null,null,null,first]);
+ assert.equal(z.printingQuotes[3].printing.stamp[0],'1st-edition');
+ const expected=structuredClone(doc);
+ applyClassicPrintingReview(doc);
+ assert.deepEqual(doc,expected);
+});

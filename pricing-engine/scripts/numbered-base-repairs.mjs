@@ -4,6 +4,7 @@ import {trendProblem,usableWeekly} from './weekly-market-policy.mjs';
 // Independently checked against exact numbered marketplace products.
 // Cardmarket is used only if its separate exact listing is established.
 export const reviewedBaseRepairs={
+ 'basep-11':['Eevee',1418,85074,'Eevee','11/53','Holofoil'],
  'sm7-25':['Torchic',2278,170838,'Torchic (25)','25/168','Normal'],
  'sm7-126':['Bill’s Maintenance',2278,170987,"Bill's Maintenance",'126/168','Normal'],
  'sm7-145':['Steven’s Resolve',2278,171006,"Steven's Resolve",'145/168','Holofoil'],
@@ -88,7 +89,7 @@ export function applyNumberedBaseRepairs(snapshot,previous,feeds,direct,now){
   const card=snapshot.cards[id];
   const exact=c=>c?.setId===id.slice(0,id.lastIndexOf('-'))&&normName(c.name)===normName(name)&&
    normNumber(c.number)===normNumber(printed.split('/')[0]);
-  if(!exact(card)||positive(card.quote?.amount))continue;
+  if(!exact(card)||(positive(card.quote?.amount)&&id!=='basep-11'))continue;
   const finish=bucket==='Holofoil'?'holo':'normal';
   let quote=null;
   if(cm&&fresh(direct?.updated,now)){

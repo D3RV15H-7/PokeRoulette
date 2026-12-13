@@ -11,7 +11,7 @@ function extract(name) {
   assert.ok(start>=0,name);
   return html.slice(start, html.indexOf('\n}',start)+2);
 }
-const names=['getReviewedWizardsMovieNumber','isReviewedIvyPikachu','getReviewedWizardsPrintingOptions','isReviewedFossilAerodactyl','getReviewedFossilAerodactylOptions','isAerodactylGalaxyBaseAlias','exactReviewedClassicNumber','isReviewedWizardsReverseOnly','reviewedJungleVariantNumber','isExcludedReviewedVariantPrinting','isExcludedReviewedVariantKey','canonicalJungleScratchPrinting','getSupplementalPromoCard','normalizePokemonCardName','sharedPriceCanonicalNumber',
+const names=['getReviewedWizardsMovieNumber','isReviewedIvyPikachu','getReviewedWizardsPrintingOptions','isReviewedFossilAerodactyl','getReviewedFossilAerodactylOptions','isReviewedFossilZapdos','getReviewedFossilZapdosOptions','classicUkPrintingAlias','isAerodactylGalaxyBaseAlias','exactReviewedClassicNumber','isReviewedWizardsReverseOnly','reviewedJungleVariantNumber','isExcludedReviewedVariantPrinting','isExcludedReviewedVariantKey','canonicalJungleScratchPrinting','getSupplementalPromoCard','normalizePokemonCardName','sharedPriceCanonicalNumber',
  'isExcludedCardPrinting','normaliseNamedPrinting','normaliseVariantToken','isExcludedJumboVariantOption','isMissingExpansionSymbolPrinting','isMissingSymbolSetVariant',
  'getVerifiedTrickOrTradeCosmosPrinting','getVerifiedHolidayCalendarPrinting','getNamedCardVariantDefinitions','getAvailableSetCardVariants',
  'getSetVariantCategory','getCardFingerprint','getSetCardVariantKey','exactBasePrintingQuote',
@@ -56,4 +56,26 @@ test('audit separates potential foil records from missing prices and missing dat
   const result=auditPrintingPrices(doc,[{id:'x',cards:[{id:'a'},{id:'c'}]}]);
   assert.deepEqual(result.totals,{cards:2,noPrice:1,noPrintingRows:1,detailedFinishCandidates:1,
     soleCosmosCandidates:1,outsideSnapshot:1});
+});
+
+test('classic UK options replace phantom and out-of-market printings without changing base keys',()=>{
+ const ctx=runInNewContext(names.filter(n=>!['getAvailableSetCardVariants','getNamedCardVariantDefinitions'].includes(n))
+   .concat(['sortSetCardVariantDefinitions','namedVariantKey']).map(extract).join('\n')+
+   '\n;({getReviewedWizardsPrintingOptions,getReviewedFossilZapdosOptions,isExcludedReviewedVariantPrinting,classicUkPrintingAlias})',
+   {decodeNamedVariantKey:()=>null});
+ const eevee={id:'basep-11',name:'Eevee',number:'11',setId:'basep'};
+ const mew={id:'basep-8',name:'Mew',number:'8',setId:'basep'};
+ const zap={id:'base3-15',name:'Zapdos',number:'15/62',setId:'base3'};
+ assert.equal(ctx.getReviewedWizardsPrintingOptions(eevee)[0].label,'Cosmos Holo');
+ assert.equal(ctx.getReviewedWizardsPrintingOptions(eevee)[0].key,'standard');
+ assert.equal(ctx.getReviewedWizardsPrintingOptions(mew)[0].label,'Standard');
+ assert.equal(ctx.isExcludedReviewedVariantPrinting(mew,{type:'normal',subtype:'glossy'}),true);
+ assert.equal(ctx.isExcludedReviewedVariantPrinting(eevee,{type:'normal',stamp:['jr-stamp-rally']}),true);
+ const rows=ctx.getReviewedFossilZapdosOptions(zap);
+ assert.equal(rows.map(r=>r.label).join('|'),
+  'Holo (Corrected Foil)|Holo · Evolution Box Error|Cosmos Holo (Tempest Gift Box)|Stamp (1st Edition) · Holo · Evolution Box Error');
+ assert.equal(ctx.classicUkPrintingAlias(zap,'old',{...rows[3].printing,foil:'galaxy'}),rows[3].key);
+ assert.equal(ctx.classicUkPrintingAlias(eevee,'old',ctx.getReviewedWizardsPrintingOptions(eevee)[0].printing),'standard');
+ assert.equal(ctx.isExcludedReviewedVariantPrinting(zap,{type:'holo',foil:'cosmos',subtype:'1999-copyright'}),true);
+ assert.equal(ctx.getReviewedFossilZapdosOptions({...zap,number:'30/62'}),null);
 });

@@ -7019,6 +7019,10 @@ function isReviewedIvyPikachu(card) {
 }
 function getReviewedWizardsPrintingOptions(card) {
   const ivy=isReviewedIvyPikachu(card), movie=getReviewedWizardsMovieNumber(card);
+  const promo=exactReviewedClassicNumber(card,'basep',{'8':'mew','11':'eevee'},53);
+  if (promo === '8') return [{key:'standard',label:'Standard',printing:normaliseNamedPrinting({type:'normal'})}];
+  if (promo === '11') return [{key:'standard',label:'Cosmos Holo',
+    printing:normaliseNamedPrinting({type:'holo',foil:'cosmos'}),requiresExactBaseQuote:true}];
   if (!ivy && !movie) return null;
   const printing = stamp=>normaliseNamedPrinting({type:'normal',stamp:stamp?[stamp]:[]});
   const alt=(stamp,label)=>({key:namedVariantKey(printing(stamp)),label,printing:printing(stamp)});
@@ -7027,6 +7031,33 @@ function getReviewedWizardsPrintingOptions(card) {
   return ivy ? [{key:'standard',label:'Standard',printing:printing('')}]
     : [{key:'standard',label:'Stamp (1st Movie)',printing:printing('1st-movie')},
        alt('1st-movie-inverted','Stamp (1st Movie Inverted)')];
+}
+function isReviewedFossilZapdos(card) {
+  return !!exactReviewedClassicNumber(card,'base3',{'15':'zapdos'},62);
+}
+function getReviewedFossilZapdosOptions(card) {
+  if (!isReviewedFossilZapdos(card)) return null;
+  const printing=(foil='',subtype='',stamp=[])=>normaliseNamedPrinting({type:'holo',foil,subtype,stamp});
+  const alt=(p,label)=>({key:namedVariantKey(p),label,printing:p});
+  return sortSetCardVariantDefinitions(card,[
+    {key:'standard',label:'Holo (Corrected Foil)',printing:printing(),requiresExactBaseQuote:true},
+    alt(printing('','evolution-box-error'),'Holo · Evolution Box Error'),
+    alt(printing('cosmos','tempest-gift-box'),'Cosmos Holo (Tempest Gift Box)'),
+    alt(printing('','',['1st-edition']),'Stamp (1st Edition) · Holo · Evolution Box Error')
+  ]);
+}
+function classicUkPrintingAlias(card,key,p) {
+  if (exactReviewedClassicNumber(card,'basep',{'11':'eevee'},53) &&
+      (key==='holo' || p?.type==='holo' && ['','cosmos'].includes(p.foil) &&
+       !p.subtype && !p.stamp?.length && p.size==='standard')) return 'standard';
+  if (!isReviewedFossilZapdos(card)) return key;
+  if (key==='holo') return 'standard';
+  if (p?.type!=='holo' || !['','galaxy','starlight'].includes(p.foil) || p.size!=='standard') return key;
+  if (p.stamp?.join()==='1st-edition' && (!p.subtype || p.subtype==='evolution-box-error'))
+    return namedVariantKey(normaliseNamedPrinting({type:'holo',stamp:['1st-edition']}));
+  if (!p.stamp?.length && p.subtype==='evolution-box-error')
+    return namedVariantKey(normaliseNamedPrinting({type:'holo',subtype:'evolution-box-error'}));
+  return !p.stamp?.length && !p.subtype ? 'standard' : key;
 }
 function isReviewedFossilAerodactyl(card) {
   return !!exactReviewedClassicNumber(card,'base3',{'1':'aerodactyl'},62);
@@ -7058,6 +7089,14 @@ function isExcludedReviewedVariantPrinting(card, printing) {
   if (tokens.some(t=>/^(?:gold-(?:pikachu-)?tail|pikachu-tail)(?:-stamp)?$/.test(t))) return true;
   if (isReviewedIvyPikachu(card) && tokens.some(t=>/^(?:gr[ae]y-star|(?:1st|first)-edition(?:-error)?)$/.test(t))) return true;
   if (getReviewedWizardsMovieNumber(card) && tokens.includes('missing-stamp-error')) return true;
+  const promo=typeof exactReviewedClassicNumber==='function' &&
+    exactReviewedClassicNumber(card,'basep',{'8':'mew','10':'meowth','11':'eevee','12':'mewtwo'},53);
+  if (promo==='8' && tokens.includes('glossy')) return true;
+  if (promo==='11' && printing.type==='normal') return true;
+  if (promo && promo!=='8' && tokens.some(t=>/^(?:jr-(?:east-|west-)?stamp-rally|japanese-card-?stock)$/.test(t))) return true;
+  if (typeof isReviewedFossilZapdos==='function' && isReviewedFossilZapdos(card) &&
+      printing.foil==='cosmos' && !printing.stamp?.length &&
+      (!printing.subtype || printing.subtype==='1999-copyright')) return true;
   return (n === '45' || n === '61') && printing.type === 'reverse';
 }
 function isExcludedReviewedVariantKey(card,key) {
@@ -7074,7 +7113,7 @@ function canonicalJungleScratchPrinting(number,printing) {
 }
 function getNamedCardVariantDefinitions(card) {
   if (!card) return [];
-  const reviewedOptions = getReviewedWizardsPrintingOptions(card) || getReviewedFossilAerodactylOptions(card);
+  const reviewedOptions = getReviewedWizardsPrintingOptions(card) || getReviewedFossilAerodactylOptions(card) || getReviewedFossilZapdosOptions(card);
   if (reviewedOptions) return reviewedOptions;
   if (isReviewedWizardsReverseOnly(card)) return [{key:'standard',label:'Reverse Holo',
     printing:normaliseNamedPrinting({type:'reverse'})}];
@@ -7354,7 +7393,7 @@ function getAvailableSetCardVariants(card) {
   let definitions = getNamedCardVariantDefinitions(card).filter(option =>
     !isExcludedJumboVariantOption(option) && !isMissingSymbolSetVariant(option) &&
     !isExcludedReviewedVariantPrinting(card, option.printing || decodeNamedVariantKey(option.key)));
-  if (isReviewedWizardsReverseOnly(card) || getReviewedWizardsPrintingOptions(card) || isReviewedFossilAerodactyl(card) ||
+  if (isReviewedWizardsReverseOnly(card) || getReviewedWizardsPrintingOptions(card) || isReviewedFossilAerodactyl(card) || isReviewedFossilZapdos(card) ||
       ['45','61'].includes(reviewedJungleVariantNumber(card))) return definitions;
   if (typeof isMepCelebratoryFanfare120 === 'function' && isMepCelebratoryFanfare120(card)) return definitions;
   if (typeof getReviewedBwPromoOptions === 'function' && getReviewedBwPromoOptions(card)) return definitions;
@@ -7480,6 +7519,10 @@ function migrateNamedSetCardVariants(card) {
       const reviewed = canonicalJungleScratchPrinting(jungleNumber,p);
       if (reviewed && reviewed !== p && namedVariantKey(reviewed) !== key) move(key,namedVariantKey(reviewed));
     }
+  }
+  for (const key of getOwnedSetCardVariants(card)) {
+    const alias=classicUkPrintingAlias(card,key,decodeNamedVariantKey(key));
+    if (alias!==key) move(key,alias);
   }
   if (isReviewedFossilAerodactyl(card)) {
     for (const key of getOwnedSetCardVariants(card)) {
@@ -10056,7 +10099,9 @@ function getCardArtworkSources(card) {
   const movie = typeof getReviewedWizardsMovieNumber === 'function' && getReviewedWizardsMovieNumber(card);
   const movieFront = movie && {'2':'ad4e4c29b964f0676db393cd866f796a','3':'9786f549387f0d8f21be0cb88d3dffcb',
     '4':'d25efb7822b0dd653d633020bca100cc','5':'377f137e80c7c88d0c6bd9a473cb553d'}[movie];
-  const unlimited = fossil?.[2] || jungle?.[1] || movieFront || getVerifiedVintageUnlimitedScan(card);
+  const eeveeFront = typeof exactReviewedClassicNumber === 'function' &&
+    exactReviewedClassicNumber(card,'basep',{'11':'eevee'},53) && '809197e3c5fb8fa53dbbd94c17a4f667';
+  const unlimited = fossil?.[2] || jungle?.[1] || movieFront || eeveeFront || getVerifiedVintageUnlimitedScan(card);
   if (unlimited) {
     // All fallback sizes are the same Unlimited print. Never use the old
     // generic catalogue image here: it may show the 1st Edition stamp.
@@ -15595,6 +15640,7 @@ function selectedSetPriceKeys(card,aliases=[]){
     }
     if ((getReviewedWizardsMovieNumber(card) && p?.type==='normal' && !p.foil && !p.subtype &&
         p.size==='standard' && p.stamp?.join()==='1st-movie') || isAerodactylGalaxyBaseAlias(card,p)) key='standard';
+    key=classicUkPrintingAlias(card,key,p);
     const scratch = canonicalJungleScratchPrinting(reviewedJungleVariantNumber(card),p);
     if (scratch && scratch !== p) key = namedVariantKey(scratch);
     if(risingIce){if(isRisingRivalsSolePrintingKey(key))result.add('standard');continue;}
@@ -23964,7 +24010,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=11"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=15"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=16"></script>
 </body>
 </html>
 

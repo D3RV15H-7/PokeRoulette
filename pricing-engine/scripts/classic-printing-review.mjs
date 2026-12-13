@@ -32,6 +32,39 @@ function applyReviewedPromoPrintings(snapshot) {
   snapshot.cards[id]={...card,quote:base,printingQuotes:[row('1st-movie',base),
     row('1st-movie-inverted')]};
  }
+ // English text is not evidence of a UK release: these variants came from
+ // Japanese magazine and railway promotions, not the UK Pokémon League.
+ for (const [n,name] of [[8,'Mew'],[10,'Meowth'],[11,'Eevee'],[12,'Mewtwo']]) {
+  const id='basep-'+n, c=snapshot.cards[id];
+  if(c?.setId!=='basep'||c.name!==name||!new RegExp('^0*'+n+'(?:/53)?$').test(String(c.number))) continue;
+  const rows=(c.printingQuotes||[]).filter(({printing:p})=>n===8?!tokens(p).includes('glossy'):
+   !tokens(p).some(t=>/^(?:jr-(?:east-|west-)?stamp-rally|japanese-card-?stock)$/.test(t)));
+  if(n!==11){ snapshot.cards[id]={...c,printingQuotes:rows}; continue; }
+  const exactQ=q=>q?.source==='TCGplayer market'&&Number(q.productId)===85074&&
+   q.finishBucket==='Holofoil'&&q.currency==='USD'&&q.amount>0;
+  const matches=rows.filter(r=>stampMatches(r.printing,'cosmos','','holo')&&exactQ(r.quote));
+  const quote=exactQ(c.quote)?c.quote:matches.length===1?matches[0].quote:null;
+  snapshot.cards[id]={...c,baseFinish:'holo',quote,printingQuotes:[
+   {printing:stamp('cosmos',[],'holo'),quote,reason:quote?null:'verified_printing_quote_unavailable'}
+  ],printingQuotesVersion:252,rejectCachedQuote:!quote};
+ }
+ const z=snapshot.cards['base3-15'];
+ if(z?.setId==='base3'&&z.name==='Zapdos'&&/^0*15(?:\/62)?$/.test(String(z.number))) {
+  const printing=(foil='',subtype='',stamps=[])=>({...stamp(foil,stamps,'holo'),subtype});
+  const rows=z.printingQuotes||[];
+  const first=rows.filter(({printing:p,quote:q})=>p?.type==='holo'&&p.size==='standard'&&
+   ['', 'galaxy','starlight'].includes(p.foil)&&(!p.subtype||p.subtype==='evolution-box-error')&&
+   p.stamp?.join()==='1st-edition'&&q?.source==='TCGplayer market'&&Number(q.productId)===44424&&
+   q.finishBucket==='1st Edition Holofoil'&&q.currency==='USD'&&q.amount>0);
+  const row=(printing,quote=null)=>({printing,quote,reason:quote?null:'verified_printing_quote_unavailable'});
+  // Neither the generic Unlimited market nor the employee test print is an
+  // exact UK checklist quote for the corrected foil or Tempest deck.
+  snapshot.cards['base3-15']={...z,baseFinish:'holo',quote:null,rejectCachedQuote:true,
+   noPriceReason:'verified_printing_quote_unavailable',printingQuotesVersion:252,
+   printingQuotes:[row(printing()),row(printing('','evolution-box-error')),
+    row(printing('cosmos','tempest-gift-box')),
+    row(printing('','',['1st-edition']),first.length===1?first[0].quote:null)]};
+ }
  const a=snapshot.cards['base3-1'];
  if(a?.setId==='base3'&&Number(a.number)===1&&a.name==='Aerodactyl') {
   const rows=a.printingQuotes||[];
