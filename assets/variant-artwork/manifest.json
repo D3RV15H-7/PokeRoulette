@@ -1,6 +1,34 @@
 {
   "version": 1,
   "byVariant": {
+    "base2-60:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22wotc%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/jungle/60?copy=first-edition-non-holo-w-stamp",
+      "image": "https://img.cardcorpus.com/s1/480/2a530e859369c897e034dc39f4e6afdc.avif"
+    },
+    "base3-50:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22wotc%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/fossil/50?copy=unlimited-non-holo-w-stamp",
+      "image": "https://img.cardcorpus.com/s1/480/5b10b243bdd3becbcfb5689856978ff7.avif"
+    },
+    "base4-63:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22wotc%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/base-set-2/63?copy=non-holo-w-stamp",
+      "image": "https://img.cardcorpus.com/s1/480/d24e6939da747921a109595e21560a5d.avif"
+    },
+    "base5-19:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22wotc%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/team-rocket/19?copy=unlimited-non-holo-w-stamp",
+      "image": "https://img.cardcorpus.com/s1/480/4839a130c7d9a1b26ead4afb8e4c58d3.avif"
+    },
+    "base5-32:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22wotc%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/team-rocket/32?copy=unlimited-non-holo-w-stamp",
+      "image": "https://img.cardcorpus.com/s1/480/ca091f9ef532d2a108931d048e5b55b0.avif"
+    },
+    "gym1-54:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22wotc%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/gym-heroes/54?copy=unlimited-non-holo-w-stamp",
+      "image": "https://img.cardcorpus.com/s1/480/fbd5bfdaff6fb3895cb327e1bd67b6ac.avif"
+    },
+    "gym2-37:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22wotc%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/gym-challenge/37?copy=unlimited-non-holo-w-stamp",
+      "image": "https://img.cardcorpus.com/s1/480/6016c6a758de5f53f8c50daf6523dc48.avif"
+    },
     "ex13-111:standard": {
       "reference": "https://pennysleeve.app/sets/english/ex-holon-phantoms/111?copy=non-holo",
       "image": "https://img.cardcorpus.com/s1/480/271df931618a7f0786fb924ce03247c8.avif"

@@ -1,7 +1,7 @@
 import {applyHolonPhantomsPrices,fetchHolonPhantomsPrices} from './holon-phantoms-prices.mjs';
 import {applyBurgerKingPrices,applyNumberedBaseRepairs,fetchNumberedBaseRepairs} from './numbered-base-repairs.mjs';
 import {applyNumberedReversePrices,fetchNumberedReversePrices} from './numbered-reverse-prices.mjs';
-import {applyWotcNyPrices,applyArceusShinyPrices,applyThirtiethVariantPrices,applyDeltaReignVariantPrices,applyPrizePackAndBattleAcademyPrices,applyAuditedPrizePackPrices,applySmPromoExtraPrices,applySwshPromoReviewPrices,fetchReviewedVariantPrices} from './thirtieth-variant-prices.mjs';
+import {applyWotcNyPrices,applyWStampPrices,applyArceusShinyPrices,applyThirtiethVariantPrices,applyDeltaReignVariantPrices,applyPrizePackAndBattleAcademyPrices,applyAuditedPrizePackPrices,applySmPromoExtraPrices,applySwshPromoReviewPrices,fetchReviewedVariantPrices} from './thirtieth-variant-prices.mjs';
 import {readFile,writeFile,mkdir,rename} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -414,6 +414,7 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  Object.assign(summary,applySwshPromoReviewPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyArceusShinyPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyWotcNyPrices(snapshot,previous,reviewedVariantPrices,now));
+ Object.assign(summary,applyWStampPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyAuditedPrizePackPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyNumberedBaseRepairs(snapshot,previous,numberedBaseRepairs,directData,now));
  Object.assign(summary,applyBurgerKingPrices(snapshot,previous,manifest,numberedBaseRepairs,directData,now));

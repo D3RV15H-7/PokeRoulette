@@ -6090,7 +6090,7 @@ function decodeNamedVariantKey(key) {
   } catch (_) { return null; }
 }
 function variantDisplayName(value) {
-  const names = { '1st-edition': '1st Edition', 'w-promo': 'W Promo', 'pre-release': 'Prerelease',
+  const names = { '1st-edition': '1st Edition', 'w-promo': 'W Stamp', 'pre-release': 'Prerelease',
     'pokemon-center': 'Pokémon Center', 'set-logo': 'Set Logo', 'staff': 'Staff',
     'player-rewards-program': 'Play! Pokémon', 'build-a-bear': 'Build-A-Bear',
     'whats-your-favourite': "What's Your Favourite?", 'whats-your-favorite': "What's Your Favourite?",
@@ -6098,10 +6098,11 @@ function variantDisplayName(value) {
     'masterball': 'Master Ball', 'greatball': 'Great Ball', 'ultraball': 'Ultra Ball',
     'battle-academy-2022-pikachu-60': 'Pikachu Deck 60',
     'gamestop': 'GameStop', 'eb-games': 'EB Games', '30th-anniversary': '30th Anniversary',
-    '30th-pokeday': '30th PokéDay', 'wotc': 'WotC', 'non-holo': 'Non Holo' };
+    '30th-pokeday': '30th PokéDay', 'wotc': 'W Stamp', 'non-holo': 'Non Holo' };
   return names[value] || String(value || '').split('-').map(word => word ? word[0].toUpperCase() + word.slice(1) : '').join(' ');
 }
 function namedPrintingLabel(printing, baseType) {
+  if (isWStampPrinting(printing)) return 'W Stamp';
   if (printing.size === 'jumbo') return 'Jumbo';
   const type = printing.type === 'normal' ? (baseType === 'holo' ? 'Non Holo' : 'Standard')
     : printing.type === 'reverse' ? 'Reverse' : variantDisplayName(printing.type);
@@ -6909,6 +6910,55 @@ function isMepCelebratoryFanfare120(card) {
   const n = String(card?.number || card?.localId || '').split('/')[0].trim();
   return id === 'mep-120' && n === '120' && card?.name === 'Celebratory Fanfare';
 }
+// The seven English gold W releases are variants of these numbered cards.
+const W_STAMP_PROMOS = [
+  ['base2','Jungle','60','64','Pikachu'],
+  ['base3','Fossil','50','62','Kabuto'],
+  ['base4','Base Set 2','63','130','Wartortle'],
+  ['base5','Team Rocket','19','82','Dark Arbok'],
+  ['base5','Team Rocket','32','82','Dark Charmeleon'],
+  ['gym1','Gym Heroes','54','132',"Misty's Psyduck"],
+  ['gym2','Gym Challenge','37','132',"Brock's Vulpix"]
+];
+function getReviewedWStampPromo(card) {
+  const id = String(card?.id || '').trim().toLowerCase();
+  const declared = String(card?.originalSetId || card?.setId || card?.set?.id || '').toLowerCase();
+  const printed = String(card?.printedNumber || card?.number || card?.localId || '').trim();
+  const cardName = String(card?.name || '').toLowerCase().replace(/[’‘]/g, "'");
+  const match = /^(base[2345]|gym[12])-0*(\d+)$/.exec(id);
+  if (!match || declared && declared !== match[1]) return null;
+  return W_STAMP_PROMOS.find(([set,,n,d,name])=> set===match[1] && n===match[2] &&
+    cardName===name.toLowerCase() && new RegExp('^0*'+n+'(?:/'+d+')?$').test(printed)) || null;
+}
+function isWStampPrinting(printing) {
+  return !!printing && ['normal','holo'].includes(printing.type) && !printing.foil && !printing.subtype &&
+    printing.size==='standard' && printing.stamp?.some(s=>['wotc','w-promo','w-stamp'].includes(s)) &&
+    printing.stamp.every(s=>['wotc','w-promo','w-stamp','1st-edition'].includes(s));
+}
+function wStampPrinting() { return normaliseNamedPrinting({type:'normal',stamp:['wotc']}); }
+function migrateWStampOwnership() {
+  const forwarded = (keys,oldKey,newKey) => { if (keys.delete(oldKey)) keys.add(newKey); };
+  for (const [set,setName,n,d] of W_STAMP_PROMOS) {
+    const oldPrefix=key=>new RegExp('^(?:wp-|fp_(?:wstamppromos|wpromos|wpromotionalcards)_|fp_standalone_wp-)0*'+n+'(?:'+d+')?$','i').test(key);
+    const cardId=set+'-'+n, fp='fp_'+setName.toLowerCase().replace(/[^a-z0-9]/g,'')+'_'+n;
+    const dest=fp+"__"+namedVariantKey(wStampPrinting());
+    const originalPrefix=key=>key===fp || key===fp+d || new RegExp('^'+set+'-0*'+n+'$','i').test(key);
+    for (const key of [...memSetCardVariants]) {
+      if (typeof key !== 'string') continue;
+      const split=key.lastIndexOf('__'); if (split<0 || key===dest) continue;
+      const from=key.slice(0,split), variant=key.slice(split+2);
+      if (oldPrefix(from) && (variant==='standard' || isWStampPrinting(decodeNamedVariantKey(variant))) ||
+          originalPrefix(from) && isWStampPrinting(decodeNamedVariantKey(variant))) forwarded(memSetCardVariants,key,dest);
+    }
+    for (const key of [...memSetCardCol]) {
+      if (!oldPrefix(key)) continue;
+      memSetCardCol.delete(key);
+      memSetCardVariants.add(dest);
+    }
+    for (const key of [...memCardCol]) if (oldPrefix(key)) forwarded(memCardCol,key,cardId);
+  }
+  invalidateSetVariantOwnershipIndex();
+}
 function getNamedCardVariantDefinitions(card) {
   if (!card) return [];
   const holon = typeof getHolonPhantomsNumber === 'function' ? getHolonPhantomsNumber(card) : 0;
@@ -6997,6 +7047,7 @@ function getNamedCardVariantDefinitions(card) {
   }
   const exDeltaReverse = typeof getExDeltaSpeciesReverseNumber === 'function' ? getExDeltaSpeciesReverseNumber(card) : 0;
   const stampedBoosterReverse = exDeltaReverse || (holon >= 1 && holon <= 98);
+  const wStamp = getReviewedWStampPromo(card);
   const correction = getCardVariantSupplement(card);
   const anniversary = getThirtyCelebrationVariantSupplement(card);
   const expansionEvidence = getExpansionCardPrintingEvidence(card);
@@ -7018,6 +7069,7 @@ function getNamedCardVariantDefinitions(card) {
   if(reviewedPrinting?.baseFinish==='holo')detailed=detailed.map(p=>p.type==='normal'&&!p.foil&&!p.subtype&&!p.stamp.length?{...p,type:'holo'}:p);
   if(!detailed.length) detailed=getAuditedStampedBasePrintings(card).map(normaliseNamedPrinting).filter(Boolean);
   detailed = detailed.filter(p => !isMissingExpansionSymbolPrinting(p) && !isUnsupportedPlainPrinting(card, p) && !(stampedBoosterReverse && isExDeltaSpeciesReverseAlias(p)));
+  if (wStamp) detailed = detailed.filter(p => !isWStampPrinting(p));
   if (holon === 7) detailed = detailed.filter(p => p.type !== 'normal' || p.stamp.length || p.foil || p.subtype);
   // The original 30C Normal/Reverse placeholders were incorrect. Keep the
   // verified Holo base and separately documented physical exceptions.
@@ -7073,6 +7125,7 @@ function getNamedCardVariantDefinitions(card) {
   const exDeltaEvent = typeof getExDeltaEventStamp === 'function' && getExDeltaEventStamp(card,exDeltaReverse);
   const add = printing => {
     let p = normaliseNamedPrinting(printing);
+    if (wStamp && isWStampPrinting(p)) p = wStampPrinting();
     if (exDeltaEvent && isLegacyExDeltaEventPrinting(p,exDeltaEvent)) p = {...p,type:'normal'};
     if (stampedBoosterReverse && isExDeltaSpeciesReverseAlias(p)) {
       if (!definitions.some(v => v.key === 'reverseHolo')) definitions.push({key:'reverseHolo', label:'Stamped Reverse',
@@ -7122,8 +7175,9 @@ function getNamedCardVariantDefinitions(card) {
       types.forEach(type => add({type,stamp:['1st-edition']}));
     }
     if (legacy.preRelease && !detailed.some(v => v.stamp.includes('pre-release'))) add({type:baseType,stamp:['pre-release']});
-    if (legacy.wPromo && !detailed.some(v => v.stamp.includes('w-promo'))) add({type:baseType,stamp:['w-promo']});
+    if (!wStamp && legacy.wPromo && !detailed.some(v => v.stamp.includes('w-promo'))) add({type:baseType,stamp:['w-promo']});
   }
+  if (wStamp) add(wStampPrinting());
   const reverse = smReview?.reverse ?? correction?.reverseHolo ?? card.variants?.reverseHolo;
   if (!anniversary && baseType !== 'reverse' && reverse && !detailed.some(v => v.type === 'reverse')) add({type:'reverse'});
   // A printed card may have a regular reverse and a distinct anniversary-stamped
@@ -7585,6 +7639,7 @@ function reloadMemoryFromLocal() {
   memCardCol = readStoredCollection(getCardStorageKey());
   memSetCardCol = readStoredCollection(getSetCardStorageKey());
   memSetCardVariants = readStoredCollection(getSetCardVariantsStorageKey());
+  migrateWStampOwnership();
   reloadWheelSpinState();
   updateCounts();
 }
@@ -7937,11 +7992,14 @@ function normalize30thCatalogueSets(sets) {
   }
   return result;
 }
+function isRetiredWStampSet(set) {
+  return /^wp$/i.test(String(set?.id || '').trim()) || /^w (?:stamp promos|promotional cards|promos)$/i.test(String(set?.name || '').trim());
+}
 function isExcludedCollectorSet(set) {
   const name = String(set?.name || '').trim();
   const id = String(set?.id || '').trim().toLowerCase();
   const series = String(set?.series || '').trim();
-  return isRedundant30thClassicCollectionSet(set) ||
+  return isRetiredWStampSet(set) || isRedundant30thClassicCollectionSet(set) ||
     isRemovedMcDonalds2013Set(set) || isDigitalOnlySet(set) || isExcludedDeckProductSet(set) ||
     /^(?:jumbo(?:\s+cards?)?|oversized(?:\s+cards?)?|oversize(?:\s+cards?)?)$/i.test(name) ||
     /^(?:jumbo|oversized|oversize)$/i.test(series) || /^(?:jumbo|oversized)(?:-|$)/i.test(id);
@@ -7969,7 +8027,8 @@ function isJumboOnlyCard(card) {
   return false;
 }
 function isExcludedCollectorCard(card) {
-  return isDigitalOnlyCard(card) || isExcludedDeckProductSet(card?.set) || isJumboOnlyCard(card);
+  return /^wp-/i.test(String(card?.id || '').trim()) || isRetiredWStampSet(card?.set || {name:card?.setName}) ||
+    isDigitalOnlyCard(card) || isExcludedDeckProductSet(card?.set) || isJumboOnlyCard(card);
 }
 function filterCollectorCards(cards) {
   return (Array.isArray(cards) ? cards : []).filter(card => !isExcludedCollectorCard(card));
@@ -8690,15 +8749,6 @@ const VINTAGE_CARD_CATALOGUES = Object.freeze({
     {"id": "si1-17", "image": "https://assets.tcgdex.net/en/neo/si1/17", "localId": "17", "name": "Vileplume", "number": "17"},
     {"id": "si1-18", "image": "https://assets.tcgdex.net/en/neo/si1/18", "localId": "18", "name": "Primeape", "number": "18"}
   ]),
-  wp: Object.freeze([
-    {"id": "wp-37", "localId": "37", "name": "Brock's Vulpix", "front": "https://www.cardtrader.com/uploads/blueprints/image/120620/brock-s-vulpix-w-promo-37-132-gym-challange-promos.jpg", "number": "37"},
-    {"id": "wp-19", "localId": "19", "name": "Dark Arbok", "front": "https://www.cardtrader.com/uploads/blueprints/image/129502/dark-arbok-w-stamped-promo-19-82-team-rocket-promos.jpg", "number": "19"},
-    {"id": "wp-32", "localId": "32", "name": "Dark Charmeleon", "front": "https://www.cardtrader.com/uploads/blueprints/image/129503/dark-charmeleon-w-stamped-promo-32-82-team-rocket-promos.jpg", "number": "32"},
-    {"id": "wp-50", "localId": "50", "name": "Kabuto", "front": "https://www.cardtrader.com/uploads/blueprints/image/119670/kabuto-w-promo-50-62-w-promos.jpg", "number": "50"},
-    {"id": "wp-54", "localId": "54", "name": "Misty's Psyduck", "front": "https://www.cardtrader.com/uploads/blueprints/image/120886/misty-s-psyduck-w-promo-54-132-w-promos.jpg", "number": "54"},
-    {"id": "wp-60", "localId": "60", "name": "Pikachu", "front": "https://www.cardtrader.com/uploads/blueprints/image/121533/pikachu-w-promo-60-64-jungle-promos.jpg", "number": "60"},
-    {"id": "wp-63", "localId": "63", "name": "Wartortle", "front": "https://www.cardtrader.com/uploads/blueprints/image/111380/wartortle-w-promo-63-130-w-promos.jpg", "number": "63"}
-  ]),
   miscp: Object.freeze([{ id: 'miscp-001', localId: '001', number: '1', name: 'Ancient Mew',
     front: 'https://tcgplayer-cdn.tcgplayer.com/product/108589_in_1000x1000.jpg',
     alternateFront: 'https://static.tcgcollector.com/content/images/4e/72/3b/4e723beab389aad8ad532e80f3228d6257a5b5e72240e9489502b1453c1e1346.jpg' }])
@@ -8708,7 +8758,6 @@ const VINTAGE_CARD_BY_IDENTITY = new Map(Object.entries(VINTAGE_CARD_CATALOGUES)
 ));
 const VINTAGE_SET_DETAILS = Object.freeze({
   si1: { name: 'Southern Islands', releaseDate: '2001/07/31', series: 'Neo' },
-  wp: { name: 'W Stamp Promos', releaseDate: '1999/09/01', series: 'Base' },
   // This is the English movie distribution date, not the provider's 1996 placeholder.
   miscp: { name: 'Miscellaneous Promos', releaseDate: '2000/07/21', series: 'Miscellaneous' }
 });
@@ -8718,10 +8767,9 @@ function getVintageCatalogueCards(setId) {
     set: { id: setId, name: VINTAGE_SET_DETAILS[setId].name },
     artworkTcgDexSetId: setId,
     images: card.image ? { small: `${card.image}/low.webp`, large: `${card.image}/high.webp` } : {},
-    // The W stamp defines this printing; it is not an additional finish here.
-    ...(setId === 'wp' || setId === 'miscp' ? { _previousVariants: {
+    ...(setId === 'miscp' ? { _previousVariants: {
       standard: true, reverseHolo: false, other: false,
-      baseFinish: setId === 'miscp' ? 'holo' : 'normal'
+      baseFinish: 'holo'
     }} : {})
   }));
 }
@@ -9368,7 +9416,7 @@ function loadSupplementalPromoCards(setId, forceRefresh = false) {
   return cards;
 }
 
-const PHYSICAL_PROMO_SET_IDS = new Set(['mep','svp','swshp','smp','xyp','bwp','dpp','hgssp','np','basep','wp','miscp']);
+const PHYSICAL_PROMO_SET_IDS = new Set(['mep','svp','swshp','smp','xyp','bwp','dpp','hgssp','np','basep','miscp']);
 const MEP_PROMO_SET = {
   id: 'mep', name: 'MEP Black Star Promos', series: 'Mega Evolution',
   releaseDate: '2025/09/26', total: MEP_PROMO_CARDS.length,
@@ -9387,7 +9435,7 @@ function isPhysicalPromoSetId(id) {
 async function fetchPhysicalPromoSets(forceRefresh = false) {
   let catalogue;
   try { catalogue = await getTcgDexSets(forceRefresh); }
-  catch (error) { return repairVintageSetDetails([{ ...MEP_PROMO_SET }, ...['wp', 'miscp'].map(id => ({ id, images: MEP_PROMO_SET.images }))]); }
+  catch (error) { return repairVintageSetDetails([{ ...MEP_PROMO_SET }, { id:'miscp', images:MEP_PROMO_SET.images }]); }
   const briefs = catalogue.filter(set => (/promo/i.test(set.name || '') || getMcDonaldsSetInfo(set.id)) && !isExcludedCollectorSet(set));
   const deadline = Date.now() + 4500;
   const promos = await mapTcgLimited(briefs, async brief => {
@@ -10965,8 +11013,7 @@ function formatPokemonCatalogueResults(results, cleanName, complete, cacheKey) {
   const merged = new Map();
   // Stable provider priority preserves ownership IDs. Price availability must
   // never choose a different card ID for the same physical printing.
-  for (const card of [...results.flatMap(result => result.status === 'fulfilled' ? result.value : []),
-    ...getVintageCatalogueCards('wp')]) {
+  for (const card of results.flatMap(result => result.status === 'fulfilled' ? result.value : [])) {
     if (!card?.id || isExcludedCollectorCard(card) || !matchesExactPokemonName(card.name, cleanName)) continue;
     const key = getPhysicalCardKey(card);
     const existing = merged.get(key);
@@ -13099,9 +13146,7 @@ async function loadCardsForSet(setId, forceRefresh = false) {
 
     const query = `set.id:${setId}`;
     const url = `https://api.pokemontcg.io/v2/cards?q=${encodeURIComponent(query)}&pageSize=250`;
-    const cards = setId === 'wp'
-      ? getVintageCatalogueCards('wp')
-      : setId === 'svp'
+    const cards = setId === 'svp'
       ? await fetchSvpCatalogueCards(url, headers)
       : (isPhysicalPromoSetId(setId) || setId === 'si1' || getMcDonaldsSetInfo(setId))
         ? await fetchPromoCatalogueCards(setId, url, headers, forceRefresh)
@@ -14821,6 +14866,7 @@ function orderMergedCollectorCards(setId,cards) {
  });
 }
 async function fetchCardsForSet(setId,forceRefresh=false) {
+ if (isRetiredWStampSet({id:setId})) return [];
   const children=COLLECTOR_SUBSET_MERGES[normalizedCollectorSetId(setId)];
   if(!children) return fetchCardsForSetOriginal(setId,forceRefresh);
   const groups=await Promise.all([setId,...children.map(c=>c.id)]
@@ -16315,6 +16361,7 @@ memSetCardCol = new Set(Array.isArray(data.setsCardsCollection) ? data.setsCards
 if (Array.isArray(data.setsCardVariantsCollection)) {
   memSetCardVariants = new Set(data.setsCardVariantsCollection.map(String));
 }
+migrateWStampOwnership();
 saveLocalState();
             refreshVisibleSetOverviewProgress();
             if (currentCardsList.length > 0) renderTcgCards(currentCardsList);
@@ -16336,6 +16383,7 @@ memSetCardCol = new Set(Array.isArray(data.setsCardsCollection) ? data.setsCards
 if (Array.isArray(data.setsCardVariantsCollection)) {
   memSetCardVariants = new Set(data.setsCardVariantsCollection.map(String));
 }
+migrateWStampOwnership();
 saveLocalState();
             refreshVisibleSetOverviewProgress();
             if (currentCardsList.length > 0) renderTcgCards(currentCardsList);
@@ -18158,22 +18206,8 @@ function repairMcDonaldsCardArtwork(card) {
   return { ...card, smallImg: scan, largeImg: scan,
     smallImgFallbacks: previous, largeImgFallbacks: previous };
 }
-function ensureVintagePokemonCards(cards, cleanName) {
-  const result = filterCollectorCards(cards).map(repairMcDonaldsCardArtwork);
-  for (const card of getVintageCatalogueCards('wp')) {
-    if (!matchesExactPokemonName(card.name, cleanName)) continue;
-    if (result.some(old => String(old.id).startsWith('wp-') &&
-        normalizeCardNumber(old.number) === normalizeCardNumber(card.number) &&
-        normalizePokemonCardName(old.name) === normalizePokemonCardName(card.name))) continue;
-    const artwork = getCardArtworkSources(card);
-    result.push({
-      id: card.id, name: card.name, number: card.number, setName: card.set.name,
-      rarity: 'Promo', rarityScore: getRarityScore('Promo'), priceGBP: null,
-      smallImg: artwork.small[0], smallImgFallbacks: artwork.small.slice(1),
-      largeImg: artwork.large[0], largeImgFallbacks: artwork.large.slice(1)
-    });
-  }
-  return result;
+function ensureVintagePokemonCards(cards) {
+  return filterCollectorCards(cards).map(repairMcDonaldsCardArtwork);
 }
 
 // A brief checklist is useful immediately; missing rarity must not mean Common.

@@ -173,6 +173,30 @@ export function applyWotcNyPrices(snapshot,previous,feed,now){
  return {wotcNyStampPrices:priced};
 }
 
+// Cardmarket's W Promos expansion comprises these seven exact gold-stamp
+// printings. Keep their market listings separate from the unstamped base.
+export const wStampSpecs=[
+ ['base5','19','19/82','Dark Arbok',126208,275587,'Stare | Poison Vapor'],
+ ['base5','32','32/82','Dark Charmeleon',180834,275588,'Tail Slap | Fireball'],
+ ['gym2','37','037/132',"Brock's Vulpix",123632,275589,'Hypnotic Gaze | Fire Ring'],
+ ['base3','50','50/62','Kabuto',123631,275590,'Kabuto Armor | Scratch'],
+ ['gym1','54','054/132',"Misty's Psyduck",166296,275591,'Scratch | Call for Friend'],
+ ['base2','60','60/64','Pikachu',126209,275592,'Spark'],
+ ['base4','63','063/130','Wartortle',127206,275593,'Withdraw | Bite']
+].map(([set,number,printed,name,productId,cmId,attacks])=>({
+ set,number,printed,name,productId,group:1418,bucket:'Normal',title:name+' [W Stamped]',
+ printing:printing('normal','wotc'),cm:[cmId,1606,name+' ['+attacks+']'], cautiousMarket:true
+}));
+export function applyWStampPrices(snapshot,previous,feed,direct,now){
+ let total=0;
+ for (const spec of wStampSpecs) {
+  total+=applyReviewedVariantPrices(snapshot,previous,feed,now,{
+   set:spec.set,specs:[spec],via:'verified gold W Stamp via TCGCSV',direct
+  }).priced;
+ }
+ return {wStampPrices:total};
+}
+
 const clean = s=>String(s||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim();
 const fresh = (stamp,now)=>{
  const age=Date.parse(now)-Date.parse(stamp);return age>=-3600000 && age<=7*86400000;
@@ -246,7 +270,8 @@ function applyReviewedVariantPrices(snapshot,previous,feed,now,{set,denominator,
    const products=data.products.filter(p=>p.productId===productId&&p.groupId===group&&p.categoryId===3&&
     clean(p.name)===clean(title)&&p.extendedData?.filter(v=>v.name==='Number'&&v.value===(spec.printed || (denominator ? number+'/'+denominator : number))).length===1);
    const quotes=data.prices.filter(q=>q.productId===productId&&q.subTypeName===bucket);
-   if(products.length===1&&quotes.length===1&&valid(quotes[0].marketPrice))
+   if(products.length===1&&quotes.length===1&&valid(quotes[0].marketPrice)&&
+       !(spec.cautiousMarket&&valid(quotes[0].lowPrice)&&quotes[0].marketPrice*4<quotes[0].lowPrice))
     quote={amount:quotes[0].marketPrice,currency:'USD',source:'TCGplayer market',updated:data.updated,via,
       productId,finishBucket:bucket};
   }else if(!quote&&matchesIdentity(old)){
