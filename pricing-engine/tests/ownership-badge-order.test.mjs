@@ -42,6 +42,7 @@ test('available Set versions show one dot per colour, filled if any printing in 
     ctx.paintSetCollectionDots(button,{owned});
     assert.deepEqual(getDots(button), [['base',base],['reverse',reverse],['alternative',alternative]]);
     assert.equal(attributes.get('aria-expanded'),'false');
+    assert.deepEqual([...button.innerHTML.matchAll(/data-variant-kind="([^"]+)">[^<]*<span class="tcg-collection-dot-more"/g)].map(m=>m[1]), ['reverse','alternative']);
     assert.equal(attributes.has('aria-pressed'),false);
   }
   ctx.paintSetCollectionDots(button,{owned:['alt1','alt2']});
@@ -54,6 +55,7 @@ test('single-print cards are green, two types show two dots, and artwork-only ca
   ctx.paintSetCollectionDots(button,{owned:['reverseHolo'],options:[reverse]});
   assert.deepEqual(getDots(button), [['base',true]]);
   assert.equal(attributes.get('aria-pressed'),'true');
+  assert.doesNotMatch(button.innerHTML, /tcg-collection-dot-more/);
   assert.equal(attributes.has('aria-expanded'),false);
   ctx.paintSetCollectionDots(button,{owned:['reverseHolo'],options:[reverse,{key:'standard',label:'Standard'}]});
   assert.deepEqual(getDots(button), [['base',false],['reverse',true]]);

@@ -1,3 +1,4 @@
+import {applyClassicPrintingReview} from './classic-printing-review.mjs';
 import {applyHolonPhantomsPrices,fetchHolonPhantomsPrices} from './holon-phantoms-prices.mjs';
 import {applyBurgerKingPrices,applyNumberedBaseRepairs,fetchNumberedBaseRepairs} from './numbered-base-repairs.mjs';
 import {applyNumberedReversePrices,fetchNumberedReversePrices} from './numbered-reverse-prices.mjs';
@@ -45,6 +46,8 @@ export function retainedSnapshot(previous,now,error){
  if(!hasUsablePrices(previous))throw new Error('Provider unavailable and no verified previous price snapshot exists; refusing to publish empty or unverified prices.');
  const preserved={...previous,generatedAt:now,status:'stale-provider',lastSuccessfulPriceSnapshotAt:previous.status==='stale-provider'?(previous.lastSuccessfulPriceSnapshotAt||previous.generatedAt):previous.generatedAt,providerError:{message:String(error.message||error).slice(0,300),httpStatus:error.status||null,attempts:error.attempts||1,at:now},summary:{...(previous.summary||{}),priceRefreshSkipped:true}};
  delete preserved.diagnostics;
+ preserved.cards={...preserved.cards};
+ applyClassicPrintingReview(preserved);
  return preserved;
 }
 export async function fetchJson(url,{fetchImpl=fetch,retries=2,timeoutMs=15000}={}){
@@ -420,6 +423,7 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  Object.assign(summary,applyBurgerKingPrices(snapshot,previous,manifest,numberedBaseRepairs,directData,now));
  Object.assign(summary,applyNumberedReversePrices(snapshot,previous,numberedReversePrices,now));
  Object.assign(summary,applyHolonPhantomsPrices(snapshot,previous,holonPhantomsPrices,directData,now));
+ applyClassicPrintingReview(snapshot);
  for(const [cardId,record] of Object.entries(cards)){if(!record.quote)snapshot.diagnostics.unpriced.push({cardId,name:record.name,setId:record.setId,checkedAt:record.checkedAt,reason:record.marketMatchReason||record.noPriceReason||'source_has_no_supported_market_quote'});if(record.quote)summary.priced++;else summary.unpriced++;if(record.retained)summary.retained++;}
  if(!Object.keys(cards).length||(!summary.succeeded&&!summary.reused)){const error=new Error('No successful price checks; previous published snapshot is untouched.');error.diagnostics=snapshot.diagnostics;throw error;}
  summary.publishedIdentityApplied=Object.values(cards).filter(r=>r.identitySourceApplied).length;

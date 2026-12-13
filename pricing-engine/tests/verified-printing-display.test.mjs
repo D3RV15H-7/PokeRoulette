@@ -11,7 +11,7 @@ function extract(name) {
   assert.ok(start>=0,name);
   return html.slice(start, html.indexOf('\n}',start)+2);
 }
-const names=['getSupplementalPromoCard','normalizePokemonCardName','sharedPriceCanonicalNumber',
+const names=['exactReviewedClassicNumber','isReviewedWizardsReverseOnly','reviewedJungleVariantNumber','isExcludedReviewedVariantPrinting','isExcludedReviewedVariantKey','canonicalJungleScratchPrinting','getSupplementalPromoCard','normalizePokemonCardName','sharedPriceCanonicalNumber',
  'isExcludedCardPrinting','normaliseNamedPrinting','normaliseVariantToken','isExcludedJumboVariantOption','isMissingExpansionSymbolPrinting','isMissingSymbolSetVariant',
  'getVerifiedTrickOrTradeCosmosPrinting','getVerifiedHolidayCalendarPrinting','getNamedCardVariantDefinitions','getAvailableSetCardVariants',
  'getSetVariantCategory','getCardFingerprint','getSetCardVariantKey','exactBasePrintingQuote',

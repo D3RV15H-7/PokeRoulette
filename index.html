@@ -723,6 +723,18 @@ body.has-active .wheel-wrap {
   font: 900 8px/1 system-ui, sans-serif;
 }
 .tcg-collection-dot.checked { background: var(--variant-colour); }
+.tcg-collection-dot { position: relative; }
+.tcg-collection-dot-more {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 5px;
+  height: 5px;
+  border: 1px solid #0a101d;
+  border-radius: 50%;
+  background: var(--variant-colour);
+  box-sizing: content-box;
+}
 .tcg-card-name, .tcg-card-set {
   font-size: 0.56rem;
   font-weight: 700;
@@ -6016,7 +6028,7 @@ function getOwnedSetCardVariants(card) {
   }
   // Keep old ownership keys stored for compatibility, but leave out excluded versions.
   return [...(setVariantOwnershipIndex.byCard.get(fingerprint) || [])]
-    .filter(key => !isExcludedJumboVariantOption({key}));
+    .filter(key => !isExcludedJumboVariantOption({key}) && !isExcludedReviewedVariantKey(card,key));
 }
 function normaliseVariantToken(value) {
   const token = String(value || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 90);
@@ -6974,8 +6986,44 @@ function getReviewedJungleArtworkVariant(card) {
   return String(card.name || '').toLowerCase() === name.toLowerCase()
     ? {id:'base2-'+match[1],printing:normaliseNamedPrinting(printing)} : null;
 }
+function exactReviewedClassicNumber(card, setId, names, denominator) {
+  const id = new RegExp('^'+setId+'-0*(\\d+)$','i').exec(String(card?.id || card?._tcgDexDetailId || ''));
+  if (!id || !names[id[1]]) return '';
+  const set = String(card.originalSetId || card.setId || card.set?.id || setId).toLowerCase();
+  const number = String(card.printedNumber || card.number || card.localId || '');
+  return set === setId && new RegExp('^0*'+id[1]+'(?:/'+denominator+')?$').test(number) &&
+    String(card.name || '').toLowerCase() === names[id[1]] ? id[1] : '';
+}
+function isReviewedWizardsReverseOnly(card) {
+  return !!exactReviewedClassicNumber(card,'basep',{'34':'entei','35':'pichu'},53);
+}
+function reviewedJungleVariantNumber(card) {
+  return exactReviewedClassicNumber(card,'base2',{'9':'pinsir','45':'rhydon','60':'pikachu','61':'rhyhorn'},64);
+}
+function isExcludedReviewedVariantPrinting(card, printing) {
+  if (!printing) return false;
+  const n = reviewedJungleVariantNumber(card);
+  if (n === '60') return printing.stamp?.some(s => /^(?:(?:gold|pikachu)-)?tail(?:-stamp)?$/.test(s)) ||
+    /^(?:(?:gold|pikachu)-)?tail(?:-stamp)?$/.test(printing.subtype);
+  return (n === '45' || n === '61') && printing.type === 'reverse';
+}
+function isExcludedReviewedVariantKey(card,key) {
+  return isExcludedReviewedVariantPrinting(card, key === 'reverseHolo'
+    ? {type:'reverse'} : decodeNamedVariantKey(key));
+}
+function canonicalJungleScratchPrinting(number,printing) {
+  if (number !== '9' || printing?.type !== 'holo' || printing.size !== 'standard' || printing.foil) return printing;
+  const tokens = [...printing.stamp, printing.subtype].filter(Boolean);
+  if (tokens.some(t => /^(?:1st-edition-)?scratch-error$/.test(t)) &&
+      tokens.every(t => /^(?:1st-edition|(?:1st-edition-)?scratch-error)$/.test(t)))
+    return normaliseNamedPrinting({type:'holo',stamp:['scratch-error']});
+  return printing;
+}
 function getNamedCardVariantDefinitions(card) {
   if (!card) return [];
+  if (isReviewedWizardsReverseOnly(card)) return [{key:'standard',label:'Reverse Holo',
+    printing:normaliseNamedPrinting({type:'reverse'})}];
+  const jungleNumber = reviewedJungleVariantNumber(card);
   const holon = typeof getHolonPhantomsNumber === 'function' ? getHolonPhantomsNumber(card) : 0;
   if (holon === 111 && card.name === 'Mew') {
     // Keep the two existing ownership keys. Always declare the exact artwork
@@ -7085,6 +7133,8 @@ function getNamedCardVariantDefinitions(card) {
   if(!detailed.length) detailed=getAuditedStampedBasePrintings(card).map(normaliseNamedPrinting).filter(Boolean);
   detailed = detailed.filter(p => !isMissingExpansionSymbolPrinting(p) && !isUnsupportedPlainPrinting(card, p) && !(stampedBoosterReverse && isExDeltaSpeciesReverseAlias(p)));
   if (wStamp) detailed = detailed.filter(p => !isWStampPrinting(p));
+  if (jungleNumber) detailed = detailed.filter(p => !isExcludedReviewedVariantPrinting(card,p))
+    .map(p=>canonicalJungleScratchPrinting(jungleNumber,p));
   if (holon === 7) detailed = detailed.filter(p => p.type !== 'normal' || p.stamp.length || p.foil || p.subtype);
   // The original 30C Normal/Reverse placeholders were incorrect. Keep the
   // verified Holo base and separately documented physical exceptions.
@@ -7139,7 +7189,8 @@ function getNamedCardVariantDefinitions(card) {
   const seen = new Set([namedVariantKey(basePrinting || normaliseNamedPrinting({type:baseType}))]);
   const exDeltaEvent = typeof getExDeltaEventStamp === 'function' && getExDeltaEventStamp(card,exDeltaReverse);
   const add = printing => {
-    let p = normaliseNamedPrinting(printing);
+    let p = canonicalJungleScratchPrinting(jungleNumber,normaliseNamedPrinting(printing));
+    if (isExcludedReviewedVariantPrinting(card,p)) return;
     if (wStamp && isWStampPrinting(p)) p = wStampPrinting();
     if (exDeltaEvent && isLegacyExDeltaEventPrinting(p,exDeltaEvent)) p = {...p,type:'normal'};
     if (stampedBoosterReverse && isExDeltaSpeciesReverseAlias(p)) {
@@ -7241,6 +7292,7 @@ function isExcludedJumboVariantOption(option) {
 function getAvailableSetCardVariants(card) {
   let definitions = getNamedCardVariantDefinitions(card).filter(option =>
     !isExcludedJumboVariantOption(option) && !isMissingSymbolSetVariant(option));
+  if (isReviewedWizardsReverseOnly(card)) return definitions;
   if (typeof isMepCelebratoryFanfare120 === 'function' && isMepCelebratoryFanfare120(card)) return definitions;
   if (typeof getReviewedBwPromoOptions === 'function' && getReviewedBwPromoOptions(card)) return definitions;
   if (typeof getReviewedSunMoonPrintings === 'function' && getReviewedSunMoonPrintings(card)?.promo===true) return definitions;
@@ -7272,8 +7324,9 @@ function getAvailableSetCardVariants(card) {
         (!p.stamp.length || p.stamp.every(stamp => stamp === '30th-anniversary'));
     })())) continue;
     if (typeof getLegacyExDeltaEventKey === 'function' && getLegacyExDeltaEventKey(card,key)) continue;
-    if (definitions.some(v => v.key === key)) continue;
-    const printing = decodeNamedVariantKey(key);
+    const decoded = decodeNamedVariantKey(key);
+    const printing = canonicalJungleScratchPrinting(reviewedJungleVariantNumber(card),decoded);
+    if (definitions.some(v => v.key === key || printing && v.key === namedVariantKey(printing))) continue;
     if ((typeof hasExSetLogoBoosterReverse === 'function' ? hasExSetLogoBoosterReverse(card) :
         typeof getExDeltaSpeciesReverseNumber === 'function' && getExDeltaSpeciesReverseNumber(card)) && isExDeltaSpeciesReverseAlias(printing)) continue;
     if (printing && basePrinting && namedVariantKey(printing) === namedVariantKey(basePrinting)) continue;
@@ -7349,6 +7402,22 @@ function migrateNamedSetCardVariants(card) {
     memSetCardVariants.delete(oldKey); memSetCardVariants.add(nextKey);
     changed = true; invalidateSetVariantOwnershipIndex();
   };
+  if (isReviewedWizardsReverseOnly(card)) {
+    for (const key of getOwnedSetCardVariants(card)) {
+      const p = decodeNamedVariantKey(key);
+      if (key === 'reverseHolo' || (p && ['normal','reverse'].includes(p.type) && !p.foil &&
+          !p.subtype && !p.stamp.length && p.size === 'standard')) move(key,'standard');
+    }
+    return changed;
+  }
+  const jungleNumber = reviewedJungleVariantNumber(card);
+  if (jungleNumber === '9') {
+    for (const key of getOwnedSetCardVariants(card)) {
+      const p = decodeNamedVariantKey(key);
+      const reviewed = canonicalJungleScratchPrinting(jungleNumber,p);
+      if (reviewed && reviewed !== p && namedVariantKey(reviewed) !== key) move(key,namedVariantKey(reviewed));
+    }
+  }
   // Preserve stamps collected before the foil subtype was classified as
   // unconfirmed. A prior Cosmos tick is an alias of this same store promo,
   // not another card to collect or value twice.
@@ -7443,8 +7512,8 @@ function getSetCollectionDotGroups(card, options = getAvailableSetCardVariants(c
     kind, versions, checked: versions.some(version => version.owned)
   }));
 }
-function collectionDotMarkup(kind, checked) {
-  return `<span class="tcg-collection-dot${checked ? ' checked' : ''}" data-variant-kind="${kind}">${checked ? '✓' : ''}</span>`;
+function collectionDotMarkup(kind, checked, hasMore = false) {
+  return `<span class="tcg-collection-dot${checked ? ' checked' : ''}" data-variant-kind="${kind}">${checked ? '✓' : ''}${hasMore ? '<span class="tcg-collection-dot-more"></span>' : ''}</span>`;
 }
 function paintSetCollectionDots(button, card, options = getAvailableSetCardVariants(card), ownedKeys = new Set(getOwnedSetCardVariants(card))) {
   if (!button) return;
@@ -7452,14 +7521,14 @@ function paintSetCollectionDots(button, card, options = getAvailableSetCardVaria
   button.hidden = !groups.length;
   button.innerHTML = groups.length
     ? '<span class="tcg-collection-dot-tray" aria-hidden="true">' +
-      groups.map(({kind, checked}) => collectionDotMarkup(kind, checked)).join('') + '</span>'
+      groups.map(({kind, checked, versions}) => collectionDotMarkup(kind, checked, versions.length > 1)).join('') + '</span>'
     : '';
   if (options.length < 2 && openSetCardVariantSelector?.previousElementSibling === button) closeSetCardVariantSelector();
   if (options.length > 1 && groups.length) {
     const collected = groups.flatMap(group => group.versions.filter(version => version.owned).map(version => version.label));
     button.removeAttribute('aria-pressed');
     button.setAttribute('aria-expanded', String(openSetCardVariantSelector?.previousElementSibling === button));
-    button.setAttribute('aria-label', `Choose versions for ${getCardDisplayTitle(card)}. ${collected.length ? collected.join(', ') + ' collected' : 'None collected'}`);
+    button.setAttribute('aria-label', `Choose versions for ${getCardDisplayTitle(card)}. ${options.length} versions. ${collected.length ? collected.join(', ') + ' collected' : 'None collected'}`);
   } else {
     button.removeAttribute('aria-expanded');
     button.setAttribute('aria-pressed', String(groups[0]?.checked || false));
@@ -15445,7 +15514,15 @@ function selectedSetPriceKeys(card,aliases=[]){
   const auditedBaseKey=auditedBase?namedVariantKey(auditedBase.printing):'';
   for(const stored of memSetCardVariants){const split=String(stored).lastIndexOf('__');if(split<0||!prefixes.has(stored.slice(0,split)))continue;
     let key=stored.slice(split+2);
-    if (isMissingSymbolSetVariant({key})) continue;
+    if (isMissingSymbolSetVariant({key}) || isExcludedReviewedVariantKey(card,key)) continue;
+    const p = decodeNamedVariantKey(key);
+    if (isReviewedWizardsReverseOnly(card)) {
+      if (key === 'standard' || key === 'reverseHolo' || (p && ['normal','reverse'].includes(p.type) &&
+          !p.foil && !p.subtype && !p.stamp.length && p.size === 'standard')) result.add('standard');
+      continue;
+    }
+    const scratch = canonicalJungleScratchPrinting(reviewedJungleVariantNumber(card),p);
+    if (scratch && scratch !== p) key = namedVariantKey(scratch);
     if(risingIce){if(isRisingRivalsSolePrintingKey(key))result.add('standard');continue;}
     if((typeof hasExSetLogoBoosterReverse === 'function' ? hasExSetLogoBoosterReverse(card) :
         typeof getExDeltaSpeciesReverseNumber === 'function' && getExDeltaSpeciesReverseNumber(card))&&isExDeltaSpeciesReverseAlias(decodeNamedVariantKey(key)))key='reverseHolo';
@@ -15488,6 +15565,7 @@ function exactBasePrintingQuote(card,printing){
   return matches.length===1?matches[0].quote||null:null;
 }
 function selectedPrintingQuote(card,key){
+  if (isExcludedReviewedVariantKey(card,key)) return null;
   if(key==='standard'){
     const base=typeof getNamedCardVariantDefinitions==='function'
       ?getNamedCardVariantDefinitions(card).find(v=>v.key==='standard'):null;
