@@ -285,41 +285,17 @@
       "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/2?copy=non-holo-pokemon-the-first-movie-stamp",
       "image": "https://img.cardcorpus.com/s1/480/ad4e4c29b964f0676db393cd866f796a.avif"
     },
-    "basep-2:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22missing-stamp-error%22%5D%5D": {
-      "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/2?copy=non-holo-missing-stamp-error",
-      "image": "https://img.cardcorpus.com/s1/480/598ead1834f44514c7f9f1a5ed771777.avif"
-    },
     "basep-3:standard": {
       "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/3?copy=non-holo-pokemon-the-first-movie-stamp",
       "image": "https://img.cardcorpus.com/s1/480/9786f549387f0d8f21be0cb88d3dffcb.avif"
-    },
-    "basep-3:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22missing-stamp-error%22%5D%5D": {
-      "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/3?copy=non-holo-missing-stamp-error",
-      "image": "https://img.cardcorpus.com/s1/480/7663f0b0f11b7d92b20f38b5ab8d3373.avif"
     },
     "basep-4:standard": {
       "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/4?copy=non-holo-pokemon-the-first-movie-stamp",
       "image": "https://img.cardcorpus.com/s1/480/d25efb7822b0dd653d633020bca100cc.avif"
     },
-    "basep-4:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22missing-stamp-error%22%5D%5D": {
-      "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/4?copy=non-holo-missing-stamp-error",
-      "image": "https://img.cardcorpus.com/s1/480/0cfb981f76fdc6b5cabd16df9dd261e1.avif"
-    },
     "basep-5:standard": {
       "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/5?copy=non-holo-pokemon-the-first-movie-stamp",
       "image": "https://img.cardcorpus.com/s1/480/377f137e80c7c88d0c6bd9a473cb553d.avif"
-    },
-    "basep-5:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22missing-stamp-error%22%5D%5D": {
-      "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/5?copy=non-holo-missing-stamp-error",
-      "image": "https://img.cardcorpus.com/s1/480/d6de76369db1f8cd5516ffc31f8be30e.avif"
-    },
-    "basep-1:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%221st-edition-error%22%5D%5D": {
-      "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/1?copy=first-edition-non-holo-first-edition-error",
-      "image": "https://img.cardcorpus.com/s1/480/788d74db5989516782b3d3ad4da56427.avif"
-    },
-    "basep-1:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22grey-star%22%5D%5D": {
-      "reference": "https://pennysleeve.app/sets/japanese/corocoro-comics/grey-star-pikachu",
-      "image": "https://img.cardcorpus.com/s1/480/566ac626da04641f4b15b53419bc1b14.avif"
     },
     "base3-1:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
       "reference": "https://pennysleeve.app/sets/english/fossil/1?copy=unlimited-cosmos-holo",

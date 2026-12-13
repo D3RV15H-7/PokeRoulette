@@ -9,14 +9,15 @@ const reverseExact = p => p?.type==='reverse' && !p.foil && !p.subtype && !p.sta
 const stamp=(foil,tokens,type='normal')=>({type,foil,subtype:'',size:'standard',stamp:tokens});
 const stampMatches=(p,foil,token,type='normal')=>p?.type===type && p.foil===foil && !p.subtype &&
  p.size==='standard' && p.stamp?.join()===token;
-const tail=p=>[p?.subtype,...(p?.stamp||[])].some(t=>/^(?:(?:gold|pikachu)-)?tail(?:-stamp)?$/.test(t));
+const tokens=p=>[p?.subtype,...(p?.stamp||[])];
+const tail=p=>tokens(p).some(t=>/^(?:gold-(?:pikachu-)?tail|pikachu-tail)(?:-stamp)?$/.test(t));
 function applyReviewedPromoPrintings(snapshot) {
  for(const [n,name] of [[1,'Pikachu'],[2,'Electabuzz'],[3,'Mewtwo'],[4,'Pikachu'],[5,'Dragonite']]) {
   const id='basep-'+n, card=snapshot.cards[id];
   if(card?.name!==name || card.setId!=='basep' || Number(card.number)!==n) continue;
   const rows=card.printingQuotes||[];
   if(n===1) {
-   snapshot.cards[id]={...card,printingQuotes:rows.filter(r=>!tail(r.printing))};
+   snapshot.cards[id]={...card,printingQuotes:rows.filter(r=>!tokens(r.printing).some(t=>/^(?:gr[ae]y-star|(?:1st|first)-edition(?:-error)?)$/.test(t)))};
    continue;
   }
   const count=(foil,token)=>rows.filter(r=>stampMatches(r.printing,foil,token));
@@ -29,7 +30,7 @@ function applyReviewedPromoPrintings(snapshot) {
    return {printing:stamp('',[token]),quote,reason:quote?null:'verified_printing_quote_unavailable'};
   };
   snapshot.cards[id]={...card,quote:base,printingQuotes:[row('1st-movie',base),
-    row('1st-movie-inverted'),row('missing-stamp-error')]};
+    row('1st-movie-inverted')]};
  }
  const a=snapshot.cards['base3-1'];
  if(a?.setId==='base3'&&Number(a.number)===1&&a.name==='Aerodactyl') {
@@ -44,6 +45,11 @@ function applyReviewedPromoPrintings(snapshot) {
  }
 }
 export function applyClassicPrintingReview(snapshot) {
+ for(const [id,card] of Object.entries(snapshot.cards)) {
+  const rows=card.printingQuotes;
+  if (rows?.some(r=>tail(r.printing)))
+   snapshot.cards[id]={...card,printingQuotes:rows.filter(r=>!tail(r.printing))};
+ }
  applyReviewedPromoPrintings(snapshot);
  for (const [set,number,name,productId] of specs) {
   const id=set+'-'+number, card=snapshot.cards[id];
@@ -74,8 +80,6 @@ export function applyClassicPrintingReview(snapshot) {
     reviewed.push({printing:{...plainReverse,type:'normal',stamp:['1st-edition']},quote,
       reason:quote?null:'verified_printing_quote_unavailable'});
    }
-   if(number==='60') reviewed=rows.filter(({printing:p})=>![p?.subtype,...(p?.stamp||[])]
-    .some(t=>/^(?:(?:gold|pikachu)-)?tail(?:-stamp)?$/.test(t)));
    if(number==='9') {
     const scratch=r=>r.printing?.type==='holo' && !r.printing.foil && r.printing.size==='standard' &&
      [...(r.printing.stamp||[]),r.printing.subtype].some(t=>/^(?:1st-edition-)?scratch-error$/.test(t||'')) &&

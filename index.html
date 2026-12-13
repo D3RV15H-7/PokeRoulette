@@ -7022,10 +7022,11 @@ function getReviewedWizardsPrintingOptions(card) {
   if (!ivy && !movie) return null;
   const printing = stamp=>normaliseNamedPrinting({type:'normal',stamp:stamp?[stamp]:[]});
   const alt=(stamp,label)=>({key:namedVariantKey(printing(stamp)),label,printing:printing(stamp)});
-  return ivy ? [{key:'standard',label:'Standard',printing:printing('')},
-    alt('1st-edition-error','Stamp (1st Edition)'),alt('grey-star','Grey Star (Japan)')]
+  // UK catalogue: the English Japan-market Grey Star and Ivy 1st Edition
+  // without a verified UK release remain out of the selectable checklist.
+  return ivy ? [{key:'standard',label:'Standard',printing:printing('')}]
     : [{key:'standard',label:'Stamp (1st Movie)',printing:printing('1st-movie')},
-       alt('1st-movie-inverted','Stamp (1st Movie Inverted)'),alt('missing-stamp-error','Missing Stamp Error')];
+       alt('1st-movie-inverted','Stamp (1st Movie Inverted)')];
 }
 function isReviewedFossilAerodactyl(card) {
   return !!exactReviewedClassicNumber(card,'base3',{'1':'aerodactyl'},62);
@@ -7051,8 +7052,12 @@ function isExcludedReviewedVariantPrinting(card, printing) {
   const n = reviewedJungleVariantNumber(card);
   if (isReviewedFossilAerodactyl(card) && printing.type==='holo' && !printing.foil &&
       !printing.subtype && printing.stamp?.join()==='pre-release') return true;
-  if (n === '60' || isReviewedIvyPikachu(card) || getReviewedWizardsMovieNumber(card)==='4') return printing.stamp?.some(s => /^(?:(?:gold|pikachu)-)?tail(?:-stamp)?$/.test(s)) ||
-    /^(?:(?:gold|pikachu)-)?tail(?:-stamp)?$/.test(printing.subtype);
+  const tokens = [printing.subtype,...(printing.stamp||[])];
+  // The Sydney 2000 collection's Gold Tail reprints are out of scope
+  // throughout the app, regardless of the language on the face.
+  if (tokens.some(t=>/^(?:gold-(?:pikachu-)?tail|pikachu-tail)(?:-stamp)?$/.test(t))) return true;
+  if (isReviewedIvyPikachu(card) && tokens.some(t=>/^(?:gr[ae]y-star|(?:1st|first)-edition(?:-error)?)$/.test(t))) return true;
+  if (getReviewedWizardsMovieNumber(card) && tokens.includes('missing-stamp-error')) return true;
   return (n === '45' || n === '61') && printing.type === 'reverse';
 }
 function isExcludedReviewedVariantKey(card,key) {
@@ -7347,7 +7352,8 @@ function isExcludedJumboVariantOption(option) {
 }
 function getAvailableSetCardVariants(card) {
   let definitions = getNamedCardVariantDefinitions(card).filter(option =>
-    !isExcludedJumboVariantOption(option) && !isMissingSymbolSetVariant(option));
+    !isExcludedJumboVariantOption(option) && !isMissingSymbolSetVariant(option) &&
+    !isExcludedReviewedVariantPrinting(card, option.printing || decodeNamedVariantKey(option.key)));
   if (isReviewedWizardsReverseOnly(card) || getReviewedWizardsPrintingOptions(card) || isReviewedFossilAerodactyl(card) ||
       ['45','61'].includes(reviewedJungleVariantNumber(card))) return definitions;
   if (typeof isMepCelebratoryFanfare120 === 'function' && isMepCelebratoryFanfare120(card)) return definitions;

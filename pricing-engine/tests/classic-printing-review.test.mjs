@@ -75,8 +75,29 @@ test('Wizards uses upright stamp for the numbered quote; foreign tails and ambig
  applyClassicPrintingReview(snapshot);
  assert.deepEqual(snapshot.cards['basep-1'].printingQuotes,[]);
  assert.deepEqual(snapshot.cards['basep-2'].printingQuotes.map(r=>r.printing.stamp),[
-  ['1st-movie'],['1st-movie-inverted'],['missing-stamp-error']]);
- assert.deepEqual(snapshot.cards['basep-2'].printingQuotes.map(r=>r.quote),[market,null,null]);
+  ['1st-movie'],['1st-movie-inverted']]);
+ assert.deepEqual(snapshot.cards['basep-2'].printingQuotes.map(r=>r.quote),[market,null]);
  assert.deepEqual(snapshot.cards['base3-1'].printingQuotes.map(r=>r.printing.foil),['cosmos','cosmos','starlight']);
  assert.ok(snapshot.cards['base3-1'].printingQuotes.every(r=>!r.quote));
+});
+
+test('UK scope hides Gold Tail across sets and retains originals and saved regional key meanings',()=>{
+ const tail=row({...normal,stamp:['pikachu-tail']});
+ const first=row({...normal,stamp:['1st-edition-error']});
+ const grey=row({...normal,stamp:['grey-star']});
+ const genuine=row({...normal,stamp:['wotc']});
+ const missing=row({...normal,stamp:['missing-stamp-error']});
+ const doc={cards:{'basep-1':card('basep',1,'Pikachu',[row(normal),tail,first,grey]),'basep-2':card('basep',2,'Electabuzz',[missing]),
+   'basep-24':card('basep',24,"Birthday Pikachu",[row(normal),tail]),'base2-60':card('base2',60,'Pikachu',[tail,genuine])}};
+ applyClassicPrintingReview(doc);
+ assert.deepEqual(doc.cards['basep-1'].printingQuotes,[row(normal)]);
+ assert.deepEqual(doc.cards['basep-24'].printingQuotes,[row(normal)]);
+ assert.deepEqual(doc.cards['base2-60'].printingQuotes,[genuine]);
+ assert.equal(doc.cards['basep-2'].printingQuotes.length,2);
+ assert.match(html,/label:'Standard',printing:normal/);
+ const region=html.slice(html.indexOf('function isExcludedReviewedVariantPrinting('),html.indexOf('function isExcludedReviewedVariantKey('));
+ const c=vm.createContext({reviewedJungleVariantNumber:()=>'',isReviewedFossilAerodactyl:()=>false,isReviewedIvyPikachu:()=>false,getReviewedWizardsMovieNumber:()=>''});
+ vm.runInContext(region,c);
+ assert.equal(c.isExcludedReviewedVariantPrinting({id:'basep-24'},tail.printing),true);
+ assert.equal(c.isExcludedReviewedVariantPrinting({id:'base2-60'},genuine.printing),false);
 });
