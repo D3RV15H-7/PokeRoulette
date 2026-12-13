@@ -6845,6 +6845,23 @@ function getExDeltaSpeciesReverseNumber(card) {
   return (idNumber && Number(idNumber) === n || set === 'ex11' && !idNumber) &&
     /^\d+$/.test(shown || idNumber || '') && n >= 1 && n <= 107 ? n : 0;
 }
+// #1–98 are the set-logo booster parallels. #102–104 have one Gold Star Holo only.
+function getHolonPhantomsNumber(card) {
+  const id = /^ex13-(\d+)$/.exec(String(card?._tcgDexDetailId || card?.id || '').toLowerCase());
+  const number = /^#?(\d+)(?:\/110)?$/.exec(String(card?.number || card?.localId || '').trim());
+  const set = String(card?.originalSetId || card?.setId || card?.set?.id || 'ex13').toLowerCase();
+  return id && number && +id[1] === +number[1] && set === 'ex13' && +number[1] <= 111 ? +number[1] : 0;
+}
+function hasExSetLogoBoosterReverse(card) {
+  const n=getHolonPhantomsNumber(card);
+  return (typeof getExDeltaSpeciesReverseNumber==='function' && !!getExDeltaSpeciesReverseNumber(card)) || (n>=1 && n<=98);
+}
+function isHolonGoldStarBaseAlias(card,key) {
+  const n=getHolonPhantomsNumber(card);
+  const p=decodeNamedVariantKey(key);
+  return n>=102 && n<=104 && (key==='holo' || (p && !p.foil && !p.subtype && !p.stamp.length &&
+    p.size==='standard' && ['normal','holo'].includes(p.type)));
+}
 function isExDeltaSpeciesReverseAlias(printing) {
   if (!printing || printing.size !== 'standard' || printing.foil || printing.subtype) return false;
   return printing.stamp.length === 1 && printing.stamp[0] === 'set-logo' &&
@@ -6894,6 +6911,10 @@ function isMepCelebratoryFanfare120(card) {
 }
 function getNamedCardVariantDefinitions(card) {
   if (!card) return [];
+  const holon = typeof getHolonPhantomsNumber === 'function' ? getHolonPhantomsNumber(card) : 0;
+  if (holon >= 102 && holon <= 104) return [{key:'standard',label:'Holo',
+    printing:normaliseNamedPrinting({type:'holo'}),requiresExactBaseQuote:true}];
+
   // The default photo has always represented the Ace Trainer reward.
   // The Asian Game On release is distinct; a plain Holo isn't documented.
   if (typeof isMepCelebratoryFanfare120 === 'function' && isMepCelebratoryFanfare120(card)) {
@@ -6968,6 +6989,7 @@ function getNamedCardVariantDefinitions(card) {
     return [{key:'standard', label:'Stamp (30th Anniversary)', printing:getMeeAnniversaryBasePrinting()}];
   }
   const exDeltaReverse = typeof getExDeltaSpeciesReverseNumber === 'function' ? getExDeltaSpeciesReverseNumber(card) : 0;
+  const stampedBoosterReverse = exDeltaReverse || (holon >= 1 && holon <= 98);
   const correction = getCardVariantSupplement(card);
   const anniversary = getThirtyCelebrationVariantSupplement(card);
   const expansionEvidence = getExpansionCardPrintingEvidence(card);
@@ -6979,7 +7001,8 @@ function getNamedCardVariantDefinitions(card) {
   const promoReverse = getSupplementalPromoCard(card)?.finish === 'reverse';
   const smReview = getReviewedSunMoonPrintings(card);
   const finish = smReview?.base || correction?.baseFinish || evidenceBase || card.baseFinish || card._namedBaseFinish;
-  const baseType = exDeltaReverse ? (exDeltaReverse <= 18 ? 'holo' : 'normal') :
+  const baseType = holon ? (holon <= 17 || holon >= 99 && holon <= 110 ? 'holo' : 'normal') :
+    exDeltaReverse ? (exDeltaReverse <= 18 ? 'holo' : 'normal') :
     promoReverse || finish === 'reverse' ? 'reverse' : finish === 'holo' ? 'holo' : 'normal';
   const raw = card._namedVariantDetails || card._thirtiethPrintings || card.variants_detailed || card.variantsDetailed || [];
   let detailed = (Array.isArray(raw) ? raw : []).filter(shouldKeepNamedPrinting) .map(normaliseNamedPrinting).filter(Boolean);
@@ -6987,7 +7010,8 @@ function getNamedCardVariantDefinitions(card) {
   const reviewedPrinting=typeof getReviewedPriceRuleV322==='function'?getReviewedPriceRuleV322(card):null;
   if(reviewedPrinting?.baseFinish==='holo')detailed=detailed.map(p=>p.type==='normal'&&!p.foil&&!p.subtype&&!p.stamp.length?{...p,type:'holo'}:p);
   if(!detailed.length) detailed=getAuditedStampedBasePrintings(card).map(normaliseNamedPrinting).filter(Boolean);
-  detailed = detailed.filter(p => !isMissingExpansionSymbolPrinting(p) && !isUnsupportedPlainPrinting(card, p) && !(exDeltaReverse && isExDeltaSpeciesReverseAlias(p)));
+  detailed = detailed.filter(p => !isMissingExpansionSymbolPrinting(p) && !isUnsupportedPlainPrinting(card, p) && !(stampedBoosterReverse && isExDeltaSpeciesReverseAlias(p)));
+  if (holon === 7) detailed = detailed.filter(p => p.type !== 'normal' || p.stamp.length || p.foil || p.subtype);
   // The original 30C Normal/Reverse placeholders were incorrect. Keep the
   // verified Holo base and separately documented physical exceptions.
   if (anniversary) detailed = detailed.filter(v => v.type === 'holo');
@@ -7033,6 +7057,7 @@ function getNamedCardVariantDefinitions(card) {
   const definitions = [{ key: 'standard',
     label: anniversary ? (basePrinting?.foil === 'gold' ? 'Gold Holo' : 'Holo') + ' · Stamp (30th Anniversary)'
       : smReview?.gold ? 'Gold Holo'
+      : holon === 111 ? 'Non Holo (DVD Promo)'
       : basePrinting ? namedPrintingLabel(basePrinting, baseType)
       : baseType === 'holo' ? 'Holo' : baseType === 'reverse' ? 'Reverse' : 'Standard',
     printing:anniversaryBasePrinting || basePrinting || null,
@@ -7042,7 +7067,7 @@ function getNamedCardVariantDefinitions(card) {
   const add = printing => {
     let p = normaliseNamedPrinting(printing);
     if (exDeltaEvent && isLegacyExDeltaEventPrinting(p,exDeltaEvent)) p = {...p,type:'normal'};
-    if (exDeltaReverse && isExDeltaSpeciesReverseAlias(p)) {
+    if (stampedBoosterReverse && isExDeltaSpeciesReverseAlias(p)) {
       if (!definitions.some(v => v.key === 'reverseHolo')) definitions.push({key:'reverseHolo', label:'Stamped Reverse',
         printing:normaliseNamedPrinting({type:'reverse',stamp:['set-logo']})});
       return;
@@ -7057,12 +7082,16 @@ function getNamedCardVariantDefinitions(card) {
     if (seen.has(identity)) return;
     seen.add(identity);
     const key = p.type === 'reverse' && simple(p) && baseType !== 'reverse' ? 'reverseHolo' : identity;
-    const label = exDeltaEvent === 'comic-con' && p.type === 'normal' && p.stamp.join() === 'comic-con'
+    const label = holon === 21 && simple(p) && p.type==='holo' ? 'Holo (FireMist Deck)'
+      : holon === 22 && simple(p) && p.type==='holo' ? 'Holo (FloodRush Deck)'
+      : holon === 111 && simple(p) && p.type==='holo' ? 'Holo (Booster)'
+      : exDeltaEvent === 'comic-con' && p.type === 'normal' && p.stamp.join() === 'comic-con'
       ? 'Stamp (Comic-Con)' : namedPrintingLabel(p, baseType);
     if (!definitions.some(v => v.key === key)) definitions.push({ key, label });
   };
   detailed.forEach(add);
-  if (exDeltaReverse) add({type:'reverse',stamp:['set-logo']});
+  if (stampedBoosterReverse) add({type:'reverse',stamp:['set-logo']});
+  if (holon===111) add({type:'holo'});
   if (exDeltaEvent) add({type:'normal',stamp:[exDeltaEvent]});
   const legacy = card._namedVariantFlags || {};
   const prices = card.variants?._priceVariantNames || [];
@@ -7155,7 +7184,8 @@ function getAvailableSetCardVariants(card) {
     getThirtyCelebrationVariantSupplement(card);
   const basePrinting = definitions.find(v => v.key === 'standard')?.printing;
   for (const key of getOwnedSetCardVariants(card)) {
-    if (isRebelButterfree && key === 'holo') continue;
+    if ((isRebelButterfree && key === 'holo') ||
+        (typeof isHolonGoldStarBaseAlias === 'function' && isHolonGoldStarBaseAlias(card,key))) continue;
     // Legacy duplicate base Holo/anniversary-stamp selections are mapped to
     // the green base, never displayed as additional selectable printings.
     if (anniversary && (key === 'holo' || (() => {
@@ -7166,8 +7196,8 @@ function getAvailableSetCardVariants(card) {
     if (typeof getLegacyExDeltaEventKey === 'function' && getLegacyExDeltaEventKey(card,key)) continue;
     if (definitions.some(v => v.key === key)) continue;
     const printing = decodeNamedVariantKey(key);
-    if (typeof getExDeltaSpeciesReverseNumber === 'function' && getExDeltaSpeciesReverseNumber(card) &&
-        isExDeltaSpeciesReverseAlias(printing)) continue;
+    if ((typeof hasExSetLogoBoosterReverse === 'function' ? hasExSetLogoBoosterReverse(card) :
+        typeof getExDeltaSpeciesReverseNumber === 'function' && getExDeltaSpeciesReverseNumber(card)) && isExDeltaSpeciesReverseAlias(printing)) continue;
     if (printing && basePrinting && namedVariantKey(printing) === namedVariantKey(basePrinting)) continue;
     if (printing && isExcludedCardPrinting(printing)) continue;
     if (isExcludedJumboVariantOption({key, printing}) || isMissingSymbolSetVariant({key, printing})) continue;
@@ -7250,12 +7280,16 @@ function migrateNamedSetCardVariants(card) {
       stamp:['whats-your-favourite']})),
       namedVariantKey(normaliseNamedPrinting({type:'holo',stamp:['whats-your-favourite']})));
   }
-  if (typeof getExDeltaSpeciesReverseNumber === 'function' && getExDeltaSpeciesReverseNumber(card)) {
+  if ((typeof hasExSetLogoBoosterReverse === 'function' ? hasExSetLogoBoosterReverse(card) :
+        typeof getExDeltaSpeciesReverseNumber === 'function' && getExDeltaSpeciesReverseNumber(card))) {
     for (const key of getOwnedSetCardVariants(card)) {
       if (isExDeltaSpeciesReverseAlias(decodeNamedVariantKey(key))) move(key,'reverseHolo');
       const eventKey = typeof getLegacyExDeltaEventKey === 'function' && getLegacyExDeltaEventKey(card,key);
       if (eventKey) move(key,eventKey);
     }
+  }
+  for (const key of getOwnedSetCardVariants(card)) {
+    if (typeof isHolonGoldStarBaseAlias === 'function' && isHolonGoldStarBaseAlias(card,key)) move(key,'standard');
   }
   const base = definitions.find(v => v.key === 'standard')?.printing;
   // The main 2026 set now has a stamped Holo base. Consolidate legacy
@@ -15343,10 +15377,10 @@ function selectedSetPriceKeys(card,aliases=[]){
     let key=stored.slice(split+2);
     if (isMissingSymbolSetVariant({key})) continue;
     if(risingIce){if(isRisingRivalsSolePrintingKey(key))result.add('standard');continue;}
-    if(typeof getExDeltaSpeciesReverseNumber==='function'&&getExDeltaSpeciesReverseNumber(card)&&
-        isExDeltaSpeciesReverseAlias(decodeNamedVariantKey(key)))key='reverseHolo';
+    if((typeof hasExSetLogoBoosterReverse === 'function' ? hasExSetLogoBoosterReverse(card) :
+        typeof getExDeltaSpeciesReverseNumber === 'function' && getExDeltaSpeciesReverseNumber(card))&&isExDeltaSpeciesReverseAlias(decodeNamedVariantKey(key)))key='reverseHolo';
     if(typeof getLegacyExDeltaEventKey==='function')key=getLegacyExDeltaEventKey(card,key)||key;
-    if(key==='holo'&&card.baseFinish==='holo')key='standard';
+    if((typeof isHolonGoldStarBaseAlias==='function'&&isHolonGoldStarBaseAlias(card,key))||key==='holo'&&card.baseFinish==='holo')key='standard';
     if(auditedBaseKey&&key===auditedBaseKey)key='standard';
     const reviewedHolo=typeof getReviewedPriceRuleV322==='function'&&getReviewedPriceRuleV322(card)?.baseFinish==='holo';
     if(reviewedHolo&&key.startsWith('v141:')){const p=decodeNamedVariantKey(key);if(p?.type==='normal'&&!p.foil&&!p.subtype&&!p.stamp.length&&p.size==='standard')key='standard';}
@@ -15391,7 +15425,8 @@ function selectedPrintingQuote(card,key){
   }
   const rows=card._printingQuotes||[],plain=p=>!p.foil&&!p.subtype&&!p.stamp?.length&&p.size==='standard';
   let matches=[];
-  if(key==='reverseHolo'&&typeof getExDeltaSpeciesReverseNumber==='function'&&getExDeltaSpeciesReverseNumber(card)){
+  if(key==='reverseHolo'&&(typeof hasExSetLogoBoosterReverse === 'function' ? hasExSetLogoBoosterReverse(card) :
+        typeof getExDeltaSpeciesReverseNumber === 'function' && getExDeltaSpeciesReverseNumber(card))){
     matches=rows.filter(({printing:p})=>p.type==='reverse'&&p.size==='standard'&&!p.foil&&!p.subtype&&
       p.stamp?.length===1&&p.stamp[0]==='set-logo');
   }
@@ -23719,7 +23754,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=11"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=13"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=14"></script>
 </body>
 </html>
 
