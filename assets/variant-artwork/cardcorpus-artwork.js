@@ -38,7 +38,12 @@
     snowflake_stamp:'snowflake', pikachu_jack_o_lantern_stamp:'pumpkin',
     regional_championships_stamp:'regional-championships', professor_program_stamp:'professor-program',
     pokemon_together_stamp:'pokemon-together', pokemon_day_stamp:'pokemon-day',
-    comic_con_stamp:'comic-con', origins_stamp:'origins', games_expo_stamp:'games-expo'
+    pokemon_horizons_stamp:'horizons', '10th_anniversary_stamp':'10th-anniversary',
+    gen_con_stamp:'gen-con', inquest_stamp:'inquest-gamer', scrye_stamp:'scrye',
+    stadium_challenge_stamp:'stadium-challenge', pokemon_rocks_america_stamp:'pokemon-rocks-america',
+    nintendo_world_stamp:'nintendo-world', kraze_club_stamp:'kraze-club', great_ball_league_stamp:'great-ball-league',
+    comic_con_stamp:'comic-con', san_diego_comic_con_stamp:'comic-con',
+    pokemon_center_ny_stamp:'pokemon-center-ny', gym_challenge_stamp:'gym-challenge', winner_stamp:'winner', origins_stamp:'origins', games_expo_stamp:'games-expo'
   };
   function signature(p) {
     return p?.size === 'standard' && Array.isArray(p.stamp)

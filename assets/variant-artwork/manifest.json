@@ -200,6 +200,42 @@
     "basep-51:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pokemon-center-ny%22%5D%5D": {
       "image": "https://img.cardcorpus.com/s1/480/de17eb78b3bc629d0fbd4e40c4da619f.avif",
       "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/51"
+    },
+    "basep-52:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pokemon-center-ny%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/b1a08c3c17b55aa4495695fdb900ce97.avif",
+      "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/52"
+    },
+    "basep-2:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%221st-movie%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/ad4e4c29b964f0676db393cd866f796a.avif",
+      "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/2"
+    },
+    "basep-2:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%221st-movie-inverted%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/483cc18a0d516ad919a7c3e441225009.avif",
+      "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/2"
+    },
+    "basep-3:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%221st-movie%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/9786f549387f0d8f21be0cb88d3dffcb.avif",
+      "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/3"
+    },
+    "basep-3:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%221st-movie-inverted%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/ce8b2c215e856cd194e12d25aec03868.avif",
+      "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/3"
+    },
+    "basep-4:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%221st-movie%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/d25efb7822b0dd653d633020bca100cc.avif",
+      "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/4"
+    },
+    "basep-4:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%221st-movie-inverted%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/6de53ba7eb24628e40fcab922d2f4dfe.avif",
+      "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/4"
+    },
+    "basep-5:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%221st-movie%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/377f137e80c7c88d0c6bd9a473cb553d.avif",
+      "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/5"
+    },
+    "basep-5:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%221st-movie-inverted%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/cc61e136958a9b356873a2aa682f10ae.avif",
+      "reference": "https://pennysleeve.app/sets/english/wizards-black-star-promos/5"
     }
   }
 }

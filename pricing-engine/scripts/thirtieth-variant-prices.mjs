@@ -158,6 +158,21 @@ export function applyArceusShinyPrices(snapshot,previous,feed,direct,now){
  return {arceusShinyPrices:priced};
 }
 
+// These event copies have independent TCGplayer SKUs. Cardmarket puts
+// both the stamped and unstamped copies on a single listing, so do not
+// borrow that mixed-market price for the stamped row.
+export const wotcNySpecs=[
+ ['51','Rapidash',244347],['52','Ho-oh',244348]
+].map(([number,name,productId])=>({
+ number,name,group:1418,productId,title:name+' [Pokemon Center NY]',
+ bucket:'Normal',printing:printing('normal','pokemon-center-ny')
+}));
+export function applyWotcNyPrices(snapshot,previous,feed,now){
+ const {priced}=applyReviewedVariantPrices(snapshot,previous,feed,now,{
+  set:'basep',denominator:'53',specs:wotcNySpecs,via:'verified Pokémon Center NY stamp via TCGCSV'});
+ return {wotcNyStampPrices:priced};
+}
+
 const clean = s=>String(s||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().trim();
 const fresh = (stamp,now)=>{
  const age=Date.parse(now)-Date.parse(stamp);return age>=-3600000 && age<=7*86400000;
@@ -170,7 +185,7 @@ export async function fetchReviewedVariantPrices(fetchImpl=fetch,now=new Date().
   if(!res.ok)throw Error('TCGCSV '+res.status);
   return res;
  };
- const groups=[...new Set([...printings,...deltaReignPrintings,...perfectOrderStamps,...raichuDeckStamps,...pikachuDeckStamps,...swshPromoReviewSpecs,...arceusShinySpecs].map(p=>p.group).concat(numberedSmPromoTrainerKitGroup))];
+ const groups=[...new Set([...printings,...deltaReignPrintings,...perfectOrderStamps,...raichuDeckStamps,...pikachuDeckStamps,...swshPromoReviewSpecs,...arceusShinySpecs,...wotcNySpecs].map(p=>p.group).concat(numberedSmPromoTrainerKitGroup))];
  const updated=get('/last-updated.txt').then(r=>r.text()).then(t=>t.trim()).catch(()=>null);
  const results=await Promise.all(groups.map(async group=>{
   try{
@@ -207,7 +222,7 @@ function applyReviewedVariantPrices(snapshot,previous,feed,now,{set,denominator,
  for(const spec of specs){
   const {number,name,group,productId,printing,title,bucket}=spec;
   const id=spec.id||set+'-'+number, card=snapshot.cards[id];
-  const matchesIdentity=c=>c?.setId===set&&String(c.number).split('/')[0].padStart(3,'0')===number&&clean(c.name)===clean(name)&&
+  const matchesIdentity=c=>c?.setId===set&&String(c.number).split('/')[0].padStart(number.length,'0')===number&&clean(c.name)===clean(name)&&
    (spec.resolveExact||(c.identityStatus!=='conflict'&&c.noPriceReason!=='identity_conflict'));
   if(!matchesIdentity(card))continue;
   const rows=card.printingQuotes||[], key=identity(printing);

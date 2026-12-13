@@ -38,12 +38,15 @@
     const id=String(card?._tcgDexDetailId || card?.id || '').toLowerCase();
     return !!name && card.name===name && id==='pl4-'+number.toLowerCase();
   };
-  const isRapidashNyPromo = card =>
-    String(card?._tcgDexDetailId || card?.id || '').toLowerCase()==='basep-51' &&
-    String(card?.number || card?.localId || '').split('/')[0]==='51' && card.name==='Rapidash';
+  const isWotcNyPromo = card => {
+    const id=String(card?._tcgDexDetailId || card?.id || '').toLowerCase();
+    const n=String(card?.number || card?.localId || '').split('/')[0];
+    return n==='51' && id==='basep-51' && card.name==='Rapidash' ||
+      n==='52' && id==='basep-52' && /^ho-oh$/i.test(card.name);
+  };
   const reviewNamedVariants = getNamedCardVariantDefinitions;
   getNamedCardVariantDefinitions = function(card) {
-    if (isRapidashNyPromo(card)) {
+    if (isWotcNyPromo(card)) {
       const stamp=normaliseNamedPrinting({type:'normal',stamp:['pokemon-center-ny']});
       return [{key:'standard',label:'Standard',printing:promoPrint('normal')},
         {key:namedVariantKey(stamp),label:'Stamp (Pokémon Center NY)',printing:stamp}];
@@ -173,7 +176,7 @@
   getAvailableSetCardVariants = function(card) {
     // Do not let imported/previously saved unsupported options reappear.
     const sm=smReview(card);
-    if (arceusShiny(card) || isRapidashNyPromo(card) || ['umbreon','burnet','ponyta'].includes(swshPromoRule(card)) || sm) return getNamedCardVariantDefinitions(card);
+    if (arceusShiny(card) || isWotcNyPromo(card) || ['umbreon','burnet','ponyta'].includes(swshPromoRule(card)) || sm) return getNamedCardVariantDefinitions(card);
     const rows = availablePromoVariants(card);
     if (swshPromoRule(card) !== 'duraludon') return rows;
     const retired = namedVariantKey(promoStamp('eb-games-australia'));
@@ -224,7 +227,7 @@
     if (Date.now() < assetsRetryAfter) return Promise.resolve({});
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
-    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=12', document.baseURI), {
+    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=13', document.baseURI), {
       signal:controller.signal, credentials:'same-origin'
     }).then(response => {
       if (!response.ok) throw new Error('Artwork index unavailable');

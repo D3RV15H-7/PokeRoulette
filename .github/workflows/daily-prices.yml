@@ -145,8 +145,10 @@ jobs:
           mkdir -p _app/_site/assets/variant-artwork
           cp -R assets/variant-artwork/. _app/_site/assets/variant-artwork/
           # Keep mobile browsers from reusing an old viewer with new printing metadata.
-          viewer_revision="$(sha256sum assets/variant-artwork/zoom-variant-artwork.js | cut -c1-12)"
-          sed -i -E "s@(assets/variant-artwork/zoom-variant-artwork[.]js)[?]v=[a-zA-Z0-9]+@\1?v=${viewer_revision}@" _app/_site/index.html
+          for module in zoom-variant-artwork cardcorpus-artwork; do
+            revision="$(sha256sum "assets/variant-artwork/${module}.js" | cut -c1-12)"
+            sed -i -E "s@(assets/variant-artwork/${module}[.]js)[?]v=[a-zA-Z0-9]+@\1?v=${revision}@" _app/_site/index.html
+          done
       - name: Include catalogue audit report
         run: |
           if [ -f data/catalogue-audit.json ]; then
