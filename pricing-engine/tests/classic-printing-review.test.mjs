@@ -174,3 +174,28 @@ test('MEP Pikachu keeps Worlds and Winner, hides Game On, and leaves other cards
   ['Stamp (World Championships)','Stamp (Winner)']);
  assert.equal(saved.has(key),true);
 });
+
+test('Destined Rivals Zapdos excludes only its Asia-only logo stamp',()=>{
+ const holo={...normal,type:'holo'};
+ const expansion=row({...holo,stamp:['set-logo']},{productId:827836});
+ const eb=row({...holo,foil:'cosmos',stamp:['eb-games']},{productId:848308});
+ const cosmos=row({...holo,foil:'cosmos'},{productId:862171});
+ const base=row(holo,{productId:825944});
+ const zap=card('sv10','070',"Team Rocket's Zapdos",[row(reverse),base,expansion,eb,cosmos],base.quote);
+ const other=card('sv10','051',"Team Rocket's Articuno",[expansion]);
+ const doc={cards:{[zap.id]:zap,[other.id]:other}};
+ applyClassicPrintingReview(doc);
+ assert.deepEqual(doc.cards[zap.id].printingQuotes,[row(reverse),base,eb,cosmos]);
+ assert.equal(doc.cards[zap.id].quote,base.quote);
+ assert.deepEqual(doc.cards[other.id].printingQuotes,[expansion]);
+ const range=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b));
+ const ctx=vm.createContext({isExcludedCardPrinting:()=>false,normaliseVariantToken:x=>String(x||'')});
+ vm.runInContext(range('function normaliseNamedPrinting(','function variantDisplayName(')+
+  range('function exactReviewedClassicNumber(','function getNamedCardVariantDefinitions('),ctx);
+ const hidden=ctx.namedVariantKey(expansion.printing);
+ assert.equal(ctx.isExcludedReviewedVariantKey(zap,hidden),true);
+ assert.equal(ctx.isExcludedReviewedVariantKey(other,hidden),false);
+ assert.equal(ctx.isExcludedReviewedVariantKey(zap,ctx.namedVariantKey(eb.printing)),false);
+ assert.equal(ctx.isExcludedReviewedVariantKey(zap,ctx.namedVariantKey(cosmos.printing)),false);
+ assert.ok(html.includes(`["070","Team Rocket's Zapdos",[15,41,66,7],3]`));
+});

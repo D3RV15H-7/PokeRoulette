@@ -88,6 +88,13 @@ function applyReviewedPromoPrintings(snapshot,tempestFeed,previous,now) {
   if(card?.setId!=='mep'||card.name!=='Pikachu'||!/^0*93$/.test(String(card.number)))continue;
   snapshot.cards[id]={...card,printingQuotes:(card.printingQuotes||[]).filter(r=>!tokens(r.printing).includes('game-on'))};
  }
+ // Suppress only the Asia-only Destined Rivals logo on Team Rocket's Zapdos.
+ for(const id of ['sv10-070','sv10-70']){
+  const card=snapshot.cards[id];
+  if(card?.setId!=='sv10'||card.name!=="Team Rocket's Zapdos"||!/^0*70(?:\/182)?$/.test(String(card.number)))continue;
+  snapshot.cards[id]={...card,printingQuotes:(card.printingQuotes||[]).filter(({printing:p})=>
+   !(p?.type==='holo'&&p.stamp?.join()==='set-logo'))};
+ }
  const z=snapshot.cards['base3-15'];
  if(z?.setId==='base3'&&z.name==='Zapdos'&&/^0*15(?:\/62)?$/.test(String(z.number))) {
   const printing=(foil='',subtype='',stamps=[])=>({...stamp(foil,stamps,'holo'),subtype});
