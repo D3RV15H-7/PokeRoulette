@@ -24,6 +24,16 @@
   width:115.384615%; height:112.413793%;
   max-width:none; max-height:none; object-fit:fill;
 }
+/* Team Rocket's Articuno #051, unstamped Cosmos Holo: the card is
+   approximately 303 x 420 at (81, 78) in the 480 x 552 photo.
+   Fit the face, keeping the foil border and trimming the tapered photo edge. */
+.variant-artwork-content img[src$="/afa8c9b3ffbda065f70fd63438dc5562.avif"] {
+  position:absolute;
+  left:-26.732673%; top:-18.571429%;
+  width:158.415842%; height:131.428571%;
+  max-width:none; max-height:none; object-fit:fill;
+  clip-path:polygon(16.875% 14.130435%,80% 14.130435%,80% 23%,79.166667% 90.217391%,16.875% 90.217391%);
+}
 .variant-artwork-label {
   position:absolute; width:1px; height:1px; padding:0; margin:-1px; border:0;
   overflow:hidden; clip-path:inset(50%); white-space:nowrap;
