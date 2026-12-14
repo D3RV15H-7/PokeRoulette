@@ -82,6 +82,12 @@ function applyReviewedPromoPrintings(snapshot,tempestFeed,previous,now) {
    {printing:stamp('cosmos',[],'holo'),quote,reason:quote?null:'verified_printing_quote_unavailable'}
   ],printingQuotesVersion:252,rejectCachedQuote:!quote};
  }
+ // Only Pikachu #093's Game On stamp is out of scope for this review.
+ for(const id of ['mep-093','mep-93']){
+  const card=snapshot.cards[id];
+  if(card?.setId!=='mep'||card.name!=='Pikachu'||!/^0*93$/.test(String(card.number)))continue;
+  snapshot.cards[id]={...card,printingQuotes:(card.printingQuotes||[]).filter(r=>!tokens(r.printing).includes('game-on'))};
+ }
  const z=snapshot.cards['base3-15'];
  if(z?.setId==='base3'&&z.name==='Zapdos'&&/^0*15(?:\/62)?$/.test(String(z.number))) {
   const printing=(foil='',subtype='',stamps=[])=>({...stamp(foil,stamps,'holo'),subtype});

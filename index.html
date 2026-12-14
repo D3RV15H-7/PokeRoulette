@@ -7087,6 +7087,10 @@ function isExcludedReviewedVariantPrinting(card, printing) {
   // The Sydney 2000 collection's Gold Tail reprints are out of scope
   // throughout the app, regardless of the language on the face.
   if (tokens.some(t=>/^(?:gold-(?:pikachu-)?tail|pikachu-tail)(?:-stamp)?$/.test(t))) return true;
+  // English MEP 093 Game On was distributed through Asia-Pacific events.
+  // Ignore saved/imported variant keys in displays, without deleting them.
+  if (tokens.includes('game-on') && /^mep-0*93$/i.test(String(card?._tcgDexDetailId || card?.id || '')) &&
+      /^0*93$/.test(String(card?.number || card?.localId || '')) && card?.name === 'Pikachu') return true;
   if (isReviewedIvyPikachu(card) && tokens.some(t=>/^(?:gr[ae]y-star|(?:1st|first)-edition(?:-error)?)$/.test(t))) return true;
   if (getReviewedWizardsMovieNumber(card) && tokens.includes('missing-stamp-error')) return true;
   const promo=typeof exactReviewedClassicNumber==='function' &&
@@ -7147,10 +7151,8 @@ function getNamedCardVariantDefinitions(card) {
   if (exactMepId === 'mep-093' && /^0*93$/.test(String(card.number || card.localId || '')) &&
       card.name === 'Pikachu') {
     const worlds = normaliseNamedPrinting({type:'holo',stamp:['world-championships']});
-    const game = normaliseNamedPrinting({type:'holo',stamp:['game-on']});
     const winner = normaliseNamedPrinting({type:'holo',stamp:['winner']});
     return [{key:'standard',label:'Stamp (World Championships)',printing:worlds},
-      {key:namedVariantKey(game),label:'Stamp (Game On)',printing:game},
       {key:namedVariantKey(winner),label:'Stamp (Winner)',printing:winner}];
   }
   const reviewedPromo = typeof getReviewedSunMoonPrintings === 'function' ? getReviewedSunMoonPrintings(card) : null;
