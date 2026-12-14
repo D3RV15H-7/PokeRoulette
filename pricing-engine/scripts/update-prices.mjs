@@ -421,7 +421,7 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  Object.assign(summary,applyAuditedPrizePackPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyNumberedBaseRepairs(snapshot,previous,numberedBaseRepairs,directData,now));
  Object.assign(summary,applyBurgerKingPrices(snapshot,previous,manifest,numberedBaseRepairs,directData,now));
- applyClassicPrintingReview(snapshot);
+ applyClassicPrintingReview(snapshot,{tempestFeed:reviewedVariantPrices?.[2374],previous,now});
  Object.assign(summary,applyNumberedReversePrices(snapshot,previous,numberedReversePrices,now));
  Object.assign(summary,applyHolonPhantomsPrices(snapshot,previous,holonPhantomsPrices,directData,now));
  for(const [cardId,record] of Object.entries(cards)){if(!record.quote)snapshot.diagnostics.unpriced.push({cardId,name:record.name,setId:record.setId,checkedAt:record.checkedAt,reason:record.marketMatchReason||record.noPriceReason||'source_has_no_supported_market_quote'});if(record.quote)summary.priced++;else summary.unpriced++;if(record.retained)summary.retained++;}

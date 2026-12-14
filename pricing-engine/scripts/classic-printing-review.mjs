@@ -11,7 +11,41 @@ const stampMatches=(p,foil,token,type='normal')=>p?.type===type && p.foil===foil
  p.size==='standard' && p.stamp?.join()===token;
 const tokens=p=>[p?.subtype,...(p?.stamp||[])];
 const tail=p=>tokens(p).some(t=>/^(?:gold-(?:pikachu-)?tail|pikachu-tail)(?:-stamp)?$/.test(t));
-function applyReviewedPromoPrintings(snapshot) {
+const tempestSku=254761;
+const tempestVia='verified Fossil Tempest Gift Box Cosmos Holo via TCGCSV';
+const tempestQuote=(amount,updated)=>({amount,updated,currency:'USD',source:'TCGplayer market',
+ productId:tempestSku,finishBucket:'Holofoil',via:tempestVia});
+const positive=n=>Number.isFinite(n)&&n>0;
+const fresh=(updated,now)=>{
+ const age=Date.parse(now)-Date.parse(updated);
+ return age>=-3600000&&age<=7*86400000;
+};
+function reviewedZapdosCosmos(feed,prior,now){
+ if(feed&&fresh(feed.updated,now)){
+  const products=feed.products?.filter(p=>p.productId===tempestSku)||[];
+  const product=products[0];
+  const number=product?.extendedData?.filter(f=>f.name==='Number')||[];
+  const rows=feed.prices?.filter(q=>q.productId===tempestSku&&q.subTypeName==='Holofoil')||[];
+  if(products.length!==1||product.groupId!==2374||product.categoryId!==3||
+     product.name!=='Zapdos - 15/62 (Cosmos Holo)'||number.length!==1||number[0].value!=='015/062'||
+     rows.length!==1||!positive(rows[0].marketPrice))return null;
+  return tempestQuote(rows[0].marketPrice,feed.updated);
+ }
+ const q=prior?.quote;
+ if(q?.source==='TCGplayer market'&&q.via===tempestVia&&q.productId===tempestSku&&q.currency==='USD'&&
+    q.finishBucket==='Holofoil'&&positive(q.amount)&&fresh(q.updated,now))return q;
+ // Reviewed live TCGCSV export. Like a retained quote, this expires after 7 days.
+ const observed='2026-12-13T20:04:01.000Z';
+ return fresh(observed,now)?tempestQuote(46.99,observed):null;
+}
+function reviewedZapdosFirst(now){
+ const updated='2026-12-14T00:00:00.000Z',expiresAt='2027-03-08T00:00:00.000Z';
+ if(!(Date.parse(now)>=Date.parse(updated)&&Date.parse(now)<Date.parse(expiresAt)))return null;
+ return {amount:67.26,currency:'GBP',source:'UK sold estimate',updated,expiresAt,condition:'raw_mixed',
+  evidenceCount:5,sourceUrl:'https://pokedealfinder.uk/cards/fossil/1562-zapdos-1st-edition/',
+  via:'dated manually reviewed UK sold references',finishBucket:'1st Edition Holofoil'};
+}
+function applyReviewedPromoPrintings(snapshot,tempestFeed,previous,now) {
  for(const [n,name] of [[1,'Pikachu'],[2,'Electabuzz'],[3,'Mewtwo'],[4,'Pikachu'],[5,'Dragonite']]) {
   const id='basep-'+n, card=snapshot.cards[id];
   if(card?.name!==name || card.setId!=='basep' || Number(card.number)!==n) continue;
@@ -51,19 +85,19 @@ function applyReviewedPromoPrintings(snapshot) {
  const z=snapshot.cards['base3-15'];
  if(z?.setId==='base3'&&z.name==='Zapdos'&&/^0*15(?:\/62)?$/.test(String(z.number))) {
   const printing=(foil='',subtype='',stamps=[])=>({...stamp(foil,stamps,'holo'),subtype});
-  const rows=z.printingQuotes||[];
-  const first=rows.filter(({printing:p,quote:q})=>p?.type==='holo'&&p.size==='standard'&&
-   ['', 'galaxy','starlight'].includes(p.foil)&&(!p.subtype||p.subtype==='evolution-box-error')&&
-   p.stamp?.join()==='1st-edition'&&q?.source==='TCGplayer market'&&Number(q.productId)===44424&&
-   q.finishBucket==='1st Edition Holofoil'&&q.currency==='USD'&&q.amount>0);
+  const old=previous?.cards?.['base3-15'];
+  const same=old?.setId==='base3'&&old.name==='Zapdos'&&/^0*15(?:\/62)?$/.test(String(old.number));
+  const matches=(same?old.printingQuotes||[]:[]).filter(({printing:p})=>
+   p?.type==='holo'&&p.size==='standard'&&p.foil==='cosmos'&&p.subtype==='tempest-gift-box'&&!p.stamp?.length);
+  const cosmos=reviewedZapdosCosmos(tempestFeed,matches.length===1?matches[0]:null,now);
   const row=(printing,quote=null)=>({printing,quote,reason:quote?null:'verified_printing_quote_unavailable'});
-  // Neither the generic Unlimited market nor the employee test print is an
-  // exact UK checklist quote for the corrected foil or Tempest deck.
+  // Generic Unlimited pricing mixes corrected and error foils. The local
+  // first-edition sold estimate is deliberately preferred to the US market.
   snapshot.cards['base3-15']={...z,baseFinish:'holo',quote:null,rejectCachedQuote:true,
    noPriceReason:'verified_printing_quote_unavailable',printingQuotesVersion:252,
    printingQuotes:[row(printing()),row(printing('','evolution-box-error')),
-    row(printing('cosmos','tempest-gift-box')),
-    row(printing('','',['1st-edition']),first.length===1?first[0].quote:null)]};
+    row(printing('cosmos','tempest-gift-box'),cosmos),
+    row(printing('','',['1st-edition']),reviewedZapdosFirst(now))]};
  }
  const a=snapshot.cards['base3-1'];
  if(a?.setId==='base3'&&Number(a.number)===1&&a.name==='Aerodactyl') {
@@ -77,13 +111,13 @@ function applyReviewedPromoPrintings(snapshot) {
   snapshot.cards['base3-1']={...a,printingQuotes:reviewed};
  }
 }
-export function applyClassicPrintingReview(snapshot) {
+export function applyClassicPrintingReview(snapshot, {tempestFeed,previous=snapshot,now=snapshot.generatedAt||new Date().toISOString()}={}) {
  for(const [id,card] of Object.entries(snapshot.cards)) {
   const rows=card.printingQuotes;
   if (rows?.some(r=>tail(r.printing)))
    snapshot.cards[id]={...card,printingQuotes:rows.filter(r=>!tail(r.printing))};
  }
- applyReviewedPromoPrintings(snapshot);
+ applyReviewedPromoPrintings(snapshot,tempestFeed,previous,now);
  for (const [set,number,name,productId] of specs) {
   const id=set+'-'+number, card=snapshot.cards[id];
   if (card?.setId!==set || card.name!==name ||

@@ -119,7 +119,7 @@ test('UK promo review leaves exact League quotes and removes Japan-only rows',()
  assert.equal(doc.cards['other-11'].printingQuotes.length,1);
 });
 
-test('Fossil Zapdos retains its exact First Edition quote but not generic Unlimited pricing',()=>{
+test('Fossil Zapdos prices only the UK first edition and the exact Tempest printing',()=>{
  const holo={type:'holo',foil:'',subtype:'',size:'standard',stamp:[]};
  const generic={amount:30,source:'Cardmarket trend'};
  const first={amount:239,currency:'USD',source:'TCGplayer market',productId:44424,finishBucket:'1st Edition Holofoil'};
@@ -127,13 +127,25 @@ test('Fossil Zapdos retains its exact First Edition quote but not generic Unlimi
   row(holo,generic),row({...holo,foil:'cosmos',subtype:'1999-copyright'}),
   row({...holo,foil:'galaxy',stamp:['1st-edition']},first)
  ],generic)}};
- applyClassicPrintingReview(doc);
+ const now='2026-12-14T00:12:00.000Z';
+ applyClassicPrintingReview(doc,{now});
  const z=doc.cards['base3-15'];
  assert.equal(z.quote,null);
  assert.deepEqual(z.printingQuotes.map(r=>r.printing.subtype),['','evolution-box-error','tempest-gift-box','']);
- assert.deepEqual(z.printingQuotes.map(r=>r.quote),[null,null,null,first]);
+ assert.deepEqual(z.printingQuotes.map(r=>r.quote?.amount??null),[null,null,46.99,67.26]);
  assert.equal(z.printingQuotes[3].printing.stamp[0],'1st-edition');
+ assert.equal(z.printingQuotes[3].quote.source,'UK sold estimate');
+ assert.equal(z.printingQuotes[2].quote.productId,254761);
  const expected=structuredClone(doc);
- applyClassicPrintingReview(doc);
+ applyClassicPrintingReview(doc,{now});
  assert.deepEqual(doc,expected);
+ const valid={updated:now,products:[{productId:254761,categoryId:3,groupId:2374,
+  name:'Zapdos - 15/62 (Cosmos Holo)',extendedData:[{name:'Number',value:'015/062'}]}],
+  prices:[{productId:254761,subTypeName:'Holofoil',marketPrice:49.01}]};
+ applyClassicPrintingReview(doc,{now,tempestFeed:valid});
+ assert.equal(doc.cards['base3-15'].printingQuotes[2].quote.amount,49.01);
+ applyClassicPrintingReview(doc,{now,tempestFeed:{...valid,prices:[...valid.prices,...valid.prices]}});
+ assert.equal(doc.cards['base3-15'].printingQuotes[2].quote,null);
+ applyClassicPrintingReview(doc,{now:'2027-03-08T00:00:00Z'});
+ assert.deepEqual(doc.cards['base3-15'].printingQuotes.map(r=>r.quote),[null,null,null,null]);
 });
