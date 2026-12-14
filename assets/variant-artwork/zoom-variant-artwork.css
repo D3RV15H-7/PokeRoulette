@@ -3,7 +3,7 @@
 .variant-artwork-alternate > .tcg-zoom-img,
 .variant-artwork-alternate > .tcg-carousel-artwork-message { visibility:hidden; }
 .variant-artwork-content {
-  grid-area:1/1; place-self:stretch; border-radius:5%; overflow:hidden;
+  grid-area:1/1; place-self:stretch; position:relative; border-radius:5%; overflow:hidden;
 }
 .variant-artwork-content img { width:100%; height:100%; display:block; object-fit:contain; }
 /* The publisher's Fanfare Game On PNG has transparent padding. Its
@@ -14,6 +14,15 @@
 .variant-artwork-content img[src$="/d36fd685daebe1440224469f276dbbe0.avif"] {
   object-fit:cover;
   transform:scale(1.017);
+}
+/* Team Rocket's Zapdos #070, unstamped Cosmos Holo: the face is
+   416 x 580 inside a 480 x 652 scan at (39, 33). Crop the black scan
+   surround, not the physical foil border, in the usual large-card slot. */
+.variant-artwork-content img[src$="/567c784aac5deca38d4c365ecfd4c81a.avif"] {
+  position:absolute;
+  left:-9.375%; top:-5.689655%;
+  width:115.384615%; height:112.413793%;
+  max-width:none; max-height:none; object-fit:fill;
 }
 .variant-artwork-label {
   position:absolute; width:1px; height:1px; padding:0; margin:-1px; border:0;
