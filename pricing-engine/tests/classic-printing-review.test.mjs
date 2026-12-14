@@ -175,27 +175,41 @@ test('MEP Pikachu keeps Worlds and Winner, hides Game On, and leaves other cards
  assert.equal(saved.has(key),true);
 });
 
-test('Destined Rivals Zapdos excludes only its Asia-only logo stamp',()=>{
+test('Destined Rivals UK catalogue hides only the reviewed overseas retailer promos',()=>{
  const holo={...normal,type:'holo'};
  const expansion=row({...holo,stamp:['set-logo']},{productId:827836});
  const eb=row({...holo,foil:'cosmos',stamp:['eb-games']},{productId:848308});
  const cosmos=row({...holo,foil:'cosmos'},{productId:862171});
  const base=row(holo,{productId:825944});
+ const deck=row(normal,{productId:871155});
  const zap=card('sv10','070',"Team Rocket's Zapdos",[row(reverse),base,expansion,eb,cosmos],base.quote);
- const other=card('sv10','051',"Team Rocket's Articuno",[expansion]);
- const doc={cards:{[zap.id]:zap,[other.id]:other}};
+ const art=card('sv10','051',"Team Rocket's Articuno",[row(reverse),base,expansion,cosmos,deck],base.quote);
+ const controls=['031','208','229'].map(n=>card('sv10',n,"Team Rocket's Moltres ex",[base,expansion],base.quote));
+ const near=card('sv9','070',"Team Rocket's Zapdos",[eb]);
+ const list=[zap,art,...controls,near];
+ const doc={cards:Object.fromEntries(list.map(c=>[c.id,c]))};
  applyClassicPrintingReview(doc);
- assert.deepEqual(doc.cards[zap.id].printingQuotes,[row(reverse),base,eb,cosmos]);
+ assert.deepEqual(doc.cards[zap.id].printingQuotes,[row(reverse),base,cosmos]);
+ assert.deepEqual(doc.cards[art.id].printingQuotes,[row(reverse),base,cosmos,deck]);
+ for(const c of controls.concat(near))assert.deepEqual(doc.cards[c.id],c);
  assert.equal(doc.cards[zap.id].quote,base.quote);
- assert.deepEqual(doc.cards[other.id].printingQuotes,[expansion]);
+ assert.equal(doc.cards[art.id].quote,base.quote);
  const range=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b));
  const ctx=vm.createContext({isExcludedCardPrinting:()=>false,normaliseVariantToken:x=>String(x||'')});
  vm.runInContext(range('function normaliseNamedPrinting(','function variantDisplayName(')+
   range('function exactReviewedClassicNumber(','function getNamedCardVariantDefinitions('),ctx);
- const hidden=ctx.namedVariantKey(expansion.printing);
- assert.equal(ctx.isExcludedReviewedVariantKey(zap,hidden),true);
- assert.equal(ctx.isExcludedReviewedVariantKey(other,hidden),false);
- assert.equal(ctx.isExcludedReviewedVariantKey(zap,ctx.namedVariantKey(eb.printing)),false);
- assert.equal(ctx.isExcludedReviewedVariantKey(zap,ctx.namedVariantKey(cosmos.printing)),false);
- assert.ok(html.includes(`["070","Team Rocket's Zapdos",[15,41,66,7],3]`));
+ const key=r=>ctx.namedVariantKey(r.printing);
+ const saved=new Set([key(eb),key(expansion)]);
+ for(const c of [zap,art]){
+  assert.equal(ctx.isExcludedReviewedVariantKey(c,key(expansion)),true);
+  assert.equal(ctx.isExcludedReviewedVariantKey(c,key(cosmos)),false);
+  assert.equal(ctx.isExcludedReviewedVariantKey(c,'reverseHolo'),false);
+ }
+ assert.equal(ctx.isExcludedReviewedVariantKey(zap,key(eb)),true);
+ assert.equal(ctx.isExcludedReviewedVariantKey(art,key(deck)),false);
+ assert.ok(saved.has(key(eb))&&saved.has(key(expansion)));
+ for(const c of controls)assert.equal(ctx.isExcludedReviewedVariantKey(c,key(expansion)),false);
+ assert.equal(ctx.isExcludedReviewedVariantKey(near,key(eb)),false);
+ assert.ok(html.includes(`["051","Team Rocket's Articuno",[15,41,7,14],3]`));
+ assert.ok(html.includes(`["070","Team Rocket's Zapdos",[15,41,7],3]`));
 });
