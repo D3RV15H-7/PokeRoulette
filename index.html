@@ -6871,9 +6871,16 @@ function getHolonPhantomsNumber(card) {
   const set = String(card?.originalSetId || card?.setId || card?.set?.id || 'ex13').toLowerCase();
   return id && number && +id[1] === +number[1] && set === 'ex13' && +number[1] <= 111 ? +number[1] : 0;
 }
+function isPowerKeepersStampedReverseCard(card) {
+  const id = /^ex16-(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  const number = /^0*(\d+)(?:\/108)?$/.exec(String(card?.number || card?.localId || ''));
+  if (!id || !number || +id[1] !== +number[1] || +number[1] < 1 || +number[1] > 91) return false;
+  return getExpansionCardPrintingEvidence(card)?.setId === 'ex16';
+}
 function hasExSetLogoBoosterReverse(card) {
   const n=getHolonPhantomsNumber(card);
-  return (typeof getExDeltaSpeciesReverseNumber==='function' && !!getExDeltaSpeciesReverseNumber(card)) || (n>=1 && n<=98);
+  return (typeof getExDeltaSpeciesReverseNumber==='function' && !!getExDeltaSpeciesReverseNumber(card)) || (n>=1 && n<=98) ||
+    (typeof isPowerKeepersStampedReverseCard==='function' && isPowerKeepersStampedReverseCard(card));
 }
 function isHolonGoldStarBaseAlias(card,key) {
   const n=getHolonPhantomsNumber(card);
@@ -7216,7 +7223,8 @@ function getNamedCardVariantDefinitions(card) {
     return [{key:'standard', label:'Stamp (30th Anniversary)', printing:getMeeAnniversaryBasePrinting()}];
   }
   const exDeltaReverse = typeof getExDeltaSpeciesReverseNumber === 'function' ? getExDeltaSpeciesReverseNumber(card) : 0;
-  const stampedBoosterReverse = exDeltaReverse || (holon >= 1 && holon <= 98);
+  const stampedBoosterReverse = exDeltaReverse || (holon >= 1 && holon <= 98) ||
+    (typeof isPowerKeepersStampedReverseCard === 'function' && isPowerKeepersStampedReverseCard(card));
   const wStamp = getReviewedWStampPromo(card);
   const correction = getCardVariantSupplement(card);
   const anniversary = getThirtyCelebrationVariantSupplement(card);

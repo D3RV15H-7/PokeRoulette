@@ -1,3 +1,4 @@
+import {applyPowerKeepersPrices} from './power-keepers-prices.mjs';
 import {applyClassicPrintingReview} from './classic-printing-review.mjs';
 import {applyHolonPhantomsPrices,fetchHolonPhantomsPrices} from './holon-phantoms-prices.mjs';
 import {applyBurgerKingPrices,applyNumberedBaseRepairs,fetchNumberedBaseRepairs} from './numbered-base-repairs.mjs';
@@ -424,6 +425,7 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  applyClassicPrintingReview(snapshot,{tempestFeed:reviewedVariantPrices?.[2374],previous,now});
  Object.assign(summary,applyNumberedReversePrices(snapshot,previous,numberedReversePrices,now));
  Object.assign(summary,applyHolonPhantomsPrices(snapshot,previous,holonPhantomsPrices,directData,now));
+ Object.assign(summary,applyPowerKeepersPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  for(const [cardId,record] of Object.entries(cards)){if(!record.quote)snapshot.diagnostics.unpriced.push({cardId,name:record.name,setId:record.setId,checkedAt:record.checkedAt,reason:record.marketMatchReason||record.noPriceReason||'source_has_no_supported_market_quote'});if(record.quote)summary.priced++;else summary.unpriced++;if(record.retained)summary.retained++;}
  if(!Object.keys(cards).length||(!summary.succeeded&&!summary.reused)){const error=new Error('No successful price checks; previous published snapshot is untouched.');error.diagnostics=snapshot.diagnostics;throw error;}
  summary.publishedIdentityApplied=Object.values(cards).filter(r=>r.identitySourceApplied).length;
