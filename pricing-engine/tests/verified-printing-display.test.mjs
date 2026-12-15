@@ -73,7 +73,7 @@ test('classic UK options replace phantom and out-of-market printings without cha
  assert.equal(ctx.isExcludedReviewedVariantPrinting(eevee,{type:'normal',stamp:['jr-stamp-rally']}),true);
  const rows=ctx.getReviewedFossilZapdosOptions(zap);
  assert.equal(rows.map(r=>r.label).join('|'),
-  'Holo (Evolution Box Error)|Holo (Corrected Foil)|Cosmos Holo (Tempest Gift Box)|Stamp (1st Edition) · Holo · Evolution Box Error');
+  'Holo (Evolution Box Error)|Holo (Corrected Foil)|Cosmos Holo (Tempest Gift Box)|Stamp (1st Edition) · Holo (Evolution Box Error)');
  assert.equal(rows[0].primary,true);
  assert.equal(rows[0].printing.subtype,'evolution-box-error');
  assert.equal(rows[1].key,'standard');
