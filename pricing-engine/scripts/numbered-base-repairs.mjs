@@ -41,6 +41,11 @@ export const reviewedBaseRepairs={
  'ex4-84':['Team Magma Technical Machine 01',1377,89817,'Team Magma Technical Machine 01','84/95','Normal'],
  'ex13-98':['δ Rainbow Energy',1379,84754,'Delta Rainbow Energy','98/110','Normal'],
  'ex15-88':['δ Rainbow Energy',1411,84755,'Delta Rainbow Energy','88/101','Normal'],
+ // Cross-checked against the numbered English checklist and TCG group 1404.
+ // #98 is the Attack Forme, not #97/#99 or the non-ex #17.
+ 'ex8-98':['Deoxys ex',1404,84770,'Deoxys ex (Attack Forme)','98/107','Holofoil',[1546,276501,'Deoxys ex [Form Change | Psyburst]','']],
+ // The Gold Star #107 is neither #22, #102 nor the Worlds replica.
+ 'ex8-107':['Rayquaza ☆',1404,88636,'Rayquaza Star','107/107','Holofoil',[1546,276510,'Rayquaza Gold Star [Spiral Rush | Holy Star]','']],
  'swsh1-48':['Lapras',2585,208347,'Lapras','048/202','Normal'],
  'pl4-AR1':['Arceus',1391,83592,'Arceus (AR1)','AR1','Holofoil'],
  'pl4-AR8':['Arceus',1391,83599,'Arceus (AR8)','AR8','Holofoil'],

@@ -1,6 +1,10 @@
 {
   "version": 1,
   "byVariant": {
+    "ex8-38:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pre-release%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/ex-deoxys/38?copy=non-holo-prerelease",
+      "image": "https://img.cardcorpus.com/s1/480/d829f19969f17b79c893ac25b362c546.avif"
+    },
     "base2-9:v141:%5B%22holo%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22scratch-error%22%5D%5D": {
       "reference": "https://pennysleeve.app/sets/english/jungle/9?copy=first-edition-holo-scratch-error",
       "image": "https://img.cardcorpus.com/s1/480/0cd568b8bd344c2a697ab2ea682a2914.avif"

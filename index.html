@@ -6290,7 +6290,21 @@ function getLegacyEmeraldEventKey(card,key) {
   } catch (_) {}
   return '';
 }
+// Exactly numbered EX Deoxys deck variants and the attendee Prerelease.
+const DEOXYS_DECK_PRINTINGS = Object.freeze({
+  4:['Camerupt','normal','Jetstream Deck'],14:['Shedinja','normal','Starcharge Deck'],
+  16:['Deoxys','holo','Starcharge Deck'],22:['Rayquaza','holo','Jetstream Deck']
+});
+function getDeoxysPrintingNumber(card) {
+  const id=/^ex8-(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  const n=/^0*(\d+)(?:\/107)?$/.exec(String(card?.number || card?.localId || ''));
+  if (!id || !n || +id[1]!==+n[1] || +n[1]<1 || +n[1]>95) return 0;
+  return getExpansionCardPrintingEvidence(card)?.setId==='ex8' ? +n[1] : 0;
+}
 function getVerifiedAdditionalCardPrintings(card) {
+  const dx=getDeoxysPrintingNumber(card), deck=DEOXYS_DECK_PRINTINGS[dx];
+  if (deck?.[0]===card?.name && deck) return [{type:deck[1],foil:deck[1]==='holo'?'cosmos':''}];
+  if (dx===38 && card?.name==='Manectric') return [{type:'normal',stamp:['pre-release']}];
   const emerald = getReviewedEmeraldPrinting(card);
   if (emerald) return [{type:emerald[1],stamp:emerald[2]?[emerald[2]]:[]}];
   const numberedDeck = findCardPrintingEvidence(card, NUMBERED_DECK_PRINTINGS);
@@ -6940,7 +6954,8 @@ function hasExSetLogoBoosterReverse(card) {
     (typeof getCrystalGuardiansReviewedNumber==='function' && Boolean(getCrystalGuardiansReviewedNumber(card))) ||
     (typeof isDragonFrontiersStampedReverseCard==='function' && isDragonFrontiersStampedReverseCard(card)) ||
     (typeof isLegendMakerStampedReverseCard==='function' && isLegendMakerStampedReverseCard(card)) ||
-    (typeof getEmeraldPrintingNumber==='function' && Boolean(getEmeraldPrintingNumber(card)));
+    (typeof getEmeraldPrintingNumber==='function' && Boolean(getEmeraldPrintingNumber(card))) ||
+    (typeof getDeoxysPrintingNumber==='function' && Boolean(getDeoxysPrintingNumber(card)));
 }
 function isHolonGoldStarBaseAlias(card,key) {
   const n=getHolonPhantomsNumber(card);
@@ -7163,6 +7178,11 @@ function isExcludedReviewedVariantPrinting(card, printing) {
   const foreign = {35:'state-championships',56:'wizard-world-philadelphia',59:'nintendo-world',
     60:'comic-con',69:'wizard-world-chicago',70:'gen-con'};
   if (foreign[emerald] && tokens.includes(foreign[emerald])) return true;
+  // Only the documented non-UK copies are hidden; their saved keys stay.
+  const dx=typeof getDeoxysPrintingNumber==='function' ? getDeoxysPrintingNumber(card) : 0;
+  if (dx===16 && tokens.some(t=>['pokemon-day','stadium-challenge','destiny-deoxys'].includes(t)) ||
+      dx===22 && tokens.some(t=>['pokemon-day','gym-challenge'].includes(t)) ||
+      dx===91 && tokens.includes('10th-anniversary')) return true;
   // The Sydney 2000 collection's Gold Tail reprints are out of scope
   // throughout the app, regardless of the language on the face.
   if (tokens.some(t=>/^(?:gold-(?:pikachu-)?tail|pikachu-tail)(?:-stamp)?$/.test(t))) return true;
@@ -7310,8 +7330,10 @@ function getNamedCardVariantDefinitions(card) {
     (typeof isPowerKeepersStampedReverseCard === 'function' && isPowerKeepersStampedReverseCard(card)) || crystal ||
     (typeof isDragonFrontiersStampedReverseCard==='function' && isDragonFrontiersStampedReverseCard(card)) ||
     (typeof isLegendMakerStampedReverseCard==='function' && isLegendMakerStampedReverseCard(card)) ||
-    (typeof getEmeraldPrintingNumber==='function' && Boolean(getEmeraldPrintingNumber(card)));
+    (typeof getEmeraldPrintingNumber==='function' && Boolean(getEmeraldPrintingNumber(card))) ||
+    (typeof getDeoxysPrintingNumber==='function' && Boolean(getDeoxysPrintingNumber(card)));
   const emerald = typeof getEmeraldPrintingNumber==='function' ? getEmeraldPrintingNumber(card) : 0;
+  const dx = typeof getDeoxysPrintingNumber==='function' ? getDeoxysPrintingNumber(card) : 0;
   const wStamp = getReviewedWStampPromo(card);
   const correction = getCardVariantSupplement(card);
   const anniversary = getThirtyCelebrationVariantSupplement(card);
@@ -7327,6 +7349,7 @@ function getNamedCardVariantDefinitions(card) {
   const baseType = holon ? (holon <= 17 || holon >= 99 && holon <= 110 ? 'holo' : 'normal') :
     exDeltaReverse ? (exDeltaReverse <= 18 ? 'holo' : 'normal') :
     emerald ? (emerald<=11 ? 'holo' : 'normal') :
+    dx ? (dx<=15 ? 'holo' : 'normal') :
     promoReverse || finish === 'reverse' ? 'reverse' : finish === 'holo' ? 'holo' : 'normal';
   const raw = card._namedVariantDetails || card._thirtiethPrintings || card.variants_detailed || card.variantsDetailed || [];
   let detailed = (Array.isArray(raw) ? raw : []).filter(shouldKeepNamedPrinting) .map(normaliseNamedPrinting).filter(Boolean);
@@ -7422,7 +7445,11 @@ function getNamedCardVariantDefinitions(card) {
     seen.add(identity);
     const key = p.type === 'reverse' && simple(p) && baseType !== 'reverse' ? 'reverseHolo' : identity;
     const deck = emerald && getReviewedEmeraldPrinting(card)?.[3];
-    const label = deck && simple(p) && p.type==='normal' ? 'Non Holo ('+deck+')'
+    const dxDeck = dx && DEOXYS_DECK_PRINTINGS[dx];
+    const dxDeckLabel = dxDeck?.[0]===card.name && !p.stamp.length && p.type===dxDeck[1] &&
+      (p.type==='normal'? !p.foil : p.foil==='cosmos') && !p.subtype ? dxDeck[2] : '';
+    const label = dxDeckLabel ? (p.type==='normal'?'Non Holo':'Cosmos Holo')+' ('+dxDeckLabel+')'
+      : deck && simple(p) && p.type==='normal' ? 'Non Holo ('+deck+')'
       : holon === 21 && simple(p) && p.type==='holo' ? 'Holo (FireMist Deck)'
       : holon === 22 && simple(p) && p.type==='holo' ? 'Holo (FloodRush Deck)'
       : (holon === 111 || crystal === 5) && simple(p) && p.type==='holo' ? 'Holo (Booster)'
