@@ -280,8 +280,13 @@
       const config = await loadMap();
       const map = config?.sets || config;
       if (!map) return null;
-      const id = String(card.id).toLowerCase();
-      const n = card.number ?? card.localId;
+      // TCGdex URL-encodes Unown ? in this one subset. Decode only for
+      // resolving the scan; price IDs and saved collection keys stay intact.
+      const inputId = String(card.id).toLowerCase();
+      const questionUnown = /^(?:exu-%3f|exu-\?)$/.test(inputId);
+      const id = questionUnown ? 'exu-?' : inputId;
+      const raw = card.number ?? card.localId;
+      const n = questionUnown ? String(raw ?? '').replace(/^%3f(?=\/|$)/i,'?') : raw;
       if (!number(n)) return null;
       const prefixes = Object.keys(map).filter(k=>id.startsWith(k+'-') &&
         number(id.slice(k.length+1)) === number(n));
@@ -330,7 +335,43 @@
         number(card.number ?? card.localId)!==String(n)) return card;
     return {...card,id:'me06-'+String(n).padStart(3,'0'),setId:'me06',originalSetId:'me06'};
   }
-  const api = {deltaReignArtworkIdentity,uiPrinting,name,number,sourceSignature,indexSet,identify,exactScan,matchScan,prizeIdentity,prizePackScan,createResolver};
+  // Exact holo fronts for the merged Unown subset, whose TCGdex records
+  // do not expose image URLs. Only the checked symbol can select a hash.
+  const unseenUnownFronts = Object.freeze({
+    "A":'014613b177f24d4dad30ac1dd9133812',
+    "B":'207d169a0a8e01033ea05ceb42dc5bb1',
+    "C":'db0f442e002c7cc6b69096f95fe93323',
+    "D":'14dce197fe726664b2dca6889a498dad',
+    "E":'9dbc254dd6926c81f3d3dfefcbfee351',
+    "F":'dc233585d8b5b2fa327989661cda0438',
+    "G":'65d11112f683a9089215f38e55718bef',
+    "H":'4abf117ed476fee1d90cca49cf33be1e',
+    "I":'a60a245ab359b33cf18da78eeb241c31',
+    "J":'dd511a43289789b3d0eb7fdb19310881',
+    "K":'fb6133f2fcd5d3a770fb4197aac735fe',
+    "L":'13440de38fa51c6fd532a3cc57c34ae4',
+    "M":'18e650afa0d9c6853908358b13fe519e',
+    "N":'27d631f18f93e0497d6a35fba4572301',
+    "O":'3c0a90dd2ae1418f88ca449a8d6a8a45',
+    "P":'585cf8efb08ba99ce5329afc37ba6474',
+    "Q":'de5d6daf6ebc40ec41001156c09bcb98',
+    "R":'26cb4fe474514a4e11bcbfd55789cf32',
+    "S":'719c8e203526f2714e04649d8f58c9d1',
+    "T":'85ab953d41e0adb536207338f048f235',
+    "U":'38ea217a7f1d220108971755d94212a1',
+    "V":'8aad73dcf9bd59ec94c0df44c5ebb4b5',
+    "W":'98bacb539de2b10ddf4204e00b613aa1',
+    "X":'53f29584d070bd5a4a1c20b37b56e4c2',
+    "Y":'01bd24cd358f042c99328dd36b1c1a05',
+    "Z":'fee02ad6a4ae8b6fe112c74b956767b3',
+    "!":'d7efe51bc7e1033c4044b7811e2c1e05',
+    "?":'ea5342638b2f52bef0a7e6e734b7720d'
+  });
+  function unseenUnownFront(symbol) {
+    const id=Object.hasOwn(unseenUnownFronts,symbol) && unseenUnownFronts[symbol];
+    return id ? 'https://img.cardcorpus.com/s1/480/'+id+'.avif' : '';
+  }
+  const api = {unseenUnownFront,deltaReignArtworkIdentity,uiPrinting,name,number,sourceSignature,indexSet,identify,exactScan,matchScan,prizeIdentity,prizePackScan,createResolver};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.cardCorpusArtwork = api;
 })(globalThis);

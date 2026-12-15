@@ -5738,7 +5738,10 @@ function getCardFingerprint(card) {
   const yellowA = getYellowASplitOwnershipKey(card);
   if (yellowA) return yellowA;
   const cleanSet = String(card.setName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  const cleanNum = String(card.number || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  // The TCGdex price and collection ID historically use %3F. Keep that
+  // fingerprint when another catalogue spells the same printed number '?'.
+  const unown=typeof reviewedUnseenUnownSymbol==='function' && reviewedUnseenUnownSymbol(card);
+  const cleanNum = unown==='?' ? '3f' : String(card.number || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   return `fp_${cleanSet}_${cleanNum}`;
 }
 
@@ -6996,10 +6999,70 @@ function getReviewedRocketReturnsOptions(card) {
   if(n===37)add(make('normal','',['pre-release']),'Stamp (Prerelease)');
   return rows;
 }
+// Reviewed Unseen Forces checklist: #1–117 plus 28 single-print Unown.
+const UNSEEN_FORCES_NAMES = Object.freeze([
+  "Ampharos", "Ariados", "Bellossom", "Feraligatr", "Flareon", "Forretress",
+  "Houndoom", "Jolteon", "Meganium", "Octillery", "Poliwrath", "Porygon2",
+  "Slowbro", "Slowking", "Sudowoodo", "Sunflora", "Typhlosion", "Ursaring",
+  "Vaporeon", "Chansey", "Cleffa", "Electabuzz", "Elekid", "Hitmonchan",
+  "Hitmonlee", "Hitmontop", "Ho-Oh", "Jynx", "Lugia", "Murkrow",
+  "Smoochum", "Stantler", "Tyrogue", "Aipom", "Bayleef", "Clefable",
+  "Corsola", "Croconaw", "Granbull", "Lanturn", "Magcargo", "Miltank",
+  "Noctowl", "Quagsire", "Quilava", "Scyther", "Shuckle", "Smeargle",
+  "Xatu", "Yanma", "Chikorita", "Chinchou", "Clefairy", "Cyndaquil",
+  "Eevee", "Flaaffy", "Gligar", "Gloom", "Hoothoot", "Houndour",
+  "Larvitar", "Mareep", "Natu", "Oddish", "Onix", "Pineco",
+  "Poliwag", "Poliwhirl", "Porygon", "Pupitar", "Remoraid", "Slowpoke",
+  "Slugma", "Snubbull", "Spinarak", "Sunkern", "Teddiursa", "Totodile",
+  "Wooper", "Curse Powder", "Energy Recycle System", "Energy Removal 2", "Energy Root", "Energy Switch",
+  "Fluffy Berry", "Mary's Request", "Poké Ball", "Pokémon Reversal", "Professor Elm's Training Method", "Protective Orb",
+  "Sitrus Berry", "Solid Rage", "Warp Point", "Energy Search", "Potion", "Darkness Energy",
+  "Metal Energy", "Boost Energy", "Cyclone Energy", "Warp Energy", "Blissey ex", "Espeon ex",
+  "Feraligatr ex", "Ho-Oh ex", "Lugia ex", "Meganium ex", "Politoed ex", "Scizor ex",
+  "Steelix ex", "Typhlosion ex", "Tyranitar ex", "Umbreon ex", "Entei ☆", "Raikou ☆",
+  "Suicune ☆", "Rocket's Persian ex", "Celebi ex"
+]);
+function reviewedUnseenUnownSymbol(card) {
+  const id=/^exu-([A-Z!?]|%3F)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  if (!id || String(card.originalSetId || card.setId || card.set?.id || 'exu').toLowerCase()!=='exu') return '';
+  if (card.language && !/^en(?:glish|[-_]|$)/i.test(card.language)) return '';
+  const sym=v=>String(v||'').toUpperCase().replace(/%3F/g,'?');
+  const n=/^([A-Z!?]|%3F)(?:\/28)?$/i.exec(String(card.printedNumber || card.number || card.localId || ''));
+  const letter=sym(id[1]), title=sym(card.name);
+  return n && sym(n[1])===letter && ['UNOWN','UNOWN '+letter,'UNOWN ['+letter+']'].includes(title) ? letter : '';
+}
+function reviewedUnseenForcesNumber(card) {
+  const id=/^ex10-0*(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  if (!id || String(card.originalSetId || card.setId || card.set?.id || 'ex10').toLowerCase()!=='ex10') return 0;
+  if (card.language && !/^en(?:glish|[-_]|$)/i.test(card.language)) return 0;
+  const n=+id[1], number=/^0*(\d+)(?:\/115)?$/.exec(String(card.printedNumber || card.number || card.localId || ''));
+  const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'")
+    .replace(/-(?=ex$)/,' ').replace(/\s+(?:star|[★☆])$/,' ☆').trim();
+  return number && +number[1]===n && n>=1 && n<=117 &&
+    norm(card.name)===norm(UNSEEN_FORCES_NAMES[n-1]) ? n : 0;
+}
+function getReviewedUnseenForcesOptions(card) {
+  const unown=reviewedUnseenUnownSymbol(card), n=reviewedUnseenForcesNumber(card);
+  if(!n&&!unown)return null;
+  const make=(type,foil='',stamp=[])=>normaliseNamedPrinting({type,foil,stamp});
+  const base=unown || n<=19 || n>=101?'holo':'normal';
+  const rows=[{key:'standard',label:base==='holo'?'Holo':'Standard',printing:make(base)}];
+  if(unown)return rows;
+  if(n<=100)rows.push({key:'reverseHolo',label:'Stamped Reverse',printing:make('reverse','',['set-logo'])});
+  const deck={4:['normal','Non Holo (Epic Collection Deck)'],9:['normal','Non Holo (Silvery Ocean Deck)'],
+    13:['normal','Non Holo (Epic Collection Deck)'],17:['normal','Non Holo (Golden Sky Deck)'],
+    27:['holo','Pixel Cosmos Holo (Golden Sky Deck)'],29:['holo','Pixel Cosmos Holo (Silvery Ocean Deck)']}[n];
+  const add=(printing,label)=>rows.push({key:namedVariantKey(printing),label,printing});
+  // Keep the original Cosmos ownership keys for these exact deck copies.
+  if(deck)add(make(deck[0],deck[0]==='holo'?'cosmos':''),deck[1]);
+  if(n===35)add(make('normal','',['pre-release']),'Stamp (Prerelease)');
+  return rows;
+}
 function hasExSetLogoBoosterReverse(card) {
   const n=getHolonPhantomsNumber(card);
   const rocket=typeof reviewedRocketReturnsNumber==='function' ? reviewedRocketReturnsNumber(card) : 0;
-  return (rocket>=1 && rocket<=95) || (typeof getExDeltaSpeciesReverseNumber==='function' && !!getExDeltaSpeciesReverseNumber(card)) || (n>=1 && n<=98) ||
+  const unseen=typeof reviewedUnseenForcesNumber==='function' ? reviewedUnseenForcesNumber(card) : 0;
+  return (unseen>=1 && unseen<=100) || (rocket>=1 && rocket<=95) || (typeof getExDeltaSpeciesReverseNumber==='function' && !!getExDeltaSpeciesReverseNumber(card)) || (n>=1 && n<=98) ||
     (typeof isPowerKeepersStampedReverseCard==='function' && isPowerKeepersStampedReverseCard(card)) ||
     (typeof getCrystalGuardiansReviewedNumber==='function' && Boolean(getCrystalGuardiansReviewedNumber(card))) ||
     (typeof isDragonFrontiersStampedReverseCard==='function' && isDragonFrontiersStampedReverseCard(card)) ||
@@ -7228,6 +7291,8 @@ function isExcludedReviewedVariantPrinting(card, printing) {
   const foreign = {35:'state-championships',56:'wizard-world-philadelphia',59:'nintendo-world',
     60:'comic-con',69:'wizard-world-chicago',70:'gen-con'};
   if (foreign[emerald] && tokens.includes(foreign[emerald])) return true;
+  if (typeof reviewedUnseenForcesNumber==='function' && reviewedUnseenForcesNumber(card)===29 &&
+      tokens.includes('pokemon-rocks-america')) return true;
   // Only the documented non-UK copies are hidden; their saved keys stay.
   const dx=typeof getDeoxysPrintingNumber==='function' ? getDeoxysPrintingNumber(card) : 0;
   if (dx===16 && tokens.some(t=>['pokemon-day','stadium-challenge','destiny-deoxys'].includes(t)) ||
@@ -7285,6 +7350,8 @@ function getNamedCardVariantDefinitions(card) {
   if (reviewedOptions) return reviewedOptions;
   const rocketOptions=typeof getReviewedRocketReturnsOptions==='function' && getReviewedRocketReturnsOptions(card);
   if (rocketOptions) return rocketOptions;
+  const unseenOptions=typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card);
+  if (unseenOptions) return unseenOptions;
   if (isReviewedWizardsReverseOnly(card)) return [{key:'standard',label:'Reverse Holo',
     printing:normaliseNamedPrinting({type:'reverse'})}];
   const jungleNumber = reviewedJungleVariantNumber(card);
@@ -7587,6 +7654,7 @@ function getAvailableSetCardVariants(card) {
   let definitions = getNamedCardVariantDefinitions(card).filter(option =>
     !isExcludedJumboVariantOption(option) && !isMissingSymbolSetVariant(option) &&
     !isExcludedReviewedVariantPrinting(card, option.printing || decodeNamedVariantKey(option.key)));
+  if (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) return definitions;
   if (typeof reviewedRocketReturnsNumber==='function' && reviewedRocketReturnsNumber(card)) return definitions;
   if (isReviewedWizardsReverseOnly(card) || getReviewedWizardsPrintingOptions(card) || isReviewedFossilAerodactyl(card) || isReviewedFossilZapdos(card) ||
       ['45','61'].includes(reviewedJungleVariantNumber(card))) return definitions;
@@ -10292,6 +10360,9 @@ function getVerifiedVintageUnlimitedScan(card) {
     identity.name(name) === identity.name(card.name) ? image : '';
 }
 function getCardArtworkSources(card) {
+  const unown=typeof reviewedUnseenUnownSymbol==='function' && reviewedUnseenUnownSymbol(card);
+  const unownFront=unown && window.cardCorpusArtwork?.unseenUnownFront?.(unown);
+  if(unownFront)return {small:[unownFront],large:[unownFront]};
   if (typeof getCrystalGuardiansReviewedNumber === 'function' && getCrystalGuardiansReviewedNumber(card) === 5 &&
       (!card.language || /^en(?:glish|[-_]|$)/i.test(card.language))) {
     // The green #5 slot represents the Earth Shower non-holo, not the booster holo.
@@ -15286,6 +15357,11 @@ async function fetchCardsForSet(setId,forceRefresh=false) {
     return cards;
   });
   if(normalizedCollectorSetId(setId)!=='ex10') return combined;
+  const unownOrder='ABCDEFGHIJKLMNOPQRSTUVWXYZ!?';
+  combined.sort((a,b)=>{
+    const rank=card=>{const symbol=reviewedUnseenUnownSymbol(card);return symbol?unownOrder.indexOf(symbol):-1;};
+    return rank(a)-rank(b);
+  });
   const seen=new Set();
   return combined.filter(card=>{
     const key=String(card?.id||'') || `${card?.setId||''}:${card?.number||''}:${card?.name||''}`;
@@ -15872,9 +15948,10 @@ function selectedSetPriceKeys(card,aliases=[]){
     if(exclusive && (key===namedVariantKey(exclusive)||['holo','reverseHolo'].includes(key)||isGenericPromoFinish(decodeNamedVariantKey(key),exclusive)))key='standard';
     if(!isMissingSymbolSetVariant({key}) && (['standard','holo','reverseHolo','other'].includes(key)||key.startsWith('v141:')))result.add(key);
   }
-  const rocket=typeof getReviewedRocketReturnsOptions==='function' && getReviewedRocketReturnsOptions(card);
-  if(rocket){
-    const valid=new Set(rocket.map(v=>v.key));
+  const reviewed=(typeof getReviewedRocketReturnsOptions==='function' && getReviewedRocketReturnsOptions(card)) ||
+    (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card));
+  if(reviewed){
+    const valid=new Set(reviewed.map(v=>v.key));
     // Filter obsolete UI keys in totals without deleting saved selections.
     return [...result].filter(key=>valid.has(key));
   }
@@ -17689,6 +17766,8 @@ const CARD_PRINTED_TITLE_OVERRIDES = Object.freeze({
   "swshp-swsh135": ["Zacian", "Zacian LV.X"],
 });
 function getCardDisplayTitle(card) {
+  const unown=typeof reviewedUnseenUnownSymbol==='function' && reviewedUnseenUnownSymbol(card);
+  if(unown)return 'Unown '+unown;
   const name = String(card?.name ?? '').trim();
   const number = String(card?.number ?? card?.localId ?? '').split('/')[0].trim()
     .replace(/^#\s*/, '').replace(/^0+(?=\d)/, '').toLowerCase();
@@ -18001,6 +18080,8 @@ function renderZoomRarityMark(card) {
   return mark;
 }
 function getCardDisplayNumber(card, set = null) {
+  const unown=typeof reviewedUnseenUnownSymbol==='function' && reviewedUnseenUnownSymbol(card);
+  if(unown)return unown;
   const clean = value => String(value ?? '').trim().replace(/^#+/, '').trim();
   // Full printed numbers have a collector number and a set total. The label
   // uses only the collector number, including any leading zeros or prefix.
@@ -24234,7 +24315,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 </style>
 
 
-<script src="assets/variant-artwork/cardcorpus-artwork.js?v=11"></script>
+<script src="assets/variant-artwork/cardcorpus-artwork.js?v=12"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
 <script src="assets/variant-artwork/zoom-variant-artwork.js?v=16"></script>
 </body>
