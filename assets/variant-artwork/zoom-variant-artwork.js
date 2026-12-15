@@ -408,8 +408,6 @@
       : null;
     const reviewedZapdos = typeof isReviewedFossilZapdos === 'function' && isReviewedFossilZapdos(card) &&
       (!card.language || /^en(?:glish|[-_]|$)/i.test(card.language));
-    // The corpus's generic Unlimited front shows an evolution-box cutout.
-    // Until a usable Corrected Foil scan is verified, do not fall back to it.
     const zapdosScan = reviewedZapdos && p?.type === 'holo' && p.foil === 'cosmos' &&
       p.subtype === 'tempest-gift-box' && p.size === 'standard' && !p.stamp?.length
       ? 'ec4444e82aa75e83a21ae8b7192a2692' : '';
@@ -425,7 +423,12 @@
       if (!imageUrl) { unavailable(); return; }
       loadArtwork(imageUrl, label, plot, token, key, unavailable);
     };
-    if (reviewedZapdos && key === 'standard') showEntry(null);
+    if (reviewedZapdos && key === 'standard') {
+      // A one-off supplied photo, clipped in its SVG to preserve the card face.
+      // Never fall back to the generic Unlimited photo with the foil cutout.
+      const imageUrl = new URL('images/card-variants/fossil-zapdos-15-corrected-foil.svg', document.baseURI).href;
+      loadArtwork(imageUrl,label,plot,token,key,()=>showEntry(null));
+    }
     else if (fossilScan) showEntry(fossilScan);
     else artworkManifest().then(async manifest => {
       if (token !== epoch) return;
