@@ -7050,9 +7050,9 @@ function getReviewedFossilZapdosOptions(card) {
   // keys: accounts that ticked Corrected Foil must not switch to the Error.
   return [
     {...alt(printing('','evolution-box-error'),'Holo (Evolution Box Error)'),primary:true},
-    {key:'standard',label:'Holo (Corrected Foil)',printing:printing(),requiresExactBaseQuote:true},
+    alt(printing('','',['1st-edition']),'Stamp (1st Edition) · Holo (Evolution Box Error)'),
     alt(printing('cosmos','tempest-gift-box'),'Cosmos Holo (Tempest Gift Box)'),
-    alt(printing('','',['1st-edition']),'Stamp (1st Edition) · Holo (Evolution Box Error)')
+    {key:'standard',label:'Holo (Corrected Foil)',printing:printing(),requiresExactBaseQuote:true}
   ];
 }
 function classicUkPrintingAlias(card,key,p) {

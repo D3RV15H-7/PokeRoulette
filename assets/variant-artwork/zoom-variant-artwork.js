@@ -426,7 +426,7 @@
     if (reviewedZapdos && key === 'standard') {
       // A one-off supplied photo, clipped in its SVG to preserve the card face.
       // Never fall back to the generic Unlimited photo with the foil cutout.
-      const imageUrl = new URL('images/card-variants/fossil-zapdos-15-corrected-foil.svg', document.baseURI).href;
+      const imageUrl = new URL('images/card-variants/fossil-zapdos-15-corrected-foil.svg?v=2', document.baseURI).href;
       loadArtwork(imageUrl,label,plot,token,key,()=>showEntry(null));
     }
     else if (fossilScan) showEntry(fossilScan);
