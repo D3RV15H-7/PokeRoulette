@@ -6891,12 +6891,20 @@ function isDragonFrontiersStampedReverseCard(card) {
   if (!id || !number || +id[1] !== +number[1] || +id[1] < 1 || +id[1] > 89) return false;
   return getExpansionCardPrintingEvidence(card)?.setId === 'ex15';
 }
+// Legend Maker #1–82 have exactly one set-logo stamped booster Reverse.
+function isLegendMakerStampedReverseCard(card) {
+  const id = /^ex12-(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  const number = /^0*(\d+)(?:\/92)?$/.exec(String(card?.number || card?.localId || ''));
+  if (!id || !number || +id[1] !== +number[1] || +number[1] < 1 || +number[1] > 82) return false;
+  return getExpansionCardPrintingEvidence(card)?.setId === 'ex12';
+}
 function hasExSetLogoBoosterReverse(card) {
   const n=getHolonPhantomsNumber(card);
   return (typeof getExDeltaSpeciesReverseNumber==='function' && !!getExDeltaSpeciesReverseNumber(card)) || (n>=1 && n<=98) ||
     (typeof isPowerKeepersStampedReverseCard==='function' && isPowerKeepersStampedReverseCard(card)) ||
     (typeof getCrystalGuardiansReviewedNumber==='function' && Boolean(getCrystalGuardiansReviewedNumber(card))) ||
-    (typeof isDragonFrontiersStampedReverseCard==='function' && isDragonFrontiersStampedReverseCard(card));
+    (typeof isDragonFrontiersStampedReverseCard==='function' && isDragonFrontiersStampedReverseCard(card)) ||
+    (typeof isLegendMakerStampedReverseCard==='function' && isLegendMakerStampedReverseCard(card));
 }
 function isHolonGoldStarBaseAlias(card,key) {
   const n=getHolonPhantomsNumber(card);
@@ -7109,6 +7117,11 @@ function isExcludedReviewedVariantPrinting(card, printing) {
   if (isReviewedFossilAerodactyl(card) && printing.type==='holo' && !printing.foil &&
       !printing.subtype && printing.stamp?.join()==='pre-release') return true;
   const tokens = [printing.subtype,...(printing.stamp||[])];
+  // The documented 2006 Gym Challenge Gengar was distributed at North
+  // American qualifier events. Leave its saved keys intact in UK view.
+  if (tokens.includes('gym-challenge') && card?.name==='Gengar' &&
+      /^ex12-0*5$/i.test(String(card._tcgDexDetailId || card.id || '')) &&
+      /^0*5(?:\/92)?$/.test(String(card.number || card.localId || ''))) return true;
   // The Sydney 2000 collection's Gold Tail reprints are out of scope
   // throughout the app, regardless of the language on the face.
   if (tokens.some(t=>/^(?:gold-(?:pikachu-)?tail|pikachu-tail)(?:-stamp)?$/.test(t))) return true;
@@ -7246,7 +7259,8 @@ function getNamedCardVariantDefinitions(card) {
   const crystal = typeof getCrystalGuardiansReviewedNumber === 'function' ? getCrystalGuardiansReviewedNumber(card) : 0;
   const stampedBoosterReverse = exDeltaReverse || (holon >= 1 && holon <= 98) ||
     (typeof isPowerKeepersStampedReverseCard === 'function' && isPowerKeepersStampedReverseCard(card)) || crystal ||
-    (typeof isDragonFrontiersStampedReverseCard==='function' && isDragonFrontiersStampedReverseCard(card));
+    (typeof isDragonFrontiersStampedReverseCard==='function' && isDragonFrontiersStampedReverseCard(card)) ||
+    (typeof isLegendMakerStampedReverseCard==='function' && isLegendMakerStampedReverseCard(card));
   const wStamp = getReviewedWStampPromo(card);
   const correction = getCardVariantSupplement(card);
   const anniversary = getThirtyCelebrationVariantSupplement(card);
