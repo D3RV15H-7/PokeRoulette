@@ -320,6 +320,14 @@
     "base3-15:v141:%5B%22holo%22%2C%22cosmos%22%2C%22tempest-gift-box%22%2C%22standard%22%2C%5B%5D%5D": {
       "reference": "https://pennysleeve.app/sets/english/fossil/15",
       "image": "https://img.cardcorpus.com/s1/480/ec4444e82aa75e83a21ae8b7192a2692.avif"
+    },
+    "ex14-14:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://www.tcgplayer.com/product/174489",
+      "image": "https://tcgplayer-cdn.tcgplayer.com/product/174489_in_1000x1000.jpg"
+    },
+    "ex14-28:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/ex-crystal-guardians/28",
+      "image": "https://img.cardcorpus.com/s1/480/034ac382b348fc402a5b0db9d790b16b.avif"
     }
   }
 }

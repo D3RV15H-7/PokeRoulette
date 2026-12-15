@@ -6877,10 +6877,18 @@ function isPowerKeepersStampedReverseCard(card) {
   if (!id || !number || +id[1] !== +number[1] || +number[1] < 1 || +number[1] > 91) return false;
   return getExpansionCardPrintingEvidence(card)?.setId === 'ex16';
 }
+// EX Crystal Guardians' official #1–88 booster parallels are set-logo stamped.
+function getCrystalGuardiansReviewedNumber(card) {
+  const id = /^ex14-(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  const number = /^0*(\d+)(?:\/100)?$/.exec(String(card?.number || card?.localId || ''));
+  if (!id || !number || +id[1] !== +number[1] || +id[1] < 1 || +id[1] > 88) return 0;
+  return getExpansionCardPrintingEvidence(card)?.setId === 'ex14' ? +id[1] : 0;
+}
 function hasExSetLogoBoosterReverse(card) {
   const n=getHolonPhantomsNumber(card);
   return (typeof getExDeltaSpeciesReverseNumber==='function' && !!getExDeltaSpeciesReverseNumber(card)) || (n>=1 && n<=98) ||
-    (typeof isPowerKeepersStampedReverseCard==='function' && isPowerKeepersStampedReverseCard(card));
+    (typeof isPowerKeepersStampedReverseCard==='function' && isPowerKeepersStampedReverseCard(card)) ||
+    (typeof getCrystalGuardiansReviewedNumber==='function' && Boolean(getCrystalGuardiansReviewedNumber(card)));
 }
 function isHolonGoldStarBaseAlias(card,key) {
   const n=getHolonPhantomsNumber(card);
@@ -7227,8 +7235,9 @@ function getNamedCardVariantDefinitions(card) {
     return [{key:'standard', label:'Stamp (30th Anniversary)', printing:getMeeAnniversaryBasePrinting()}];
   }
   const exDeltaReverse = typeof getExDeltaSpeciesReverseNumber === 'function' ? getExDeltaSpeciesReverseNumber(card) : 0;
+  const crystal = typeof getCrystalGuardiansReviewedNumber === 'function' ? getCrystalGuardiansReviewedNumber(card) : 0;
   const stampedBoosterReverse = exDeltaReverse || (holon >= 1 && holon <= 98) ||
-    (typeof isPowerKeepersStampedReverseCard === 'function' && isPowerKeepersStampedReverseCard(card));
+    (typeof isPowerKeepersStampedReverseCard === 'function' && isPowerKeepersStampedReverseCard(card)) || crystal;
   const wStamp = getReviewedWStampPromo(card);
   const correction = getCardVariantSupplement(card);
   const anniversary = getThirtyCelebrationVariantSupplement(card);
@@ -7339,7 +7348,7 @@ function getNamedCardVariantDefinitions(card) {
     const key = p.type === 'reverse' && simple(p) && baseType !== 'reverse' ? 'reverseHolo' : identity;
     const label = holon === 21 && simple(p) && p.type==='holo' ? 'Holo (FireMist Deck)'
       : holon === 22 && simple(p) && p.type==='holo' ? 'Holo (FloodRush Deck)'
-      : holon === 111 && simple(p) && p.type==='holo' ? 'Holo (Booster)'
+      : (holon === 111 || crystal === 5) && simple(p) && p.type==='holo' ? 'Holo (Booster)'
       : exDeltaEvent === 'comic-con' && p.type === 'normal' && p.stamp.join() === 'comic-con'
       ? 'Stamp (Comic-Con)' : namedPrintingLabel(p, baseType);
     if (!definitions.some(v => v.key === key)) definitions.push({ key, label });
@@ -10123,6 +10132,13 @@ function getVerifiedVintageUnlimitedScan(card) {
     identity.name(name) === identity.name(card.name) ? image : '';
 }
 function getCardArtworkSources(card) {
+  if (typeof getCrystalGuardiansReviewedNumber === 'function' && getCrystalGuardiansReviewedNumber(card) === 5 &&
+      (!card.language || /^en(?:glish|[-_]|$)/i.test(card.language))) {
+    // The green #5 slot represents the Earth Shower non-holo, not the booster holo.
+    const face='52159d43108e542c42d854efb8da287e';
+    return {small:[240,480].map(width=>fossilEditionArtworkUrl(face,width)),
+      large:[480,960,240].map(width=>fossilEditionArtworkUrl(face,width))};
+  }
   const fossil = getFossilEditionPair(card);
   const jungle = typeof getReviewedJungleEditionPair === 'function' && getReviewedJungleEditionPair(card);
   const movie = typeof getReviewedWizardsMovieNumber === 'function' && getReviewedWizardsMovieNumber(card);
