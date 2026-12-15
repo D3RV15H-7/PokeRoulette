@@ -6947,9 +6947,59 @@ function isLegendMakerStampedReverseCard(card) {
   if (!id || !number || +id[1] !== +number[1] || +number[1] < 1 || +number[1] > 82) return false;
   return getExpansionCardPrintingEvidence(card)?.setId === 'ex12';
 }
+// Reviewed English EX Team Rocket Returns booster and deck checklist.
+const ROCKET_RETURNS_NAMES = Object.freeze([
+  "Azumarill", "Dark Ampharos", "Dark Crobat", "Dark Electrode", "Dark Houndoom", "Dark Hypno",
+  "Dark Marowak", "Dark Octillery", "Dark Slowking", "Dark Steelix", "Jumpluff", "Kingdra",
+  "Piloswine", "Togetic", "Dark Dragonite", "Dark Muk", "Dark Raticate", "Dark Sandslash",
+  "Dark Tyranitar", "Dark Tyranitar", "Delibird", "Furret", "Ledian", "Magby",
+  "Misdreavus", "Quagsire", "Qwilfish", "Yanma", "Dark Arbok", "Dark Ariados",
+  "Dark Dragonair", "Dark Dragonair", "Dark Flaaffy", "Dark Golbat", "Dark Golduck", "Dark Gyarados",
+  "Dark Houndoom", "Dark Magcargo", "Dark Magneton", "Dark Pupitar", "Dark Pupitar", "Dark Weezing",
+  "Heracross", "Magmar", "Mantine", "Rocket's Meowth", "Rocket's Wobbuffet", "Seadra",
+  "Skiploom", "Togepi", "Cubone", "Dratini", "Dratini", "Drowzee",
+  "Ekans", "Grimer", "Hoppip", "Horsea", "Houndour", "Houndour",
+  "Koffing", "Larvitar", "Larvitar", "Ledyba", "Magikarp", "Magnemite",
+  "Mareep", "Marill", "Onix", "Psyduck", "Rattata", "Rattata",
+  "Remoraid", "Sandshrew", "Sentret", "Slowpoke", "Slugma", "Spinarak",
+  "Swinub", "Voltorb", "Wooper", "Zubat", "Copycat", "Pokémon Retriever",
+  "Pow! Hand Extension", "Rocket's Admin.", "Rocket's Hideout", "Rocket's Mission", "Rocket's Poké Ball", "Rocket's Tricky Gym",
+  "Surprise! Time Machine", "Swoop! Teleporter", "Venture Bomb", "Dark Metal Energy", "R Energy", "Rocket's Articuno ex",
+  "Rocket's Entei ex", "Rocket's Hitmonchan ex", "Rocket's Mewtwo ex", "Rocket's Moltres ex", "Rocket's Scizor ex", "Rocket's Scyther ex",
+  "Rocket's Sneasel ex", "Rocket's Snorlax ex", "Rocket's Suicune ex", "Rocket's Zapdos ex", "Mudkip ☆", "Torchic ☆",
+  "Treecko ☆", "Charmeleon", "Here Comes Team Rocket!"
+]);
+function reviewedRocketReturnsNumber(card) {
+  const id=/^ex7-0*(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  if (!id || ['originalSetId','setId'].some(k=>card[k] && String(card[k]).toLowerCase()!=='ex7')) return 0;
+  if (card.language && !/^en(?:glish|[-_]|$)/i.test(card.language)) return 0;
+  const n=+id[1];
+  const number=/^0*(\d+)(?:\/109)?$/.exec(String(card.printedNumber || card.number || card.localId || ''));
+  const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'")
+    .replace(/-(?=ex$)/,' ').replace(/\s+(?:star|[★☆])$/,' ☆').trim();
+  return number && +number[1]===n && n>=1 && n<=111 &&
+    norm(card.name)===norm(ROCKET_RETURNS_NAMES[n-1]) ? n : 0;
+}
+function getReviewedRocketReturnsOptions(card) {
+  const n=reviewedRocketReturnsNumber(card);
+  if(!n)return null;
+  const make=(type,foil='',stamp=[])=>normaliseNamedPrinting({type,foil,stamp});
+  const base=n<=14 || n>=96?'holo':'normal';
+  const rows=[{key:'standard',label:base==='holo'?'Holo':'Standard',printing:make(base)}];
+  if(n<=95)rows.push({key:'reverseHolo',label:'Stamped Reverse',printing:make('reverse','',['set-logo'])});
+  const deck={1:['normal','Non Holo (James Deck)'],7:['normal','Non Holo (Jessie Deck)'],
+    15:['holo','Pixel Cosmos Holo (James Deck)'],20:['holo','Pixel Cosmos Holo (Jessie Deck)']}[n];
+  const add=(printing,label)=>rows.push({key:namedVariantKey(printing),label,printing});
+  // The existing cosmos key belongs to this same deck copy. Keep its ticks
+  // and exact quote binding while spelling out the observed pattern.
+  if(deck)add(make(deck[0],deck[0]==='holo'?'cosmos':''),deck[1]);
+  if(n===37)add(make('normal','',['pre-release']),'Stamp (Prerelease)');
+  return rows;
+}
 function hasExSetLogoBoosterReverse(card) {
   const n=getHolonPhantomsNumber(card);
-  return (typeof getExDeltaSpeciesReverseNumber==='function' && !!getExDeltaSpeciesReverseNumber(card)) || (n>=1 && n<=98) ||
+  const rocket=typeof reviewedRocketReturnsNumber==='function' ? reviewedRocketReturnsNumber(card) : 0;
+  return (rocket>=1 && rocket<=95) || (typeof getExDeltaSpeciesReverseNumber==='function' && !!getExDeltaSpeciesReverseNumber(card)) || (n>=1 && n<=98) ||
     (typeof isPowerKeepersStampedReverseCard==='function' && isPowerKeepersStampedReverseCard(card)) ||
     (typeof getCrystalGuardiansReviewedNumber==='function' && Boolean(getCrystalGuardiansReviewedNumber(card))) ||
     (typeof isDragonFrontiersStampedReverseCard==='function' && isDragonFrontiersStampedReverseCard(card)) ||
@@ -7233,6 +7283,8 @@ function getNamedCardVariantDefinitions(card) {
   if (!card) return [];
   const reviewedOptions = getReviewedWizardsPrintingOptions(card) || getReviewedFossilAerodactylOptions(card) || getReviewedFossilZapdosOptions(card);
   if (reviewedOptions) return reviewedOptions;
+  const rocketOptions=typeof getReviewedRocketReturnsOptions==='function' && getReviewedRocketReturnsOptions(card);
+  if (rocketOptions) return rocketOptions;
   if (isReviewedWizardsReverseOnly(card)) return [{key:'standard',label:'Reverse Holo',
     printing:normaliseNamedPrinting({type:'reverse'})}];
   const jungleNumber = reviewedJungleVariantNumber(card);
@@ -7535,6 +7587,7 @@ function getAvailableSetCardVariants(card) {
   let definitions = getNamedCardVariantDefinitions(card).filter(option =>
     !isExcludedJumboVariantOption(option) && !isMissingSymbolSetVariant(option) &&
     !isExcludedReviewedVariantPrinting(card, option.printing || decodeNamedVariantKey(option.key)));
+  if (typeof reviewedRocketReturnsNumber==='function' && reviewedRocketReturnsNumber(card)) return definitions;
   if (isReviewedWizardsReverseOnly(card) || getReviewedWizardsPrintingOptions(card) || isReviewedFossilAerodactyl(card) || isReviewedFossilZapdos(card) ||
       ['45','61'].includes(reviewedJungleVariantNumber(card))) return definitions;
   if (typeof isMepCelebratoryFanfare120 === 'function' && isMepCelebratoryFanfare120(card)) return definitions;
@@ -15818,6 +15871,12 @@ function selectedSetPriceKeys(card,aliases=[]){
     if(key==='other'){const extras=(card._printingQuotes||[]).filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');if(extras.length===1){const p=extras[0].printing;key='v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));}}
     if(exclusive && (key===namedVariantKey(exclusive)||['holo','reverseHolo'].includes(key)||isGenericPromoFinish(decodeNamedVariantKey(key),exclusive)))key='standard';
     if(!isMissingSymbolSetVariant({key}) && (['standard','holo','reverseHolo','other'].includes(key)||key.startsWith('v141:')))result.add(key);
+  }
+  const rocket=typeof getReviewedRocketReturnsOptions==='function' && getReviewedRocketReturnsOptions(card);
+  if(rocket){
+    const valid=new Set(rocket.map(v=>v.key));
+    // Filter obsolete UI keys in totals without deleting saved selections.
+    return [...result].filter(key=>valid.has(key));
   }
   // Only documented physical printings contribute to Delta Reign values.
   // Keep a legacy plain Holo tick as the base when it was the only selection.
