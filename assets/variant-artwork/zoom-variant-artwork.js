@@ -406,13 +406,13 @@
       ? {image:fossilEditionArtworkUrl(jungleEdition[2],480),
         reference:'https://pennysleeve.app/sets/english/jungle/'+jungleEdition[0]+'?copy=first-edition-non-holo'}
       : null;
-    // Fossil Zapdos has two distinct unstamped booster foils. Do not let
-    // the generic Unlimited scan stand in for either, or a test Cosmos for Tempest.
-    const zapdosScan = typeof isReviewedFossilZapdos === 'function' && isReviewedFossilZapdos(card) &&
-      (!card.language || /^en(?:glish|[-_]|$)/i.test(card.language)) &&
-      (key === 'standard' ? '58dc7e08faccc3bc35a88224f3620921' :
-       p?.type === 'holo' && p.foil === 'cosmos' && p.subtype === 'tempest-gift-box' &&
-       p.size === 'standard' && !p.stamp?.length ? 'ec4444e82aa75e83a21ae8b7192a2692' : '');
+    const reviewedZapdos = typeof isReviewedFossilZapdos === 'function' && isReviewedFossilZapdos(card) &&
+      (!card.language || /^en(?:glish|[-_]|$)/i.test(card.language));
+    // The corpus's generic Unlimited front shows an evolution-box cutout.
+    // Until a usable Corrected Foil scan is verified, do not fall back to it.
+    const zapdosScan = reviewedZapdos && p?.type === 'holo' && p.foil === 'cosmos' &&
+      p.subtype === 'tempest-gift-box' && p.size === 'standard' && !p.stamp?.length
+      ? 'ec4444e82aa75e83a21ae8b7192a2692' : '';
     const fossilScan = zapdosScan ? {image:fossilEditionArtworkUrl(zapdosScan,480)} :
       jungleScan || getFossilFirstEditionScan(card,option);
     const printing = cardCorpus?.uiPrinting(card,option,decodeNamedVariantKey);
@@ -425,7 +425,8 @@
       if (!imageUrl) { unavailable(); return; }
       loadArtwork(imageUrl, label, plot, token, key, unavailable);
     };
-    if (fossilScan) showEntry(fossilScan);
+    if (reviewedZapdos && key === 'standard') showEntry(null);
+    else if (fossilScan) showEntry(fossilScan);
     else artworkManifest().then(async manifest => {
       if (token !== epoch) return;
       const fallback = Object.hasOwn(manifest,lookupKey) ? manifest[lookupKey] : null;
