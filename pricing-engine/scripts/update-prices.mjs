@@ -1,3 +1,4 @@
+import {applyFireRedLeafGreenPrices} from './firered-leafgreen-prices.mjs';
 import {applyUnseenForcesPrices} from './unseen-forces-prices.mjs';
 import {applyRocketReturnsPrices} from './rocket-returns-prices.mjs';
 import {applyDeoxysPrices} from './deoxys-prices.mjs';
@@ -438,6 +439,7 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  Object.assign(summary,applyLegendMakerPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyEmeraldPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyUnseenForcesPrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyFireRedLeafGreenPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyRocketReturnsPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyDeoxysPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  for(const [cardId,record] of Object.entries(cards)){if(!record.quote)snapshot.diagnostics.unpriced.push({cardId,name:record.name,setId:record.setId,checkedAt:record.checkedAt,reason:record.marketMatchReason||record.noPriceReason||'source_has_no_supported_market_quote'});if(record.quote)summary.priced++;else summary.unpriced++;if(record.retained)summary.retained++;}

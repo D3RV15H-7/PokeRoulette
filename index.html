@@ -6951,6 +6951,63 @@ function isLegendMakerStampedReverseCard(card) {
   return getExpansionCardPrintingEvidence(card)?.setId === 'ex12';
 }
 // Reviewed English EX Team Rocket Returns booster and deck checklist.
+// The English EX FireRed & LeafGreen booster parallel is an Energy-symbol
+// Reverse, not a later expansion-stamped Reverse. Keep existing tick keys.
+const FIRERED_LEAFGREEN_NAMES = Object.freeze([
+ "Beedrill", "Butterfree", "Dewgong", "Ditto", "Exeggutor", "Kangaskhan",
+ "Marowak", "Nidoking", "Nidoqueen", "Pidgeot", "Poliwrath", "Raichu",
+ "Rapidash", "Slowbro", "Snorlax", "Tauros", "Victreebel", "Arcanine",
+ "Chansey", "Cloyster", "Dodrio", "Dugtrio", "Farfetch'd", "Fearow",
+ "Hypno", "Kingler", "Magneton", "Primeape", "Scyther", "Tangela",
+ "Charmeleon", "Drowzee", "Exeggcute", "Haunter", "Ivysaur", "Kakuna",
+ "Lickitung", "Mankey", "Metapod", "Nidorina", "Nidorino", "Onix",
+ "Parasect", "Persian", "Pidgeotto", "Poliwhirl", "Porygon", "Raticate",
+ "Venomoth", "Wartortle", "Weepinbell", "Wigglytuff", "Bellsprout", "Bulbasaur",
+ "Bulbasaur", "Caterpie", "Charmander", "Charmander", "Clefairy", "Cubone",
+ "Diglett", "Doduo", "Gastly", "Growlithe", "Jigglypuff", "Krabby",
+ "Magikarp", "Magnemite", "Meowth", "Nidoran♀", "Nidoran♂", "Paras",
+ "Pidgey", "Pikachu", "Poliwag", "Ponyta", "Rattata", "Seel",
+ "Shellder", "Slowpoke", "Spearow", "Squirtle", "Squirtle", "Venonat",
+ "Voltorb", "Weedle", "Bill's Maintenance", "Celio's Network", "Energy Removal 2", "Energy Switch",
+ "EXP. ALL", "Great Ball", "Life Herb", "Mt. Moon", "Poké Ball", "PokéDex (HANDY909)",
+ "Pokémon Reversal", "Prof. Oak's Research", "Super Scoop Up", "VS Seeker", "Potion", "Switch",
+ "Multi Energy", "Blastoise ex", "Charizard ex", "Clefable ex", "Electrode ex", "Gengar ex",
+ "Gyarados ex", "Mr. Mime ex", "Mr. Mime ex", "Venusaur ex", "Charmander", "Articuno ex",
+ "Moltres ex", "Zapdos ex",
+]);
+function reviewedFireRedLeafGreenNumber(card) {
+  const id=/^ex6-0*(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  if (!id || ['originalSetId','setId'].some(k=>card[k] && String(card[k]).toLowerCase()!=='ex6')) return 0;
+  if (card.language && !/^en(?:glish|[-_]|$)/i.test(card.language)) return 0;
+  const n=+id[1], number=/^0*(\d+)(?:\/112)?$/.exec(String(card.printedNumber || card.number || card.localId || ''));
+  const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'")
+    .replace(/-(?=ex$)/,' ').replace(/\s+([♀♂])/g,'$1').trim();
+  return number && +number[1]===n && n>=1 && n<=116 && norm(card.name)===norm(FIRERED_LEAFGREEN_NAMES[n-1]) ? n : 0;
+}
+function isFireRedLeafGreenReverseAlias(card,key) {
+  const n=reviewedFireRedLeafGreenNumber(card);
+  if(!n||n>103)return false;
+  if(key==='reverseHolo')return true;
+  const p=decodeNamedVariantKey(key);
+  return !!p && p.size==='standard' && !p.subtype && !p.stamp.length &&
+    (p.type==='reverse'&&!p.foil || p.type==='holo'&&p.foil==='energy');
+}
+function getReviewedFireRedLeafGreenOptions(card) {
+  const n=reviewedFireRedLeafGreenNumber(card);
+  if(!n)return null;
+  const make=(type,foil='',stamp=[])=>normaliseNamedPrinting({type,foil,stamp});
+  const base=n<=17||n>=104?'holo':'normal';
+  const rows=[{key:'standard',label:base==='holo'?'Holo':'Standard',printing:make(base)}];
+  const add=(printing,label)=>rows.push({key:namedVariantKey(printing),label,printing});
+  if(n<=103)add(make('reverse','energy'),'Reverse Holo (Energy Foil)');
+  if(n===50)add(make('normal','',['pre-release']),'Stamp (Prerelease)');
+  if(n===98)add(make('normal','',['professor-program']),'Stamp (Professor Program)');
+  if(n===63||n===67){
+    add(normaliseNamedPrinting({type:'reverse',foil:'energy',subtype:'rarity-error'}),'Reverse Holo (Energy Foil · Rarity Error)');
+    add(normaliseNamedPrinting({type:'normal',subtype:'rarity-error'}),'Non Holo (Rarity Error)');
+  }
+  return rows;
+}
 const ROCKET_RETURNS_NAMES = Object.freeze([
   "Azumarill", "Dark Ampharos", "Dark Crobat", "Dark Electrode", "Dark Houndoom", "Dark Hypno",
   "Dark Marowak", "Dark Octillery", "Dark Slowking", "Dark Steelix", "Jumpluff", "Kingdra",
@@ -7348,6 +7405,8 @@ function getNamedCardVariantDefinitions(card) {
   if (!card) return [];
   const reviewedOptions = getReviewedWizardsPrintingOptions(card) || getReviewedFossilAerodactylOptions(card) || getReviewedFossilZapdosOptions(card);
   if (reviewedOptions) return reviewedOptions;
+  const fireRedLeafGreenOptions=typeof getReviewedFireRedLeafGreenOptions==='function' && getReviewedFireRedLeafGreenOptions(card);
+  if (fireRedLeafGreenOptions) return fireRedLeafGreenOptions;
   const rocketOptions=typeof getReviewedRocketReturnsOptions==='function' && getReviewedRocketReturnsOptions(card);
   if (rocketOptions) return rocketOptions;
   const unseenOptions=typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card);
@@ -7656,6 +7715,7 @@ function getAvailableSetCardVariants(card) {
     !isExcludedReviewedVariantPrinting(card, option.printing || decodeNamedVariantKey(option.key)));
   if (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) return definitions;
   if (typeof reviewedRocketReturnsNumber==='function' && reviewedRocketReturnsNumber(card)) return definitions;
+  if (typeof reviewedFireRedLeafGreenNumber==='function' && reviewedFireRedLeafGreenNumber(card)) return definitions;
   if (isReviewedWizardsReverseOnly(card) || getReviewedWizardsPrintingOptions(card) || isReviewedFossilAerodactyl(card) || isReviewedFossilZapdos(card) ||
       ['45','61'].includes(reviewedJungleVariantNumber(card))) return definitions;
   if (typeof isMepCelebratoryFanfare120 === 'function' && isMepCelebratoryFanfare120(card)) return definitions;
@@ -7783,6 +7843,10 @@ function migrateNamedSetCardVariants(card) {
       const reviewed = canonicalJungleScratchPrinting(jungleNumber,p);
       if (reviewed && reviewed !== p && namedVariantKey(reviewed) !== key) move(key,namedVariantKey(reviewed));
     }
+  }
+  if (typeof reviewedFireRedLeafGreenNumber==='function' && reviewedFireRedLeafGreenNumber(card)) {
+    const reverse=namedVariantKey(normaliseNamedPrinting({type:'reverse',foil:'energy'}));
+    for(const key of getOwnedSetCardVariants(card)) if(isFireRedLeafGreenReverseAlias(card,key)) move(key,reverse);
   }
   for (const key of getOwnedSetCardVariants(card)) {
     const alias=classicUkPrintingAlias(card,key,decodeNamedVariantKey(key));
@@ -15946,10 +16010,13 @@ function selectedSetPriceKeys(card,aliases=[]){
     if(key.startsWith('v141:')){try{const p=JSON.parse(decodeURIComponent(key.slice(5)));if(!p[1]&&!p[2]&&p[3]==='standard'&&Array.isArray(p[4])&&!p[4].length){if(p[0]===card.baseFinish)key='standard';else if(p[0]==='reverse')key='reverseHolo';}}catch{}}
     if(key==='other'){const extras=(card._printingQuotes||[]).filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');if(extras.length===1){const p=extras[0].printing;key='v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));}}
     if(exclusive && (key===namedVariantKey(exclusive)||['holo','reverseHolo'].includes(key)||isGenericPromoFinish(decodeNamedVariantKey(key),exclusive)))key='standard';
+    if(typeof isFireRedLeafGreenReverseAlias==='function' && isFireRedLeafGreenReverseAlias(card,key))
+      key=namedVariantKey(normaliseNamedPrinting({type:'reverse',foil:'energy'}));
     if(!isMissingSymbolSetVariant({key}) && (['standard','holo','reverseHolo','other'].includes(key)||key.startsWith('v141:')))result.add(key);
   }
   const reviewed=(typeof getReviewedRocketReturnsOptions==='function' && getReviewedRocketReturnsOptions(card)) ||
-    (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card));
+    (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) ||
+    (typeof getReviewedFireRedLeafGreenOptions==='function' && getReviewedFireRedLeafGreenOptions(card));
   if(reviewed){
     const valid=new Set(reviewed.map(v=>v.key));
     // Filter obsolete UI keys in totals without deleting saved selections.
@@ -24317,7 +24384,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=12"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=16"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=17"></script>
 </body>
 </html>
 

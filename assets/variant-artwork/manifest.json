@@ -332,6 +332,22 @@
     "ex14-28:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
       "reference": "https://pennysleeve.app/sets/english/ex-crystal-guardians/28",
       "image": "https://img.cardcorpus.com/s1/480/034ac382b348fc402a5b0db9d790b16b.avif"
+    },
+    "ex6-50:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pre-release%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/ex-firered-leafgreen/50?copy=non-holo-prerelease",
+      "image": "https://img.cardcorpus.com/s1/480/eae8916da4da208313faf71c0d082113.avif"
+    },
+    "ex6-98:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22professor-program%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/ex-firered-leafgreen/98?copy=non-holo-professor-program-stamp",
+      "image": "https://img.cardcorpus.com/s1/480/7d56cf29ab01660a904edb5a9e1b8b72.avif"
+    },
+    "ex6-63:v141:%5B%22normal%22%2C%22%22%2C%22rarity-error%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/ex-firered-leafgreen/63?copy=non-holo-uncommon-rarity-error",
+      "image": "https://img.cardcorpus.com/s1/480/93b31e3b8a1aa0a3483b27a30608093c.avif"
+    },
+    "ex6-67:v141:%5B%22normal%22%2C%22%22%2C%22rarity-error%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/ex-firered-leafgreen/67?copy=non-holo-uncommon-rarity-error",
+      "image": "https://img.cardcorpus.com/s1/480/bf5311ff8bfee47f220254ed5e39b545.avif"
     }
   }
 }
