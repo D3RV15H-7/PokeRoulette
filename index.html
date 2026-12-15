@@ -6950,9 +6950,51 @@ function isLegendMakerStampedReverseCard(card) {
   if (!id || !number || +id[1] !== +number[1] || +number[1] < 1 || +number[1] > 82) return false;
   return getExpansionCardPrintingEvidence(card)?.setId === 'ex12';
 }
-// Reviewed English EX Team Rocket Returns booster and deck checklist.
-// The English EX FireRed & LeafGreen booster parallel is an Energy-symbol
-// Reverse, not a later expansion-stamped Reverse. Keep existing tick keys.
+// EX Hidden Legends uses Energy Foil for its 92 Parallel Set printings.
+const HIDDEN_LEGENDS_NAMES=Object.freeze(["Banette","Claydol","Crobat","Dark Celebi","Electrode","Exploud","Heracross","Jirachi","Machamp","Medicham","Metagross","Milotic","Pinsir","Shiftry","Walrein","Bellossom","Chimecho","Gorebyss","Huntail","Masquerain","Metang","Ninetales","Rain Castform","Relicanth","Snow-cloud Castform","Sunny Castform","Tropius","Beldum","Beldum","Castform","Claydol","Corsola","Dodrio","Glalie","Gloom","Golbat","Igglybuff","Lanturn","Loudred","Luvdisc","Machoke","Medicham","Metang","Metang","Nuzleaf","Rhydon","Sealeo","Spinda","Starmie","Swalot","Tentacruel","Baltoy","Baltoy","Beldum","Chikorita","Chinchou","Chinchou","Clamperl","Cyndaquil","Doduo","Feebas","Gulpin","Jigglypuff","Machop","Meditite","Meditite","Minun","Oddish","Plusle","Rhyhorn","Seedot","Shuppet","Snorunt","Spheal","Staryu","Surskit","Tentacool","Togepi","Totodile","Voltorb","Vulpix","Whismur","Zubat","Ancient Technical Machine [Ice]","Ancient Technical Machine [Rock]","Ancient Technical Machine [Steel]","Ancient Tomb","Desert Ruins","Island Cave","Life Herb","Magnetic Storm","Steven's Advice","Groudon ex","Kyogre ex","Metagross ex","Ninetales ex","Regice ex","Regirock ex","Registeel ex","Vileplume ex","Wigglytuff ex","Groudon"]);
+function reviewedHiddenLegendsNumber(card) {
+  const id=/^ex5-0*(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  if (!id || ['originalSetId','setId'].some(k=>card[k] && String(card[k]).toLowerCase()!=='ex5')) return 0;
+  if (card.language && !/^en(?:glish|[-_]|$)/i.test(card.language)) return 0;
+  const n=+id[1], number=/^0*(\d+)(?:\/101)?$/.exec(String(card.printedNumber || card.number || card.localId || ''));
+  const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'")
+    .replace(/-(?=ex$)/,' ').replace(/\s+([♀♂])/g,'$1').trim();
+  return number && +number[1]===n && n>=1 && n<=102 && norm(card.name)===norm(HIDDEN_LEGENDS_NAMES[n-1]) ? n : 0;
+}
+function isHiddenLegendsReverseAlias(card,key) {
+  const n=reviewedHiddenLegendsNumber(card);
+  if(!n||n>92)return false;
+  if(key==='reverseHolo')return true;
+  const p=decodeNamedVariantKey(key);
+  return !!p && p.size==='standard' && !p.subtype && !p.stamp.length &&
+    (p.type==='reverse'&&!p.foil || p.type==='holo'&&p.foil==='energy');
+}
+function getLegacyHiddenLegendsEventKey(card,key) {
+  const n=reviewedHiddenLegendsNumber(card);
+  const original=n===9?'national-championships':n===64?'city-championships':'';
+  if(!original||!key?.startsWith('v141:'))return '';
+  try {
+    const [type,foil,subtype,size,stamps]=JSON.parse(decodeURIComponent(key.slice(5)));
+    if(['normal','holo'].includes(type)&&!foil&&!subtype&&size==='standard'&&
+        Array.isArray(stamps)&&stamps.length===1&&stamps[0]===original)
+      return namedVariantKey(normaliseNamedPrinting({type:'normal',stamp:[n===9?'em-uk-national':'em-uk-city']}));
+  } catch (_) {}
+  return '';
+}
+function getReviewedHiddenLegendsOptions(card) {
+  const n=reviewedHiddenLegendsNumber(card);
+  if(!n)return null;
+  const make=(type,foil='',stamp=[])=>normaliseNamedPrinting({type,foil,stamp});
+  const base=n<=15||n>=93?'holo':'normal';
+  const rows=[{key:'standard',label:base==='holo'?'Holo':'Standard',printing:make(base)}];
+  const add=(printing,label)=>rows.push({key:namedVariantKey(printing),label,printing});
+  if(n<=92)add(make('reverse','energy'),'Reverse Holo (Energy Foil)');
+  if(n===9)add(make('normal','',['em-uk-national']),'Stamp (National Championships)');
+  if(n===11)add(make('normal'),'Non Holo (Wish Maker Deck)');
+  if(n===64)add(make('normal','',['em-uk-city']),'Stamp (City Championships)');
+  return rows;
+}
+// FireRed & LeafGreen uses Energy Foil, not a later expansion-stamped Reverse.
 const FIRERED_LEAFGREEN_NAMES = Object.freeze([
  "Beedrill", "Butterfree", "Dewgong", "Ditto", "Exeggutor", "Kangaskhan",
  "Marowak", "Nidoking", "Nidoqueen", "Pidgeot", "Poliwrath", "Raichu",
@@ -7008,6 +7050,7 @@ function getReviewedFireRedLeafGreenOptions(card) {
   }
   return rows;
 }
+// Reviewed English EX Team Rocket Returns booster and deck checklist.
 const ROCKET_RETURNS_NAMES = Object.freeze([
   "Azumarill", "Dark Ampharos", "Dark Crobat", "Dark Electrode", "Dark Houndoom", "Dark Hypno",
   "Dark Marowak", "Dark Octillery", "Dark Slowking", "Dark Steelix", "Jumpluff", "Kingdra",
@@ -7405,6 +7448,8 @@ function getNamedCardVariantDefinitions(card) {
   if (!card) return [];
   const reviewedOptions = getReviewedWizardsPrintingOptions(card) || getReviewedFossilAerodactylOptions(card) || getReviewedFossilZapdosOptions(card);
   if (reviewedOptions) return reviewedOptions;
+  const hiddenLegendsOptions=typeof getReviewedHiddenLegendsOptions==='function' && getReviewedHiddenLegendsOptions(card);
+  if (hiddenLegendsOptions) return hiddenLegendsOptions;
   const fireRedLeafGreenOptions=typeof getReviewedFireRedLeafGreenOptions==='function' && getReviewedFireRedLeafGreenOptions(card);
   if (fireRedLeafGreenOptions) return fireRedLeafGreenOptions;
   const rocketOptions=typeof getReviewedRocketReturnsOptions==='function' && getReviewedRocketReturnsOptions(card);
@@ -7715,6 +7760,7 @@ function getAvailableSetCardVariants(card) {
     !isExcludedReviewedVariantPrinting(card, option.printing || decodeNamedVariantKey(option.key)));
   if (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) return definitions;
   if (typeof reviewedRocketReturnsNumber==='function' && reviewedRocketReturnsNumber(card)) return definitions;
+  if (typeof reviewedHiddenLegendsNumber==='function' && reviewedHiddenLegendsNumber(card)) return definitions;
   if (typeof reviewedFireRedLeafGreenNumber==='function' && reviewedFireRedLeafGreenNumber(card)) return definitions;
   if (isReviewedWizardsReverseOnly(card) || getReviewedWizardsPrintingOptions(card) || isReviewedFossilAerodactyl(card) || isReviewedFossilZapdos(card) ||
       ['45','61'].includes(reviewedJungleVariantNumber(card))) return definitions;
@@ -7842,6 +7888,14 @@ function migrateNamedSetCardVariants(card) {
       const p = decodeNamedVariantKey(key);
       const reviewed = canonicalJungleScratchPrinting(jungleNumber,p);
       if (reviewed && reviewed !== p && namedVariantKey(reviewed) !== key) move(key,namedVariantKey(reviewed));
+    }
+  }
+  if (typeof reviewedHiddenLegendsNumber==='function' && reviewedHiddenLegendsNumber(card)) {
+    const reverse=namedVariantKey(normaliseNamedPrinting({type:'reverse',foil:'energy'}));
+    for(const key of getOwnedSetCardVariants(card)) {
+      if(isHiddenLegendsReverseAlias(card,key)) move(key,reverse);
+      const promo=getLegacyHiddenLegendsEventKey(card,key);
+      if(promo)move(key,promo);
     }
   }
   if (typeof reviewedFireRedLeafGreenNumber==='function' && reviewedFireRedLeafGreenNumber(card)) {
@@ -16010,13 +16064,16 @@ function selectedSetPriceKeys(card,aliases=[]){
     if(key.startsWith('v141:')){try{const p=JSON.parse(decodeURIComponent(key.slice(5)));if(!p[1]&&!p[2]&&p[3]==='standard'&&Array.isArray(p[4])&&!p[4].length){if(p[0]===card.baseFinish)key='standard';else if(p[0]==='reverse')key='reverseHolo';}}catch{}}
     if(key==='other'){const extras=(card._printingQuotes||[]).filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');if(extras.length===1){const p=extras[0].printing;key='v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));}}
     if(exclusive && (key===namedVariantKey(exclusive)||['holo','reverseHolo'].includes(key)||isGenericPromoFinish(decodeNamedVariantKey(key),exclusive)))key='standard';
-    if(typeof isFireRedLeafGreenReverseAlias==='function' && isFireRedLeafGreenReverseAlias(card,key))
+    if(typeof getLegacyHiddenLegendsEventKey==='function')key=getLegacyHiddenLegendsEventKey(card,key)||key;
+    if((typeof isFireRedLeafGreenReverseAlias==='function' && isFireRedLeafGreenReverseAlias(card,key)) ||
+       (typeof isHiddenLegendsReverseAlias==='function' && isHiddenLegendsReverseAlias(card,key)))
       key=namedVariantKey(normaliseNamedPrinting({type:'reverse',foil:'energy'}));
     if(!isMissingSymbolSetVariant({key}) && (['standard','holo','reverseHolo','other'].includes(key)||key.startsWith('v141:')))result.add(key);
   }
   const reviewed=(typeof getReviewedRocketReturnsOptions==='function' && getReviewedRocketReturnsOptions(card)) ||
     (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) ||
-    (typeof getReviewedFireRedLeafGreenOptions==='function' && getReviewedFireRedLeafGreenOptions(card));
+    (typeof getReviewedFireRedLeafGreenOptions==='function' && getReviewedFireRedLeafGreenOptions(card)) ||
+    (typeof getReviewedHiddenLegendsOptions==='function' && getReviewedHiddenLegendsOptions(card));
   if(reviewed){
     const valid=new Set(reviewed.map(v=>v.key));
     // Filter obsolete UI keys in totals without deleting saved selections.
@@ -24384,7 +24441,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=12"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=17"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=18"></script>
 </body>
 </html>
 

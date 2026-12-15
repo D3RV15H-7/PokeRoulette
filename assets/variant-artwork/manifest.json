@@ -348,6 +348,18 @@
     "ex6-67:v141:%5B%22normal%22%2C%22%22%2C%22rarity-error%22%2C%22standard%22%2C%5B%5D%5D": {
       "reference": "https://pennysleeve.app/sets/english/ex-firered-leafgreen/67?copy=non-holo-uncommon-rarity-error",
       "image": "https://img.cardcorpus.com/s1/480/bf5311ff8bfee47f220254ed5e39b545.avif"
+    },
+    "ex5-11:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/ex-hidden-legends/11?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/e4b7c568523f7a179eedfd09415227ff.avif"
+    },
+    "ex5-9:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22em-uk-national%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/ex-hidden-legends/9?copy=non-holo-national-championships-stamp",
+      "image": "https://img.cardcorpus.com/s1/480/89ffc923bee70678be7060b7a7184b72.avif"
+    },
+    "ex5-64:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22em-uk-city%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/ex-hidden-legends/64?copy=non-holo-city-championships-stamp",
+      "image": "https://img.cardcorpus.com/s1/480/3c9a77e3755ac54135262f2ac19aa6ab.avif"
     }
   }
 }
