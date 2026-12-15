@@ -6109,6 +6109,7 @@ function variantDisplayName(value) {
     'cosmos': 'Cosmos', 'cracked-ice': 'Cracked Ice', 'pokeball': 'Poke Ball',
     'masterball': 'Master Ball', 'greatball': 'Great Ball', 'ultraball': 'Ultra Ball',
     'battle-academy-2022-pikachu-60': 'Pikachu Deck 60',
+    'em-uk-city':'City Championships', 'em-uk-regional':'Regional Championships', 'em-uk-national':'National Championships',
     'gamestop': 'GameStop', 'eb-games': 'EB Games', '30th-anniversary': '30th Anniversary',
     '30th-pokeday': '30th PokéDay', 'wotc': 'W Stamp', 'non-holo': 'Non Holo' };
   return names[value] || String(value || '').split('-').map(word => word ? word[0].toUpperCase() + word.slice(1) : '').join(' ');
@@ -6257,7 +6258,41 @@ function playPokemonPrizeFinishLabel(card, p) {
 const NUMBERED_DECK_PRINTINGS = Object.freeze([
   ['swsh4','Vivid Voltage','43','Pikachu V',[{type:'holo',stamp:['battle-academy-2022-pikachu-60']}]]
 ]);
+// UK participation promos are not signed Worlds, Staff or US-only variants.
+const EMERALD_VERIFIED_PRINTINGS = Object.freeze({
+  1:['Blaziken','normal','','Wildfire Deck'],
+  3:['Exploud','normal','em-uk-national','', 'national-championships'],
+  7:['Manectric','normal','','Wildfire Deck'],
+  10:['Sceptile','normal','','Hydrobloom Deck'],
+  11:['Swampert','normal','','Feraligatr ex Epic Collection'],
+  29:['Grumpig','normal','pre-release'],
+  35:['Loudred','normal','em-uk-regional','', 'regional-championships'],
+  73:['Whismur','normal','em-uk-city','', 'city-championships'],
+  82:['Professor Birch','holo','professor-program']
+});
+function getEmeraldPrintingNumber(card, max=89) {
+  const id = /^ex9-(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  const number = /^0*(\d+)(?:\/106)?$/.exec(String(card?.number || card?.localId || ''));
+  if (!id || !number || +id[1] !== +number[1] || +number[1] < 1 || +number[1] > max) return 0;
+  return getExpansionCardPrintingEvidence(card)?.setId === 'ex9' ? +id[1] : 0;
+}
+function getReviewedEmeraldPrinting(card) {
+  const row=EMERALD_VERIFIED_PRINTINGS[getEmeraldPrintingNumber(card)];
+  return row?.[0]===card?.name ? row : null;
+}
+function getLegacyEmeraldEventKey(card,key) {
+  const r=getReviewedEmeraldPrinting(card);
+  if (!r?.[4] || !key?.startsWith('v141:')) return '';
+  try {
+    const [type,foil,subtype,size,old]=JSON.parse(decodeURIComponent(key.slice(5)));
+    if (['normal','holo'].includes(type)&&!foil&&!subtype&&size==='standard'&&Array.isArray(old)&&
+        old.length===1&&old[0]===r[4])return namedVariantKey(normaliseNamedPrinting({type:r[1],stamp:[r[2]]}));
+  } catch (_) {}
+  return '';
+}
 function getVerifiedAdditionalCardPrintings(card) {
+  const emerald = getReviewedEmeraldPrinting(card);
+  if (emerald) return [{type:emerald[1],stamp:emerald[2]?[emerald[2]]:[]}];
   const numberedDeck = findCardPrintingEvidence(card, NUMBERED_DECK_PRINTINGS);
   if (numberedDeck) return numberedDeck.printings;
   const prize = findCardPrintingEvidence(card, PERFECT_ORDER_COSMOS_PRIZE_PRINTINGS);
@@ -6904,7 +6939,8 @@ function hasExSetLogoBoosterReverse(card) {
     (typeof isPowerKeepersStampedReverseCard==='function' && isPowerKeepersStampedReverseCard(card)) ||
     (typeof getCrystalGuardiansReviewedNumber==='function' && Boolean(getCrystalGuardiansReviewedNumber(card))) ||
     (typeof isDragonFrontiersStampedReverseCard==='function' && isDragonFrontiersStampedReverseCard(card)) ||
-    (typeof isLegendMakerStampedReverseCard==='function' && isLegendMakerStampedReverseCard(card));
+    (typeof isLegendMakerStampedReverseCard==='function' && isLegendMakerStampedReverseCard(card)) ||
+    (typeof getEmeraldPrintingNumber==='function' && Boolean(getEmeraldPrintingNumber(card)));
 }
 function isHolonGoldStarBaseAlias(card,key) {
   const n=getHolonPhantomsNumber(card);
@@ -7122,6 +7158,11 @@ function isExcludedReviewedVariantPrinting(card, printing) {
   if (tokens.includes('gym-challenge') && card?.name==='Gengar' &&
       /^ex12-0*5$/i.test(String(card._tcgDexDetailId || card.id || '')) &&
       /^0*5(?:\/92)?$/.test(String(card.number || card.localId || ''))) return true;
+  // Exact foreign-event prints in Emerald; saved keys remain intact.
+  const emerald = typeof getEmeraldPrintingNumber==='function' ? getEmeraldPrintingNumber(card) : 0;
+  const foreign = {35:'state-championships',56:'wizard-world-philadelphia',59:'nintendo-world',
+    60:'comic-con',69:'wizard-world-chicago',70:'gen-con'};
+  if (foreign[emerald] && tokens.includes(foreign[emerald])) return true;
   // The Sydney 2000 collection's Gold Tail reprints are out of scope
   // throughout the app, regardless of the language on the face.
   if (tokens.some(t=>/^(?:gold-(?:pikachu-)?tail|pikachu-tail)(?:-stamp)?$/.test(t))) return true;
@@ -7149,6 +7190,14 @@ function isExcludedReviewedVariantPrinting(card, printing) {
   return (n === '45' || n === '61') && printing.type === 'reverse';
 }
 function isExcludedReviewedVariantKey(card,key) {
+  // Generic normalization rejects State stamps; inspect this legacy key
+  // before that rejection can turn it into a "previously saved" option.
+  if (typeof getEmeraldPrintingNumber==='function' && getEmeraldPrintingNumber(card)===35 && key?.startsWith('v141:')) {
+    try {
+      const marks=JSON.parse(decodeURIComponent(key.slice(5)))[4];
+      if (Array.isArray(marks) && marks.includes('state-championships')) return true;
+    } catch (_) {}
+  }
   return isExcludedReviewedVariantPrinting(card, key === 'reverseHolo'
     ? {type:'reverse'} : decodeNamedVariantKey(key));
 }
@@ -7260,7 +7309,9 @@ function getNamedCardVariantDefinitions(card) {
   const stampedBoosterReverse = exDeltaReverse || (holon >= 1 && holon <= 98) ||
     (typeof isPowerKeepersStampedReverseCard === 'function' && isPowerKeepersStampedReverseCard(card)) || crystal ||
     (typeof isDragonFrontiersStampedReverseCard==='function' && isDragonFrontiersStampedReverseCard(card)) ||
-    (typeof isLegendMakerStampedReverseCard==='function' && isLegendMakerStampedReverseCard(card));
+    (typeof isLegendMakerStampedReverseCard==='function' && isLegendMakerStampedReverseCard(card)) ||
+    (typeof getEmeraldPrintingNumber==='function' && Boolean(getEmeraldPrintingNumber(card)));
+  const emerald = typeof getEmeraldPrintingNumber==='function' ? getEmeraldPrintingNumber(card) : 0;
   const wStamp = getReviewedWStampPromo(card);
   const correction = getCardVariantSupplement(card);
   const anniversary = getThirtyCelebrationVariantSupplement(card);
@@ -7275,6 +7326,7 @@ function getNamedCardVariantDefinitions(card) {
   const finish = smReview?.base || correction?.baseFinish || evidenceBase || card.baseFinish || card._namedBaseFinish;
   const baseType = holon ? (holon <= 17 || holon >= 99 && holon <= 110 ? 'holo' : 'normal') :
     exDeltaReverse ? (exDeltaReverse <= 18 ? 'holo' : 'normal') :
+    emerald ? (emerald<=11 ? 'holo' : 'normal') :
     promoReverse || finish === 'reverse' ? 'reverse' : finish === 'holo' ? 'holo' : 'normal';
   const raw = card._namedVariantDetails || card._thirtiethPrintings || card.variants_detailed || card.variantsDetailed || [];
   let detailed = (Array.isArray(raw) ? raw : []).filter(shouldKeepNamedPrinting) .map(normaliseNamedPrinting).filter(Boolean);
@@ -7369,7 +7421,9 @@ function getNamedCardVariantDefinitions(card) {
     if (seen.has(identity)) return;
     seen.add(identity);
     const key = p.type === 'reverse' && simple(p) && baseType !== 'reverse' ? 'reverseHolo' : identity;
-    const label = holon === 21 && simple(p) && p.type==='holo' ? 'Holo (FireMist Deck)'
+    const deck = emerald && getReviewedEmeraldPrinting(card)?.[3];
+    const label = deck && simple(p) && p.type==='normal' ? 'Non Holo ('+deck+')'
+      : holon === 21 && simple(p) && p.type==='holo' ? 'Holo (FireMist Deck)'
       : holon === 22 && simple(p) && p.type==='holo' ? 'Holo (FloodRush Deck)'
       : (holon === 111 || crystal === 5) && simple(p) && p.type==='holo' ? 'Holo (Booster)'
       : exDeltaEvent === 'comic-con' && p.type === 'normal' && p.stamp.join() === 'comic-con'
@@ -7487,6 +7541,7 @@ function getAvailableSetCardVariants(card) {
         (!p.stamp.length || p.stamp.every(stamp => stamp === '30th-anniversary'));
     })())) continue;
     if (typeof getLegacyExDeltaEventKey === 'function' && getLegacyExDeltaEventKey(card,key)) continue;
+    if (typeof getLegacyEmeraldEventKey==='function' && getLegacyEmeraldEventKey(card,key)) continue;
     const decoded = decodeNamedVariantKey(key);
     const printing = canonicalJungleScratchPrinting(reviewedJungleVariantNumber(card),decoded);
     if (definitions.some(v => v.key === key || printing && v.key === namedVariantKey(printing))) continue;
@@ -7605,6 +7660,8 @@ function migrateNamedSetCardVariants(card) {
       if (isExDeltaSpeciesReverseAlias(decodeNamedVariantKey(key))) move(key,'reverseHolo');
       const eventKey = typeof getLegacyExDeltaEventKey === 'function' && getLegacyExDeltaEventKey(card,key);
       if (eventKey) move(key,eventKey);
+      const emeraldKey=typeof getLegacyEmeraldEventKey==='function' && getLegacyEmeraldEventKey(card,key);
+      if (emeraldKey) move(key,emeraldKey);
     }
   }
   for (const key of getOwnedSetCardVariants(card)) {
@@ -15715,6 +15772,7 @@ function selectedSetPriceKeys(card,aliases=[]){
     if((typeof hasExSetLogoBoosterReverse === 'function' ? hasExSetLogoBoosterReverse(card) :
         typeof getExDeltaSpeciesReverseNumber === 'function' && getExDeltaSpeciesReverseNumber(card))&&isExDeltaSpeciesReverseAlias(decodeNamedVariantKey(key)))key='reverseHolo';
     if(typeof getLegacyExDeltaEventKey==='function')key=getLegacyExDeltaEventKey(card,key)||key;
+    if(typeof getLegacyEmeraldEventKey==='function')key=getLegacyEmeraldEventKey(card,key)||key;
     if((typeof isHolonGoldStarBaseAlias==='function'&&isHolonGoldStarBaseAlias(card,key))||key==='holo'&&card.baseFinish==='holo')key='standard';
     if(auditedBaseKey&&key===auditedBaseKey)key='standard';
     const reviewedHolo=typeof getReviewedPriceRuleV322==='function'&&getReviewedPriceRuleV322(card)?.baseFinish==='holo';

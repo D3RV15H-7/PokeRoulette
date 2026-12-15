@@ -67,8 +67,16 @@
     if (v.stamp) {
       if (slug.test(target) && v.stamp === target.slice(8).replace(/-/g,'_')+'_stamp') marks.push('set-logo');
       else {
-        if (typeof v.stamp !== 'string' || !Object.hasOwn(stamps,v.stamp)) return '';
-        marks.push(stamps[v.stamp]);
+        const emeraldEvents=target==='english/ex-emerald' && {
+          national_championships_stamp:'em-uk-national',
+          regional_championships_stamp:'em-uk-regional',
+          city_championships_stamp:'em-uk-city'
+        };
+        if (emeraldEvents && Object.hasOwn(emeraldEvents,v.stamp)) marks.push(emeraldEvents[v.stamp]);
+        else {
+          if (typeof v.stamp !== 'string' || !Object.hasOwn(stamps,v.stamp)) return '';
+          marks.push(stamps[v.stamp]);
+        }
       }
     }
     let subtype = '';
