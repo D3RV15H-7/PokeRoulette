@@ -73,7 +73,14 @@ test('classic UK options replace phantom and out-of-market printings without cha
  assert.equal(ctx.isExcludedReviewedVariantPrinting(eevee,{type:'normal',stamp:['jr-stamp-rally']}),true);
  const rows=ctx.getReviewedFossilZapdosOptions(zap);
  assert.equal(rows.map(r=>r.label).join('|'),
-  'Holo (Corrected Foil)|Holo · Evolution Box Error|Cosmos Holo (Tempest Gift Box)|Stamp (1st Edition) · Holo · Evolution Box Error');
+  'Holo (Evolution Box Error)|Holo (Corrected Foil)|Cosmos Holo (Tempest Gift Box)|Stamp (1st Edition) · Holo · Evolution Box Error');
+ assert.equal(rows[0].primary,true);
+ assert.equal(rows[0].printing.subtype,'evolution-box-error');
+ assert.equal(rows[1].key,'standard');
+ assert.equal(ctx.classicUkPrintingAlias(zap,'standard',null),rows[1].key);
+ assert.equal(ctx.classicUkPrintingAlias(zap,rows[0].key,rows[0].printing),rows[0].key);
+ const category=runInNewContext(extract('getSetVariantCategory')+';getSetVariantCategory',{isRegularExpansionReverse:()=>false});
+ assert.deepEqual(rows.map(r=>category(zap,r.key,r.label,rows)).join('|'),'base|alternative|alternative|alternative');
  assert.equal(ctx.classicUkPrintingAlias(zap,'old',{...rows[3].printing,foil:'galaxy'}),rows[3].key);
  assert.equal(ctx.classicUkPrintingAlias(eevee,'old',ctx.getReviewedWizardsPrintingOptions(eevee)[0].printing),'standard');
  assert.equal(ctx.isExcludedReviewedVariantPrinting(zap,{type:'holo',foil:'cosmos',subtype:'1999-copyright'}),true);

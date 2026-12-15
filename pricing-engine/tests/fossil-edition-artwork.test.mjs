@@ -20,6 +20,8 @@ test('all 62 English Fossil cards have two independent edition assets',()=>{
   assert.equal(c.getFossilFirstEditionScan(card(i),first(r[1])).image,'https://img.cardcorpus.com/s1/480/'+r[3]+'.avif');
  }
  assert.equal(ids.size,124);
+ assert.equal(c.getFossilEditionPair(card(15))[2],'cb84842381338b8845340ada3135973e');
+ assert.equal(c.getFossilEditionPair(card(15))[3],'ab010c4d7f29659515b70949cf6e6786');
 });
 test('do not substitute first edition for Unlimited, or reuse same-name #17 for #2',()=>{
  const a=card(2), b=card(17);

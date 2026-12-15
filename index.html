@@ -6133,7 +6133,7 @@ function sortSetCardVariantDefinitions(card, definitions) {
   const rank = option => {
     const label = String(option?.label || '').trim().toLowerCase();
     const p = option?.printing || decodeNamedVariantKey(option?.key);
-    if (option.key === 'standard') return [0,'',0,0];
+    if (option.primary || option.key === 'standard') return [0,'',0,0];
     const stamps = p?.stamp || [];
     const stampName = label.match(/\bstamp\s*\(([^)]+)\)/)?.[1] || '';
     const movie = stamps.find(stamp=>/^(?:1st|first)-movie(?:-inverted)?$/.test(stamp)) ||
@@ -7046,12 +7046,14 @@ function getReviewedFossilZapdosOptions(card) {
   if (!isReviewedFossilZapdos(card)) return null;
   const printing=(foil='',subtype='',stamp=[])=>normaliseNamedPrinting({type:'holo',foil,subtype,stamp});
   const alt=(p,label)=>({key:namedVariantKey(p),label,printing:p});
-  return sortSetCardVariantDefinitions(card,[
+  // The green base is the original print, but keep both existing ownership
+  // keys: accounts that ticked Corrected Foil must not switch to the Error.
+  return [
+    {...alt(printing('','evolution-box-error'),'Holo (Evolution Box Error)'),primary:true},
     {key:'standard',label:'Holo (Corrected Foil)',printing:printing(),requiresExactBaseQuote:true},
-    alt(printing('','evolution-box-error'),'Holo · Evolution Box Error'),
     alt(printing('cosmos','tempest-gift-box'),'Cosmos Holo (Tempest Gift Box)'),
     alt(printing('','',['1st-edition']),'Stamp (1st Edition) · Holo · Evolution Box Error')
-  ]);
+  ];
 }
 function classicUkPrintingAlias(card,key,p) {
   if (exactReviewedClassicNumber(card,'basep',{'11':'eevee'},53) &&
@@ -7628,7 +7630,7 @@ function escapeSetVariantHtml(value) {
 function getSetVariantCategory(card, key, label, options = getAvailableSetCardVariants(card)) {
   const option = options.find(v => v.key === key);
   // Base printings (including exclusive stamped and reverse bases) stay green.
-  if (key === 'standard' || options.length === 1) return 'base';
+  if (options.length === 1 || (options.find(v => v.primary)?.key || 'standard') === key) return 'base';
   const text = String(label || option?.label || '');
   const printing = option?.printing || decodeNamedVariantKey(key);
   // Reverse takes priority even on deck-exclusive 30th Anniversary stamped prints.
@@ -10036,7 +10038,7 @@ const FOSSIL_EDITION_ARTWORK = [
   ["Moltres","holo","d55db4417e12b2d858b5902313c06fd8","58089e955a9efc33b0ad9e77d6b88aa3"],
   ["Muk","holo","27d4befe4cab8299f401a0a95035e811","0b87aeaf63914a6814d0b32aeb3e4d61"],
   ["Raichu","holo","c1102dd37a77a33c42c61f7f0fa436c2","cbf8c3384e534b0ebb93648e0233b038"],
-  ["Zapdos","holo","58dc7e08faccc3bc35a88224f3620921","ab010c4d7f29659515b70949cf6e6786"],
+  ["Zapdos","holo","cb84842381338b8845340ada3135973e","ab010c4d7f29659515b70949cf6e6786"],
   ["Aerodactyl","normal","a9b7f3712c81a0f2f16b68363bcfe477","a147c1aa50270b93dd8f7ec1632f9d51"],
   ["Articuno","normal","6c8d83c8683afc7e7f79d89d85636a1b","bbe2e29c98b46d20ea21305659d22443"],
   ["Ditto","normal","da35402fee1228f0b95b36b90608f7ca","2dacf6eb89a05bcaf9c5af8f1671957d"],
@@ -14173,7 +14175,7 @@ function applyConfirmedSetCardBulkAction() {
     if (action === 'add') {
       const variants = getAvailableSetCardVariants(card);
       // The existing base slot is labelled Standard or Holo as appropriate.
-      const base = variants.find(variant => variant.key === 'standard') || variants.find(variant => variant.key === 'holo') || variants[0];
+      const base = variants.find(variant => variant.primary) || variants.find(variant => variant.key === 'standard') || variants.find(variant => variant.key === 'holo') || variants[0];
       const key = getSetCardVariantKey(card, base?.key);
       if (key && !memSetCardVariants.has(key)) {
         memSetCardVariants.add(key);
@@ -19435,7 +19437,7 @@ function getZoomEbayLinksByVariant(card, options) {
   if (card?._sharedPriceMissingReason === 'unreleased_english_promo') return new Map();
   // "other" is a legacy ownership placeholder, not a searchable printing.
   const printings = options.filter(option => option.key !== 'other');
-  const base = printings.find(option => option.key === 'standard') || printings[0];
+  const base = printings.find(option => option.primary) || printings.find(option => option.key === 'standard') || printings[0];
   if (!base) return new Map();
   if (printings.length === 1) return new Map([[base.key,getZoomVariantEbayMarkup(card,base,[],'base')]]);
   const termsByOption = new Map(printings.map(option => [option, getEbayPrintingTerms(option)]));

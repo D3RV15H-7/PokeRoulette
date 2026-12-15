@@ -296,7 +296,7 @@
   function syncDefault(slot,card) {
     const previous = defaults.get(slot);
     const options = card?.id ? getNamedCardVariantDefinitions(card) : [];
-    const option = options.find(o=>o.key === 'standard') || options[0];
+    const option = options.find(o=>o.primary) || options.find(o=>o.key === 'standard') || options[0];
     const printing = cardCorpus?.uiPrinting(card,option,decodeNamedVariantKey);
     const nativeExact = !!card && (getFossilEditionPair(card) || getVerifiedVintageUnlimitedScan(card));
     const key = printing && !nativeExact && card?.id ? JSON.stringify([
@@ -406,7 +406,15 @@
       ? {image:fossilEditionArtworkUrl(jungleEdition[2],480),
         reference:'https://pennysleeve.app/sets/english/jungle/'+jungleEdition[0]+'?copy=first-edition-non-holo'}
       : null;
-    const fossilScan = jungleScan || getFossilFirstEditionScan(card,option);
+    // Fossil Zapdos has two distinct unstamped booster foils. Do not let
+    // the generic Unlimited scan stand in for either, or a test Cosmos for Tempest.
+    const zapdosScan = typeof isReviewedFossilZapdos === 'function' && isReviewedFossilZapdos(card) &&
+      (!card.language || /^en(?:glish|[-_]|$)/i.test(card.language)) &&
+      (key === 'standard' ? '58dc7e08faccc3bc35a88224f3620921' :
+       p?.type === 'holo' && p.foil === 'cosmos' && p.subtype === 'tempest-gift-box' &&
+       p.size === 'standard' && !p.stamp?.length ? 'ec4444e82aa75e83a21ae8b7192a2692' : '');
+    const fossilScan = zapdosScan ? {image:fossilEditionArtworkUrl(zapdosScan,480)} :
+      jungleScan || getFossilFirstEditionScan(card,option);
     const printing = cardCorpus?.uiPrinting(card,option,decodeNamedVariantKey);
     const showEntry = entry => {
       if (token !== epoch) return;
@@ -480,7 +488,7 @@
     const printings = options.filter(option => option.key !== 'other');
     const slot = front()?.closest('.tcg-carousel-card');
     if (!slot || !card?.id || !printings.length) { clear(); return; }
-    const defaultKey = printings.find(p => p.key === 'standard')?.key || printings[0].key;
+    const defaultKey = (printings.find(p => p.primary) || printings.find(p => p.key === 'standard') || printings[0]).key;
     const existingKey = ctx?.card.id === card.id && panel?.parentElement === slot ? ctx.options[selected]?.key : null;
     if (!existingKey) clear();
     ctx = {card, options:printings, container, defaultKey};
