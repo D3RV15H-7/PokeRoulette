@@ -6147,7 +6147,7 @@ function sortSetCardVariantDefinitions(card, definitions) {
     if (stamped) {
       const first = stamps.includes('1st-edition') || /^1st edition$/.test(stampName);
       return [60, first ? '0-first-edition' : movie ? '1-first-movie' :
-        stamps.filter(x=>x!=='1st-edition').join(' ') || stampName || label,
+        stamps.filter(x=>x!=='1st-edition').map(x=>x==='set-logo'?'expansion-card':x).join(' ') || stampName || label,
         movie && /inverted/.test(movie) ? 1 : 0,finish];
     }
     if (reverse) return [/^(?:reverse|reverse holo)$/.test(label) && !stamps.length && !p?.foil && !p?.subtype ? 10 : 11,'',0,finish];
@@ -6884,11 +6884,19 @@ function getCrystalGuardiansReviewedNumber(card) {
   if (!id || !number || +id[1] !== +number[1] || +id[1] < 1 || +id[1] > 88) return 0;
   return getExpansionCardPrintingEvidence(card)?.setId === 'ex14' ? +id[1] : 0;
 }
+// Dragon Frontiers #1–89 have the expansion-stamped booster parallel only.
+function isDragonFrontiersStampedReverseCard(card) {
+  const id = /^ex15-(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  const number = /^0*(\d+)(?:\/101)?$/.exec(String(card?.number || card?.localId || ''));
+  if (!id || !number || +id[1] !== +number[1] || +id[1] < 1 || +id[1] > 89) return false;
+  return getExpansionCardPrintingEvidence(card)?.setId === 'ex15';
+}
 function hasExSetLogoBoosterReverse(card) {
   const n=getHolonPhantomsNumber(card);
   return (typeof getExDeltaSpeciesReverseNumber==='function' && !!getExDeltaSpeciesReverseNumber(card)) || (n>=1 && n<=98) ||
     (typeof isPowerKeepersStampedReverseCard==='function' && isPowerKeepersStampedReverseCard(card)) ||
-    (typeof getCrystalGuardiansReviewedNumber==='function' && Boolean(getCrystalGuardiansReviewedNumber(card)));
+    (typeof getCrystalGuardiansReviewedNumber==='function' && Boolean(getCrystalGuardiansReviewedNumber(card))) ||
+    (typeof isDragonFrontiersStampedReverseCard==='function' && isDragonFrontiersStampedReverseCard(card));
 }
 function isHolonGoldStarBaseAlias(card,key) {
   const n=getHolonPhantomsNumber(card);
@@ -7237,7 +7245,8 @@ function getNamedCardVariantDefinitions(card) {
   const exDeltaReverse = typeof getExDeltaSpeciesReverseNumber === 'function' ? getExDeltaSpeciesReverseNumber(card) : 0;
   const crystal = typeof getCrystalGuardiansReviewedNumber === 'function' ? getCrystalGuardiansReviewedNumber(card) : 0;
   const stampedBoosterReverse = exDeltaReverse || (holon >= 1 && holon <= 98) ||
-    (typeof isPowerKeepersStampedReverseCard === 'function' && isPowerKeepersStampedReverseCard(card)) || crystal;
+    (typeof isPowerKeepersStampedReverseCard === 'function' && isPowerKeepersStampedReverseCard(card)) || crystal ||
+    (typeof isDragonFrontiersStampedReverseCard==='function' && isDragonFrontiersStampedReverseCard(card));
   const wStamp = getReviewedWStampPromo(card);
   const correction = getCardVariantSupplement(card);
   const anniversary = getThirtyCelebrationVariantSupplement(card);
