@@ -3021,15 +3021,15 @@ body:not(.has-active) #wheelWrap #wheel {
   gap: 4px;
   align-items: stretch;
 }
-#setsModal.viewing-set .tcg-set-filter-btn { min-width: 0; min-height: 44px; padding: 0.35rem 0.2rem; }
+#setsModal.viewing-set .tcg-set-filter-btn { min-width: 0; min-height: 38px; padding: 0.22rem 0.2rem; }
 .tcg-set-bulk-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  min-height: 44px;
-  padding: 3px 0;
+  gap: 1px;
+  min-height: 38px;
+  padding: 2px 0;
   border: 1px solid rgba(16,185,129,0.45);
   border-radius: 12px;
   background: rgba(16,185,129,0.1);
@@ -3045,6 +3045,58 @@ body:not(.has-active) #wheelWrap #wheel {
 .tcg-set-bulk-btn:active { transform: scale(0.95); }
 .tcg-set-bulk-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .tcg-set-cards .tcg-set-search-empty { grid-column: 1 / -1; }
+.tcg-set-layout-picker {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 3px;
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 27rem;
+  margin: 0 auto 2px;
+  padding: 3px;
+  background: rgba(255,255,255,.045);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px;
+}
+.tcg-set-layout-picker button {
+  min-width: 0;
+  min-height: 34px;
+  padding: 2px 3px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--sub);
+  line-height: 1.16;
+  font-family: inherit;
+  font-size: .7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tcg-set-layout-picker button[aria-pressed="true"] {
+  background: rgba(16,185,129,.16);
+  border-color: rgba(16,185,129,.55);
+  color: #e6fff2;
+}
+.tcg-set-layout-picker button:focus-visible { outline: 2px solid #a7f3d0; outline-offset: -2px; }
+#setsModal.viewing-set .tcg-set-cards.is-binder {
+  grid-template-columns: minmax(0,1fr) !important;
+  gap: .95rem;
+}
+.tcg-binder-page {
+  display: grid;
+  grid-template-columns: repeat(var(--tcg-pocket-columns),minmax(0,1fr));
+  gap: .33rem;
+  width: 100%;
+  max-width: calc(var(--tcg-pocket-columns) * 10rem);
+  justify-self: center;
+  min-width: 0;
+}
+.tcg-set-cards[data-layout="4"] { --tcg-pocket-columns: 2; }
+.tcg-set-cards[data-layout="9"] { --tcg-pocket-columns: 3; }
+.tcg-set-cards[data-layout="12"] { --tcg-pocket-columns: 4; }
+.tcg-set-cards[data-layout="12"] .tcg-set-card-name { font-size: .59rem; }
 /*v133: keep catalogue search and the series toggle on one compact row.*/
 .tcg-set-catalogue-controls {
   display: flex;
@@ -4774,7 +4826,8 @@ body.has-active #wheelWrap {
   #setsModal.viewing-set .tcg-set-progress { grid-column:3; grid-row:1; margin:0; width:100%; }
   #setsModal.viewing-set .tcg-set-progress-info { font-size:11px; }
   #setsModal.viewing-set .tcg-set-filter { grid-column:3; grid-row:2 / 4; margin:0; gap:4px; }
-  #setsModal.viewing-set .tcg-set-filter-btn { min-height:38px; font-size:11px; }
+  #setsModal.viewing-set .tcg-set-filter-btn { min-height:34px; font-size:11px; }
+  #setsModal.viewing-set .tcg-set-bulk-btn { min-height:34px; }
   .tcg-set-back-top { left:auto!important; right:18px!important; bottom:max(18px,env(safe-area-inset-bottom))!important; }
   #setCardsBackTop, #dexBackTop { right:70px!important; }
   #infoModal .modal-body { height:100%!important; }
@@ -12280,6 +12333,13 @@ function getDisplayedSetCardTotal(set, cards = null) {
 let tcgSetsCache = null;
 let activeTcgSet = null;
   let activeTcgSetFilter = 'all';
+const SET_CARD_LAYOUT_KEY = 'pokeroulette_set_card_layout_v1';
+const SET_CARD_LAYOUTS = Object.freeze({default:0,4:4,9:9,12:12});
+function normalizeSetCardLayout(value) {
+  return typeof value === 'string' && Object.hasOwn(SET_CARD_LAYOUTS,value) ? value : 'default';
+}
+let activeSetCardLayout = 'default';
+try { activeSetCardLayout = normalizeSetCardLayout(localStorage.getItem(SET_CARD_LAYOUT_KEY)); } catch (_) {}
 let activeTcgSetSearch = '';
 let activeTcgSetSearchExpanded = false;
 let activeTcgCatalogueSearchExpanded = false;
@@ -14074,9 +14134,19 @@ const percentage = totalCount > 0 ? Math.round((collectedCount / totalCount) * 1
 </div>
 
 
+<div class="tcg-set-layout-picker" role="group" aria-label="Set card layout">
+  <button type="button" data-set-layout="default" aria-controls="tcgSetCards">Default</button>
+  <button type="button" data-set-layout="4" aria-controls="tcgSetCards">4 pocket</button>
+  <button type="button" data-set-layout="9" aria-controls="tcgSetCards">9 pocket</button>
+  <button type="button" data-set-layout="12" aria-controls="tcgSetCards">12 pocket</button>
+</div>
 <div class="tcg-set-cards" id="tcgSetCards"></div>
 `;
   attachSetLogo(grid.querySelector('.tcg-set-detail-logo'), set, true);
+  grid.querySelector('.tcg-set-layout-picker').addEventListener('click', event => {
+    const button = event.target.closest('[data-set-layout]');
+    if (button) setCurrentSetCardLayout(button.dataset.setLayout);
+  });
   const searchInput = document.getElementById('tcgSetCardSearchInput');
   searchInput.value = activeTcgSetSearch;
   searchInput.addEventListener('input', () => {
@@ -14566,6 +14636,47 @@ function applyConfirmedSetCardBulkAction() {
     action === 'add' ? 'success' : 'removed');
 }
 
+function applyCurrentSetCardLayout(cardGrid) {
+  const layout = activeSetCardLayout;
+  const pageSize = SET_CARD_LAYOUTS[layout];
+  const cards = Array.from(cardGrid.querySelectorAll('.tcg-set-card'));
+  cardGrid.dataset.layout = layout;
+  cardGrid.classList.toggle('is-binder', Boolean(pageSize && cards.length));
+  const picker = cardGrid.previousElementSibling;
+  if (picker?.classList.contains('tcg-set-layout-picker')) {
+    for (const button of picker.querySelectorAll('[data-set-layout]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.setLayout === layout));
+    }
+  }
+  // Keep existing image nodes, listeners, and ownership indicators on layout changes.
+  if (!cards.length || (!pageSize && !cardGrid.querySelector('.tcg-binder-page'))) return;
+  const content = document.createDocumentFragment();
+  if (!pageSize) {
+    content.append(...cards);
+  } else {
+    for (let i = 0; i < cards.length; i += pageSize) {
+      const binderPage = document.createElement('div');
+      binderPage.className = 'tcg-binder-page';
+      binderPage.setAttribute('role','group');
+      binderPage.setAttribute('aria-label', 'Binder page ' + (i / pageSize + 1));
+      binderPage.append(...cards.slice(i, i + pageSize));
+      content.append(binderPage);
+    }
+  }
+  cardGrid.replaceChildren(content);
+}
+
+function setCurrentSetCardLayout(value) {
+  const layout = normalizeSetCardLayout(value);
+  const grid = document.getElementById('tcgSetCards');
+  if (!grid || layout === activeSetCardLayout) return;
+  activeSetCardLayout = layout;
+  try { localStorage.setItem(SET_CARD_LAYOUT_KEY, layout); } catch (_) {}
+  closeSetCardVariantSelector();
+  applyCurrentSetCardLayout(grid);
+  updateSetCardsBackTop();
+}
+
 function renderCurrentSetCards() {
   const cardGrid = document.getElementById('tcgSetCards');
   if (!cardGrid) return;
@@ -14644,6 +14755,7 @@ function renderCurrentSetCards() {
     if (!showVerifiedDeltaReignFrontDirect(setCardImg, card))
       setThumbnailLoader.observe(setCardImg, card);
   });
+  applyCurrentSetCardLayout(cardGrid);
   updateSetCardsBackTop();
 }
   
