@@ -3014,15 +3014,15 @@ body:not(.has-active) #wheelWrap #wheel {
   gap: 4px;
   align-items: stretch;
 }
-#setsModal.viewing-set .tcg-set-filter-btn { min-width: 0; min-height: 38px; padding: 0.22rem 0.2rem; }
+#setsModal.viewing-set .tcg-set-filter-btn { min-width: 0; min-height: 34px; padding: 0.12rem 0.2rem; }
 .tcg-set-bulk-btn {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 1px;
-  min-height: 38px;
-  padding: 2px 0;
+  min-height: 34px;
+  padding: 1px 0;
   border: 1px solid rgba(16,185,129,0.45);
   border-radius: 12px;
   background: rgba(16,185,129,0.1);
@@ -3077,14 +3077,14 @@ body:not(.has-active) #wheelWrap #wheel {
   box-sizing: border-box;
   max-width: 27rem;
   margin: 0 auto 2px;
-  padding: 3px;
+  padding: 2px;
   background: rgba(255,255,255,.045);
   border: 1px solid rgba(255,255,255,.12);
   border-radius: 10px;
 }
 .tcg-set-layout-picker button {
   min-width: 0;
-  min-height: 34px;
+  min-height: 30px;
   padding: 2px 3px;
   border: 1px solid transparent;
   border-radius: 7px;
@@ -7045,6 +7045,42 @@ function isLegendMakerStampedReverseCard(card) {
 // Great Encounters booster, theme-deck, and League printings.
 const GREAT_ENCOUNTERS_NAMES=Object.freeze(["Blaziken","Cresselia","Darkrai","Darkrai","Pachirisu","Porygon-Z","Rotom","Sceptile","Swampert","Tangrowth","Togekiss","Altaria","Beedrill","Butterfree","Claydol","Dialga","Exploud","Houndoom","Hypno","Kingler","Lapras","Latias","Latios","Mawile","Milotic","Palkia","Primeape","Slowking","Unown H","Wailord","Weezing","Wigglytuff","Arbok","Cacturne","Combusken","Delibird","Floatzel","Gorebyss","Granbull","Grovyle","Hariyama","Huntail","Linoone","Loudred","Magcargo","Marshtomp","Metapod","Pelipper","Porygon2","Purugly","Relicanth","Seviper","Skarmory","Slowbro","Togetic","Unown F","Unown G","Wailmer","Zangoose","Baltoy","Buizel","Cacnea","Caterpie","Clamperl","Drowzee","Ekans","Feebas","Glameow","Houndour","Igglybuff","Illumise","Jigglypuff","Kakuna","Koffing","Krabby","Lunatone","Luvdisc","Makuhita","Mankey","Mudkip","Porygon","Slowpoke","Slugma","Snubbull","Solrock","Swablu","Tangela","Togepi","Torchic","Treecko","Unown L","Volbeat","Weedle","Whismur","Wingull","Zigzagoon","Amulet Coin","Felicity's Drawing","Leftovers","Moonlight Stadium","Premier Ball","Rare Candy","Cresselia","Darkrai","Dialga","Palkia"]);
 const GREAT_ENCOUNTERS_EXTRAS=Object.freeze({"6":["normal","",[],"Non Holo (Eternal Time Deck)"],"15":["reverse","league",[],"Crosshatch Reverse (Pokémon League)"],"16":["holo","cosmos",[],"Cosmos Holo (Eternal Time Deck)"],"26":["holo","cosmos",[],"Cosmos Holo (Infinite Space Deck)"],"98":["reverse","league",[],"Crosshatch Reverse (Pokémon League)"]});
+const MAJESTIC_DAWN_NAMES=Object.freeze(["Articuno","Cresselia","Darkrai","Dialga","Glaceon","Kabutops","Leafeon","Manaphy","Mewtwo","Moltres","Palkia","Phione","Rotom","Zapdos","Aerodactyl","Bronzong","Empoleon","Espeon","Flareon","Glaceon","Hippowdon","Infernape","Jolteon","Leafeon","Minun","Omastar","Phione","Plusle","Scizor","Torterra","Toxicroak","Umbreon","Unown P","Vaporeon","Ambipom","Fearow","Grotle","Kangaskhan","Lickitung","Manectric","Monferno","Mothim","Pachirisu","Prinplup","Raichu","Scyther","Staravia","Sudowoodo","Unown Q","Aipom","Aipom","Bronzor","Buneary","Burmy Sandy Cloak","Chatot","Chimchar","Chimchar","Chingling","Combee","Croagunk","Drifloon","Eevee","Eevee","Electrike","Glameow","Hippopotas","Kabuto","Munchlax","Omanyte","Pikachu","Piplup","Piplup","Shellos East Sea","Spearow","Starly","Stunky","Turtwig","Turtwig","Dawn Stadium","Dusk Ball","Energy Restore","Fossil Excavator","Mom's Kindness","Old Amber","Poké Ball","Quick Ball","Super Scoop Up","Warp Point","Dome Fossil","Energy Search","Helix Fossil","Call Energy","Darkness Energy","Health Energy","Metal Energy","Recover Energy","Garchomp","Glaceon","Leafeon","Porygon-Z"]);
+const MAJESTIC_DAWN_EXTRAS=Object.freeze({"20":["holo","cosmos",[],"Cosmos Holo (Polar Frost Deck)"],"24":["holo","cosmos",[],"Cosmos Holo (Forest Force Deck)"],"88":["reverse","league",[],"Crosshatch Holo (Pokémon League)"],"92":["reverse","league",["player-rewards-program"],"Crosshatch Holo (Player Rewards)"]});
+function reviewedMajesticDawnNumber(card) {
+  const id=/^dp5-0*(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  if (!id || ['originalSetId','setId'].some(k=>card[k] && String(card[k]).toLowerCase()!=='dp5')) return 0;
+  if (card.language && !/^en(?:glish|[-_]|$)/i.test(card.language)) return 0;
+  const n=+id[1], number=/^0*(\d+)(?:\/100)?$/.exec(String(card.printedNumber || card.number || card.localId || ''));
+  const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/-(?=ex$)/,' ').trim();
+  return number && +number[1]===n && n>=1 && n<=100 && norm(card.name).replace(/\[([pq])\]/,'$1').replace(/\s+lv[.]?x$/,'')===norm(MAJESTIC_DAWN_NAMES[n-1]) ? n : 0;
+}
+function getReviewedMajesticDawnOptions(card) {
+  const n=reviewedMajesticDawnNumber(card);
+  if(!n)return null;
+  const base=n<=14||n>=97?'holo':'normal';
+  const rows=[{key:'standard',label:base==='holo'?'Holo':'Standard',printing:normaliseNamedPrinting({type:base}),requiresExactBaseQuote:true}];
+  if(n<=96)rows.push({key:'reverseHolo',label:'Reverse Holo',printing:normaliseNamedPrinting({type:'reverse'})});
+  const extra=MAJESTIC_DAWN_EXTRAS[n];
+  if(extra){
+    const [type,foil,stamp,label]=extra, printing=normaliseNamedPrinting({type,foil,stamp});
+    if(printing)rows.push({key:namedVariantKey(printing),label,printing});
+  }
+  return rows;
+}
+function getMajesticDawnOwnershipAlias(card,key) {
+  const n=reviewedMajesticDawnNumber(card);
+  if(!n)return key;
+  const base=n<=14||n>=97?'holo':'normal';
+  if(key==='holo'&&base==='holo')return 'standard';
+  const p=decodeNamedVariantKey(key);
+  if(!p||p.subtype||p.stamp.length||p.size!=='standard')return key;
+  if(n===92&&['holo','reverse'].includes(p.type)&&p.foil==='league')return namedVariantKey(normaliseNamedPrinting({type:'reverse',foil:'league',stamp:['player-rewards-program']}));
+  if(n===88&&p.type==='holo'&&p.foil==='league')return namedVariantKey(normaliseNamedPrinting({type:'reverse',foil:'league'}));
+  if(p.type===base&&!p.foil)return 'standard';
+  if((n<=96)&&p.type==='reverse'&&(!p.foil||p.foil==='mirror'))return 'reverseHolo';
+  return key;
+}
 function reviewedGreatEncountersNumber(card) {
   const id=/^dp4-0*(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
   if (!id || ['originalSetId','setId'].some(k=>card[k] && String(card[k]).toLowerCase()!=='dp4')) return 0;
@@ -7811,6 +7847,8 @@ function getNamedCardVariantDefinitions(card) {
   if (!card) return [];
   const reviewedOptions = getReviewedWizardsPrintingOptions(card) || getReviewedFossilAerodactylOptions(card) || getReviewedFossilZapdosOptions(card);
   if (reviewedOptions) return reviewedOptions;
+  const majesticDawnOptions=typeof getReviewedMajesticDawnOptions==='function' && getReviewedMajesticDawnOptions(card);
+  if (majesticDawnOptions) return majesticDawnOptions;
   const greatEncountersOptions=typeof getReviewedGreatEncountersOptions==='function' && getReviewedGreatEncountersOptions(card);
   if (greatEncountersOptions) return greatEncountersOptions;
   const secretWondersOptions=typeof getReviewedSecretWondersOptions==='function' && getReviewedSecretWondersOptions(card);
@@ -8140,6 +8178,7 @@ function getAvailableSetCardVariants(card) {
   if (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) return definitions;
   if (typeof reviewedRocketReturnsNumber==='function' && reviewedRocketReturnsNumber(card)) return definitions;
   if (typeof reviewedGreatEncountersNumber==='function' && reviewedGreatEncountersNumber(card)) return definitions;
+  if (typeof reviewedMajesticDawnNumber==='function' && reviewedMajesticDawnNumber(card)) return definitions;
   if (typeof reviewedSecretWondersNumber==='function' && reviewedSecretWondersNumber(card)) return definitions;
   if (typeof reviewedMysteriousTreasuresNumber==='function' && reviewedMysteriousTreasuresNumber(card)) return definitions;
   if (typeof reviewedDiamondPearlBaseNumber==='function' && reviewedDiamondPearlBaseNumber(card)) return definitions;
@@ -8276,6 +8315,10 @@ function migrateNamedSetCardVariants(card) {
       const reviewed = canonicalJungleScratchPrinting(jungleNumber,p);
       if (reviewed && reviewed !== p && namedVariantKey(reviewed) !== key) move(key,namedVariantKey(reviewed));
     }
+  }
+  if (typeof reviewedMajesticDawnNumber==='function' && reviewedMajesticDawnNumber(card)) {
+    for(const key of getOwnedSetCardVariants(card))move(key,getMajesticDawnOwnershipAlias(card,key));
+    return changed;
   }
   if (typeof reviewedGreatEncountersNumber==='function' && reviewedGreatEncountersNumber(card)) {
     for(const key of getOwnedSetCardVariants(card))move(key,getGreatEncountersOwnershipAlias(card,key));
@@ -16626,9 +16669,10 @@ function selectedSetPriceKeys(card,aliases=[]){
           (!p.stamp.length||p.stamp.every(stamp=>stamp==='30th-anniversary')))key='standard';
     }
     if(key.startsWith('v141:')){try{const p=JSON.parse(decodeURIComponent(key.slice(5)));if(!p[1]&&!p[2]&&p[3]==='standard'&&Array.isArray(p[4])&&!p[4].length){if(p[0]===card.baseFinish)key='standard';else if(p[0]==='reverse')key='reverseHolo';}}catch{}}
-    if(key==='other' && !(typeof reviewedGreatEncountersNumber==='function' && reviewedGreatEncountersNumber(card)) && !(typeof reviewedSecretWondersNumber==='function' && reviewedSecretWondersNumber(card)) && !(typeof reviewedMysteriousTreasuresNumber==='function' && reviewedMysteriousTreasuresNumber(card)) && !(typeof reviewedDiamondPearlBaseNumber==='function' && reviewedDiamondPearlBaseNumber(card)) && !(typeof reviewedExRubySapphireNumber==='function' && reviewedExRubySapphireNumber(card)) && !(typeof reviewedExSandstormNumber==='function' && reviewedExSandstormNumber(card)) && !(typeof reviewedExDragonNumber==='function' && reviewedExDragonNumber(card)) && !(typeof reviewedTeamMagmaAquaNumber==='function' && reviewedTeamMagmaAquaNumber(card))){const extras=(card._printingQuotes||[]).filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');if(extras.length===1){const p=extras[0].printing;key='v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));}}
+    if(key==='other' && !(typeof reviewedMajesticDawnNumber==='function' && reviewedMajesticDawnNumber(card)) && !(typeof reviewedGreatEncountersNumber==='function' && reviewedGreatEncountersNumber(card)) && !(typeof reviewedSecretWondersNumber==='function' && reviewedSecretWondersNumber(card)) && !(typeof reviewedMysteriousTreasuresNumber==='function' && reviewedMysteriousTreasuresNumber(card)) && !(typeof reviewedDiamondPearlBaseNumber==='function' && reviewedDiamondPearlBaseNumber(card)) && !(typeof reviewedExRubySapphireNumber==='function' && reviewedExRubySapphireNumber(card)) && !(typeof reviewedExSandstormNumber==='function' && reviewedExSandstormNumber(card)) && !(typeof reviewedExDragonNumber==='function' && reviewedExDragonNumber(card)) && !(typeof reviewedTeamMagmaAquaNumber==='function' && reviewedTeamMagmaAquaNumber(card))){const extras=(card._printingQuotes||[]).filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');if(extras.length===1){const p=extras[0].printing;key='v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));}}
     if(exclusive && (key===namedVariantKey(exclusive)||['holo','reverseHolo'].includes(key)||isGenericPromoFinish(decodeNamedVariantKey(key),exclusive)))key='standard';
     if(typeof getGreatEncountersOwnershipAlias==='function')key=getGreatEncountersOwnershipAlias(card,key);
+    if(typeof getMajesticDawnOwnershipAlias==='function')key=getMajesticDawnOwnershipAlias(card,key);
     if(typeof getSecretWondersOwnershipAlias==='function')key=getSecretWondersOwnershipAlias(card,key);
     if(typeof getMysteriousTreasuresOwnershipAlias==='function')key=getMysteriousTreasuresOwnershipAlias(card,key);
     if(typeof getDiamondPearlBaseOwnershipAlias==='function')key=getDiamondPearlBaseOwnershipAlias(card,key);
@@ -16646,6 +16690,7 @@ function selectedSetPriceKeys(card,aliases=[]){
     (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) ||
     (typeof getReviewedFireRedLeafGreenOptions==='function' && getReviewedFireRedLeafGreenOptions(card)) ||
     (typeof getReviewedGreatEncountersOptions==='function' && getReviewedGreatEncountersOptions(card)) ||
+    (typeof getReviewedMajesticDawnOptions==='function' && getReviewedMajesticDawnOptions(card)) ||
     (typeof getReviewedSecretWondersOptions==='function' && getReviewedSecretWondersOptions(card)) ||
     (typeof getReviewedMysteriousTreasuresOptions==='function' && getReviewedMysteriousTreasuresOptions(card)) ||
     (typeof getReviewedDiamondPearlBaseOptions==='function' && getReviewedDiamondPearlBaseOptions(card)) ||
@@ -25026,7 +25071,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=12"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=30"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=31"></script>
 </body>
 </html>
 

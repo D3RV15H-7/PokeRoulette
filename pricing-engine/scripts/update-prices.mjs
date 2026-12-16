@@ -1,3 +1,4 @@
+import {applyMajesticDawnPrices} from './majestic-dawn-prices.mjs';
 import {applyGreatEncountersPrices} from './great-encounters-prices.mjs';
 import {applySecretWondersPrices} from './secret-wonders-prices.mjs';
 import {applyMysteriousTreasuresPrices} from './mysterious-treasures-prices.mjs';
@@ -454,6 +455,7 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  Object.assign(summary,applyMysteriousTreasuresPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applySecretWondersPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyGreatEncountersPrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyMajesticDawnPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyExDragonPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyTeamMagmaAquaPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyHiddenLegendsPrices(snapshot,previous,reviewedVariantPrices,directData,now));

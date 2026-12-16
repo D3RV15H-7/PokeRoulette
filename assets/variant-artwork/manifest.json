@@ -1312,6 +1312,22 @@
     "dp4-98:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
       "reference": "https://pennysleeve.app/sets/english/great-encounters/98?copy=crosshatch-holo-league",
       "image": "https://img.cardcorpus.com/s1/480/1a59e1a59ba7b08dc84ec0de14f7e867.avif"
+    },
+    "dp5-20:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/majestic-dawn/20?copy=cosmos-holo",
+      "image": "https://img.cardcorpus.com/s1/480/ab564dd0ad071a5ae0df833524b06c60.avif"
+    },
+    "dp5-24:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/majestic-dawn/24?copy=cosmos-holo",
+      "image": "https://img.cardcorpus.com/s1/480/7c0de243fef0d5c58a3b4eec3bb2226b.avif"
+    },
+    "dp5-88:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/majestic-dawn/88?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/19db7607c4148fbc5873060b62348fea.avif"
+    },
+    "dp5-92:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%22player-rewards-program%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/majestic-dawn/92?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/afd477539fe2dd27ceddd0318cd8ebdc.avif"
     }
   }
 }
