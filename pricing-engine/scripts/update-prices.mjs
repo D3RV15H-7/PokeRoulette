@@ -1,3 +1,4 @@
+import {applyExDragonPrices} from './ex-dragon-prices.mjs';
 import {applyTeamMagmaAquaPrices} from './team-magma-aqua-prices.mjs';
 import {applyHiddenLegendsPrices} from './hidden-legends-prices.mjs';
 import {applyFireRedLeafGreenPrices} from './firered-leafgreen-prices.mjs';
@@ -441,6 +442,7 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  Object.assign(summary,applyLegendMakerPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyEmeraldPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyUnseenForcesPrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyExDragonPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyTeamMagmaAquaPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyHiddenLegendsPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyFireRedLeafGreenPrices(snapshot,previous,reviewedVariantPrices,directData,now));
