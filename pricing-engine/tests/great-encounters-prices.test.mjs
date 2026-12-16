@@ -67,7 +67,7 @@ test('all UI rows use exact roster, artwork and legacy League ownership keys',()
  assert.equal(ctx.getReviewedGreatEncountersOptions(mk(7,'Darkrai')),null);
  const league=ctx.getGreatEncountersOwnershipAlias(mk(15,'Claydol'),key(printing({type:'holo',foil:'league'})));
  assert.equal(league,key(printing({type:'reverse',foil:'league'})));
- const manifest=JSON.parse(read('assets/variant-artwork/manifest.json')).byVariant;
+ const manifest=JSON.parse(readFileSync(new URL('../../assets/variant-artwork/manifest.json',import.meta.url),'utf8')).byVariant;
  assert.equal(Object.keys(manifest).filter(k=>/^dp4-/.test(k)).length,5);
  for(const n of Object.keys(roster.extras)){
   const row=ctx.getReviewedGreatEncountersOptions(mk(n,roster.cards[n-1][0]))[2];
