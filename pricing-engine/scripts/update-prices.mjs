@@ -1,3 +1,4 @@
+import {applyDiamondPearlBasePrices} from './diamond-pearl-base-prices.mjs';
 import {applyExRubySapphirePrices} from './ex-ruby-sapphire-prices.mjs';
 import {applyExSandstormPrices} from './ex-sandstorm-prices.mjs';
 import {applyExDragonPrices} from './ex-dragon-prices.mjs';
@@ -446,6 +447,7 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  Object.assign(summary,applyUnseenForcesPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyExSandstormPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyExRubySapphirePrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyDiamondPearlBasePrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyExDragonPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyTeamMagmaAquaPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyHiddenLegendsPrices(snapshot,previous,reviewedVariantPrices,directData,now));

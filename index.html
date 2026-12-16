@@ -7049,6 +7049,47 @@ function isLegendMakerStampedReverseCard(card) {
   if (!id || !number || +id[1] !== +number[1] || +number[1] < 1 || +number[1] > 82) return false;
   return getExpansionCardPrintingEvidence(card)?.setId === 'ex12';
 }
+// Diamond & Pearl numbered booster finishes, plus documented event printings.
+const DIAMOND_PEARL_BASE_NAMES=Object.freeze(["Dialga","Dusknoir","Electivire","Empoleon","Infernape","Lucario","Luxray","Magnezone","Manaphy","Mismagius","Palkia","Rhyperior","Roserade","Shiftry","Skuntank","Staraptor","Torterra","Azumarill","Beautifly","Bibarel","Carnivine","Clefable","Drapion","Drifblim","Dustox","Floatzel","Gengar","Heracross","Hippowdon","Lopunny","Machamp","Medicham","Munchlax","Noctowl","Pachirisu","Purugly","Snorlax","Steelix","Vespiquen","Weavile","Wobbuffet","Wynaut","Budew","Cascoon","Cherrim","Drifloon","Dusclops","Elekid","Grotle","Haunter","Hippopotas","Luxio","Machoke","Magneton","Mantyke","Monferno","Nuzleaf","Prinplup","Rapidash","Rhydon","Riolu","Seaking","Silcoon","Staravia","Unown A","Unown B","Unown C","Unown D","Azurill","Bidoof","Bonsly","Buizel","Buneary","Chatot","Cherubi","Chimchar","Clefairy","Cleffa","Combee","Duskull","Electabuzz","Gastly","Glameow","Goldeen","Hoothoot","Machop","Magnemite","Marill","Meditite","Mime Jr.","Misdreavus","Onix","Piplup","Ponyta","Rhyhorn","Roselia","Seedot","Shinx","Skorupi","Sneasel","Starly","Stunky","Turtwig","Wurmple","Double Full Heal","Energy Restore","Energy Switch","Night Pokémon Center","PlusPower","Poké Ball","Pokédex HANDY910is","Professor Rowan","Rival","Speed Stadium","Super Scoop Up","Warp Point","Energy Search","Potion","Switch","Empoleon","Infernape","Torterra","Grass Energy","Fire Energy","Water Energy","Lightning Energy","Psychic Energy","Fighting Energy","Darkness Energy","Metal Energy"]);
+function reviewedDiamondPearlBaseNumber(card) {
+  const id=/^dp1-0*(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  if (!id || ['originalSetId','setId'].some(k=>card[k] && String(card[k]).toLowerCase()!=='dp1')) return 0;
+  if (card.language && !/^en(?:glish|[-_]|$)/i.test(card.language)) return 0;
+  const n=+id[1], number=/^0*(\d+)(?:\/130)?$/.exec(String(card.printedNumber || card.number || card.localId || ''));
+  const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/-(?=ex$)/,' ').trim();
+  return number && +number[1]===n && n>=1 && n<=130 && norm(card.name).replace(/\[([a-d])\]/,'$1').replace(/\s+lv[.]?x$/,'')===norm(DIAMOND_PEARL_BASE_NAMES[n-1]) ? n : 0;
+}
+function getReviewedDiamondPearlBaseOptions(card) {
+  const n=reviewedDiamondPearlBaseNumber(card);
+  if(!n)return null;
+  const base=n<=17||(n>=120&&n<=122)?'holo':'normal';
+  const rows=[{key:'standard',label:base==='holo'?'Holo':'Standard',printing:normaliseNamedPrinting({type:base}),requiresExactBaseQuote:true}];
+  if(n<=119)rows.push({key:'reverseHolo',label:'Reverse Holo',printing:normaliseNamedPrinting({type:'reverse'})});
+  const tag=n===7?'em-uk-national':n===112?'professor-program':'';
+  if(tag){
+    const printing=normaliseNamedPrinting({type:'normal',stamp:[tag]});
+    rows.push({key:namedVariantKey(printing),label:n===7?'Stamp (National Championships)':'Stamp (Professor Program)',printing});
+  }
+  return rows;
+}
+function getDiamondPearlBaseOwnershipAlias(card,key) {
+  const n=reviewedDiamondPearlBaseNumber(card);
+  if(!n)return key;
+  const base=n<=17||(n>=120&&n<=122)?'holo':'normal';
+  if(key==='holo'&&base==='holo')return 'standard';
+  const p=decodeNamedVariantKey(key);
+  if(n===7&&typeof key==='string'&&key.startsWith('v141:')){
+    try {
+      const [type,foil,subtype,size,stamp]=JSON.parse(decodeURIComponent(key.slice(5)));
+      if(['holo','normal'].includes(type)&&!foil&&!subtype&&size==='standard'&&Array.isArray(stamp)&&stamp.length===1&&stamp[0]==='national-championships')
+        return namedVariantKey(normaliseNamedPrinting({type:'normal',stamp:['em-uk-national']}));
+    }catch(_){}
+  }
+  if(!p||p.subtype||p.stamp.length||p.size!=='standard')return key;
+  if(p.type===base&&!p.foil)return 'standard';
+  if((n<=119)&&p.type==='reverse'&&(!p.foil||p.foil==='mirror'))return 'reverseHolo';
+  return key;
+}
 // EX Ruby & Sapphire Mirror Foils exclude the eight numbered Pokémon ex.
 const EX_RUBY_SAPPHIRE_NAMES=Object.freeze(["Aggron","Beautifly","Blaziken","Camerupt","Delcatty","Dustox","Gardevoir","Hariyama","Manectric","Mightyena","Sceptile","Slaking","Swampert","Wailord","Blaziken","Breloom","Donphan","Nosepass","Pelipper","Sceptile","Seaking","Sharpedo","Swampert","Weezing","Aron","Cascoon","Combusken","Combusken","Delcatty","Electrike","Grovyle","Grovyle","Hariyama","Kirlia","Kirlia","Lairon","Lairon","Linoone","Manectric","Marshtomp","Marshtomp","Mightyena","Silcoon","Skitty","Slakoth","Swellow","Vigoroth","Wailmer","Aron","Aron","Carvanha","Electrike","Electrike","Koffing","Goldeen","Makuhita","Makuhita","Makuhita","Mudkip","Mudkip","Numel","Phanpy","Poochyena","Poochyena","Poochyena","Ralts","Ralts","Ralts","Shroomish","Skitty","Skitty","Taillow","Torchic","Torchic","Treecko","Treecko","Wingull","Wurmple","Zigzagoon","Energy Removal 2","Energy Restore","Energy Switch","Lady Outing","Lum Berry","Oran Berry","Poké Ball","Pokémon Reversal","PokéNav","Professor Birch","Energy Search","Potion","Switch","Darkness Energy","Metal Energy","Rainbow Energy","Chansey ex","Electabuzz ex","Hitmonchan ex","Lapras ex","Magmar ex","Mewtwo ex","Scyther ex","Sneasel ex","Grass Energy","Fighting Energy","Water Energy","Psychic Energy","Fire Energy","Lightning Energy"]);
 const EX_RUBY_SAPPHIRE_DECKS=Object.freeze({"83":"Jessie Deck","88":"Wish Maker Deck","90":"Wish Maker Deck","91":"Forest Guardian Deck","92":"Forest Guardian Deck","93":"Forest Guardian Deck","94":"Wish Maker Deck"});
@@ -7673,8 +7714,10 @@ function getNamedCardVariantDefinitions(card) {
   if (!card) return [];
   const reviewedOptions = getReviewedWizardsPrintingOptions(card) || getReviewedFossilAerodactylOptions(card) || getReviewedFossilZapdosOptions(card);
   if (reviewedOptions) return reviewedOptions;
+  const diamondPearlBaseOptions=typeof getReviewedDiamondPearlBaseOptions==='function' && getReviewedDiamondPearlBaseOptions(card);
   const exRubySapphireOptions=typeof getReviewedExRubySapphireOptions==='function' && getReviewedExRubySapphireOptions(card);
   const exSandstormOptions=typeof getReviewedExSandstormOptions==='function' && getReviewedExSandstormOptions(card);
+  if (diamondPearlBaseOptions) return diamondPearlBaseOptions;
   if (exRubySapphireOptions) return exRubySapphireOptions;
   if (exSandstormOptions) return exSandstormOptions;
   const exDragonOptions=typeof getReviewedExDragonOptions==='function' && getReviewedExDragonOptions(card);
@@ -7993,6 +8036,7 @@ function getAvailableSetCardVariants(card) {
     !isExcludedReviewedVariantPrinting(card, option.printing || decodeNamedVariantKey(option.key)));
   if (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) return definitions;
   if (typeof reviewedRocketReturnsNumber==='function' && reviewedRocketReturnsNumber(card)) return definitions;
+  if (typeof reviewedDiamondPearlBaseNumber==='function' && reviewedDiamondPearlBaseNumber(card)) return definitions;
   if (typeof reviewedExRubySapphireNumber==='function' && reviewedExRubySapphireNumber(card)) return definitions;
   if (typeof reviewedExSandstormNumber==='function' && reviewedExSandstormNumber(card)) return definitions;
   if (typeof reviewedExDragonNumber==='function' && reviewedExDragonNumber(card)) return definitions;
@@ -8126,6 +8170,10 @@ function migrateNamedSetCardVariants(card) {
       const reviewed = canonicalJungleScratchPrinting(jungleNumber,p);
       if (reviewed && reviewed !== p && namedVariantKey(reviewed) !== key) move(key,namedVariantKey(reviewed));
     }
+  }
+  if (typeof reviewedDiamondPearlBaseNumber==='function' && reviewedDiamondPearlBaseNumber(card)) {
+    for(const key of getOwnedSetCardVariants(card))move(key,getDiamondPearlBaseOwnershipAlias(card,key));
+    return changed;
   }
   if (typeof reviewedExRubySapphireNumber==='function' && reviewedExRubySapphireNumber(card)) {
     for(const key of getOwnedSetCardVariants(card))move(key,getExRubySapphireOwnershipAlias(card,key));
@@ -16460,8 +16508,9 @@ function selectedSetPriceKeys(card,aliases=[]){
           (!p.stamp.length||p.stamp.every(stamp=>stamp==='30th-anniversary')))key='standard';
     }
     if(key.startsWith('v141:')){try{const p=JSON.parse(decodeURIComponent(key.slice(5)));if(!p[1]&&!p[2]&&p[3]==='standard'&&Array.isArray(p[4])&&!p[4].length){if(p[0]===card.baseFinish)key='standard';else if(p[0]==='reverse')key='reverseHolo';}}catch{}}
-    if(key==='other' && !(typeof reviewedExRubySapphireNumber==='function' && reviewedExRubySapphireNumber(card)) && !(typeof reviewedExSandstormNumber==='function' && reviewedExSandstormNumber(card)) && !(typeof reviewedExDragonNumber==='function' && reviewedExDragonNumber(card)) && !(typeof reviewedTeamMagmaAquaNumber==='function' && reviewedTeamMagmaAquaNumber(card))){const extras=(card._printingQuotes||[]).filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');if(extras.length===1){const p=extras[0].printing;key='v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));}}
+    if(key==='other' && !(typeof reviewedDiamondPearlBaseNumber==='function' && reviewedDiamondPearlBaseNumber(card)) && !(typeof reviewedExRubySapphireNumber==='function' && reviewedExRubySapphireNumber(card)) && !(typeof reviewedExSandstormNumber==='function' && reviewedExSandstormNumber(card)) && !(typeof reviewedExDragonNumber==='function' && reviewedExDragonNumber(card)) && !(typeof reviewedTeamMagmaAquaNumber==='function' && reviewedTeamMagmaAquaNumber(card))){const extras=(card._printingQuotes||[]).filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');if(extras.length===1){const p=extras[0].printing;key='v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));}}
     if(exclusive && (key===namedVariantKey(exclusive)||['holo','reverseHolo'].includes(key)||isGenericPromoFinish(decodeNamedVariantKey(key),exclusive)))key='standard';
+    if(typeof getDiamondPearlBaseOwnershipAlias==='function')key=getDiamondPearlBaseOwnershipAlias(card,key);
     if(typeof getExRubySapphireOwnershipAlias==='function')key=getExRubySapphireOwnershipAlias(card,key);
     if(typeof getExSandstormOwnershipAlias==='function')key=getExSandstormOwnershipAlias(card,key);
     if(typeof getExDragonOwnershipAlias==='function')key=getExDragonOwnershipAlias(card,key);
@@ -16475,6 +16524,7 @@ function selectedSetPriceKeys(card,aliases=[]){
   const reviewed=(typeof getReviewedRocketReturnsOptions==='function' && getReviewedRocketReturnsOptions(card)) ||
     (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) ||
     (typeof getReviewedFireRedLeafGreenOptions==='function' && getReviewedFireRedLeafGreenOptions(card)) ||
+    (typeof getReviewedDiamondPearlBaseOptions==='function' && getReviewedDiamondPearlBaseOptions(card)) ||
     (typeof getReviewedExRubySapphireOptions==='function' && getReviewedExRubySapphireOptions(card)) ||
     (typeof getReviewedExSandstormOptions==='function' && getReviewedExSandstormOptions(card)) ||
     (typeof getReviewedExDragonOptions==='function' && getReviewedExDragonOptions(card)) ||
@@ -24847,7 +24897,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=12"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=22"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=23"></script>
 </body>
 </html>
 
