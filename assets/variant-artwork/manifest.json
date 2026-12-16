@@ -1256,6 +1256,46 @@
     "dp2-33:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
       "reference": "https://pennysleeve.app/sets/english/mysterious-treasures/33?copy=cosmos-holo",
       "image": "https://img.cardcorpus.com/s1/480/2bac77d4673b448b0ec04d84e4e81b44.avif"
+    },
+    "dp3-1:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/secret-wonders/1?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/97d3f1978e65f519cbbb60d2945c7995.avif"
+    },
+    "dp3-4:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/secret-wonders/4?copy=cracked-ice-holo",
+      "image": "https://img.cardcorpus.com/s1/480/58e248c8f039cb683303d8c3309d7a76.avif"
+    },
+    "dp3-7:reverseHolo": {
+      "reference": "https://pennysleeve.app/sets/english/secret-wonders/7?copy=reverse-holo",
+      "image": "https://img.cardcorpus.com/s1/480/8b96f180d865bbe7560056b89b9e12fb.avif"
+    },
+    "dp3-16:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/secret-wonders/16?copy=cracked-ice-holo",
+      "image": "https://img.cardcorpus.com/s1/480/0e1cf6ec246b450442d540770c9f2ea7.avif"
+    },
+    "dp3-19:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/secret-wonders/19?copy=cracked-ice-holo",
+      "image": "https://img.cardcorpus.com/s1/480/5f3e4dbaf3ba687e04d822d97f3c5aca.avif"
+    },
+    "dp3-20:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/secret-wonders/20?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/41ef81543313c35c71230f0771655fed.avif"
+    },
+    "dp3-25:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/secret-wonders/25?copy=cosmos-holo",
+      "image": "https://img.cardcorpus.com/s1/480/954fa0522e74146478f32ab9cfa7c3f7.avif"
+    },
+    "dp3-43:reverseHolo": {
+      "reference": "https://pennysleeve.app/sets/english/secret-wonders/43?copy=reverse-holo",
+      "image": "https://img.cardcorpus.com/s1/480/d85e8a5d9648fc5ab97ec4ec9f058183.avif"
+    },
+    "dp3-122:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22professor-program%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/secret-wonders/122?copy=non-holo-professor-program-stamp",
+      "image": "https://img.cardcorpus.com/s1/480/b66717c2560fe0487203fdb7f4992a0c.avif"
+    },
+    "dp3-125:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/secret-wonders/125?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/2e22797f60bee48860f619d832792bef.avif"
     }
   }
 }

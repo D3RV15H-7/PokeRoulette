@@ -7049,6 +7049,41 @@ function isLegendMakerStampedReverseCard(card) {
   if (!id || !number || +id[1] !== +number[1] || +number[1] < 1 || +number[1] > 82) return false;
   return getExpansionCardPrintingEvidence(card)?.setId === 'ex12';
 }
+// Secret Wonders numbered booster finishes and separately identified printings.
+const SECRET_WONDERS_NAMES=Object.freeze(["Ampharos","Blastoise","Charizard","Entei","Flygon","Gallade","Gardevoir","Gastrodon East Sea","Gastrodon West Sea","Ho-Oh","Jumpluff","Lickilicky","Ludicolo","Lugia","Mew","Raikou","Roserade","Salamence","Suicune","Venusaur","Absol","Arcanine","Banette","Dugtrio","Electivire","Electrode","Furret","Golduck","Golem","Jynx","Magmortar","Minun","Mothim","Nidoking","Pidgeot","Plusle","Sharpedo","Sunflora","Unown S","Weavile","Wormadam Plant Cloak","Wormadam Sandy Cloak","Wormadam Trash Cloak","Xatu","Breloom","Charmeleon","Cloyster","Donphan","Farfetch'd","Flaaffy","Ivysaur","Kecleon","Kirlia","Lombre","Miltank","Muk","Nidorino","Pidgeotto","Pinsir","Quagsire","Raticate","Roselia","Sableye","Shelgon","Skiploom","Smeargle","Smoochum","Unown K","Unown N","Unown O","Unown X","Unown Z","Venomoth","Vibrava","Wartortle","Bagon","Bulbasaur","Burmy Plant Cloak","Burmy Sandy Cloak","Burmy Trash Cloak","Carvanha","Charmander","Clefairy","Corsola","Diglett","Duskull","Electabuzz","Grimer","Growlithe","Hoppip","Lickitung","Lotad","Magmar","Mareep","Murkrow","Natu","Nidoran♂","Phanpy","Pidgey","Psyduck","Qwilfish","Ralts","Rattata","Sentret","Shellder","Shellos East Sea","Shellos West Sea","Shroomish","Shuckle","Shuppet","Spinda","Squirtle","Stantler","Sunkern","Trapinch","Venonat","Voltorb","Wooper","Bebe's Search","Night Maintenance","PlusPower","Professor Oak's Visit","Professor Rowan","Rival","Roseanne's Research","Team Galactic's Mars","Potion","Switch","Darkness Energy","Metal Energy","Gardevoir","Honchkrow"]);
+const SECRET_WONDERS_EXTRAS=Object.freeze({"1":["normal","",[],"Non Holo (Powerhouse Deck)"],"4":["holo","cracked-ice",[],"Cracked Ice Holo (2010 Collector’s Tin)"],"16":["holo","cracked-ice",[],"Cracked Ice Holo (2010 Collector’s Tin)"],"19":["holo","cracked-ice",[],"Cracked Ice Holo (2010 Collector’s Tin)"],"20":["normal","",[],"Non Holo (Lavaflow Deck)"],"25":["holo","cosmos",[],"Cosmos Holo (Powerhouse Deck)"],"31":["holo","cosmos",[],"Cosmos Holo (Lavaflow Deck)"],"122":["normal","",["professor-program"],"Stamp (Professor Program)"],"125":["reverse","league",[],"Crosshatch Holo (Pokémon League)"]});
+function reviewedSecretWondersNumber(card) {
+  const id=/^dp3-0*(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  if (!id || ['originalSetId','setId'].some(k=>card[k] && String(card[k]).toLowerCase()!=='dp3')) return 0;
+  if (card.language && !/^en(?:glish|[-_]|$)/i.test(card.language)) return 0;
+  const n=+id[1], number=/^0*(\d+)(?:\/132)?$/.exec(String(card.printedNumber || card.number || card.localId || ''));
+  const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/-(?=ex$)/,' ').trim();
+  return number && +number[1]===n && n>=1 && n<=132 && norm(card.name).replace(/\[([sknoxz])\]/,'$1').replace(/\s+lv[.]?x$/,'').replace(/\s+♂/g,'♂')===norm(SECRET_WONDERS_NAMES[n-1]) ? n : 0;
+}
+function getReviewedSecretWondersOptions(card) {
+  const n=reviewedSecretWondersNumber(card);
+  if(!n)return null;
+  const base=n<=20||n>=131?'holo':'normal';
+  const rows=[{key:'standard',label:base==='holo'?'Holo':'Standard',printing:normaliseNamedPrinting({type:base}),requiresExactBaseQuote:true}];
+  if(n<=130)rows.push({key:'reverseHolo',label:'Reverse Holo',printing:normaliseNamedPrinting({type:'reverse'})});
+  const extra=SECRET_WONDERS_EXTRAS[n];
+  if(extra){
+    const [type,foil,stamp,label]=extra, printing=normaliseNamedPrinting({type,foil,stamp});
+    if(printing)rows.push({key:namedVariantKey(printing),label,printing});
+  }
+  return rows;
+}
+function getSecretWondersOwnershipAlias(card,key) {
+  const n=reviewedSecretWondersNumber(card);
+  if(!n)return key;
+  const base=n<=20||n>=131?'holo':'normal';
+  if(key==='holo'&&base==='holo')return 'standard';
+  const p=decodeNamedVariantKey(key);
+  if(!p||p.subtype||p.stamp.length||p.size!=='standard')return key;
+  if(p.type===base&&!p.foil)return 'standard';
+  if((n<=130)&&p.type==='reverse'&&(!p.foil||p.foil==='mirror'))return 'reverseHolo';
+  return key;
+}
 // Mysterious Treasures booster finishes and separate theme-deck Holos.
 const MYSTERIOUS_TREASURES_NAMES=Object.freeze(["Aggron","Alakazam","Ambipom","Azelf","Blissey","Bronzong","Celebi","Feraligatr","Garchomp","Honchkrow","Lumineon","Magmortar","Meganium","Mesprit","Raichu","Typhlosion","Tyranitar","Uxie","Abomasnow","Ariados","Bastiodon","Chimecho","Crobat","Exeggutor","Glalie","Gyarados","Kricketune","Manectric","Mantine","Mr. Mime","Nidoqueen","Ninetales","Rampardos","Slaking","Sudowoodo","Toxicroak","Unown I","Ursaring","Walrein","Whiscash","Bayleef","Chingling","Cranidos","Croconaw","Dewgong","Dodrio","Dunsparce","Gabite","Girafarig","Golbat","Graveler","Happiny","Lairon","Magmar","Masquerain","Nidorina","Octillery","Parasect","Pupitar","Quilava","Sandslash","Sealeo","Shieldon","Tropius","Unown E","Unown M","Unown T","Vigoroth","Abra","Aipom","Aron","Barboach","Bidoof","Bronzor","Buizel","Chansey","Chikorita","Croagunk","Cyndaquil","Doduo","Electrike","Exeggcute","Finneon","Geodude","Gible","Kricketot","Larvitar","Magby","Magikarp","Murkrow","Nidoran♀","Paras","Pichu","Pikachu","Remoraid","Sandshrew","Seel","Shinx","Slakoth","Snorunt","Snover","Spheal","Spinarak","Surskit","Teddiursa","Totodile","Vulpix","Zubat","Bebe's Search","Dusk Ball","Fossil Excavator","Lake Boundary","Night Maintenance","Quick Ball","Team Galactic's Wager","Armor Fossil","Skull Fossil","Multi Energy","Darkness Energy","Metal Energy","Electivire","Lucario","Magmortar","Time-Space Distortion"]);
 function reviewedMysteriousTreasuresNumber(card) {
@@ -7747,10 +7782,12 @@ function getNamedCardVariantDefinitions(card) {
   if (!card) return [];
   const reviewedOptions = getReviewedWizardsPrintingOptions(card) || getReviewedFossilAerodactylOptions(card) || getReviewedFossilZapdosOptions(card);
   if (reviewedOptions) return reviewedOptions;
+  const secretWondersOptions=typeof getReviewedSecretWondersOptions==='function' && getReviewedSecretWondersOptions(card);
   const mysteriousTreasuresOptions=typeof getReviewedMysteriousTreasuresOptions==='function' && getReviewedMysteriousTreasuresOptions(card);
   const diamondPearlBaseOptions=typeof getReviewedDiamondPearlBaseOptions==='function' && getReviewedDiamondPearlBaseOptions(card);
   const exRubySapphireOptions=typeof getReviewedExRubySapphireOptions==='function' && getReviewedExRubySapphireOptions(card);
   const exSandstormOptions=typeof getReviewedExSandstormOptions==='function' && getReviewedExSandstormOptions(card);
+  if (secretWondersOptions) return secretWondersOptions;
   if (mysteriousTreasuresOptions) return mysteriousTreasuresOptions;
   if (diamondPearlBaseOptions) return diamondPearlBaseOptions;
   if (exRubySapphireOptions) return exRubySapphireOptions;
@@ -8071,6 +8108,7 @@ function getAvailableSetCardVariants(card) {
     !isExcludedReviewedVariantPrinting(card, option.printing || decodeNamedVariantKey(option.key)));
   if (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) return definitions;
   if (typeof reviewedRocketReturnsNumber==='function' && reviewedRocketReturnsNumber(card)) return definitions;
+  if (typeof reviewedSecretWondersNumber==='function' && reviewedSecretWondersNumber(card)) return definitions;
   if (typeof reviewedMysteriousTreasuresNumber==='function' && reviewedMysteriousTreasuresNumber(card)) return definitions;
   if (typeof reviewedDiamondPearlBaseNumber==='function' && reviewedDiamondPearlBaseNumber(card)) return definitions;
   if (typeof reviewedExRubySapphireNumber==='function' && reviewedExRubySapphireNumber(card)) return definitions;
@@ -8206,6 +8244,10 @@ function migrateNamedSetCardVariants(card) {
       const reviewed = canonicalJungleScratchPrinting(jungleNumber,p);
       if (reviewed && reviewed !== p && namedVariantKey(reviewed) !== key) move(key,namedVariantKey(reviewed));
     }
+  }
+  if (typeof reviewedSecretWondersNumber==='function' && reviewedSecretWondersNumber(card)) {
+    for(const key of getOwnedSetCardVariants(card))move(key,getSecretWondersOwnershipAlias(card,key));
+    return changed;
   }
   if (typeof reviewedMysteriousTreasuresNumber==='function' && reviewedMysteriousTreasuresNumber(card)) {
     for(const key of getOwnedSetCardVariants(card))move(key,getMysteriousTreasuresOwnershipAlias(card,key));
@@ -16548,8 +16590,9 @@ function selectedSetPriceKeys(card,aliases=[]){
           (!p.stamp.length||p.stamp.every(stamp=>stamp==='30th-anniversary')))key='standard';
     }
     if(key.startsWith('v141:')){try{const p=JSON.parse(decodeURIComponent(key.slice(5)));if(!p[1]&&!p[2]&&p[3]==='standard'&&Array.isArray(p[4])&&!p[4].length){if(p[0]===card.baseFinish)key='standard';else if(p[0]==='reverse')key='reverseHolo';}}catch{}}
-    if(key==='other' && !(typeof reviewedMysteriousTreasuresNumber==='function' && reviewedMysteriousTreasuresNumber(card)) && !(typeof reviewedDiamondPearlBaseNumber==='function' && reviewedDiamondPearlBaseNumber(card)) && !(typeof reviewedExRubySapphireNumber==='function' && reviewedExRubySapphireNumber(card)) && !(typeof reviewedExSandstormNumber==='function' && reviewedExSandstormNumber(card)) && !(typeof reviewedExDragonNumber==='function' && reviewedExDragonNumber(card)) && !(typeof reviewedTeamMagmaAquaNumber==='function' && reviewedTeamMagmaAquaNumber(card))){const extras=(card._printingQuotes||[]).filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');if(extras.length===1){const p=extras[0].printing;key='v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));}}
+    if(key==='other' && !(typeof reviewedSecretWondersNumber==='function' && reviewedSecretWondersNumber(card)) && !(typeof reviewedMysteriousTreasuresNumber==='function' && reviewedMysteriousTreasuresNumber(card)) && !(typeof reviewedDiamondPearlBaseNumber==='function' && reviewedDiamondPearlBaseNumber(card)) && !(typeof reviewedExRubySapphireNumber==='function' && reviewedExRubySapphireNumber(card)) && !(typeof reviewedExSandstormNumber==='function' && reviewedExSandstormNumber(card)) && !(typeof reviewedExDragonNumber==='function' && reviewedExDragonNumber(card)) && !(typeof reviewedTeamMagmaAquaNumber==='function' && reviewedTeamMagmaAquaNumber(card))){const extras=(card._printingQuotes||[]).filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');if(extras.length===1){const p=extras[0].printing;key='v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));}}
     if(exclusive && (key===namedVariantKey(exclusive)||['holo','reverseHolo'].includes(key)||isGenericPromoFinish(decodeNamedVariantKey(key),exclusive)))key='standard';
+    if(typeof getSecretWondersOwnershipAlias==='function')key=getSecretWondersOwnershipAlias(card,key);
     if(typeof getMysteriousTreasuresOwnershipAlias==='function')key=getMysteriousTreasuresOwnershipAlias(card,key);
     if(typeof getDiamondPearlBaseOwnershipAlias==='function')key=getDiamondPearlBaseOwnershipAlias(card,key);
     if(typeof getExRubySapphireOwnershipAlias==='function')key=getExRubySapphireOwnershipAlias(card,key);
@@ -16565,6 +16608,7 @@ function selectedSetPriceKeys(card,aliases=[]){
   const reviewed=(typeof getReviewedRocketReturnsOptions==='function' && getReviewedRocketReturnsOptions(card)) ||
     (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) ||
     (typeof getReviewedFireRedLeafGreenOptions==='function' && getReviewedFireRedLeafGreenOptions(card)) ||
+    (typeof getReviewedSecretWondersOptions==='function' && getReviewedSecretWondersOptions(card)) ||
     (typeof getReviewedMysteriousTreasuresOptions==='function' && getReviewedMysteriousTreasuresOptions(card)) ||
     (typeof getReviewedDiamondPearlBaseOptions==='function' && getReviewedDiamondPearlBaseOptions(card)) ||
     (typeof getReviewedExRubySapphireOptions==='function' && getReviewedExRubySapphireOptions(card)) ||
@@ -24939,7 +24983,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=12"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=24"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=25"></script>
 </body>
 </html>
 
