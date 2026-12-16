@@ -1252,6 +1252,10 @@
     "dp1-112:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22professor-program%22%5D%5D": {
       "reference": "https://pennysleeve.app/sets/english/diamond-pearl/112?copy=non-holo-professor-program-stamp",
       "image": "https://img.cardcorpus.com/s1/480/45dabb59849f807cfba95206a0563690.avif"
+    },
+    "dp2-33:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/mysterious-treasures/33?copy=cosmos-holo",
+      "image": "https://img.cardcorpus.com/s1/480/2bac77d4673b448b0ec04d84e4e81b44.avif"
     }
   }
 }
