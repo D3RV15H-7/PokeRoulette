@@ -5177,7 +5177,7 @@ body.has-active #wheelWrap {
   }
 }
 </style>
-<link rel="stylesheet" href="assets/variant-artwork/zoom-variant-artwork.css?v=6">
+<link rel="stylesheet" href="assets/variant-artwork/zoom-variant-artwork.css?v=7">
 </head>
 <body data-app-build="v413"><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><filter id="dockArtworkAlpha433" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.8 2.8 2.8 0 -1.25" result="maskRaw"/><feComposite in="SourceGraphic" in2="maskRaw" operator="in"/></filter><clipPath id="navCropV234_dex" clipPathUnits="userSpaceOnUse"><rect x="67" y="145" width="157" height="242"/></clipPath><clipPath id="navCropV234_sets" clipPathUnits="userSpaceOnUse"><rect x="236" y="145" width="187" height="242"/></clipPath><clipPath id="navCropV234_battle" clipPathUnits="userSpaceOnUse"><rect x="424" y="171" width="182" height="202"/></clipPath><clipPath id="navCropV234_account" clipPathUnits="userSpaceOnUse"><rect x="608" y="145" width="184" height="242"/></clipPath><clipPath id="navCropV234_info" clipPathUnits="userSpaceOnUse"><rect x="790" y="145" width="194" height="242"/></clipPath><g id="navArtworkSheetV233"><image href="assets/embedded_images/286d38e5ecedb249.png" width="1024" height="572"/></g></defs></svg>
 <div class="viewport">
@@ -20242,7 +20242,7 @@ function animateZoomPanel(opening, thumbnailRect, done) {
   document.body.appendChild(sprite);
   zoomCardMotion.sprite=sprite;
   image.style.visibility='hidden';
-  const keyframe = r => ({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:(r.width<to.width?'6px':'10px')});
+  const keyframe = r => ({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
   const duration=opening?440:390;
   const easing=opening?'cubic-bezier(.2,.75,.18,1)':'cubic-bezier(.55,0,.3,1)';
   const animation=sprite.animate(opening?[keyframe(from),keyframe(to)]:[keyframe(to),keyframe(from)],{duration,easing,fill:'both'});
@@ -25034,7 +25034,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=12"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=28"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=29"></script>
 </body>
 </html>
 
