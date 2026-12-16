@@ -61,8 +61,7 @@
 .variant-default-layer { z-index:1; overflow:hidden; }
 .variant-default-layer img { width:100%; height:100%; display:block; object-fit:contain; object-position:center; }
 
-/* Use precisely the same contain/centre geometry as the visible scan.
-   Without an exact reviewed outline the mask is off, including on vintage cards. */
+/* Match the scan’s contain/centre geometry without cropping its straight edges. */
 .tcg-set-card-image-wrap > img,
 .tcg-zoom-img,
 :is(.variant-artwork-content, .variant-default-layer) > img,
@@ -70,4 +69,16 @@
 .zoom-shared-card-sprite {
   -webkit-mask: var(--tcg-scan-outline, none) center / contain no-repeat;
   mask: var(--tcg-scan-outline, none) center / contain no-repeat;
+}
+
+/* These measured crops intentionally fit the card inside a padded source.
+   Round the already-fitted card face, not the larger source rectangle. */
+.variant-default-layer.reviewed-face-fit,
+.variant-artwork-content:has(> img:is(
+  [src$="/eng_news_card_120mp.png"],
+  [src$="/d36fd685daebe1440224469f276dbbe0.avif"],
+  [src$="/567c784aac5deca38d4c365ecfd4c81a.avif"],
+  [src$="/afa8c9b3ffbda065f70fd63438dc5562.avif"]
+)) {
+  border-radius: 4.375% / 3.13%;
 }
