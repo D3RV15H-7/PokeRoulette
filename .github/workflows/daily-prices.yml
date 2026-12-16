@@ -168,6 +168,9 @@ jobs:
           for attempt in {1..12}; do
             if gh api --method GET "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" -f name="$ARTIFACT_NAME" \
               | jq -e --arg id "$ARTIFACT_ID" --arg name "$ARTIFACT_NAME" '.artifacts | any((.id|tostring)==$id and .name==$name and .expired==false)' >/dev/null; then
+              # Pages can lag behind the public Actions artifact listing.
+              # Allow propagation before deploy-pages queries the internal listing.
+              sleep 65
               exit 0
             fi
             sleep 5
