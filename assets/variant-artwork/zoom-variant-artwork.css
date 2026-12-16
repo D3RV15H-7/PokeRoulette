@@ -1,11 +1,11 @@
 .variant-artwork-eligible { touch-action:none; }
-.variant-artwork-layer { position:absolute; inset:0; display:grid; grid-template:1fr / 1fr; pointer-events:none; z-index:2; }
+.variant-artwork-layer { position:absolute; inset:0; display:grid; grid-template:minmax(0,1fr) / minmax(0,1fr); pointer-events:none; z-index:2; }
 .variant-artwork-alternate > .tcg-zoom-img,
 .variant-artwork-alternate > .tcg-carousel-artwork-message { visibility:hidden; }
 .variant-artwork-content {
-  grid-area:1/1; place-self:stretch; position:relative; border-radius:5%; overflow:hidden;
+  grid-area:1/1; place-self:stretch; position:relative; overflow:hidden;
 }
-.variant-artwork-content img { width:100%; height:100%; display:block; object-fit:contain; }
+.variant-artwork-content img { width:100%; height:100%; display:block; object-fit:contain; object-position:center; }
 /* The publisher's Fanfare Game On PNG has transparent padding. Its
    visible face is 545px wide inside a 600px canvas. Match other fronts
    without enlarging the card slot or changing the source image. */
@@ -58,5 +58,5 @@
 .variant-default-ready > .tcg-zoom-img,
 .variant-default-ready > .tcg-carousel-artwork-message,
 .variant-artwork-alternate > .variant-default-layer { visibility:hidden; }
-.variant-default-layer { z-index:1; overflow:hidden; border-radius:5%; }
-.variant-default-layer img { width:100%; height:100%; display:block; object-fit:contain; }
+.variant-default-layer { z-index:1; overflow:hidden; }
+.variant-default-layer img { width:100%; height:100%; display:block; object-fit:contain; object-position:center; }

@@ -919,15 +919,16 @@ body.has-active .hub-item-label { font-size: 0.56rem; }
   position: relative;
   width: clamp(270px, 42dvh, 320px);
   aspect-ratio: 63 / 88;
-  border-radius: 14px;
-  box-shadow: 0 14px 36px rgba(0,0,0,0.75);
+  /* Clip only to the rectangular slot, not through the scan's own corners. */
   overflow: hidden;
-  background: #1e293b;
+  background: transparent;
+  box-shadow: 0 14px 36px rgba(0,0,0,.48);
 }
 .tcg-zoom-img {
   width: 100%;
   height: 100%;
-  border-radius: 14px;
+  object-fit: contain;
+  object-position: center;
   display: block;
   pointer-events: none;
 }
@@ -1558,13 +1559,14 @@ body.has-active .hub-item-label { font-size: 0.56rem; }
   text-align: center;
 }
 .tcg-set-card img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 2.5 / 3.5;
+  height: 100%;
   object-fit: contain;
-  border-radius: 7px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+  object-position: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,.35);
 }
 .tcg-set-card img:not([src]) { visibility: hidden; }
 .tcg-set-card-number {
@@ -2217,7 +2219,6 @@ body:not(.has-active) .wheel-wrap { margin-top: auto; margin-bottom: auto; }
   aspect-ratio: 63 / 88;
   flex-shrink: 0;
 }
-.tcg-zoom-img { object-fit: contain; }
 /*A single consistent label column, including Other Variant.*/
 .tcg-variant-selector { padding: 9px 6px; }
 .tcg-variant-option { gap: 4px; font-size: clamp(0.45rem, 2vw, 0.625rem); }
@@ -4345,7 +4346,7 @@ svg.nav-artwork use{pointer-events:none}
 .tcg-zoom-variants .tcg-zoom-variant-option + .tcg-zoom-variant-option { border-top: none; }
 .tcg-zoom-variants .tcg-zoom-variant-option.is-last-variant-row { border-bottom: none; }
 /* The floating artwork is a shared element travelling between card positions. */
-.zoom-shared-card-sprite{position:fixed;z-index:10000;pointer-events:none;object-fit:fill;border-radius:8px;box-shadow:0 14px 38px #0008;transform:translateZ(0);will-change:left,top,width,height}
+.zoom-shared-card-sprite{position:fixed;z-index:10000;pointer-events:none;object-fit:contain;filter:drop-shadow(0 10px 16px #0008);transform:translateZ(0);will-change:left,top,width,height}
 /* Motion is owned by the source-card transition, not the old generic pop-in. */
 .tcg-zoom-content{will-change:transform}
 .tcg-zoom-modal .tcg-zoom-content{animation:none!important}
@@ -4718,8 +4719,8 @@ body.has-active #wheelWrap {
   overscroll-behavior:contain; opacity:0; transition:opacity 220ms ease; }
 .zoom-card-magnifier.is-visible { opacity:1; }
 .zoom-card-magnifier img { display:block; max-width:94vw; max-height:calc(100dvh - 40px);
-  width:auto; height:auto; object-fit:contain; border-radius:12px;
-  box-shadow:0 12px 50px rgba(0,0,0,.65); transform:scale(.9);
+  width:auto; height:auto; object-fit:contain;
+  filter:drop-shadow(0 12px 25px rgba(0,0,0,.65)); transform:scale(.9);
   transition:transform 220ms cubic-bezier(.2,.75,.25,1); pointer-events:none; }
 .zoom-card-magnifier.is-visible img { transform:scale(1); }
 @media (prefers-reduced-motion: reduce) {
@@ -5176,7 +5177,7 @@ body.has-active #wheelWrap {
   }
 }
 </style>
-<link rel="stylesheet" href="assets/variant-artwork/zoom-variant-artwork.css?v=5">
+<link rel="stylesheet" href="assets/variant-artwork/zoom-variant-artwork.css?v=6">
 </head>
 <body data-app-build="v413"><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><filter id="dockArtworkAlpha433" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.8 2.8 2.8 0 -1.25" result="maskRaw"/><feComposite in="SourceGraphic" in2="maskRaw" operator="in"/></filter><clipPath id="navCropV234_dex" clipPathUnits="userSpaceOnUse"><rect x="67" y="145" width="157" height="242"/></clipPath><clipPath id="navCropV234_sets" clipPathUnits="userSpaceOnUse"><rect x="236" y="145" width="187" height="242"/></clipPath><clipPath id="navCropV234_battle" clipPathUnits="userSpaceOnUse"><rect x="424" y="171" width="182" height="202"/></clipPath><clipPath id="navCropV234_account" clipPathUnits="userSpaceOnUse"><rect x="608" y="145" width="184" height="242"/></clipPath><clipPath id="navCropV234_info" clipPathUnits="userSpaceOnUse"><rect x="790" y="145" width="194" height="242"/></clipPath><g id="navArtworkSheetV233"><image href="assets/embedded_images/286d38e5ecedb249.png" width="1024" height="572"/></g></defs></svg>
 <div class="viewport">
