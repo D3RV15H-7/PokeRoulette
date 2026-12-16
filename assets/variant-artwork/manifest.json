@@ -360,6 +360,50 @@
     "ex5-64:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22em-uk-city%22%5D%5D": {
       "reference": "https://pennysleeve.app/sets/english/ex-hidden-legends/64?copy=non-holo-city-championships-stamp",
       "image": "https://img.cardcorpus.com/s1/480/3c9a77e3755ac54135262f2ac19aa6ab.avif"
+    },
+    "ex4-3:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/ex-team-magma-vs-team-aqua/3?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/05a6bd4b0298e10e5baf14c7c300ffdc.avif"
+    },
+    "ex4-9:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/ex-team-magma-vs-team-aqua/9?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/59c7c715ffb8004555ad6ef57c54bebf.avif"
+    },
+    "ex4-13:reverseHolo": {
+      "reference": "https://pennysleeve.app/sets/english/ex-team-magma-vs-team-aqua/13?copy=reverse-holo",
+      "image": "https://img.cardcorpus.com/s1/480/a61e61ade4eb59d3f7d8755dad393782.avif"
+    },
+    "ex4-39:reverseHolo": {
+      "reference": "https://pennysleeve.app/sets/english/ex-team-magma-vs-team-aqua/39?copy=reverse-holo",
+      "image": "https://img.cardcorpus.com/s1/480/dce741457444971d724440c4dc06cbbe.avif"
+    },
+    "ex4-40:reverseHolo": {
+      "reference": "https://pennysleeve.app/sets/english/ex-team-magma-vs-team-aqua/40?copy=reverse-holo",
+      "image": "https://img.cardcorpus.com/s1/480/e4401475b857ac7a178f237ccb56f2b2.avif"
+    },
+    "ex4-41:reverseHolo": {
+      "reference": "https://pennysleeve.app/sets/english/ex-team-magma-vs-team-aqua/41?copy=reverse-holo",
+      "image": "https://img.cardcorpus.com/s1/480/4e5523e1009affdddf1fb2ad9a333329.avif"
+    },
+    "ex4-42:reverseHolo": {
+      "reference": "https://pennysleeve.app/sets/english/ex-team-magma-vs-team-aqua/42?copy=reverse-holo",
+      "image": "https://img.cardcorpus.com/s1/480/bcda9a86b1f5e6e80f621b357f389388.avif"
+    },
+    "ex4-43:reverseHolo": {
+      "reference": "https://pennysleeve.app/sets/english/ex-team-magma-vs-team-aqua/43?copy=reverse-holo",
+      "image": "https://img.cardcorpus.com/s1/480/55d45fb6a28673ddf2bd70d59dd2ebf6.avif"
+    },
+    "ex4-44:reverseHolo": {
+      "reference": "https://pennysleeve.app/sets/english/ex-team-magma-vs-team-aqua/44?copy=reverse-holo",
+      "image": "https://img.cardcorpus.com/s1/480/798d8ccfa0adad0f4562f8d3493aef4d.avif"
+    },
+    "ex4-45:reverseHolo": {
+      "reference": "https://pennysleeve.app/sets/english/ex-team-magma-vs-team-aqua/45?copy=reverse-holo",
+      "image": "https://img.cardcorpus.com/s1/480/e342657d51cab805c4cc11e84f2a5aa5.avif"
+    },
+    "ex4-46:reverseHolo": {
+      "reference": "https://pennysleeve.app/sets/english/ex-team-magma-vs-team-aqua/46?copy=reverse-holo",
+      "image": "https://img.cardcorpus.com/s1/480/7511aaa9bfe05add948a875b01bfe97e.avif"
     }
   }
 }

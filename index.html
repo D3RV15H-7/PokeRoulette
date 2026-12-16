@@ -7049,6 +7049,39 @@ function isLegendMakerStampedReverseCard(card) {
   if (!id || !number || +id[1] !== +number[1] || +number[1] < 1 || +number[1] > 82) return false;
   return getExpansionCardPrintingEvidence(card)?.setId === 'ex12';
 }
+// EX Team Magma vs Team Aqua has unstamped Mirror Foil parallels #1–88.
+const TEAM_MAGMA_AQUA_NAMES=Object.freeze(["Team Aqua's Cacturne","Team Aqua's Crawdaunt","Team Aqua's Kyogre","Team Aqua's Manectric","Team Aqua's Sharpedo","Team Aqua's Walrein","Team Magma's Aggron","Team Magma's Claydol","Team Magma's Groudon","Team Magma's Houndoom","Team Magma's Rhydon","Team Magma's Torkoal","Raichu","Team Aqua's Crawdaunt","Team Aqua's Mightyena","Team Aqua's Sealeo","Team Aqua's Seviper","Team Aqua's Sharpedo","Team Magma's Camerupt","Team Magma's Lairon","Team Magma's Mightyena","Team Magma's Rhydon","Team Magma's Zangoose","Team Aqua's Cacnea","Team Aqua's Carvanha","Team Aqua's Corphish","Team Aqua's Electrike","Team Aqua's Lanturn","Team Aqua's Manectric","Team Aqua's Mightyena","Team Aqua's Sealeo","Team Magma's Baltoy","Team Magma's Claydol","Team Magma's Houndoom","Team Magma's Houndour","Team Magma's Lairon","Team Magma's Mightyena","Team Magma's Rhyhorn","Bulbasaur","Cubone","Jigglypuff","Meowth","Pikachu","Psyduck","Slowpoke","Squirtle","Team Aqua's Carvanha","Team Aqua's Carvanha","Team Aqua's Chinchou","Team Aqua's Corphish","Team Aqua's Corphish","Team Aqua's Electrike","Team Aqua's Electrike","Team Aqua's Poochyena","Team Aqua's Poochyena","Team Aqua's Spheal","Team Aqua's Spheal","Team Magma's Aron","Team Magma's Aron","Team Magma's Baltoy","Team Magma's Baltoy","Team Magma's Houndour","Team Magma's Houndour","Team Magma's Numel","Team Magma's Poochyena","Team Magma's Poochyena","Team Magma's Rhyhorn","Team Magma's Rhyhorn","Team Aqua Schemer","Team Magma Schemer","Archie","Dual Ball","Maxie","Strength Charm","Team Aqua Ball","Team Aqua Belt","Team Aqua Conspirator","Team Aqua Hideout","Team Aqua Technical Machine 01","Team Magma Ball","Team Magma Belt","Team Magma Conspirator","Team Magma Hideout","Team Magma Technical Machine 01","Warp Point","Aqua Energy","Magma Energy","Double Rainbow Energy","Blaziken ex","Cradily ex","Entei ex","Raikou ex","Sceptile ex","Suicune ex","Swampert ex","Absol","Jirachi"]);
+function reviewedTeamMagmaAquaNumber(card) {
+  const id=/^ex4-0*(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  if (!id || ['originalSetId','setId'].some(k=>card[k] && String(card[k]).toLowerCase()!=='ex4')) return 0;
+  if (card.language && !/^en(?:glish|[-_]|$)/i.test(card.language)) return 0;
+  const n=+id[1], number=/^0*(\d+)(?:\/95)?$/.exec(String(card.printedNumber || card.number || card.localId || ''));
+  const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/-(?=ex$)/,' ').trim();
+  return number && +number[1]===n && n>=1 && n<=97 && norm(card.name)===norm(TEAM_MAGMA_AQUA_NAMES[n-1]) ? n : 0;
+}
+function getReviewedTeamMagmaAquaOptions(card) {
+  const n=reviewedTeamMagmaAquaNumber(card);
+  if(!n)return null;
+  const base=n<=12||n>=89?'holo':'normal';
+  const rows=[{key:'standard',label:base==='holo'?'Holo':'Standard',printing:normaliseNamedPrinting({type:base}),requiresExactBaseQuote:true}];
+  if(n<=88)rows.push({key:'reverseHolo',label:'Reverse Holo (Mirror Foil)',printing:normaliseNamedPrinting({type:'reverse'})});
+  if(n===3||n===9){
+    const printing=normaliseNamedPrinting({type:'normal'});
+    rows.push({key:namedVariantKey(printing),label:'Non Holo (Team '+(n===3?'Aqua':'Magma')+' Deck)',printing});
+  }
+  return rows;
+}
+function getTeamMagmaAquaOwnershipAlias(card,key) {
+  const n=reviewedTeamMagmaAquaNumber(card);
+  if(!n)return key;
+  const base=n<=12||n>=89?'holo':'normal';
+  if(key==='holo'&&base==='holo')return 'standard';
+  const p=decodeNamedVariantKey(key);
+  if(!p||p.subtype||p.stamp.length||p.size!=='standard')return key;
+  if(p.type===base&&!p.foil)return 'standard';
+  if(n<=88&&p.type==='reverse'&&(!p.foil||p.foil==='mirror'))return 'reverseHolo';
+  return key;
+}
 // EX Hidden Legends uses Energy Foil for its 92 Parallel Set printings.
 const HIDDEN_LEGENDS_NAMES=Object.freeze(["Banette","Claydol","Crobat","Dark Celebi","Electrode","Exploud","Heracross","Jirachi","Machamp","Medicham","Metagross","Milotic","Pinsir","Shiftry","Walrein","Bellossom","Chimecho","Gorebyss","Huntail","Masquerain","Metang","Ninetales","Rain Castform","Relicanth","Snow-cloud Castform","Sunny Castform","Tropius","Beldum","Beldum","Castform","Claydol","Corsola","Dodrio","Glalie","Gloom","Golbat","Igglybuff","Lanturn","Loudred","Luvdisc","Machoke","Medicham","Metang","Metang","Nuzleaf","Rhydon","Sealeo","Spinda","Starmie","Swalot","Tentacruel","Baltoy","Baltoy","Beldum","Chikorita","Chinchou","Chinchou","Clamperl","Cyndaquil","Doduo","Feebas","Gulpin","Jigglypuff","Machop","Meditite","Meditite","Minun","Oddish","Plusle","Rhyhorn","Seedot","Shuppet","Snorunt","Spheal","Staryu","Surskit","Tentacool","Togepi","Totodile","Voltorb","Vulpix","Whismur","Zubat","Ancient Technical Machine [Ice]","Ancient Technical Machine [Rock]","Ancient Technical Machine [Steel]","Ancient Tomb","Desert Ruins","Island Cave","Life Herb","Magnetic Storm","Steven's Advice","Groudon ex","Kyogre ex","Metagross ex","Ninetales ex","Regice ex","Regirock ex","Registeel ex","Vileplume ex","Wigglytuff ex","Groudon"]);
 function reviewedHiddenLegendsNumber(card) {
@@ -7547,6 +7580,8 @@ function getNamedCardVariantDefinitions(card) {
   if (!card) return [];
   const reviewedOptions = getReviewedWizardsPrintingOptions(card) || getReviewedFossilAerodactylOptions(card) || getReviewedFossilZapdosOptions(card);
   if (reviewedOptions) return reviewedOptions;
+  const teamMagmaAquaOptions=typeof getReviewedTeamMagmaAquaOptions==='function' && getReviewedTeamMagmaAquaOptions(card);
+  if (teamMagmaAquaOptions) return teamMagmaAquaOptions;
   const hiddenLegendsOptions=typeof getReviewedHiddenLegendsOptions==='function' && getReviewedHiddenLegendsOptions(card);
   if (hiddenLegendsOptions) return hiddenLegendsOptions;
   const fireRedLeafGreenOptions=typeof getReviewedFireRedLeafGreenOptions==='function' && getReviewedFireRedLeafGreenOptions(card);
@@ -7859,6 +7894,7 @@ function getAvailableSetCardVariants(card) {
     !isExcludedReviewedVariantPrinting(card, option.printing || decodeNamedVariantKey(option.key)));
   if (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) return definitions;
   if (typeof reviewedRocketReturnsNumber==='function' && reviewedRocketReturnsNumber(card)) return definitions;
+  if (typeof reviewedTeamMagmaAquaNumber==='function' && reviewedTeamMagmaAquaNumber(card)) return definitions;
   if (typeof reviewedHiddenLegendsNumber==='function' && reviewedHiddenLegendsNumber(card)) return definitions;
   if (typeof reviewedFireRedLeafGreenNumber==='function' && reviewedFireRedLeafGreenNumber(card)) return definitions;
   if (isReviewedWizardsReverseOnly(card) || getReviewedWizardsPrintingOptions(card) || isReviewedFossilAerodactyl(card) || isReviewedFossilZapdos(card) ||
@@ -7988,6 +8024,11 @@ function migrateNamedSetCardVariants(card) {
       const reviewed = canonicalJungleScratchPrinting(jungleNumber,p);
       if (reviewed && reviewed !== p && namedVariantKey(reviewed) !== key) move(key,namedVariantKey(reviewed));
     }
+  }
+  if (typeof reviewedTeamMagmaAquaNumber==='function' && reviewedTeamMagmaAquaNumber(card)) {
+    for(const key of getOwnedSetCardVariants(card))move(key,getTeamMagmaAquaOwnershipAlias(card,key));
+    // Do not guess what a previously saved artist or prerelease selection meant.
+    return changed;
   }
   if (typeof reviewedHiddenLegendsNumber==='function' && reviewedHiddenLegendsNumber(card)) {
     const reverse=namedVariantKey(normaliseNamedPrinting({type:'reverse',foil:'energy'}));
@@ -16304,8 +16345,9 @@ function selectedSetPriceKeys(card,aliases=[]){
           (!p.stamp.length||p.stamp.every(stamp=>stamp==='30th-anniversary')))key='standard';
     }
     if(key.startsWith('v141:')){try{const p=JSON.parse(decodeURIComponent(key.slice(5)));if(!p[1]&&!p[2]&&p[3]==='standard'&&Array.isArray(p[4])&&!p[4].length){if(p[0]===card.baseFinish)key='standard';else if(p[0]==='reverse')key='reverseHolo';}}catch{}}
-    if(key==='other'){const extras=(card._printingQuotes||[]).filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');if(extras.length===1){const p=extras[0].printing;key='v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));}}
+    if(key==='other' && !(typeof reviewedTeamMagmaAquaNumber==='function' && reviewedTeamMagmaAquaNumber(card))){const extras=(card._printingQuotes||[]).filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');if(extras.length===1){const p=extras[0].printing;key='v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));}}
     if(exclusive && (key===namedVariantKey(exclusive)||['holo','reverseHolo'].includes(key)||isGenericPromoFinish(decodeNamedVariantKey(key),exclusive)))key='standard';
+    if(typeof getTeamMagmaAquaOwnershipAlias==='function')key=getTeamMagmaAquaOwnershipAlias(card,key);
     if(typeof getLegacyHiddenLegendsEventKey==='function')key=getLegacyHiddenLegendsEventKey(card,key)||key;
     if((typeof isFireRedLeafGreenReverseAlias==='function' && isFireRedLeafGreenReverseAlias(card,key)) ||
        (typeof isHiddenLegendsReverseAlias==='function' && isHiddenLegendsReverseAlias(card,key)))
@@ -16315,6 +16357,7 @@ function selectedSetPriceKeys(card,aliases=[]){
   const reviewed=(typeof getReviewedRocketReturnsOptions==='function' && getReviewedRocketReturnsOptions(card)) ||
     (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) ||
     (typeof getReviewedFireRedLeafGreenOptions==='function' && getReviewedFireRedLeafGreenOptions(card)) ||
+    (typeof getReviewedTeamMagmaAquaOptions==='function' && getReviewedTeamMagmaAquaOptions(card)) ||
     (typeof getReviewedHiddenLegendsOptions==='function' && getReviewedHiddenLegendsOptions(card));
   if(reviewed){
     const valid=new Set(reviewed.map(v=>v.key));
@@ -24683,7 +24726,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=12"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=18"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=19"></script>
 </body>
 </html>
 
