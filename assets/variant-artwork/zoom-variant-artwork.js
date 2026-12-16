@@ -395,7 +395,13 @@
       prepareZoomCardShare(card,defaultSourceFor(front()));
       return;
     }
-    if (key === paintedKey) return;
+    if (key === paintedKey) {
+      prepareZoomCardShare(card,plot.querySelector('img')?.src);
+      return;
+    }
+    // A still-visible image belongs to the previous selection until decode succeeds.
+    resetZoomShare();
+    updateZoomShareButton();
     // Keep the last genuine art of this card until the new scan decodes.
     const reviewedW = typeof getReviewedWStampPromo === 'function' && getReviewedWStampPromo(card);
     const jungle = typeof getReviewedJungleArtworkVariant === 'function' && getReviewedJungleArtworkVariant(card);
@@ -417,11 +423,15 @@
     const fossilScan = zapdosScan ? {image:fossilEditionArtworkUrl(zapdosScan,480)} :
       jungleScan || getFossilFirstEditionScan(card,option);
     const printing = cardCorpus?.uiPrinting(card,option,decodeNamedVariantKey);
+    const unavailable = () => {
+      if (token !== epoch) return;
+      plot.replaceChildren();
+      paintedKey = ctx.defaultKey;
+      panel.parentElement.classList.remove('variant-artwork-alternate');
+      if (artworkNote) artworkNote.textContent = 'Version artwork not available';
+    };
     const showEntry = entry => {
       if (token !== epoch) return;
-      const unavailable = () => {
-        if (artworkNote) artworkNote.textContent = 'Version artwork not available';
-      };
       const imageUrl = approvedImageUrl(entry?.image);
       if (!imageUrl) { unavailable(); return; }
       loadArtwork(imageUrl, label, plot, token, key, unavailable);
@@ -430,7 +440,7 @@
       // A one-off supplied photo, clipped in its SVG to preserve the card face.
       // Never fall back to the generic Unlimited photo with the foil cutout.
       const imageUrl = new URL('images/card-variants/fossil-zapdos-15-corrected-foil.svg?v=2', document.baseURI).href;
-      loadArtwork(imageUrl,label,plot,token,key,()=>showEntry(null));
+      loadArtwork(imageUrl,label,plot,token,key,unavailable);
     }
     else if (fossilScan) showEntry(fossilScan);
     else artworkManifest().then(async manifest => {
@@ -583,6 +593,8 @@
   });
   window.zoomVariantArtwork = {
     clear, rows, ownsTarget, syncDefault, defaultSourceFor,
+    shareBlockedFor: card => !!(ctx && ctx.card.id === card?.id &&
+      ctx.options[selected]?.key !== ctx.defaultKey && ctx.options[selected]?.key !== paintedKey),
     showingAlternate: () => !!(panel?.querySelector('.variant-artwork-content img') || defaultImageFor(front())),
     artworkForMagnifier: () => panel?.querySelector('.variant-artwork-content img') || defaultImageFor(front())
   };

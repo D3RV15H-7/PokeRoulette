@@ -19843,6 +19843,11 @@ async function makeShareableCardImage(blob, signal) {
 }
 
 async function prepareZoomCardShare(card, displayedVariantUrl = '') {
+  if (window.zoomVariantArtwork?.shareBlockedFor?.(card)) {
+    resetZoomShare();
+    updateZoomShareButton();
+    return;
+  }
   const artwork = getCardArtworkSources(card);
   const candidates = displayedVariantUrl ? [displayedVariantUrl] : [...artwork.large, card.resolvedSmallImg, ...artwork.small];
   const sources = [...new Set(candidates)]
@@ -24983,7 +24988,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=12"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=26"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=27"></script>
 </body>
 </html>
 

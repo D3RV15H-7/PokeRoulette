@@ -9,7 +9,7 @@ const first = 'https://img.cardcorpus.com/s1/480/bd23db2b0844169f8e7d56063227c47
 const base = 'https://img.cardcorpus.com/s1/480/4ae57c08438d41152a12107752361f9e.avif';
 const card = { id: 'base3-2', name: 'Articuno', number: '2' };
 
-function setup(type, { decode = true, rejectFetch = false, size = 48 } = {}) {
+function setup(type, { decode = true, rejectFetch = false, size = 48, shareBlockedFor } = {}) {
   const fetches = [];
   const button = { setAttribute() {} };
   const drawing = [];
@@ -22,6 +22,7 @@ function setup(type, { decode = true, rejectFetch = false, size = 48 } = {}) {
     AbortController, Blob, File, DOMException, URL, setTimeout, clearTimeout,
     Image: TestImage,
     card, first, base,
+    window: { zoomVariantArtwork: { shareBlockedFor } },
     fetch: async (url) => {
       fetches.push(url);
       return { ok: !rejectFetch, blob: async () => new Blob([new Uint8Array(size)], { type }) };
@@ -71,4 +72,22 @@ for (const [label, mime, settings] of [
 test('same-card refresh resolves the Share source after rendering variant rows', () => {
   const update = html.slice(html.indexOf('function updateZoomModalContent('));
   assert.match(update, /renderZoomVariantLinks\(card\);\s*\/\/[^\n]*\n\s*\/\/[^\n]*\n\s*prepareZoomCardShare\(card, window\.zoomVariantArtwork\?\.artworkForMagnifier\(\)\?\.src\)/);
+});
+
+test('pending or unavailable printing clears prepared sharing without borrowing a source', async () => {
+  let blocked = false;
+  const { prepareZoomCardShare, zoomShareState, fetches } =
+    setup('image/avif', { shareBlockedFor: () => blocked });
+  await prepareZoomCardShare(card, first);
+  const previous = zoomShareState.controller;
+  assert.ok(zoomShareState.file);
+  blocked = true;
+  await prepareZoomCardShare(card);
+  assert.ok(previous.signal.aborted);
+  assert.equal(zoomShareState.file, null);
+  assert.equal(zoomShareState.url, '');
+  assert.deepEqual(fetches, [first]);
+  blocked = false;
+  await prepareZoomCardShare(card);
+  assert.equal(zoomShareState.url, base);
 });
