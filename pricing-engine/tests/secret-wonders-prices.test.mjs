@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 import vm from 'node:vm';
 import {applySecretWondersPrices as apply} from '../scripts/secret-wonders-prices.mjs';
 const now='2026-12-16T16:15:00Z';
@@ -44,6 +44,17 @@ test('Secret Wonders viewer keeps exact keys, printed aliases and only audited s
  assert.equal(cx.getSecretWondersOwnershipAlias(r,k),k);
  const m=JSON.parse(readFileSync(new URL('../../assets/variant-artwork/manifest.json',import.meta.url),'utf8')).byVariant;
  assert.match(m['dp3-4:'+k].image,/58e248c8f039cb683303d8c3309d7a76/);
- assert.deepEqual(Object.keys(m).filter(k=>/^dp3-.*:reverseHolo$/.test(k)).sort(),['dp3-43:reverseHolo','dp3-7:reverseHolo']);
- assert.equal(Object.keys(m).filter(k=>k.startsWith('dp3-')).length,10);
+ assert.deepEqual(Object.keys(m).filter(k=>/^dp3-.*:reverseHolo$/.test(k)).sort(),['dp3-7:reverseHolo']);
+ assert.equal(Object.keys(m).filter(k=>k.startsWith('dp3-')).length,9);
+});
+
+test('unconfirmed Wormadam scan is not accepted from the live artwork fallback',()=>{
+ const file=new URL('../../assets/variant-artwork/zoom-variant-artwork.js',import.meta.url);
+ const local=new URL('../assets/variant-artwork/zoom-variant-artwork.js',import.meta.url);
+ const src=readFileSync(existsSync(local)?local:file,'utf8');
+ const approval=src.slice(src.indexOf('  function approvedImageUrl('),src.indexOf('  // The old render scans'));
+ const resolve=Function(approval+';return approvedImageUrl')();
+ assert.equal(resolve('https://img.cardcorpus.com/s1/480/d85e8a5d9648fc5ab97ec4ec9f058183.avif'),'');
+ const gardevoir='https://img.cardcorpus.com/s1/480/8b96f180d865bbe7560056b89b9e12fb.avif';
+ assert.equal(resolve(gardevoir),gardevoir);
 });

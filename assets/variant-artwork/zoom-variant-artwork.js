@@ -227,7 +227,7 @@
     if (Date.now() < assetsRetryAfter) return Promise.resolve({});
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
-    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=31', document.baseURI), {
+    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=32', document.baseURI), {
       signal:controller.signal, credentials:'same-origin'
     }).then(response => {
       if (!response.ok) throw new Error('Artwork index unavailable');
@@ -240,6 +240,9 @@
     return assetsRequest;
   }
   function approvedImageUrl(value) {
+    // The Secret Wonders #43 candidate does not visibly establish Reverse foil.
+    // Reject that exact scan even when it comes from the live CardCorpus fallback.
+    if (typeof value === 'string' && value.endsWith('/d85e8a5d9648fc5ab97ec4ec9f058183.avif')) return '';
     // Verified CardCorpus fronts use the provider's documented CDN.
     if (typeof value === 'string' && /^https:\/\/img\.cardcorpus\.com\/s1\/(?:240|480|960)\/[a-f0-9]{32}\.avif$/.test(value)) return value;
     // Only visually verified catalogue fronts for exact promo printings.
