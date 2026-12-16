@@ -7049,6 +7049,35 @@ function isLegendMakerStampedReverseCard(card) {
   if (!id || !number || +id[1] !== +number[1] || +number[1] < 1 || +number[1] > 82) return false;
   return getExpansionCardPrintingEvidence(card)?.setId === 'ex12';
 }
+// EX Sandstorm has unstamped Mirror Foil parallels #1–93.
+const EX_SANDSTORM_NAMES=Object.freeze(["Armaldo","Cacturne","Cradily","Dusclops","Flareon","Jolteon","Ludicolo","Lunatone","Mawile","Sableye","Seviper","Shiftry","Solrock","Zangoose","Arcanine","Espeon","Golduck","Kecleon","Omastar","Pichu","Sandslash","Shiftry","Steelix","Umbreon","Vaporeon","Wobbuffet","Anorith","Anorith","Arbok","Azumarill","Azurill","Baltoy","Breloom","Delcatty","Electabuzz","Elekid","Fearow","Illumise","Kabuto","Kirlia","Lairon","Lileep","Lileep","Linoone","Lombre","Lombre","Murkrow","Nuzleaf","Nuzleaf","Pelipper","Quilava","Vigoroth","Volbeat","Wynaut","Xatu","Aron","Cacnea","Cacnea","Cyndaquil","Dunsparce","Duskull","Duskull","Eevee","Ekans","Growlithe","Lotad","Lotad","Marill","Natu","Omanyte","Onix","Pikachu","Psyduck","Ralts","Sandshrew","Seedot","Seedot","Shroomish","Skitty","Slakoth","Spearow","Trapinch","Wailmer","Wingull","Zigzagoon","Double Full Heal","Lanette's Net Search","Rare Candy","Wally's Training","Claw Fossil","Mysterious Fossil","Root Fossil","Multi Energy","Aerodactyl ex","Aggron ex","Gardevoir ex","Kabutops ex","Raichu ex","Typhlosion ex","Wailord ex"]);
+function reviewedExSandstormNumber(card) {
+  const id=/^ex2-0*(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  if (!id || ['originalSetId','setId'].some(k=>card[k] && String(card[k]).toLowerCase()!=='ex2')) return 0;
+  if (card.language && !/^en(?:glish|[-_]|$)/i.test(card.language)) return 0;
+  const n=+id[1], number=/^0*(\d+)(?:\/100)?$/.exec(String(card.printedNumber || card.number || card.localId || ''));
+  const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/-(?=ex$)/,' ').trim();
+  return number && +number[1]===n && n>=1 && n<=100 && norm(card.name)===norm(EX_SANDSTORM_NAMES[n-1]) ? n : 0;
+}
+function getReviewedExSandstormOptions(card) {
+  const n=reviewedExSandstormNumber(card);
+  if(!n)return null;
+  const base=n<=14||n>=94?'holo':'normal';
+  const rows=[{key:'standard',label:base==='holo'?'Holo':'Standard',printing:normaliseNamedPrinting({type:base}),requiresExactBaseQuote:true}];
+  if(n<=93)rows.push({key:'reverseHolo',label:'Reverse Holo (Mirror Foil)',printing:normaliseNamedPrinting({type:'reverse'})});
+  return rows;
+}
+function getExSandstormOwnershipAlias(card,key) {
+  const n=reviewedExSandstormNumber(card);
+  if(!n)return key;
+  const base=n<=14||n>=94?'holo':'normal';
+  if(key==='holo'&&base==='holo')return 'standard';
+  const p=decodeNamedVariantKey(key);
+  if(!p||p.subtype||p.stamp.length||p.size!=='standard')return key;
+  if(p.type===base&&!p.foil)return 'standard';
+  if(n<=93&&p.type==='reverse'&&(!p.foil||p.foil==='mirror'))return 'reverseHolo';
+  return key;
+}
 // EX Dragon has unstamped Mirror Foil parallels #1–88.
 const EX_DRAGON_NAMES=Object.freeze(["Absol","Altaria","Crawdaunt","Flygon","Golem","Grumpig","Minun","Plusle","Roselia","Salamence","Shedinja","Torkoal","Crawdaunt","Dragonair","Flygon","Girafarig","Magneton","Ninjask","Salamence","Shelgon","Skarmory","Vibrava","Bagon","Camerupt","Combusken","Dratini","Flaaffy","Forretress","Graveler","Graveler","Grovyle","Gyarados","Horsea","Houndoom","Magneton","Marshtomp","Meditite","Ninjask","Seadra","Seadra","Shelgon","Shelgon","Shuppet","Snorunt","Swellow","Vibrava","Vibrava","Whiscash","Bagon","Bagon","Barboach","Corphish","Corphish","Corphish","Geodude","Geodude","Grimer","Horsea","Houndour","Magikarp","Magnemite","Magnemite","Magnemite","Mareep","Mudkip","Nincada","Nincada","Nincada","Numel","Numel","Pineco","Slugma","Spoink","Spoink","Swablu","Taillow","Torchic","Trapinch","Trapinch","Treecko","Wurmple","Balloon Berry","Buffer Piece","Energy Recycle System","High Pressure System","Low Pressure System","Mr. Briney's Compassion","TV Reporter","Ampharos ex","Dragonite ex","Golem ex","Kingdra ex","Latias ex","Latios ex","Magcargo ex","Muk ex","Rayquaza ex","Charmander","Charmeleon","Charizard"]);
 function reviewedExDragonNumber(card) {
@@ -7609,6 +7638,8 @@ function getNamedCardVariantDefinitions(card) {
   if (!card) return [];
   const reviewedOptions = getReviewedWizardsPrintingOptions(card) || getReviewedFossilAerodactylOptions(card) || getReviewedFossilZapdosOptions(card);
   if (reviewedOptions) return reviewedOptions;
+  const exSandstormOptions=typeof getReviewedExSandstormOptions==='function' && getReviewedExSandstormOptions(card);
+  if (exSandstormOptions) return exSandstormOptions;
   const exDragonOptions=typeof getReviewedExDragonOptions==='function' && getReviewedExDragonOptions(card);
   if (exDragonOptions) return exDragonOptions;
   const teamMagmaAquaOptions=typeof getReviewedTeamMagmaAquaOptions==='function' && getReviewedTeamMagmaAquaOptions(card);
@@ -7925,6 +7956,7 @@ function getAvailableSetCardVariants(card) {
     !isExcludedReviewedVariantPrinting(card, option.printing || decodeNamedVariantKey(option.key)));
   if (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) return definitions;
   if (typeof reviewedRocketReturnsNumber==='function' && reviewedRocketReturnsNumber(card)) return definitions;
+  if (typeof reviewedExSandstormNumber==='function' && reviewedExSandstormNumber(card)) return definitions;
   if (typeof reviewedExDragonNumber==='function' && reviewedExDragonNumber(card)) return definitions;
   if (typeof reviewedTeamMagmaAquaNumber==='function' && reviewedTeamMagmaAquaNumber(card)) return definitions;
   if (typeof reviewedHiddenLegendsNumber==='function' && reviewedHiddenLegendsNumber(card)) return definitions;
@@ -8056,6 +8088,10 @@ function migrateNamedSetCardVariants(card) {
       const reviewed = canonicalJungleScratchPrinting(jungleNumber,p);
       if (reviewed && reviewed !== p && namedVariantKey(reviewed) !== key) move(key,namedVariantKey(reviewed));
     }
+  }
+  if (typeof reviewedExSandstormNumber==='function' && reviewedExSandstormNumber(card)) {
+    for(const key of getOwnedSetCardVariants(card))move(key,getExSandstormOwnershipAlias(card,key));
+    return changed;
   }
   if (typeof reviewedExDragonNumber==='function' && reviewedExDragonNumber(card)) {
     for(const key of getOwnedSetCardVariants(card))move(key,getExDragonOwnershipAlias(card,key));
@@ -16382,8 +16418,9 @@ function selectedSetPriceKeys(card,aliases=[]){
           (!p.stamp.length||p.stamp.every(stamp=>stamp==='30th-anniversary')))key='standard';
     }
     if(key.startsWith('v141:')){try{const p=JSON.parse(decodeURIComponent(key.slice(5)));if(!p[1]&&!p[2]&&p[3]==='standard'&&Array.isArray(p[4])&&!p[4].length){if(p[0]===card.baseFinish)key='standard';else if(p[0]==='reverse')key='reverseHolo';}}catch{}}
-    if(key==='other' && !(typeof reviewedExDragonNumber==='function' && reviewedExDragonNumber(card)) && !(typeof reviewedTeamMagmaAquaNumber==='function' && reviewedTeamMagmaAquaNumber(card))){const extras=(card._printingQuotes||[]).filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');if(extras.length===1){const p=extras[0].printing;key='v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));}}
+    if(key==='other' && !(typeof reviewedExSandstormNumber==='function' && reviewedExSandstormNumber(card)) && !(typeof reviewedExDragonNumber==='function' && reviewedExDragonNumber(card)) && !(typeof reviewedTeamMagmaAquaNumber==='function' && reviewedTeamMagmaAquaNumber(card))){const extras=(card._printingQuotes||[]).filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');if(extras.length===1){const p=extras[0].printing;key='v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));}}
     if(exclusive && (key===namedVariantKey(exclusive)||['holo','reverseHolo'].includes(key)||isGenericPromoFinish(decodeNamedVariantKey(key),exclusive)))key='standard';
+    if(typeof getExSandstormOwnershipAlias==='function')key=getExSandstormOwnershipAlias(card,key);
     if(typeof getExDragonOwnershipAlias==='function')key=getExDragonOwnershipAlias(card,key);
     if(typeof getTeamMagmaAquaOwnershipAlias==='function')key=getTeamMagmaAquaOwnershipAlias(card,key);
     if(typeof getLegacyHiddenLegendsEventKey==='function')key=getLegacyHiddenLegendsEventKey(card,key)||key;
@@ -16395,6 +16432,7 @@ function selectedSetPriceKeys(card,aliases=[]){
   const reviewed=(typeof getReviewedRocketReturnsOptions==='function' && getReviewedRocketReturnsOptions(card)) ||
     (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) ||
     (typeof getReviewedFireRedLeafGreenOptions==='function' && getReviewedFireRedLeafGreenOptions(card)) ||
+    (typeof getReviewedExSandstormOptions==='function' && getReviewedExSandstormOptions(card)) ||
     (typeof getReviewedExDragonOptions==='function' && getReviewedExDragonOptions(card)) ||
     (typeof getReviewedTeamMagmaAquaOptions==='function' && getReviewedTeamMagmaAquaOptions(card)) ||
     (typeof getReviewedHiddenLegendsOptions==='function' && getReviewedHiddenLegendsOptions(card));
@@ -24765,7 +24803,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=12"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=20"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=21"></script>
 </body>
 </html>
 
