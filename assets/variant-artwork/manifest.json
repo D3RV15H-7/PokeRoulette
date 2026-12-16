@@ -1292,6 +1292,26 @@
     "dp3-125:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
       "reference": "https://pennysleeve.app/sets/english/secret-wonders/125?copy=crosshatch-holo-league",
       "image": "https://img.cardcorpus.com/s1/480/2e22797f60bee48860f619d832792bef.avif"
+    },
+    "dp4-6:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/great-encounters/6?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/46e7eb0c83cd6b37268c0cf0e55ba6c3.avif"
+    },
+    "dp4-15:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/great-encounters/15?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/00f27eac98fd8fc5490d73f618588a08.avif"
+    },
+    "dp4-16:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/great-encounters/16?copy=cosmos-holo",
+      "image": "https://img.cardcorpus.com/s1/480/f48915d6829ce459442d0d80cb6213e6.avif"
+    },
+    "dp4-26:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/great-encounters/26?copy=cosmos-holo",
+      "image": "https://img.cardcorpus.com/s1/480/9b0ec9b79d0a69faa9706323dffb80c5.avif"
+    },
+    "dp4-98:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/great-encounters/98?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/1a59e1a59ba7b08dc84ec0de14f7e867.avif"
     }
   }
 }
