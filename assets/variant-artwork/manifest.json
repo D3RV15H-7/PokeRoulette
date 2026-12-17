@@ -1408,6 +1408,62 @@
     "dp7-sh3:standard": {
       "reference": "https://pennysleeve.app/sets/english/stormfront/sh3",
       "image": "https://img.cardcorpus.com/s1/480/647d07e7e9198d1a0b5cf46e5038cf75.avif"
+    },
+    "pl1-8:standard": {
+      "reference": "https://pennysleeve.app/sets/english/platinum/8?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/30cb1ae94066f8347acb1eb1639431f1.avif"
+    },
+    "pl1-23:standard": {
+      "reference": "https://pennysleeve.app/sets/english/platinum/23?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/44131ccb68d50b7d574737ccb8059f9b.avif"
+    },
+    "pl1-128:standard": {
+      "reference": "https://pennysleeve.app/sets/english/platinum/128?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/8c0bcb347b5e87ad3ab13d7f6c3e5d42.avif"
+    },
+    "pl1-129:standard": {
+      "reference": "https://pennysleeve.app/sets/english/platinum/129?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/bcefa23b606eb4aedb9737e7c194b1e8.avif"
+    },
+    "pl1-130:standard": {
+      "reference": "https://pennysleeve.app/sets/english/platinum/130?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/9a6b09da6b4d333ea0bf450bbae2da21.avif"
+    },
+    "pl1-sh4:standard": {
+      "reference": "https://pennysleeve.app/sets/english/platinum/sh4?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/a9a1a61fa3dfcd0221e67d6b5739972f.avif"
+    },
+    "pl1-sh5:standard": {
+      "reference": "https://pennysleeve.app/sets/english/platinum/sh5?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/6fda756c480a77710dea94e6fa329dc0.avif"
+    },
+    "pl1-sh6:standard": {
+      "reference": "https://pennysleeve.app/sets/english/platinum/sh6?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/696c26930fe11d5437aea851ae009a75.avif"
+    },
+    "pl1-7:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/platinum/7?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/d110774e74cda993f996b3e5c05d64a6.avif"
+    },
+    "pl1-8:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/platinum/8?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/c66602b1a5a54e5ce06e4cd57c98d1c1.avif"
+    },
+    "pl1-28:v141:%5B%22holo%22%2C%22pixel-cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/platinum/28?copy=cosmos-holo",
+      "image": "https://img.cardcorpus.com/s1/480/608d85c510c0834148f3e53170738069.avif"
+    },
+    "pl1-38:v141:%5B%22holo%22%2C%22pixel-cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/platinum/38?copy=cosmos-holo",
+      "image": "https://img.cardcorpus.com/s1/480/9bf2d1167c8f154b851d7a67f8ba67bd.avif"
+    },
+    "pl1-53:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pre-release%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/platinum/53?copy=non-holo-prerelease",
+      "image": "https://img.cardcorpus.com/s1/480/11c1a415172ca9c57a66a8b387edac12.avif"
+    },
+    "pl1-104:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/platinum/104?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/3345f205c1c5ae1bc1e90cd67c42344e.avif"
     }
   }
 }

@@ -246,7 +246,7 @@
     if (Date.now() < assetsRetryAfter) return Promise.resolve({});
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
-    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=36', document.baseURI), {
+    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=37', document.baseURI), {
       signal:controller.signal, credentials:'same-origin'
     }).then(response => {
       if (!response.ok) throw new Error('Artwork index unavailable');
@@ -360,7 +360,7 @@
     // Reviewed default fronts prevent a generic provider image from
     // showing the logo of a different printing, including on adjacent cards.
     const reviewedDefault=String(card.id).toLowerCase()+':standard';
-    const mayHaveReviewedDefault=/^(?:smp-sm(?:04|127|128|170|190|198|199|200)|mep-(?:093|120)|basep-[2-5]|dp7-(?:10[1-3]|sh[1-3])|ex13-111|swshp-swsh(?:013|029|152|167|178)):standard$/.test(reviewedDefault);
+    const mayHaveReviewedDefault=/^(?:smp-sm(?:04|127|128|170|190|198|199|200)|mep-(?:093|120)|basep-[2-5]|dp7-(?:10[1-3]|sh[1-3])|pl1-(?:8|23|12[89]|130|sh[4-6])|ex13-111|swshp-swsh(?:013|029|152|167|178)):standard$/.test(reviewedDefault);
     const scanRequest=mayHaveReviewedDefault ? artworkManifest().then(manifest=>
       approvedImageUrl(manifest[reviewedDefault]?.image) ? manifest[reviewedDefault]
       : resolveCorpus(card,printing,true)) : resolveCorpus(card,printing,true);
@@ -468,6 +468,11 @@
       if (token !== epoch) return;
       const fallback = Object.hasOwn(manifest,lookupKey) ? manifest[lookupKey] : null;
       if (approvedImageUrl(fallback?.image)) { showEntry(fallback); return; }
+      // The #23 reverse was printed on the Colorless template (Pokémon errata).
+      // Only a visually reviewed scan can qualify; a provider's foil tag alone
+      // doesn't establish that the picture differs from the Metal base.
+      if (key === 'reverseHolo' && typeof reviewedPlatinumNumber === 'function' &&
+          reviewedPlatinumNumber(card) === '23') { unavailable(); return; }
       let exact;
       try { exact = await resolveCorpus?.(card,printing,false,ctx.options.map(o=>cardCorpus.uiPrinting(card,o,decodeNamedVariantKey))); } catch (_) {}
       showEntry(exact || fallback);
