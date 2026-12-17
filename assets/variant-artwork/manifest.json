@@ -1,6 +1,102 @@
 {
   "version": 1,
   "byVariant": {
+    "pl3-12:standard": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/12?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/c781acba7efe0a2b714ebb3dfab21fc7.avif"
+    },
+    "pl3-13:standard": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/13?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/f661c5118d43eec3e723abffec0bba07.avif"
+    },
+    "pl3-148:standard": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/148?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/a7c3a1c97957895c41945ae5b74cccdb.avif"
+    },
+    "pl3-149:standard": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/149?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/3d2cd68cc1bf200312d6e6c36912e19a.avif"
+    },
+    "pl3-150:standard": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/150?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/58e0ffe3c616b8a9a5ed3ee1de8b3e87.avif"
+    },
+    "pl3-sh7:standard": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/sh7?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/8975c05685f1695e19ac99bdc6c97ccb.avif"
+    },
+    "pl3-sh8:standard": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/sh8?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/55361a3053a7608327c9dbba77446a9c.avif"
+    },
+    "pl3-sh9:standard": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/sh9?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/88f0cd2040263d16bcd6675e29c9b1f1.avif"
+    },
+    "pl3-5:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/5?copy=cracked-ice-holo",
+      "image": "https://img.cardcorpus.com/s1/480/4777e41547835905ef62b1b852594fe8.avif"
+    },
+    "pl3-5:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22sv-uk-national%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/5?copy=crosshatch-holo-national-championships-stamp",
+      "image": "https://img.cardcorpus.com/s1/480/a18b10c0b251b24366025886c92f6846.avif"
+    },
+    "pl3-8:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/8?copy=cracked-ice-holo",
+      "image": "https://img.cardcorpus.com/s1/480/b5d597adf6bbed4ab04ee0007b494ebf.avif"
+    },
+    "pl3-12:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/12?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/a175c5806de24d208c502b48c3922631.avif"
+    },
+    "pl3-13:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/13?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/082624aed071c608342e40bdd75cfc05.avif"
+    },
+    "pl3-59:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22sv-uk-state%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/59?copy=crosshatch-holo-state-championships-stamp",
+      "image": "https://img.cardcorpus.com/s1/480/657825a738cbd56c8e52c989b8aaee39.avif"
+    },
+    "pl3-106:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22sv-uk-city%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/106?copy=crosshatch-holo-city-championships-stamp",
+      "image": "https://img.cardcorpus.com/s1/480/c34ea09a32892373629ab6a6da109bb7.avif"
+    },
+    "pl3-15:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/15?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/12e1706ea486443fe364a378f3448ae9.avif"
+    },
+    "pl3-17:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/17?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/af1bde4c083997d13729a1beb09f769c.avif"
+    },
+    "pl3-26:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/26?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/324f46806d76bffa4833a7b49f9059b8.avif"
+    },
+    "pl3-27:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/27?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/24055ed4fd91ecc4ef5fb2ec1854e2f9.avif"
+    },
+    "pl3-35:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/35?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/115e0379d5c3f004b8f3b31c0f276ad8.avif"
+    },
+    "pl3-56:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/56?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/f5f8173dad68bb368960131ed0b7d749.avif"
+    },
+    "pl3-83:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/83?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/7665894a948d78f73c0a25e8e424731a.avif"
+    },
+    "pl3-136:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/136?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/dc566aec9c3d1d18415113d96920d5d3.avif"
+    },
+    "pl3-70:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pre-release%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/supreme-victors/70?copy=non-holo-prerelease",
+      "image": "https://img.cardcorpus.com/s1/480/470a3839b428ecb70ffc461f4f0989cc.avif"
+    },
     "ex8-38:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pre-release%22%5D%5D": {
       "reference": "https://pennysleeve.app/sets/english/ex-deoxys/38?copy=non-holo-prerelease",
       "image": "https://img.cardcorpus.com/s1/480/d829f19969f17b79c893ac25b362c546.avif"
