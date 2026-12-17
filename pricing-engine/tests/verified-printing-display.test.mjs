@@ -119,3 +119,26 @@ test('blue stamped labels lead with the documented finish without renaming keys'
   }
   assert.equal(alt.label, 'Stamp (National Championships) · Non Holo');
 });
+
+test('Pokémon League variants are blue even with a reverse finish, unless they are the base', () => {
+  const card = {id:'dp6-19', name:'Azelf'};
+  const base = {key:'standard',label:'Standard'};
+  const reverse = {key:'reverseHolo',label:'Reverse Holo',printing:{type:'reverse'}};
+  const league = {key:'unchanged-league-printing-key',label:'Crosshatch Holo (Pokémon League)',printing:{type:'reverse',foil:'league'}};
+  const rounds = {key:'thirtieth',label:'Reverse · Stamp (30th Anniversary)',printing:{type:'reverse',stamp:['30th-anniversary']}};
+  const options = [base,reverse,league,rounds];
+  const api = runInNewContext(
+    ['getSetVariantCategory','getSetVariantDisplayLabel','getSetCollectionDotGroups'].map(extract).join('\n') +
+    '\n;({getSetVariantCategory,getSetCollectionDotGroups})',
+    {decodeNamedVariantKey:()=>null, isRegularExpansionReverse:()=>false});
+  assert.equal(options.map(row=>api.getSetVariantCategory(card,row.key,row.label,options)).join('|'),
+    'base|reverse|alternative|reverse');
+  const groups = api.getSetCollectionDotGroups(card,options,new Set([league.key]));
+  assert.equal(groups.map(group=>[group.kind,group.checked,group.versions.length].join(':')).join('|'),
+    'base:false:1|reverse:false:2|alternative:true:1');
+  assert.equal(api.getSetVariantCategory(card,league.key,league.label,[league]),'base');
+  const labelled = {key:'legacy',label:'Reverse Holo (Pokemon League)',printing:{type:'reverse'}};
+  assert.equal(api.getSetVariantCategory(card,labelled.key,labelled.label,[base,labelled]),'alternative');
+  const stamped = {key:'another-league',label:'Reverse Holo',printing:{type:'reverse',stamp:['pokemon-league']}};
+  assert.equal(api.getSetVariantCategory(card,stamped.key,stamped.label,[base,stamped]),'alternative');
+});

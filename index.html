@@ -8535,6 +8535,11 @@ function getSetVariantCategory(card, key, label, options = getAvailableSetCardVa
   if (options.length === 1 || (options.find(v => v.primary)?.key || 'standard') === key) return 'base';
   const text = String(label || option?.label || '');
   const printing = option?.printing || decodeNamedVariantKey(key);
+  // Organized-play League copies are alternates even when their physical
+  // finish is catalogued as a Reverse. Keep the original pricing/artwork key.
+  if (printing?.foil === 'league' || printing?.subtype === 'league' ||
+      printing?.stamp?.some(stamp => /^(?:pokemon-)?league(?:-promo)?$/.test(stamp)) ||
+      /\bpok[eé]mon league\b/i.test(text)) return 'alternative';
   // Reverse takes priority even on deck-exclusive 30th Anniversary stamped prints.
   // The base printing is already handled above and remains green.
   if (/reverse/i.test(text) || key === 'reverseHolo' || printing?.type === 'reverse' ||
