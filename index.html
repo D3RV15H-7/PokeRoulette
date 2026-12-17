@@ -14635,6 +14635,7 @@ function getSetDetailProgress(collected, total) {
   const stamp = complete ? `<span class="tcg-set-complete-stamp"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>Complete</span>` : '';
   return {
     percentage,
+    stamp,
     labels: `<span>${collected} / ${total} collected</span><span class="tcg-set-progress-result">${stamp}<span>${percentage}%</span></span>`
   };
 }
@@ -15903,6 +15904,12 @@ function attachSetSymbol(slot, set) {
 
 // Repaint the existing tiles when Firebase ownership arrives; don't re-fetch
 // catalogues or invoke the expensive complete-profile calculation.
+function getSetOverviewProgress(collected, total) {
+  const progress = getSetDetailProgress(collected, total);
+  if (!total) progress.labels = '<span>Awaiting published card records</span><span></span>';
+  return progress;
+}
+
 function refreshVisibleSetOverviewProgress() {
   if (activeTcgSet) return;
   const grid = document.getElementById('setsGrid');
@@ -15911,15 +15918,14 @@ function refreshVisibleSetOverviewProgress() {
   for (const item of grid.querySelectorAll('.tcg-set-item')) {
     const set = item._progressSet;
     if (!set) continue;
-    const { total, collected, percentage } = calculateOverviewSetProgress(set, index);
-    const labels = item.querySelectorAll('.tcg-set-progress-info span');
-    if (labels[0]) labels[0].textContent = total ? `${collected} / ${total} collected` : 'Awaiting published card records';
-    if (labels[1]) labels[1].textContent = total ? `${percentage}%` : '';
+    const { total, collected } = calculateOverviewSetProgress(set, index);
+    const progress = getSetOverviewProgress(collected, total);
+    const labels = item.querySelector('.tcg-set-progress-info');
+    if (labels) labels.innerHTML = progress.labels;
     const fill = item.querySelector('.tcg-set-progress-fill');
-    if (fill) fill.style.width = `${percentage}%`;
-    const complete = total > 0 && collected >= total;
-    item.classList.toggle('set-complete', complete);
-    updateCatalogueGridProgress(item, total, collected, percentage);
+    if (fill) fill.style.width = `${progress.percentage}%`;
+    item.classList.toggle('set-complete', Boolean(progress.stamp));
+    updateCatalogueGridProgress(item, total, collected, progress);
     // The symbol is displayed on every set, not gated on 100% completion.
     // Legacy completion ticks or code badges are removed when refreshing.
     item.querySelectorAll('.tcg-set-complete-tick, .tcg-set-complete-badge')
@@ -16202,13 +16208,13 @@ async function renderTcgSets(forceRefresh = false) {
   if (['mcd22','2022swsh','mcd23','2023sv'].includes(String(set.id).toLowerCase())) item.dataset.mcdLogoYear = /23/.test(String(set.id)) ? '2023' : '2022';
   item.dataset.searchText = `${set.name} ${set.id} ${group.name} Series`.toLowerCase();
   // Ownership is known even before card records are loaded on this device.
-  const { total: totalCount, collected: collectedCount, percentage } =
+  const { total: totalCount, collected: collectedCount } =
     calculateOverviewSetProgress(set, savedProgressIndex);
+  const progress = getSetOverviewProgress(collectedCount, totalCount);
   item._progressSet = set;
   if (set.id === 'mep') { set.total = totalCount; set.printedTotal = totalCount; }
 
-const isComplete = totalCount > 0 && collectedCount >= totalCount;
-if (isComplete) item.classList.add('set-complete');
+  if (progress.stamp) item.classList.add('set-complete');
    
   item.innerHTML = `
     ${getSetSymbolMarkup(set)}
@@ -16226,14 +16232,13 @@ if (isComplete) item.classList.add('set-complete');
       <div class="tcg-set-progress">
 
         <div class="tcg-set-progress-info">
-          <span>${totalCount ? `${collectedCount} / ${totalCount} collected` : 'Awaiting published card records'}</span>
-          <span>${totalCount ? `${percentage}%` : ''}</span>
+          ${progress.labels}
         </div>
 
         <div class="tcg-set-progress-bar">
           <div
             class="tcg-set-progress-fill"
-            style="width: ${percentage}%"
+            style="width: ${progress.percentage}%"
           ></div>
         </div>
 
@@ -16248,7 +16253,7 @@ if (isComplete) item.classList.add('set-complete');
   attachSetSymbol(item.querySelector('.tcg-set-symbol-slot'), set);
   const compact = document.createElement('div');
   compact.className = 'tcg-compact-set';
-  compact.innerHTML = `<span class="tcg-compact-square">${getSetSymbolMarkup(set)}<span class="tcg-compact-fallback"></span><svg viewBox="0 0 48 48" aria-hidden="true"><path class="tcg-compact-track" d="M24 2 H36 Q46 2 46 12 V36 Q46 46 36 46 H12 Q2 46 2 36 V12 Q2 2 12 2 H24"/><path class="tcg-compact-ring" pathLength="100" d="M24 2 H36 Q46 2 46 12 V36 Q46 46 36 46 H12 Q2 46 2 36 V12 Q2 2 12 2 H24"/></svg></span><span class="tcg-compact-percent"></span>`;
+  compact.innerHTML = `<span class="tcg-compact-square">${getSetSymbolMarkup(set)}<span class="tcg-compact-fallback"></span><svg viewBox="0 0 48 48" aria-hidden="true"><path class="tcg-compact-track" d="M24 2 H36 Q46 2 46 12 V36 Q46 46 36 46 H12 Q2 46 2 36 V12 Q2 2 12 2 H24"/><path class="tcg-compact-ring" pathLength="100" d="M24 2 H36 Q46 2 46 12 V36 Q46 46 36 46 H12 Q2 46 2 36 V12 Q2 2 12 2 H24"/></svg></span><span class="tcg-compact-completion" aria-hidden="true"></span><span class="tcg-compact-percent"></span>`;
   compact.querySelector('.tcg-compact-fallback').textContent = getSetCompletionBadgeCode(set);
   item.appendChild(compact);
   const compactId = String(set.id || '').toLowerCase();
@@ -16283,7 +16288,7 @@ if (isComplete) item.classList.add('set-complete');
       square.prepend(badge);
     }
   }
-  updateCatalogueGridProgress(item, totalCount, collectedCount, percentage);
+  updateCatalogueGridProgress(item, totalCount, collectedCount, progress);
   item.onclick = () => {
     openTcgSet(set);
   };
@@ -24816,6 +24821,10 @@ rarityLogoAssetKey = function(rarity){
 #setsModal #setsGrid .tcg-compact-square .tcg-set-symbol-slot[hidden]{display:none!important}
 #setsModal:not(.viewing-set) #setsGrid .tcg-compact-square .tcg-unified-code{width:100%!important;min-width:0!important;height:auto!important;aspect-ratio:120/70;background-size:100% 100%!important}
 .tcg-compact-fallback{font-size:10px;font-weight:700;color:#fff}.tcg-compact-square .tcg-set-symbol-slot:not([hidden]) + .tcg-compact-fallback{display:none}
+#setsGrid .tcg-set-item .tcg-set-progress-info {align-items:flex-end}
+.tcg-compact-completion:empty{display:none}
+.tcg-compact-completion .tcg-set-complete-stamp{font-size:.43rem;letter-spacing:0;padding:2px;white-space:nowrap}
+.tcg-compact-completion .tcg-set-complete-stamp svg{display:none}
 .tcg-compact-percent{font-size:11px;color:var(--sub);font-weight:600}.set-complete .tcg-compact-percent{color:#54bb8b}
 @media(min-width:650px){#setsGrid.catalogue-compact .tcg-series-sets:not([hidden]){grid-template-columns:repeat(auto-fill,minmax(62px,1fr))!important}}
 
@@ -24839,13 +24848,16 @@ rarityLogoAssetKey = function(rarity){
 #setsGrid .tcg-compact-white-badge .tcg-compact-fallback,#setsGrid .tcg-compact-white-badge .tcg-compact-logo-fallback{color:#172033}
 </style>
 <script>
-function updateCatalogueGridProgress(item,total,collected,percentage){
+function updateCatalogueGridProgress(item,total,collected,progress){
+ const {percentage,stamp}=progress;
  const ring=item.querySelector('.tcg-compact-ring'); if(!ring)return;
  const exact=total>0?Math.max(0,Math.min(100,collected/total*100)):0;
  ring.style.strokeDasharray=exact+' 100'; ring.style.visibility=exact>0?'visible':'hidden';
+ const completion=item.querySelector('.tcg-compact-completion');
+ if (completion && Boolean(completion.firstElementChild)!==Boolean(stamp)) completion.innerHTML=stamp;
  item.querySelector('.tcg-compact-percent').textContent=total?percentage+'%':'—';
  const name=item._progressSet?.name||'Set';
- item.setAttribute('aria-label',name+', '+(total?collected+' of '+total+' collected, '+percentage+' percent':'checklist pending'));
+ item.setAttribute('aria-label',name+', '+(total?collected+' of '+total+' collected, '+percentage+' percent'+(stamp?', complete':''):'checklist pending'));
  item.title=name;
 }
 (function(){
