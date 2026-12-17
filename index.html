@@ -8544,11 +8544,19 @@ function getSetVariantCategory(card, key, label, options = getAvailableSetCardVa
   // All non-base printings (including secondary Holo) are alternatives.
   return 'alternative';
 }
+function getSetVariantDisplayLabel(card, option, options) {
+  const label = option.label;
+  // Reorder explicit finishes on blue rows without changing the printing key,
+  // the saved label used by catalogue rules, or any stamp-only name.
+  const parts = /^(Stamp \([^)]+\)(?: · Stamp \([^)]+\))*) · ((?:(?:[\w-]+ )*Holo(?:foil)?)(?: \([^)]+\))?)(?= · |$)/i.exec(label);
+  if (!parts || getSetVariantCategory(card, option.key, label, options) !== 'alternative') return label;
+  return parts[2] + ' · ' + parts[1] + label.slice(parts[0].length);
+}
 function getSetCollectionDotGroups(card, options = getAvailableSetCardVariants(card), ownedKeys = new Set(getOwnedSetCardVariants(card))) {
   if (card?._sharedPriceMissingReason === 'unreleased_english_promo') return [];
   const groups = {base: [], reverse: [], alternative: []};
   for (const {key, label} of options) {
-    groups[getSetVariantCategory(card, key, label, options)].push({label, owned: ownedKeys.has(key)});
+    groups[getSetVariantCategory(card, key, label, options)].push({label: getSetVariantDisplayLabel(card, {key,label}, options), owned: ownedKeys.has(key)});
   }
   return Object.entries(groups).filter(([, versions]) => versions.length).map(([kind, versions]) => ({
     kind, versions, checked: versions.some(version => version.owned)
@@ -8600,7 +8608,8 @@ function getSetVariantOptionsMarkup(card, zoom = false, options = getAvailableSe
   const circleClass = zoom ? 'tcg-zoom-variant-circle' : 'tcg-variant-circle';
   const count = options.length;
   return options.map(option => {
-    const {key,label} = option;
+    const {key} = option;
+    const label = getSetVariantDisplayLabel(card, option, options);
     const checked = !readOnly && isSetCardVariantOwned(card,key);
     const legacyPrice = card.priceGBP;
     // Keep the existing estimate visible for sole printings without per-version data.
@@ -8639,8 +8648,9 @@ function getSetVariantLabelMarkup(label, price = '', zoom = false) {
   const stamp = /^(?:(.+?) · )?Stamp (\([^)]+\))(?: · (.+))?$/.exec(label);
   if (!stamp) return escapeSetVariantHtml(label) + price;
   const prefix = stamp[1] ? stamp[1] + ' · ' : '';
-  const lines = stamp[3] ? [prefix + 'Stamp ' + stamp[2], stamp[3]] : [prefix + 'Stamp', stamp[2]];
-  return lines.map((line, index) => `<span class="tcg-variant-label-line${stamp[3] && index === 0 && stamp[2] === '(Play! Pokémon)' ? ' tcg-play-stamp-label' : ''}">${escapeSetVariantHtml(line)}${index === lines.length - 1 ? price : ''}</span>`).join('');
+  const lines = stamp[3] ? [prefix + 'Stamp ' + stamp[2], stamp[3]] :
+    stamp[1] && /\bholo(?:foil)?(?: \([^)]+\))?$/i.test(stamp[1]) ? [stamp[1], 'Stamp ' + stamp[2]] : [prefix + 'Stamp', stamp[2]];
+  return lines.map((line, index) => `<span class="tcg-variant-label-line${stamp[2] === '(Play! Pokémon)' && line.includes('Stamp (') ? ' tcg-play-stamp-label' : ''}">${escapeSetVariantHtml(line)}${index === lines.length - 1 ? price : ''}</span>`).join('');
 }
 function fitSetVariantLabels(container) {
   if (!container) return;
@@ -8664,7 +8674,11 @@ function renderZoomSetVariants(container, card, options = getAvailableSetCardVar
   container.style.display='grid';
   const links = getZoomEbayLinksByVariant(card,options);
   container.innerHTML=getSetVariantOptionsMarkup(card,true,options,readOnly,links);
-  globalThis.zoomVariantArtwork?.rows(card,container,options,readOnly);
+  const artworkOptions = options.map(option => {
+    const label = getSetVariantDisplayLabel(card, option, options);
+    return label === option.label ? option : {...option,label};
+  });
+  globalThis.zoomVariantArtwork?.rows(card,container,artworkOptions,readOnly);
   fitSetVariantLabels(container);
   requestAnimationFrame(() => fitSetVariantLabels(container));
   container.scrollTop = scrollTop;

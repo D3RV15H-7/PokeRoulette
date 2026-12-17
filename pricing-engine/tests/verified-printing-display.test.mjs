@@ -15,7 +15,7 @@ const names=['getReviewedWizardsMovieNumber','isReviewedIvyPikachu','getReviewed
  'isExcludedCardPrinting','normaliseNamedPrinting','normaliseVariantToken','isExcludedJumboVariantOption','isMissingExpansionSymbolPrinting','isMissingSymbolSetVariant',
  'getVerifiedTrickOrTradeCosmosPrinting','getVerifiedHolidayCalendarPrinting','getNamedCardVariantDefinitions','getAvailableSetCardVariants',
  'getSetVariantCategory','getCardFingerprint','getSetCardVariantKey','exactBasePrintingQuote',
- 'isSetCardVariantOwned','getSetVariantOptionsMarkup','escapeSetVariantHtml','getSetVariantLabelMarkup'];
+ 'isSetCardVariantOwned','getSetVariantDisplayLabel','getSetVariantOptionsMarkup','escapeSetVariantHtml','getSetVariantLabelMarkup'];
 const sandbox={SUPPLEMENTAL_PROMO_BY_CARD:new Map(sets.flatMap(set => set.cards.map(c=>[c.id,{...c,setId:set.id}]))),
  decodeNamedVariantKey:()=>null, memSetCardVariants:new Set(), printingPriceLabel:()=> '£0.30'};
 const holidayFoils=/^const HOLIDAY_CALENDAR_FOILS = .*$/m.exec(html)[0];
@@ -85,4 +85,37 @@ test('classic UK options replace phantom and out-of-market printings without cha
  assert.equal(ctx.classicUkPrintingAlias(eevee,'old',ctx.getReviewedWizardsPrintingOptions(eevee)[0].printing),'standard');
  assert.equal(ctx.isExcludedReviewedVariantPrinting(zap,{type:'holo',foil:'cosmos',subtype:'1999-copyright'}),true);
  assert.equal(ctx.getReviewedFossilZapdosOptions({...zap,number:'30/62'}),null);
+});
+
+test('blue stamped labels lead with the documented finish without renaming keys', () => {
+  const card = {id:'dp6-2', name:'Dragonite'};
+  const base = {key:'standard', label:'Holo'};
+  const alt = {key:'national', label:'Stamp (National Championships) · Non Holo'};
+  const formatter = runInNewContext(
+    ['getSetVariantDisplayLabel','getSetVariantCategory','getSetVariantOptionsMarkup',
+      'getSetVariantLabelMarkup','escapeSetVariantHtml'].map(extract).join('\n') +
+    '\n;({getSetVariantDisplayLabel,getSetVariantOptionsMarkup})',
+    {decodeNamedVariantKey:()=>null, isRegularExpansionReverse:()=>false,
+      isSetCardVariantOwned:(_card,key)=>key===alt.key, printingPriceLabel:()=> '£252.06',
+      getAvailableSetCardVariants:()=>[base,alt]});
+  const format = (label, key=alt.key) => {
+    const row = {key,label};
+    const options = key === base.key ? [row] : [base,row];
+    return formatter.getSetVariantDisplayLabel(card,row,options);
+  };
+  assert.equal(format(alt.label), 'Non Holo · Stamp (National Championships)');
+  assert.equal(format('Stamp (Prerelease) · Cosmos Holo'), 'Cosmos Holo · Stamp (Prerelease)');
+  assert.equal(format('Stamp (Play! Pokémon) · Water Web Holo'), 'Water Web Holo · Stamp (Play! Pokémon)');
+  assert.equal(format('Stamp (1st Edition) · Holo (Evolution Box Error)'), 'Holo (Evolution Box Error) · Stamp (1st Edition)');
+  assert.equal(format('Stamp (1st Edition) · Stamp (Prerelease) · Galaxy Holo · Deck Copy'),
+    'Galaxy Holo · Stamp (1st Edition) · Stamp (Prerelease) · Deck Copy');
+  assert.equal(format('Stamp (Pokémon Center NY)'), 'Stamp (Pokémon Center NY)');
+  assert.equal(format('Stamp (Expansion Card) · Reverse Holo', 'reverseHolo'), 'Stamp (Expansion Card) · Reverse Holo');
+  assert.equal(format('Stamp (Prerelease) · Holo', 'standard'), 'Stamp (Prerelease) · Holo');
+  for (const zoom of [false,true]) {
+    const markup = formatter.getSetVariantOptionsMarkup(card, zoom);
+    assert.match(markup, /data-variant="national" data-variant-kind="alternative" aria-pressed="true" title="Non Holo · Stamp \(National Championships\)"/);
+    assert.match(markup, /Non Holo<\/span><span[^>]*>Stamp \(National Championships\).*£252\.06/);
+  }
+  assert.equal(alt.label, 'Stamp (National Championships) · Non Holo');
 });

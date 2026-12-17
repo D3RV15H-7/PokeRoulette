@@ -4,8 +4,6 @@ import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
 test('variant row eBay links stop autoplay and retain keyboard focus without toggling ownership',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
- const a=html.indexOf('function renderZoomSetVariants(');
- assert.ok(a>=0);
  let clicks=0,focus=0,stops=0;
  const link={dataset:{ebayVariant:'reverseHolo'},addEventListener(type,fn){assert.equal(type,'click');fn({stopPropagation(){clicks++;}});},
   focus(){focus++;}};
@@ -15,7 +13,10 @@ test('variant row eBay links stop autoplay and retain keyboard focus without tog
   getZoomEbayLinksByVariant:()=>new Map([['reverseHolo','<a href="https://www.ebay.co.uk/">eBay</a>']]),
   getSetVariantOptionsMarkup:(_card,_zoom,_options,_readOnly,links)=>links.get('reverseHolo'),
   stopZoomAutoplay(){stops++;}});
- vm.runInContext(html.slice(a,html.indexOf('\n}',a)+2),c);
+ for(const name of ['getSetVariantDisplayLabel','renderZoomSetVariants']){
+  const a=html.indexOf('function '+name+'(');assert.ok(a>=0);
+  vm.runInContext(html.slice(a,html.indexOf('\n}',a)+2),c);
+ }
  c.renderZoomSetVariants(container,{id:'ex11-63'},[{key:'reverseHolo'}]);
  assert.equal(container.innerHTML,'<a href="https://www.ebay.co.uk/">eBay</a>');
  assert.equal(container.scrollTop,32);
