@@ -1949,9 +1949,7 @@ body.has-active .hub-item-label { font-size: 0.56rem; }
 .tcg-set-progress-result {
   display: inline-flex;
   flex: 0 0 auto;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
+  align-self: center;
 }
 .tcg-set-complete-stamp {
   display: inline-flex;
@@ -14985,7 +14983,7 @@ function getSetDetailProgress(collected, total) {
   return {
     percentage,
     stamp,
-    labels: `<span>${collected} / ${total} collected</span><span class="tcg-set-progress-result">${stamp}<span>${percentage}%</span></span>`
+    labels: `<span>${collected} / ${total} collected</span><span class="tcg-set-progress-result">${stamp || `<span>${percentage}%</span>`}</span>`
   };
 }
 

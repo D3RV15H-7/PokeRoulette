@@ -71,5 +71,7 @@ test('set stamp requires actual completion, not rounded 100 percent',async()=>{
   const result=ctx.getSetDetailProgress(owned,total);
   assert.equal(result.percentage,pct);
   assert.equal(result.labels.includes('tcg-set-complete-stamp'),complete);
+  assert.equal(result.labels.includes(`${result.percentage}%`),!complete);
+  assert.ok(result.labels.includes(`${owned} / ${total} collected`));
  }
 });
