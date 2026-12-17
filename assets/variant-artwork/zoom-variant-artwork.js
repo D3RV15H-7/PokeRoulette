@@ -700,14 +700,14 @@
     if (event.cancelable) event.preventDefault();
     zoomCarousel.pointer = null;
     zoomCarousel.ignoreClickUntil = performance.now()+350;
-    void swipeArtwork(dy < 0 ? 1 : -1);
+    void swipeArtwork(dy > 0 ? 1 : -1);
   }, {capture:true,passive:false});
   view.addEventListener('touchcancel', () => {gesture = null;}, {capture:true,passive:true});
   view.addEventListener('keydown', event => {
     if (!ownsTarget(event.target) || !['ArrowUp','ArrowDown'].includes(event.key)) return;
     event.preventDefault();
     event.stopPropagation();
-    void swipeArtwork(event.key === 'ArrowUp' ? 1 : -1);
+    void swipeArtwork(event.key === 'ArrowDown' ? 1 : -1);
   });
   window.zoomVariantArtwork = {
     clear, rows, ownsTarget, syncDefault, defaultSourceFor,
