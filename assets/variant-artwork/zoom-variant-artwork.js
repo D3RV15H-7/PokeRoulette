@@ -302,6 +302,7 @@
       enlarged.alt = image.alt;
     }
     prepareZoomCardShare(card,image?.src || '');
+    refreshArtworkPeeks();
   }
   function fitReviewedDefaultFace(image, reviewKey) {
     // The Rebel Clash Rayquaza scan includes the black scan bed outside
@@ -385,6 +386,7 @@
   }
   const clear = () => {
     ++epoch;
+    removeArtworkPeeks();
     panel?.parentElement?.classList.remove('variant-artwork-eligible', 'variant-artwork-alternate');
     panel?.remove(); panel = null;
     if (artworkNote) artworkNote.textContent = '';
@@ -414,16 +416,47 @@
       paintedKey = key;
       panel.parentElement.classList.remove('variant-artwork-alternate');
       prepareZoomCardShare(card,defaultSourceFor(front()));
+      refreshArtworkPeeks();
       return;
     }
     if (key === paintedKey) {
       prepareZoomCardShare(card,plot.querySelector('img')?.src);
+      refreshArtworkPeeks();
       return;
     }
     // A still-visible image belongs to the previous selection until decode succeeds.
     resetZoomShare();
     updateZoomShareButton();
-    // Keep the last genuine art of this card until the new scan decodes.
+    // Keep the last genuine art while a clicked variant is being resolved.
+    removeArtworkPeeks();
+    decodedArtwork(ctx,option).then(img => {
+      if (token !== epoch || !panel) return;
+      if (!img) {
+        plot.replaceChildren();
+        paintedKey = ctx.defaultKey;
+        panel.parentElement.classList.remove('variant-artwork-alternate');
+        if (artworkNote) artworkNote.textContent = 'Version artwork not available';
+        return;
+      }
+      const imageUrl = img.src;
+      img.alt = card.name + ' · ' + label;
+      plot.replaceChildren(img);
+      paintedKey = key;
+      panel.parentElement.classList.add('variant-artwork-alternate');
+      const magnifier = document.getElementById('zoomCardMagnifier');
+      if (magnifier?.hidden === false) {
+        const enlarged = document.getElementById('zoomCardMagnifierImage');
+        if (enlarged) { enlarged.src = imageUrl; enlarged.alt = img.alt; }
+      }
+      prepareZoomCardShare(card,imageUrl);
+      refreshArtworkPeeks();
+    });
+  }
+
+  // Use the same exact-printing checks for the main artwork and the preview.
+  // A manifest row, foil name, or unavailable row alone isn't a usable image.
+  async function alternateArtworkUrl({card,options}, option) {
+    const {key} = option;
     const reviewedW = typeof getReviewedWStampPromo === 'function' && getReviewedWStampPromo(card);
     const jungle = typeof getReviewedJungleArtworkVariant === 'function' && getReviewedJungleArtworkVariant(card);
     const lookupId = reviewedW && key === namedVariantKey(wStampPrinting()) ? reviewedW[0]+'-'+reviewedW[2] :
@@ -444,85 +477,125 @@
     const fossilScan = zapdosScan ? {image:fossilEditionArtworkUrl(zapdosScan,480)} :
       jungleScan || getFossilFirstEditionScan(card,option);
     const printing = cardCorpus?.uiPrinting(card,option,decodeNamedVariantKey);
-    const unavailable = () => {
-      if (token !== epoch) return;
-      plot.replaceChildren();
-      paintedKey = ctx.defaultKey;
-      panel.parentElement.classList.remove('variant-artwork-alternate');
-      if (artworkNote) artworkNote.textContent = 'Version artwork not available';
-    };
-    const showEntry = entry => {
-      if (token !== epoch) return;
-      const imageUrl = approvedImageUrl(entry?.image);
-      if (!imageUrl) { unavailable(); return; }
-      loadArtwork(imageUrl, label, plot, token, key, unavailable);
-    };
     if (reviewedZapdos && key === 'standard') {
-      // A one-off supplied photo, clipped in its SVG to preserve the card face.
-      // Never fall back to the generic Unlimited photo with the foil cutout.
-      const imageUrl = new URL('images/card-variants/fossil-zapdos-15-corrected-foil.svg?v=2', document.baseURI).href;
-      loadArtwork(imageUrl,label,plot,token,key,unavailable);
+      return new URL('images/card-variants/fossil-zapdos-15-corrected-foil.svg?v=2', document.baseURI).href;
     }
-    else if (fossilScan) showEntry(fossilScan);
-    else artworkManifest().then(async manifest => {
-      if (token !== epoch) return;
-      const fallback = Object.hasOwn(manifest,lookupKey) ? manifest[lookupKey] : null;
-      if (approvedImageUrl(fallback?.image)) { showEntry(fallback); return; }
-      if (typeof reviewedHeartGoldSoulSilverNumber==='function') {
-        const n=reviewedHeartGoldSoulSilverNumber(card);
-        if (n && (key==='reverseHolo' || ['20','26'].includes(n) && p?.foil==='pixel-cosmos')) {
-          unavailable(); return;
+    if (fossilScan) return approvedImageUrl(fossilScan.image);
+    const manifest = await artworkManifest();
+    const fallback = Object.hasOwn(manifest,lookupKey) ? manifest[lookupKey] : null;
+    const verified = approvedImageUrl(fallback?.image);
+    if (verified) return verified;
+    const hgss = typeof reviewedHeartGoldSoulSilverNumber==='function' && reviewedHeartGoldSoulSilverNumber(card);
+    if (hgss && (key==='reverseHolo' || ['20','26'].includes(hgss) && p?.foil==='pixel-cosmos')) return '';
+    if (key==='reverseHolo' && typeof reviewedPlatinumArceusNumber==='function' &&
+        reviewedPlatinumArceusNumber(card)) return '';
+    const supreme = typeof reviewedSupremeVictorsNumber==='function' && reviewedSupremeVictorsNumber(card);
+    if (supreme && (key==='reverseHolo' || ['15','35'].includes(supreme) && p?.foil==='pixel-cosmos')) return '';
+    // The #23 Reverse has the Colorless template. Require a curated scan.
+    if (key==='reverseHolo' && typeof reviewedPlatinumNumber==='function' &&
+        reviewedPlatinumNumber(card)==='23') return '';
+    const exact = await resolveCorpus?.(card,printing,false,options.map(o=>cardCorpus.uiPrinting(card,o,decodeNamedVariantKey)));
+    return approvedImageUrl(exact?.image);
+  }
+
+  const isUsableArtwork = img => !!(img?.complete && img.naturalWidth>=10 && img.naturalHeight>=10);
+  function decodedArtwork(state, option) {
+    if (option.key === state.defaultKey) {
+      const img=defaultImageFor(front()) || front();
+      return Promise.resolve(isUsableArtwork(img) ? img : null);
+    }
+    if (!state.artwork.has(option.key)) {
+      const request=alternateArtworkUrl(state,option).then(url => {
+        if (!url || ctx!==state) return null;
+        return new Promise(resolve => {
+          const img=new Image();
+          img.alt='';
+          img.referrerPolicy='no-referrer';
+          img.decoding='async';
+          const finish=ok=>{
+            clearTimeout(timer);
+            img.onload=img.onerror=null;
+            if (ok && isUsableArtwork(img)) {applyScanOutline(img);resolve(img);}
+            else resolve(null);
+          };
+          const timer=setTimeout(()=>finish(false),6500);
+          img.onload=()=>finish(true);
+          img.onerror=()=>finish(false);
+          img.src=url;
+        });
+      }).catch(()=>null);
+      state.artwork.set(option.key,request);
+      // Allow manual taps to retry a failed scan without inventing a preview.
+      request.then(img=>{if (!img && state.artwork.get(option.key)===request) state.artwork.delete(option.key);});
+    }
+    return state.artwork.get(option.key);
+  }
+
+  const artworkIdentity = img => (img?.currentSrc || img?.src || '')
+    .replace(/(img\.cardcorpus\.com\/s1\/)\d+\//,'$1');
+  async function nearestArtwork(state, from, direction, exclude, current) {
+    for(let index=from+direction;index>=0&&index<state.options.length;index+=direction){
+      const img=await decodedArtwork(state,state.options[index]);
+      if(!current()) return null;
+      if(isUsableArtwork(img) && !exclude.has(artworkIdentity(img))) return {img,index};
+    }
+    return null;
+  }
+  let peekGeneration=0, swipeGeneration=0, peekLayer;
+  function removeArtworkPeeks() {
+    ++peekGeneration;
+    peekLayer?.parentElement?.classList.remove('variant-has-peek');
+    peekLayer?.remove();
+    peekLayer=null;
+  }
+  function refreshArtworkPeeks() {
+    removeArtworkPeeks();
+    if (!ctx || !panel || ctx.options.length<2 || ctx.options[selected]?.key!==paintedKey) return;
+    const active=panel.querySelector('.variant-artwork-content img') || defaultImageFor(front()) || front();
+    if(!isUsableArtwork(active))return;
+    const state=ctx, from=selected, generation=peekGeneration;
+    const current=()=>ctx===state && from===selected && generation===peekGeneration && !zoomCardMotion.closing;
+    const exclude=new Set([artworkIdentity(active)]);
+    for(const direction of [-1,1]){
+      nearestArtwork(state,from,direction,exclude,current).then(result=>{
+        if(!result || !current())return;
+        if(!peekLayer){
+          peekLayer=document.createElement('div');
+          peekLayer.className='variant-artwork-peeks';
+          peekLayer.setAttribute('aria-hidden','true');
+          panel.parentElement.append(peekLayer);
+          panel.parentElement.classList.add('variant-has-peek');
         }
-      }
-      // Current Arceus reverse references all point to the same base scan.
-      if (key==='reverseHolo' && typeof reviewedPlatinumArceusNumber==='function' &&
-          reviewedPlatinumArceusNumber(card)) { unavailable(); return; }
-      if (typeof reviewedSupremeVictorsNumber==='function') {
-        const n=reviewedSupremeVictorsNumber(card);
-        if (n && (key==='reverseHolo' ||
-            ['15','35'].includes(n) && p?.foil==='pixel-cosmos')) { unavailable(); return; }
-      }
-      // The #23 reverse was printed on the Colorless template (Pokémon errata).
-      // Only a visually reviewed scan can qualify; a provider's foil tag alone
-      // doesn't establish that the picture differs from the Metal base.
-      if (key === 'reverseHolo' && typeof reviewedPlatinumNumber === 'function' &&
-          reviewedPlatinumNumber(card) === '23') { unavailable(); return; }
-      let exact;
-      try { exact = await resolveCorpus?.(card,printing,false,ctx.options.map(o=>cardCorpus.uiPrinting(card,o,decodeNamedVariantKey))); } catch (_) {}
-      showEntry(exact || fallback);
-    });
+        const face=result.img.cloneNode();
+        face.alt='';
+        face.className='';
+        // Do not duplicate the live carousel image's ID or handlers.
+        face.removeAttribute('id');
+        face.removeAttribute('onerror');
+        face.removeAttribute('onload');
+        const preview=document.createElement('div');
+        preview.className='variant-artwork-peek-face variant-artwork-content';
+        preview.dataset.direction=direction>0?'next':'previous';
+        preview.append(face);
+        peekLayer.append(preview);
+      });
+    }
   }
-  function loadArtwork(imageUrl, label, plot, token, key, unavailable) {
-    const img = new Image();
-    img.alt = ctx.card.name + ' · ' + label;
-    img.referrerPolicy = 'no-referrer';
-    img.decoding = 'async';
-    const settle = (ok) => {
-      window.clearTimeout(timer);
-      img.onload = img.onerror = null;
-      if (token !== epoch) return;
-      if (!ok || img.naturalWidth < 10 || img.naturalHeight < 10) {
-        unavailable();
-        return;
-      }
-      applyScanOutline(img);
-      plot.replaceChildren(img);
-      paintedKey = key;
-      panel.parentElement.classList.add('variant-artwork-alternate');
-      const magnifier = document.getElementById('zoomCardMagnifier');
-      if (magnifier?.hidden === false) {
-        const enlarged = document.getElementById('zoomCardMagnifierImage');
-        if (enlarged) { enlarged.src = imageUrl; enlarged.alt = img.alt; }
-      }
-      prepareZoomCardShare(ctx.card,imageUrl);
-    };
-    const timer = window.setTimeout(() => settle(false), 9000);
-    img.onload = () => settle(true);
-    img.onerror = () => settle(false);
-    img.src = imageUrl;
+  async function swipeArtwork(direction) {
+    if(!ctx || !panel || zoomCarousel.animating)return;
+    const state=ctx, from=selected, token=++swipeGeneration;
+    const active=panel.querySelector('.variant-artwork-content img') || defaultImageFor(front()) || front();
+    const current=()=>ctx===state && from===selected && token===swipeGeneration &&
+      !zoomCardMotion.closing && !zoomCarousel.animating && modal.style.display==='flex';
+    const target=await nearestArtwork(state,from,direction,new Set([artworkIdentity(active)]),current);
+    if(target && current())choose(target.index);
   }
+  view.addEventListener('load',event=>{
+    if(event.target===front())refreshArtworkPeeks();
+  },true);
   function choose(index) {
     if (!ctx || zoomCarousel.animating || index < 0 || index >= ctx.options.length || index === selected) return;
+    ++swipeGeneration;
     stopZoomAutoplay();
     hideZoomCardMagnifier();
     selected = index;
@@ -549,7 +622,10 @@
     const defaultKey = (printings.find(p => p.primary) || printings.find(p => p.key === 'standard') || printings[0]).key;
     const existingKey = ctx?.card.id === card.id && panel?.parentElement === slot ? ctx.options[selected]?.key : null;
     if (!existingKey) clear();
-    ctx = {card, options:printings, container, defaultKey};
+    const signature=JSON.stringify(printings.map(p=>[p.key,p.printing]));
+    const changed = ctx?.signature !== signature;
+    if (!ctx || changed) ctx={card,options:printings,container,defaultKey,signature,artwork:new Map()};
+    else Object.assign(ctx,{card,options:printings,container,defaultKey});
     selected = Math.max(0, printings.findIndex(p => p.key === (existingKey || defaultKey)));
     if (!panel) {
       panel = document.createElement('div');
@@ -586,7 +662,7 @@
       }
       button.addEventListener('click', event => { event.stopPropagation(); choose(index); });
     });
-    paint();
+    paint(changed);
   }
   const ownsTarget = el => !!(ctx?.options.length > 1 && panel?.parentElement?.contains(el) &&
     !el?.closest('button,a') && modal.style.display === 'flex');
@@ -594,6 +670,7 @@
   // input to the existing carousel and never listen on the price list.
   view.addEventListener('touchstart', event => {
     gesture = null;
+    ++swipeGeneration;
     if (event.touches.length !== 1 || !ownsTarget(event.target)) return;
     const t = event.touches[0];
     gesture = {id:t.identifier,x:t.clientX,y:t.clientY,axis:null};
@@ -623,14 +700,14 @@
     if (event.cancelable) event.preventDefault();
     zoomCarousel.pointer = null;
     zoomCarousel.ignoreClickUntil = performance.now()+350;
-    choose(selected + (dy < 0 ? 1 : -1));
+    void swipeArtwork(dy < 0 ? 1 : -1);
   }, {capture:true,passive:false});
   view.addEventListener('touchcancel', () => {gesture = null;}, {capture:true,passive:true});
   view.addEventListener('keydown', event => {
     if (!ownsTarget(event.target) || !['ArrowUp','ArrowDown'].includes(event.key)) return;
     event.preventDefault();
     event.stopPropagation();
-    choose(selected + (event.key === 'ArrowUp' ? 1 : -1));
+    void swipeArtwork(event.key === 'ArrowUp' ? 1 : -1);
   });
   window.zoomVariantArtwork = {
     clear, rows, ownsTarget, syncDefault, defaultSourceFor,

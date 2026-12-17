@@ -82,3 +82,14 @@
 )) {
   border-radius: 4.375% / 3.13%;
 }
+
+/* A subtle edge of the nearest actual printing, behind the unchanged front. */
+#zoomViewArea .tcg-carousel-card[data-offset="0"].variant-has-peek { overflow:visible; }
+.variant-has-peek > .tcg-zoom-img { position:relative; z-index:1; }
+.variant-artwork-peeks { position:absolute; inset:0; z-index:0; pointer-events:none; }
+.variant-artwork-peek-face.variant-artwork-content {
+  position:absolute; inset:0; z-index:0; opacity:.82; filter:brightness(.84);
+  border-radius:4.375% / 3.13%;
+}
+.variant-artwork-peek-face[data-direction="next"] { transform:translate(7px,-9px) scale(.987); }
+.variant-artwork-peek-face[data-direction="previous"] { transform:translate(-7px,7px) scale(.987); }
