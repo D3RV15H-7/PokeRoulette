@@ -1,6 +1,126 @@
 {
   "version": 1,
   "byVariant": {
+    "hgss1-1:standard": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/1?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/63b55d73646a3902826d03d2f205a08a.avif"
+    },
+    "hgss1-4:standard": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/4?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/c42567f4832a2671c70b4775dbb9ffb1.avif"
+    },
+    "hgss1-7:standard": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/7?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/a952cc829f4202fe74afc362cf0d413b.avif"
+    },
+    "hgss1-8:standard": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/8?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/1c106c3eadb1677223722f5ef030b362.avif"
+    },
+    "hgss1-10:standard": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/10?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/d448a809811d25c905b55f92dc01a3c0.avif"
+    },
+    "hgss1-111:standard": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/111?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/6f00136713af0374a5df403f355241a1.avif"
+    },
+    "hgss1-112:standard": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/112?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/fad89b01c5948149f291706f53961d0f.avif"
+    },
+    "hgss1-113:standard": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/113?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/9954d30b492c507f8ccf0f1133657466.avif"
+    },
+    "hgss1-114:standard": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/114?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/35e5ee3518ade37434124353fe221b41.avif"
+    },
+    "hgss1-123:standard": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/123?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/48617256bb831b6fff84c71a2567d8e5.avif"
+    },
+    "hgss1-one:standard": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/one?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/9254db2855c744df3943e35c8bd93031.avif"
+    },
+    "hgss1-1:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/1?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/0d25e4fc64d5a84b8657b006e33caaba.avif"
+    },
+    "hgss1-4:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/4?copy=cracked-ice-holo",
+      "image": "https://img.cardcorpus.com/s1/480/f0ae66f7379b49c36e908fd665009942.avif"
+    },
+    "hgss1-7:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22undaunted-expansion-symbol-error%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/7?copy=cracked-ice-holo-undaunted-expansion-symbol-error",
+      "image": "https://img.cardcorpus.com/s1/480/4cf145c1b83e7df3f68624bdf73fb600.avif"
+    },
+    "hgss1-8:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/8?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/58debf33589f3ee5cb6338276274f683.avif"
+    },
+    "hgss1-10:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/10?copy=cracked-ice-holo",
+      "image": "https://img.cardcorpus.com/s1/480/8cbf96b5fe3577f80f020a38fb6b87e6.avif"
+    },
+    "hgss1-20:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/20?copy=cracked-ice-holo",
+      "image": "https://img.cardcorpus.com/s1/480/7fc6714e198e857edfd63a78493bf687.avif"
+    },
+    "hgss1-26:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/26?copy=cracked-ice-holo",
+      "image": "https://img.cardcorpus.com/s1/480/868c3ea1fc909965ed4df3b2d76fad42.avif"
+    },
+    "hgss1-32:v141:%5B%22holo%22%2C%22pixel-cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/32?copy=cosmos-holo",
+      "image": "https://img.cardcorpus.com/s1/480/12cb1cc7812fb950637df10337a25bed.avif"
+    },
+    "hgss1-32:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/32?copy=cracked-ice-holo",
+      "image": "https://img.cardcorpus.com/s1/480/1b63922dcb606ac94ffee8db75dcb2f4.avif"
+    },
+    "hgss1-28:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pre-release%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/28?copy=non-holo-prerelease",
+      "image": "https://img.cardcorpus.com/s1/480/22194c0c64360b19011c3738aab4704d.avif"
+    },
+    "hgss1-39:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/39?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/aacf41471ec8b1543877eaee29fbdd6b.avif"
+    },
+    "hgss1-40:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/40?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/dc93f89f233baf63eaca116324860fdb.avif"
+    },
+    "hgss1-90:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/90?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/ba11650ffc66bbdd6153ba7b731189f6.avif"
+    },
+    "hgss1-97:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/97?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/55a738271cddb55c383e6e5c7d2740ad.avif"
+    },
+    "hgss1-98:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/98?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/6b135a581da57ee7161e236bba5a044d.avif"
+    },
+    "hgss1-103:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/103?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/5a8de14874f8778113a750c4d2796283.avif"
+    },
+    "hgss1-104:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/104?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/f0df0333ca6954092e5de43d8cc94280.avif"
+    },
+    "hgss1-100:v141:%5B%22holo%22%2C%22professor-program%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://www.tcgplayer.com/product/123187",
+      "image": "https://tcgplayer-cdn.tcgplayer.com/product/123187_in_1000x1000.jpg"
+    },
+    "hgss1-101:v141:%5B%22holo%22%2C%22professor-program%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://www.tcgplayer.com/product/123185",
+      "image": "https://tcgplayer-cdn.tcgplayer.com/product/123185_in_1000x1000.jpg"
+    },
     "pl4-1:standard": {
       "reference": "https://pennysleeve.app/sets/english/arceus/1?copy=holo",
       "image": "https://img.cardcorpus.com/s1/480/d3de4e1501c364e4af4fb0aa1b4b9f4d.avif"
