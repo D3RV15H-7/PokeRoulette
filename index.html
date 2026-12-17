@@ -1614,8 +1614,6 @@ body.has-active .hub-item-label { font-size: 0.56rem; }
 .tcg-set-card-image-wrap { aspect-ratio: 2.5 / 3.5; }
 /* Dim only the fitted artwork, so no rectangular overlay shows at the corners. */
 .tcg-set-card:not(.card-owned) .tcg-set-card-image-wrap > img { opacity: .62; }
-/*Completed TCG set*/
-.tcg-set-item.set-complete { outline: 2px solid var(--green); outline-offset: -2px; }
 /* v361: Compact reference-style letter symbols: no white square tile. */
 .tcg-set-symbol-slot.has-code-symbol {
   background:transparent;
@@ -24831,7 +24829,6 @@ rarityLogoAssetKey = function(rarity){
 
 #tcgCatalogueViewToggle{padding:2px;margin:3px 0 3px;border-radius:9px}
 #tcgCatalogueViewToggle button{padding:3px 6px;line-height:1.15;font-size:13px;border-radius:6px;min-height:0!important}
-#setsModal:not(.viewing-set) #setsGrid.catalogue-compact .tcg-set-item.set-complete{outline:none!important}
 .tcg-compact-main-logo{display:block;width:82%;height:82%;object-fit:contain;min-width:0;min-height:0}
 .tcg-compact-main-logo[data-logo-state="failed"]{display:none}
 #setsGrid .tcg-compact-logo-fallback:not([hidden]){display:block!important;font-size:9px;position:static!important}
