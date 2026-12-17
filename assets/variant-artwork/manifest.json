@@ -1,6 +1,110 @@
 {
   "version": 1,
   "byVariant": {
+    "pl4-1:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/1?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/d3de4e1501c364e4af4fb0aa1b4b9f4d.avif"
+    },
+    "pl4-5:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/5?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/eb500ed57161330e10f925efd04608ae.avif"
+    },
+    "pl4-9:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/9?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/012253402aeb82aeaff862b486f90be5.avif"
+    },
+    "pl4-10:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/10?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/0f786ba6b5bf8f0a66a635472bdb3e2c.avif"
+    },
+    "pl4-94:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/94?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/3ff92a0307fd643653b8ca4f3955c5a8.avif"
+    },
+    "pl4-95:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/95?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/a51ecee0e1627e2f7d99c2c79d1bd735.avif"
+    },
+    "pl4-96:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/96?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/19672ccd56b5287133bfb738d60eb2c7.avif"
+    },
+    "pl4-ar1:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/ar1?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/7c12d256fb4d517d1c4ccbe687487baf.avif"
+    },
+    "pl4-ar2:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/ar2?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/30180e6f29edea1c125738929c21921c.avif"
+    },
+    "pl4-ar3:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/ar3?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/d0f21fe373dfc3d73603bb34476cd815.avif"
+    },
+    "pl4-ar4:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/ar4?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/5cfa86b9a5a37e8aedb8fcc8569f6aa2.avif"
+    },
+    "pl4-ar5:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/ar5?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/1e98482185cd57b784035374de3f2cb0.avif"
+    },
+    "pl4-ar6:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/ar6?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/cd1ced6443db32d98a112443ca85fcce.avif"
+    },
+    "pl4-ar7:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/ar7?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/2f6b0984c7e275e5782b17e74a80ed2f.avif"
+    },
+    "pl4-ar8:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/ar8?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/0cbd82c12cf5f8cbae493f0c63505893.avif"
+    },
+    "pl4-ar9:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/ar9?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/10c7787737890294b8b5d87ab47f37af.avif"
+    },
+    "pl4-sh10:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/sh10?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/90621859f0819cab26c810c211083b3c.avif"
+    },
+    "pl4-sh11:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/sh11?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/c31e1833c9412392042114322b68cfdd.avif"
+    },
+    "pl4-sh12:standard": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/sh12?copy=holo",
+      "image": "https://img.cardcorpus.com/s1/480/bc410c995631b6148bb450724cac78bb.avif"
+    },
+    "pl4-1:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/1?copy=cracked-ice-holo",
+      "image": "https://img.cardcorpus.com/s1/480/e2dbf4ed54eca96a9d8198cc2ae77ea5.avif"
+    },
+    "pl4-5:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/5?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/4ab796a6eb05e647b9d3f8b3bbc1bc5c.avif"
+    },
+    "pl4-9:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/9?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/4a536621e6c7346c8660e1fa6ec7bc09.avif"
+    },
+    "pl4-10:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/10?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/b4bff47ef633221b0a713fa05c87d055.avif"
+    },
+    "pl4-27:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pre-release%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/27?copy=non-holo-prerelease",
+      "image": "https://img.cardcorpus.com/s1/480/371b45e3105c87c290c43ad8306827de.avif"
+    },
+    "pl4-32:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/32?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/9f596f136fc15112a657b60fef558eee.avif"
+    },
+    "pl4-87:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/arceus/87?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/dd3c3faca725e42e596ad1f936f16a06.avif"
+    },
     "pl3-12:standard": {
       "reference": "https://pennysleeve.app/sets/english/supreme-victors/12?copy=holo",
       "image": "https://img.cardcorpus.com/s1/480/c781acba7efe0a2b714ebb3dfab21fc7.avif"

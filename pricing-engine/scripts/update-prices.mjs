@@ -1,3 +1,4 @@
+import {applyPlatinumArceusPrices} from './platinum-arceus-prices.mjs';
 import {applySupremeVictorsPrices} from './supreme-victors-prices.mjs';
 import {applyPlatinumPrices} from './platinum-prices.mjs';
 import {applyStormfrontPrices} from './stormfront-prices.mjs';
@@ -464,6 +465,7 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  Object.assign(summary,applyStormfrontPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyPlatinumPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applySupremeVictorsPrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyPlatinumArceusPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyExDragonPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyTeamMagmaAquaPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyHiddenLegendsPrices(snapshot,previous,reviewedVariantPrices,directData,now));

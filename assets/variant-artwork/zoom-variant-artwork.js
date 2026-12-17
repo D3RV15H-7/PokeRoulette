@@ -246,7 +246,7 @@
     if (Date.now() < assetsRetryAfter) return Promise.resolve({});
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
-    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=38', document.baseURI), {
+    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=39', document.baseURI), {
       signal:controller.signal, credentials:'same-origin'
     }).then(response => {
       if (!response.ok) throw new Error('Artwork index unavailable');
@@ -360,7 +360,7 @@
     // Reviewed default fronts prevent a generic provider image from
     // showing the logo of a different printing, including on adjacent cards.
     const reviewedDefault=String(card.id).toLowerCase()+':standard';
-    const mayHaveReviewedDefault=/^(?:smp-sm(?:04|127|128|170|190|198|199|200)|mep-(?:093|120)|basep-[2-5]|dp7-(?:10[1-3]|sh[1-3])|pl1-(?:8|23|12[89]|130|sh[4-6])|pl3-(?:12|13|14[89]|150|sh[7-9])|ex13-111|swshp-swsh(?:013|029|152|167|178)):standard$/.test(reviewedDefault);
+    const mayHaveReviewedDefault=/^(?:smp-sm(?:04|127|128|170|190|198|199|200)|mep-(?:093|120)|basep-[2-5]|dp7-(?:10[1-3]|sh[1-3])|pl1-(?:8|23|12[89]|130|sh[4-6])|pl3-(?:12|13|14[89]|150|sh[7-9])|pl4-(?:1|5|9|10|9[4-6]|ar[1-9]|sh1[0-2])|ex13-111|swshp-swsh(?:013|029|152|167|178)):standard$/.test(reviewedDefault);
     const scanRequest=mayHaveReviewedDefault ? artworkManifest().then(manifest=>
       approvedImageUrl(manifest[reviewedDefault]?.image) ? manifest[reviewedDefault]
       : resolveCorpus(card,printing,true)) : resolveCorpus(card,printing,true);
@@ -468,6 +468,9 @@
       if (token !== epoch) return;
       const fallback = Object.hasOwn(manifest,lookupKey) ? manifest[lookupKey] : null;
       if (approvedImageUrl(fallback?.image)) { showEntry(fallback); return; }
+      // Current Arceus reverse references all point to the same base scan.
+      if (key==='reverseHolo' && typeof reviewedPlatinumArceusNumber==='function' &&
+          reviewedPlatinumArceusNumber(card)) { unavailable(); return; }
       if (typeof reviewedSupremeVictorsNumber==='function') {
         const n=reviewedSupremeVictorsNumber(card);
         if (n && (key==='reverseHolo' ||
