@@ -1947,7 +1947,35 @@ body.has-active .hub-item-label { font-size: 0.56rem; }
 #setsModal.viewing-set .tcg-set-detail-title { font-size: 0.88rem; }
 #setsModal.viewing-set .tcg-set-detail-meta { font-size: 0.61rem; margin-top: 0.1rem; }
 #setsModal.viewing-set .tcg-set-progress { margin-top: 0.45rem; }
-#setsModal.viewing-set .tcg-set-progress-info { font-size: 0.61rem; margin-bottom: 0.22rem; }
+#setsModal.viewing-set .tcg-set-progress-info { font-size: 0.61rem; margin-bottom: 0.22rem; align-items: flex-end; }
+.tcg-set-progress-result {
+  display: inline-flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+.tcg-set-complete-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px 2px;
+  border: 1px solid #d9a84a;
+  border-radius: 4px;
+  background: linear-gradient(145deg, #47321a, #241b13);
+  box-shadow: inset 0 0 0 1px #9b6d303d;
+  color: #ffda84;
+  font-size: .56rem;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.tcg-set-complete-stamp svg {
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
 #setsModal.viewing-set .tcg-set-filter { margin-top: 0.48rem; }
 #setsModal.viewing-set .tcg-set-filter-btn { font-size: 0.68rem; }
 /*Reserve three centred variant rows so browsing cards keeps the preview steady.*/
@@ -3135,7 +3163,13 @@ body:not(.has-active) #wheelWrap #wheel {
 .tcg-set-cards[data-layout="4"] { --tcg-pocket-columns: 2; }
 .tcg-set-cards[data-layout="9"] { --tcg-pocket-columns: 3; }
 .tcg-set-cards[data-layout="12"] { --tcg-pocket-columns: 4; }
-.tcg-set-cards[data-layout="12"] .tcg-set-card-name { font-size: .59rem; }
+.tcg-set-cards[data-layout="12"] .tcg-set-card-name {
+  font-size: .59rem;
+  line-height: 1.22;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
 /*v133: keep catalogue search and the series toggle on one compact row.*/
 .tcg-set-catalogue-controls {
   display: flex;
@@ -14468,7 +14502,7 @@ async function openTcgSet(set, preserveFilters = false) {
   migrateLegacySetCardOwnership(currentCardsList);
   const collectedCount = currentCardsList.filter(card => isSetCardCollected(card) ).length;
 const totalCount = getDisplayedSetCardTotal(set, currentCardsList);
-const percentage = totalCount > 0 ? Math.round((collectedCount / totalCount) * 100) : 0;
+const progress = getSetDetailProgress(collectedCount, totalCount);
   grid.innerHTML = `
     <div class="tcg-set-detail-head">
 
@@ -14510,14 +14544,13 @@ const percentage = totalCount > 0 ? Math.round((collectedCount / totalCount) * 1
 <div class="tcg-set-progress">
 
   <div class="tcg-set-progress-info">
-    <span>${collectedCount} / ${totalCount} collected</span>
-    <span>${percentage}%</span>
+    ${progress.labels}
   </div>
 
   <div class="tcg-set-progress-bar">
     <div
       class="tcg-set-progress-fill"
-      style="width: ${percentage}%"
+      style="width: ${progress.percentage}%"
     ></div>
   </div>
 
@@ -14596,22 +14629,25 @@ const percentage = totalCount > 0 ? Math.round((collectedCount / totalCount) * 1
   renderCurrentSetCards();
 }
 
+function getSetDetailProgress(collected, total) {
+  const complete = total > 0 && collected >= total;
+  const percentage = complete ? 100 : total > 0 ? Math.min(99, Math.round(collected * 100 / total)) : 0;
+  const stamp = complete ? `<span class="tcg-set-complete-stamp"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>Complete</span>` : '';
+  return {
+    percentage,
+    labels: `<span>${collected} / ${total} collected</span><span class="tcg-set-progress-result">${stamp}<span>${percentage}%</span></span>`
+  };
+}
+
 function updateCurrentSetProgress() {
   if (!activeTcgSet || !currentCardsList.length) return;
-  const collectedCount = currentCardsList.filter(card => isSetCardCollected(card) ).length;
+  const collectedCount = currentCardsList.filter(card => isSetCardCollected(card)).length;
   const totalCount = getDisplayedSetCardTotal(activeTcgSet, currentCardsList);
-  const percentage = totalCount > 0 ? Math.round((collectedCount / totalCount) * 100) : 0;
+  const progress = getSetDetailProgress(collectedCount, totalCount);
   const progressInfo = document.querySelector('.tcg-set-detail-head .tcg-set-progress-info');
   const progressFill = document.querySelector('.tcg-set-detail-head .tcg-set-progress-fill');
-  if (progressInfo) {
-    progressInfo.innerHTML = `
-      <span>${collectedCount} / ${totalCount} collected</span>
-      <span>${percentage}%</span>
-    `;
-  }
-  if (progressFill) {
-    progressFill.style.width = `${percentage}%`;
-  }
+  if (progressInfo) progressInfo.innerHTML = progress.labels;
+  if (progressFill) progressFill.style.width = `${progress.percentage}%`;
 }
 
 let setCardsTopScrollFrame = null;
@@ -14931,7 +14967,7 @@ function getVisibleCurrentSetCards() {
   const words = normalizeSetCardSearch(activeTcgSetSearch).split(/\s+/).filter(Boolean);
   return currentCardsList.map((card, originalIndex) => ({ card, originalIndex }))
     .filter(({ card }) => {
-      const searchText = normalizeSetCardSearch(`${card.name || ''} ${card.number || card.localId || ''}`);
+      const searchText = words.length ? normalizeSetCardSearch(`${getCardDisplayTitle(card)} ${card.name || ''} ${card.number || card.localId || ''}`) : '';
       if (!words.every(word => searchText.includes(word))) return false;
       const owned = isSetCardCollected(card);
       return activeTcgSetFilter === 'owned' ? owned
@@ -18461,10 +18497,18 @@ async function openDexCardsModal(p, bypassCache = false) {
 function formatCardDisplayName(name) {
   return String(name ?? '').replace(/[ \t]*[-\u2010-\u2015\u2212][ \t]*(EX|GX)(?=\s*$)/i, ' $1');
 }
-// Exact English printings whose provider title omits LV.X. Reference:
+// Exact English printings whose provider title omits LV.X or “Basic”. Reference:
 // Pokémon TCG card scans and Level-Up subtype, matched by set, number and name.
 // Keep the correction in display only: card identity, prices and ticks use raw data.
 const CARD_PRINTED_TITLE_OVERRIDES = Object.freeze({
+  "mee-1": ["Grass Energy", "Basic Grass Energy"],
+  "mee-2": ["Fire Energy", "Basic Fire Energy"],
+  "mee-3": ["Water Energy", "Basic Water Energy"],
+  "mee-4": ["Lightning Energy", "Basic Lightning Energy"],
+  "mee-5": ["Psychic Energy", "Basic Psychic Energy"],
+  "mee-6": ["Fighting Energy", "Basic Fighting Energy"],
+  "mee-7": ["Darkness Energy", "Basic Darkness Energy"],
+  "mee-8": ["Metal Energy", "Basic Metal Energy"],
   "dp1-120": ["Empoleon", "Empoleon LV.X"],
   "dp1-121": ["Infernape", "Infernape LV.X"],
   "dp1-122": ["Torterra", "Torterra LV.X"],
@@ -18521,7 +18565,7 @@ function getCardDisplayTitle(card) {
   const number = String(card?.number ?? card?.localId ?? '').split('/')[0].trim()
     .replace(/^#\s*/, '').replace(/^0+(?=\d)/, '').toLowerCase();
   const setId = String(card?.set?.id || card?.setId || '').toLowerCase();
-  const id = String(card?.id || '').toLowerCase();
+  const id = String(card?.id || '').toLowerCase().replace(/-0+(?=\d+$)/,'-');
   const correction = number && (
     (id.endsWith('-' + number) && CARD_PRINTED_TITLE_OVERRIDES[id]) ||
     CARD_PRINTED_TITLE_OVERRIDES[setId + '-' + number]);

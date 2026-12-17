@@ -37,8 +37,9 @@ test('whole card names preserve printed suffixes without editing records',async(
 
 test('LV.X appears only on the exact verified card printing',async()=>{
  const {preview,exact}=await renderer();
- assert.equal(Object.keys(exact).length,48);
- for(const [id,[name,expected]] of Object.entries(exact)){
+ const lvx=Object.entries(exact).filter(([, [,title]])=>title.endsWith(' LV.X'));
+ assert.equal(lvx.length,48);
+ for(const [id,[name,expected]] of lvx){
   const number=id.split('-').at(-1).toUpperCase();
   preview({id,name,number},expected);
   preview({id,name:expected,number},expected); // avoid duplicate suffix
@@ -49,4 +50,26 @@ test('LV.X appears only on the exact verified card printing',async()=>{
  preview({id:'dpp-DP45',number:'DP45',name:'Charizard G'},'Charizard G LV.X');
  preview({id:'other-121',set:{id:'dp1'},number:'121/130',name:'Infernape'},'Infernape LV.X');
  preview({id:'other-121',number:'121',name:'Infernape'},'Infernape');
+});
+
+test('Mega Evolution Energy #001–008 use the printed Basic names only in display',async()=>{
+ const {preview}=await renderer();
+ for(const [i,type] of ['Grass','Fire','Water','Lightning','Psychic','Fighting','Darkness','Metal'].entries()){
+  const number=String(i+1).padStart(3,'0'), name=type+' Energy';
+  preview({id:'mee-'+number,number,name},'Basic '+name);
+  preview({id:'mee-'+number,setId:'mee',number,name:'Basic '+name},'Basic '+name);
+  preview({id:'sve-'+number,setId:'sve',number,name},name);
+  preview({id:'mee-'+number,setId:'mee',number,name:'Special '+name},'Special '+name);
+ }
+});
+test('set stamp requires actual completion, not rounded 100 percent',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const a=html.indexOf('function getSetDetailProgress('), b=html.indexOf('function updateCurrentSetProgress(',a);
+ const ctx=vm.createContext({});
+ vm.runInContext(html.slice(a,b),ctx);
+ for(const [owned,total,pct,complete] of [[0,0,0,false],[0,5,0,false],[299,300,99,false],[300,300,100,true]]){
+  const result=ctx.getSetDetailProgress(owned,total);
+  assert.equal(result.percentage,pct);
+  assert.equal(result.labels.includes('tcg-set-complete-stamp'),complete);
+ }
 });
