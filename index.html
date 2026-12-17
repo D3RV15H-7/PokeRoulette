@@ -3801,6 +3801,7 @@ body.account-auth-focused .hub-outer-wrap { visibility: hidden; pointer-events: 
 #pokeCard .tcg-autoplay-btn.is-playing { color:#37e0ca; border-color:#37e0ca; }
 #pokeCard .tcg-autoplay-btn:disabled { opacity:.35; cursor:default; }
 .card-image-loading{position:relative;}
+.tcg-carousel-card.card-image-loading > .tcg-zoom-img{color:transparent;}
 .card-image-loading::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid rgba(148,163,184,.3);border-top-color:#38bdf8;border-radius:50%;animation:cardImageSpin .85s linear infinite;pointer-events:none;z-index:3;}
 @keyframes cardImageSpin{to{transform:rotate(360deg)}}
 
@@ -20585,7 +20586,12 @@ function getZoomReturnThumbnailRect() {
   return zoomCardMotion.rect;
 
 }
+let zoomOpenArtworkSession = 0;
 function openTcgZoom(index, fromModal = false, source = null) {
+  const session = ++zoomOpenArtworkSession;
+  // A close animation must not clean up a viewer that just opened again.
+  if (zoomInteractiveDismiss.gesture || zoomInteractiveDismiss.animation) clearZoomInteractiveDismiss();
+  cancelZoomSharedMotion();
   stopZoomAutoplay();
   stopTcgAutoplay();
   cancelZoomCarousel();
@@ -20602,7 +20608,10 @@ function openTcgZoom(index, fromModal = false, source = null) {
   updateZoomModalContent();
   const panel=document.getElementById('zoomContainer');
   if (panel && zoomCardMotion.rect && !window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) panel.style.opacity='0';
-  requestAnimationFrame(()=>requestAnimationFrame(()=>animateZoomPanel(true,zoomCardMotion.rect)));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if (session === zoomOpenArtworkSession && !zoomCardMotion.closing && modal?.style.display === 'flex')
+      animateZoomPanel(true,zoomCardMotion.rect);
+  }));
 }
 
 function getCardEbaySearchUrl(card, qualifiers = []) {
@@ -20682,25 +20691,44 @@ function cancelTcgZoomArtworkUpgrade(img) {
   pending.image.removeAttribute('src');
   img._tcgZoomUpgrade = null;
 }
+function getPaintedZoomArtwork(img) {
+  if (!img.complete || img.naturalWidth < 10 || img.naturalHeight < 10 || !img.hasAttribute('src')) return '';
+  const source = img.currentSrc || img.src;
+  return source !== TCG_CARD_ARTWORK_UNAVAILABLE ? canonicalTcgArtworkUrl(source) : '';
+}
+function zoomArtworkSourceMatches(first, second) {
+  if (!first || !second) return false;
+  return canonicalTcgArtworkUrl(new URL(first, document.baseURI).href) ===
+    canonicalTcgArtworkUrl(new URL(second, document.baseURI).href);
+}
 function showTcgZoomArtwork(img, card) {
+  const painted = img._tcgCard === card ? getPaintedZoomArtwork(img) : '';
+  img._tcgParked = false;
+  if (painted && img.dataset.artworkStatus === 'verified-front-loaded' &&
+      getVerifiedLocalArtworkFallbacks(card).some(url => zoomArtworkSourceMatches(url, painted))) return;
   if (showVerifiedDeltaReignFrontDirect(img, card)) return;
-  const painted = img._tcgCard === card && img.complete && img.naturalWidth >= 10 &&
-    img.src !== TCG_CARD_ARTWORK_UNAVAILABLE ? canonicalTcgArtworkUrl(img.currentSrc || img.src) : '';
   setTcgImageFallbacks(img, card, 'large');
   const artwork = getCardArtworkSources(card);
   const verifiedFront = getVerifiedLocalCardArtwork(card);
-  const thumbnail = verifiedFront && artwork.large[0] === verifiedFront ? verifiedFront :
-    (card.resolvedSmallImg || painted);
+  const candidates = [...artwork.large, ...artwork.small];
+  const knownPainted = painted && candidates.some(url => zoomArtworkSourceMatches(url, painted));
+  const thumbnail = knownPainted ? painted : verifiedFront && artwork.large[0] === verifiedFront ? verifiedFront : card.resolvedSmallImg;
   const large = card.largeImg || card.smallImg;
-  if (!thumbnail || ![...artwork.small, ...artwork.large].includes(thumbnail)) {
+  if (!thumbnail || !candidates.some(url => zoomArtworkSourceMatches(url, thumbnail))) {
     assignTcgArtworkSource(img, large);
     return;
   }
-  if (canonicalTcgArtworkUrl(img.src) !== thumbnail) assignTcgArtworkSource(img, thumbnail);
-  else setTcgArtworkUnavailable(img, false);
-  // The current front is usable; a slow HD download is not an artwork failure.
-  clearTimeout(img._tcgArtworkTimer);
-  if (large === thumbnail || large === TCG_CARD_ARTWORK_UNAVAILABLE) return;
+  if (knownPainted) {
+    setCardImageLoading(img, false);
+    setTcgArtworkUnavailable(img, false);
+    clearTimeout(img._tcgArtworkTimer);
+  } else {
+    // A saved URL is only a hint. Its pixels may no longer be in the
+    // browser cache, so keep the fallback timer armed until the load succeeds.
+    img._tcgArtworkFallbacks = [...new Set(candidates)].filter(url => !zoomArtworkSourceMatches(url, thumbnail));
+    assignTcgArtworkSource(img, thumbnail);
+  }
+  if (zoomArtworkSourceMatches(large, thumbnail) || large === TCG_CARD_ARTWORK_UNAVAILABLE) return;
   const image = new Image();
   const pending = { image, timer: null };
   img._tcgZoomUpgrade = pending;
@@ -20713,7 +20741,10 @@ function showTcgZoomArtwork(img, card) {
   image.onload = async () => {
     if (!current() || image.naturalWidth < 10 || image.naturalHeight < 10) { finish(); return; }
     try { if (image.decode) await image.decode(); } catch (_) { finish(); return; }
-    if (current()) assignTcgArtworkSource(img, large);
+    if (current()) {
+      assignTcgArtworkSource(img, large);
+      armTcgPreviewArtworkTimeout(img);
+    }
     finish();
   };
   image.onerror = finish;
@@ -21012,12 +21043,13 @@ function renderZoomCarousel() {
     if (offset !== 0) {
       // Retain the painted image when a loaded card changes position, including
       // the old HD centre. Only the recycled outside slot needs a new source.
-      if (img._tcgCard !== card || !img.hasAttribute('src')) {
+      if (img._tcgCard !== card || !img.hasAttribute('src') || (img._tcgParked && !getPaintedZoomArtwork(img))) {
         if (!showVerifiedDeltaReignFrontDirect(img, card)) {
           setTcgImageFallbacks(img, card);
           assignTcgArtworkSource(img, card.smallImg);
         }
       }
+      img._tcgParked = false;
     }
     window.zoomVariantArtwork?.syncDefault(slot,card);
   });
@@ -21349,6 +21381,7 @@ function closeTcgZoom(instant = false) {
   finishCloseTcgZoom();
 }
 function finishCloseTcgZoom() {
+  ++zoomOpenArtworkSession;
   closeSetCardVariantSelector();
   hideZoomCardMagnifier();
   window.zoomVariantArtwork?.clear();
@@ -21369,13 +21402,20 @@ function finishCloseTcgZoom() {
   zoomCardMotion.rect=null;
   zoomCardMotion.source=null;
   flushDeferredCataloguePaint();
-  zoomViewArea?.querySelectorAll('.tcg-carousel-card img').forEach(img => {
+  // Park only the five base images that already painted successfully.
+  // Reset failed/in-flight sources; alternate artwork has its own layer.
+  zoomViewArea?.querySelectorAll('.tcg-carousel-card > .tcg-zoom-img').forEach(img => {
     clearTimeout(img._tcgArtworkTimer);
+    img._tcgMetadataRetry = (img._tcgMetadataRetry || 0) + 1;
+    setCardImageLoading(img, false);
     setTcgArtworkUnavailable(img, false);
     img.onload = img.onerror = null;
-    img.removeAttribute('src');
-    img._tcgCard = null;
     img._tcgArtworkFallbacks = [];
+    img._tcgParked = !!(img._tcgCard && getPaintedZoomArtwork(img));
+    if (!img._tcgParked) {
+      img.removeAttribute('src');
+      img._tcgCard = null;
+    }
   });
   const returnState = dexPreviewReturnState;
   dexPreviewReturnState = null;
