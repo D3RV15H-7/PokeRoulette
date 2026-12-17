@@ -1328,6 +1328,46 @@
     "dp5-92:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%22player-rewards-program%22%5D%5D": {
       "reference": "https://pennysleeve.app/sets/english/majestic-dawn/92?copy=crosshatch-holo-league",
       "image": "https://img.cardcorpus.com/s1/480/afd477539fe2dd27ceddd0318cd8ebdc.avif"
+    },
+    "dp6-2:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22la-uk-nationals%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/legends-awakened/2?copy=non-holo-national-championships-stamp",
+      "image": "https://img.cardcorpus.com/s1/480/f2c269a96354785fabe9a7eb071d6085.avif"
+    },
+    "dp6-5:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://www.tcgplayer.com/product/123630",
+      "image": "https://tcgplayer-cdn.tcgplayer.com/product/123630_in_1000x1000.jpg"
+    },
+    "dp6-9:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://www.tcgplayer.com/product/92415",
+      "image": "https://tcgplayer-cdn.tcgplayer.com/product/92415_in_1000x1000.jpg"
+    },
+    "dp6-10:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://www.tcgplayer.com/product/92416",
+      "image": "https://tcgplayer-cdn.tcgplayer.com/product/92416_in_1000x1000.jpg"
+    },
+    "dp6-17:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://www.tcgplayer.com/product/93183",
+      "image": "https://tcgplayer-cdn.tcgplayer.com/product/93183_in_1000x1000.jpg"
+    },
+    "dp6-19:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/legends-awakened/19?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/3aa3a615cc46c85cc62adc1b21d224fa.avif"
+    },
+    "dp6-43:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/legends-awakened/43?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/64d8b47191d25fe9b7c5c8de6d6987db.avif"
+    },
+    "dp6-24:reverseHolo": {
+      "reference": "https://pennysleeve.app/sets/english/legends-awakened/24?copy=reverse-holo",
+      "image": "https://img.cardcorpus.com/s1/480/7b20754e9b5f751a86d07918743c012f.avif"
+    },
+    "dp6-25:reverseHolo": {
+      "reference": "https://pennysleeve.app/sets/english/legends-awakened/25?copy=reverse-holo",
+      "image": "https://img.cardcorpus.com/s1/480/d656021e70502831dd1cc0f17f900fe0.avif"
+    },
+    "dp6-26:reverseHolo": {
+      "reference": "https://pennysleeve.app/sets/english/legends-awakened/26?copy=reverse-holo",
+      "image": "https://img.cardcorpus.com/s1/480/da5efdfca348126232635f22e821875f.avif"
     }
   }
 }
