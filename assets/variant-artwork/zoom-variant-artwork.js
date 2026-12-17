@@ -700,7 +700,8 @@
     if (event.cancelable) event.preventDefault();
     zoomCarousel.pointer = null;
     zoomCarousel.ignoreClickUntil = performance.now()+350;
-    void swipeArtwork(dy > 0 ? 1 : -1);
+    // An upward drag pulls the next artwork up from below the card.
+    void swipeArtwork(dy < 0 ? 1 : -1);
   }, {capture:true,passive:false});
   view.addEventListener('touchcancel', () => {gesture = null;}, {capture:true,passive:true});
   view.addEventListener('keydown', event => {
