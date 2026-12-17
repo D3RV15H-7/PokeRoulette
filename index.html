@@ -14434,15 +14434,20 @@ function updateSetsRefreshButton() {
   button.setAttribute('aria-label', label);
 }
 
+let setCatalogueReturnView = null;
+
 async function openTcgSet(set, preserveFilters = false) {
   closeSetCardBulkConfirmation();
   disposeSetThumbnails();
   if (!activeTcgSet) {
-    tcgSetsListScrollTop = document.getElementById('setsGrid')?.scrollTop || 0;
-    // Keep the previous catalogue view for the interactive iOS-style swipe-back preview.
     const catalogue = document.getElementById('setsGrid');
-    window.__tcgSwipeCatalogueSnapshot = catalogue?.innerHTML || '';
-    window.__tcgSwipeCatalogueScrollTop = tcgSetsListScrollTop;
+    tcgSetsListScrollTop = catalogue?.scrollTop || 0;
+    // Keep the real tiles and their handlers for an immediate return, rather than
+    // fetching/rebuilding the screen after the gesture.
+    setCatalogueReturnView = catalogue?.querySelector('.tcg-series-group') ? {
+      nodes: [...catalogue.childNodes], top: tcgSetsListScrollTop
+    } : null;
+    if (setCatalogueReturnView) window.prepareSetsSwipeUnderlay?.(tcgSetsListScrollTop);
   }
   const requestId = ++setsViewRequestId;
   ++activeTcgRequestId;
@@ -16165,6 +16170,8 @@ function calculateOverviewSetProgress(set,index,cachedCards=undefined) {
 async function renderTcgSets(forceRefresh = false) {
   closeSetCardBulkConfirmation();
   disposeSetThumbnails();
+  const cachedReturn = !forceRefresh && activeTcgSet ? setCatalogueReturnView : null;
+  setCatalogueReturnView = null;
   const requestId = ++setsViewRequestId;
   if (!activeTcgSet) {
     tcgSetsListScrollTop = document.getElementById('setsGrid')?.scrollTop || 0;
@@ -16181,6 +16188,18 @@ async function renderTcgSets(forceRefresh = false) {
   const grid = document.getElementById('setsGrid');
   if (!loading || !grid) return;
   grid.before(loading);
+  if (cachedReturn) {
+    loading.style.display = 'none';
+    grid.replaceChildren(...cachedReturn.nodes);
+    refreshVisibleSetOverviewProgress();
+    filterTcgSetsBySearch();
+    // Exact same scroller and tiles as before opening the set.
+    grid.scrollTop = cachedReturn.top;
+    updateTcgSeriesToggleAll();
+    updateSetCardsBackTop();
+    grid.dispatchEvent(new Event('scroll'));
+    return;
+  }
   loading.style.display = 'block';
   loading.textContent = 'Loading card sets...';
   grid.innerHTML = '';
@@ -24490,45 +24509,16 @@ rarityLogoAssetKey = function(rarity){
     backface-visibility: hidden;
     box-shadow: -12px 0 30px rgba(0,0,0,.22);
   }
-  #setsModal .set-swipe-underlay {
+  #setsModal > .set-swipe-underlay {
     position: absolute;
     z-index: 1;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(100vw, 500px);
-    height: min(82dvh, 85vh);
-    box-sizing: border-box;
-    border-radius: 28px 28px 0 0;
-    border: 1px solid #334155;
-    border-bottom: 0;
-    background: var(--card);
-    color: var(--text);
+    margin: 0;
+    padding: 0;
+    border: 0;
     pointer-events: none;
-    overflow: hidden;
+    visibility: hidden;
   }
-  /* The preview has the same padding, header and scrollable layout as the real catalogue. */
-  #setsModal .set-swipe-underlay-scroll {
-    box-sizing: border-box;
-    height: 100%;
-    width: 100%;
-    padding: 1.1rem .75rem 1rem;
-    overflow-y: auto;
-    overflow-x: hidden;
-    scrollbar-width: none;
-    pointer-events: none;
-    overscroll-behavior: none;
-  }
-  #setsModal .set-swipe-underlay-scroll::-webkit-scrollbar { display: none; }
-  #setsModal.viewing-set .set-swipe-underlay .tcg-set-catalogue-controls {
-    display: flex !important;
-  }
-  #setsModal .set-swipe-preview-grid {
-    display: flex;
-    flex-direction: column;
-    gap: .55rem;
-    padding-top: .5rem;
-  }
+  #setsModal > .set-swipe-underlay.is-revealed { visibility: visible; }
   @media (prefers-reduced-motion: reduce) {
     #setsModal .modal-body.set-swipe-front { will-change: auto; }
   }
@@ -24592,58 +24582,89 @@ rarityLogoAssetKey = function(rarity){
     modal.classList.contains('viewing-set') &&
     typeof activeTcgSet !== 'undefined' && Boolean(activeTcgSet) &&
     document.getElementById('tcgZoomModal')?.style.display !== 'flex';
+  let underlayTop = 0;
   function removeUnderlay() { underlay?.remove(); underlay = null; }
   function resetPanel() {
     panel.style.transition = '';
     panel.style.transform = '';
     panel.classList.remove('set-swipe-front');
-    removeUnderlay();
+    if (available()) underlay?.classList.remove('is-revealed');
+    else removeUnderlay();
     gesture = null;
     settling = false;
   }
-  function showUnderlay() {
-    if (underlay) return;
-    underlay = document.createElement('div');
+  function placeUnderlay() {
+    if (!underlay) return;
+    const bounds = modal.getBoundingClientRect();
+    const rect = panel.getBoundingClientRect();
+    const doc = underlay.contentDocument;
+    const snapshot = doc?.getElementById('setsModal');
+    // The iframe shares the viewport dimensions, so responsive CSS matches the app.
+    Object.assign(underlay.style, { left: -bounds.left+'px', top: -bounds.top+'px',
+      width: document.documentElement.clientWidth+'px', height: window.innerHeight+'px' });
+    if (!snapshot) return;
+    const transform = getComputedStyle(panel).transform;
+    const dx = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).m41;
+    const x = rect.left - dx;
+    for (const [key,value] of Object.entries({ left:x, top:rect.top, width:rect.width, height:rect.height })) {
+      snapshot.style.setProperty(key, value+'px', 'important');
+    }
+    const scroller = doc.getElementById('setsGrid');
+    if (scroller) scroller.scrollTop = underlayTop;
+  }
+  window.prepareSetsSwipeUnderlay = top => {
+    removeUnderlay();
+    underlayTop = top;
+    const copy = panel.cloneNode(true);
+    // A scriptless, inert snapshot can use the same IDs and responsive styles
+    // as the real catalogue without competing with its event handlers.
+    copy.querySelectorAll('script,[onclick],[onchange],[oninput]').forEach(el => {
+      if (el.tagName === 'SCRIPT') el.remove();
+      else for (const attr of ['onclick','onchange','oninput']) el.removeAttribute(attr);
+    });
+    const search = copy.querySelector('#tcgSetSearchInput');
+    if (search) search.setAttribute('value', panel.querySelector('#tcgSetSearchInput')?.value || '');
+    const rules = document.querySelectorAll('style,link[rel="stylesheet"]');
+    const style = Array.from(rules, node => node.outerHTML).join('');
+    const defs = document.body.querySelector(':scope > svg')?.outerHTML || '';
+    const root = document.createElement('div');
+    root.id = 'setsModal';
+    root.className = 'modal';
+    root.append(copy);
+    underlay = document.createElement('iframe');
     underlay.className = 'set-swipe-underlay';
-    underlay.setAttribute('aria-hidden', 'true');
-    // Match the actual Sets catalogue, including its exact previous scroll offset.
-    // The preview is inert; ownership/navigation continues through the real view.
-    const preview = document.createElement('div');
-    preview.className = 'set-swipe-underlay-scroll';
-    const stripInteractiveIds = node => {
-      if (!node) return null;
-      node.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
-      node.querySelectorAll('[onclick], [onchange], [oninput]').forEach(el => {
-        el.removeAttribute('onclick');
-        el.removeAttribute('onchange');
-        el.removeAttribute('oninput');
-      });
-      return node;
-    };
-    const header = stripInteractiveIds(panel.querySelector('.modal-head')?.cloneNode(true));
-    const controls = stripInteractiveIds(panel.querySelector('.tcg-set-catalogue-controls')?.cloneNode(true));
-    if (header) preview.appendChild(header);
-    if (controls) preview.appendChild(controls);
-    const catalogue = document.createElement('div');
-    catalogue.className = 'set-swipe-preview-grid';
-    catalogue.innerHTML = window.__tcgSwipeCatalogueSnapshot || '<p>Back to Sets</p>';
-    stripInteractiveIds(catalogue);
-    preview.appendChild(catalogue);
-    underlay.appendChild(preview);
+    underlay.title = 'Sets overview preview';
+    underlay.setAttribute('aria-hidden','true');
+    underlay.setAttribute('sandbox','allow-same-origin');
+    underlay.tabIndex = -1;
+    underlay.addEventListener('load',placeUnderlay);
+    underlay.srcdoc = `<!doctype html><html class="${escapeSetVariantHtml(document.documentElement.className)}"><head><meta charset="utf-8"><base href="${escapeSetVariantHtml(document.baseURI)}">${style}<style>
+      html,body{margin:0!important;background:transparent!important;overflow:hidden!important}
+      #setsModal{position:fixed!important;display:flex!important;right:auto!important;bottom:auto!important;padding:0!important;overflow:hidden!important;background:transparent!important;animation:none!important;transform:none!important;opacity:1!important}
+      #setsModal>.modal-body{width:100%!important;height:100%!important;max-height:100%!important;margin:0!important;animation:none!important;transform:none!important}
+    </style></head><body class="${escapeSetVariantHtml(document.body.className)}" inert>${defs}${root.outerHTML}</body></html>`;
     modal.insertBefore(underlay, panel);
-    // Restore the catalogue's position before the swipe reveals the underlay.
-    // The real catalogue uses the same saved offset when Back to Sets completes.
-    const savedTop = Number(window.__tcgSwipeCatalogueScrollTop ?? tcgSetsListScrollTop) || 0;
-    catalogue.scrollTop = savedTop;
+    placeUnderlay();
+  };
+  function showUnderlay() {
+    placeUnderlay();
+    underlay?.classList.add('is-revealed');
     panel.classList.add('set-swipe-front');
   }
+  window.addEventListener('resize', placeUnderlay);
+  new MutationObserver(() => {
+    if (!available() && underlay) resetPanel();
+  }).observe(modal, {attributes:true, attributeFilter:['class','style']});
   function settle(goBack, distance) {
     if (settling) return;
     settling = true;
     const width = panel.getBoundingClientRect().width;
     panel.style.transition = 'transform 210ms cubic-bezier(.2,.8,.25,1)';
     panel.style.transform = goBack ? `translate3d(${width}px,0,0)` : 'translate3d(0,0,0)';
+    let finished = false;
     const finish = () => {
+      if (finished) return;
+      finished = true;
       if (goBack && available()) renderTcgSets();
       resetPanel();
     };
