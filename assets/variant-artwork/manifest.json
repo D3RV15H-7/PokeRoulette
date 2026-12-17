@@ -1368,6 +1368,46 @@
     "dp6-26:reverseHolo": {
       "reference": "https://pennysleeve.app/sets/english/legends-awakened/26?copy=reverse-holo",
       "image": "https://img.cardcorpus.com/s1/480/da5efdfca348126232635f22e821875f.avif"
+    },
+    "dp7-10:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/stormfront/10?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/7b8e5f254fb24f117b25d96150f983c9.avif"
+    },
+    "dp7-19:v141:%5B%22holo%22%2C%22pixel-cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/stormfront/19?copy=cosmos-holo",
+      "image": "https://img.cardcorpus.com/s1/480/5799a905cd19342ead31faf052d4a359.avif"
+    },
+    "dp7-30:v141:%5B%22holo%22%2C%22pixel-cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/stormfront/30?copy=cosmos-holo",
+      "image": "https://img.cardcorpus.com/s1/480/2fa0ff0b94e10870966d5bb63a984099.avif"
+    },
+    "dp7-46:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pre-release%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/stormfront/46?copy=non-holo-prerelease",
+      "image": "https://img.cardcorpus.com/s1/480/0d0b538c944d3bf03271ed6c9356d191.avif"
+    },
+    "dp7-101:standard": {
+      "reference": "https://pennysleeve.app/sets/english/stormfront/101",
+      "image": "https://img.cardcorpus.com/s1/480/1415cf5931333ac0639cb51d60da31ed.avif"
+    },
+    "dp7-102:standard": {
+      "reference": "https://pennysleeve.app/sets/english/stormfront/102",
+      "image": "https://img.cardcorpus.com/s1/480/faebeb15f371f60c786b44ba385261a7.avif"
+    },
+    "dp7-103:standard": {
+      "reference": "https://pennysleeve.app/sets/english/stormfront/103",
+      "image": "https://img.cardcorpus.com/s1/480/9efe25da1f11c61be6fcf479c1247e56.avif"
+    },
+    "dp7-sh1:standard": {
+      "reference": "https://pennysleeve.app/sets/english/stormfront/sh1",
+      "image": "https://img.cardcorpus.com/s1/480/d2e5312be27938d7bcc13933384260da.avif"
+    },
+    "dp7-sh2:standard": {
+      "reference": "https://pennysleeve.app/sets/english/stormfront/sh2",
+      "image": "https://img.cardcorpus.com/s1/480/a5dffee962716e04e167e371d1f761a4.avif"
+    },
+    "dp7-sh3:standard": {
+      "reference": "https://pennysleeve.app/sets/english/stormfront/sh3",
+      "image": "https://img.cardcorpus.com/s1/480/647d07e7e9198d1a0b5cf46e5038cf75.avif"
     }
   }
 }
