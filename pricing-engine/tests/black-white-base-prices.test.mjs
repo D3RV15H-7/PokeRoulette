@@ -39,8 +39,7 @@ test('matches all 115 numbered cards, 104 booster parallels and 31 priced altern
  assert.deepEqual(products(26),[279764,279764]);
  assert.deepEqual(products(113),[279851]);
  assert.deepEqual(products(47),[279785,279785]);
- assert.deepEqual(products(114),[279852,null]);
- assert.equal(card(114).printingQuotes[1].printing.subtype,'gray-background');
+ assert.deepEqual(products(114),[279852]);
  assert.deepEqual(products(115),[279853]);
  assert.equal(card(115).baseFinish,'holo');
  for(let n=105;n<=112;n++){
@@ -86,13 +85,17 @@ test('reviewed UI exposes only documented versions with matching scan keys and k
    if(v.key==='reverseHolo')assert.equal(art,undefined);
   }
  }
- assert.deepEqual([count,base,extra],[251,115,29]);
+ assert.deepEqual([count,base,extra],[250,115,29]);
  const aliases=[
   [25,{type:'holo',stamp:['set-logo']},{type:'normal',stamp:['pre-release']}],
   [15,{type:'reverse',foil:'player-reward'},{type:'holo',foil:'league'}],
   [42,{type:'holo',stamp:['player-rewards-program']},{type:'holo',foil:'league',stamp:['play-pokemon']}],
  ];
  for(const [n,a,b] of aliases)assert.equal(ctx.getBlackWhiteBaseOwnershipAlias({id:'bw1-'+n,...s.cards['bw1-'+n]},key(norm(a))),key(norm(b)));
+ const zekrom={id:'bw1-114',...s.cards['bw1-114']};
+ assert.deepEqual(Array.from(ctx.getReviewedBlackWhiteBaseOptions(zekrom),v=>[v.key,v.label]),[['standard','Full Art Holo']]);
+ const legacyGrey=key(norm({type:'holo',subtype:'gray-background'}));
+ assert.equal(ctx.getBlackWhiteBaseOwnershipAlias(zekrom,legacyGrey),legacyGrey);
  const fighting={id:'bw1-110',...s.cards['bw1-110']};
  assert.equal(ctx.getBlackWhiteBaseOwnershipAlias(fighting,'reverseHolo'),'reverseHolo');
  const other=key(norm({type:'holo',stamp:['poke-ball-league']}));
