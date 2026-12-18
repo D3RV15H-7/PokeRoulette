@@ -4011,8 +4011,12 @@ body.account-auth-focused .hub-outer-wrap { visibility: hidden; pointer-events: 
   height:100%; max-height:100%;
 }
 #setsModal:not(.viewing-set) .modal-head,
-#setsModal:not(.viewing-set) .tcg-set-catalogue-controls,
-#setsModal:not(.viewing-set) #setsLoading {flex:0 0 auto;}
+#setsModal:not(.viewing-set) .tcg-set-catalogue-controls {flex:0 0 auto;}
+/* Loading is a message, not a row that can move the Sets list. */
+#setsModal:not(.viewing-set) .modal-body {position:relative;}
+#setsModal:not(.viewing-set) #setsLoading {
+  position:absolute; top:45%; left:12px; right:12px; z-index:1; pointer-events:none;
+}
 #setsModal:not(.viewing-set) .tcg-set-catalogue-controls {
   margin:3px 0 10px; gap:8px; align-items:center;
 }
@@ -16780,7 +16784,7 @@ function calculateOverviewSetProgress(set,index,cachedCards=undefined) {
   return {total,collected,percentage:total?Math.round(collected*100/total):0};
 }
 
-async function renderTcgSets(forceRefresh = false) {
+async function renderTcgSets(forceRefresh = false, fromDock = false) {
   closeSetCardBulkConfirmation();
   disposeSetThumbnails();
   const cachedReturn = !forceRefresh && activeTcgSet ? setCatalogueReturnView : null;
@@ -16823,7 +16827,12 @@ async function renderTcgSets(forceRefresh = false) {
     loading.textContent = 'Unable to load card sets. Tap Refresh Sets to retry.';
     return;
   }
-  loading.style.display = 'none';
+  // Let the dock and new sheet paint before building cached catalogue tiles.
+  // Yield between small batches so opening Sets does not stall the highlight.
+  const nextPaint = () => new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+  const stillOpen = () => requestId === setsViewRequestId && !activeTcgSet;
+  if (fromDock) { await nextPaint(); if (!stillOpen()) return; }
+  let batchStarted = performance.now();
   const frag = document.createDocumentFragment();
  let eagerLogoCount = 0;
   const savedProgressIndex = buildSavedSetProgressIndex();
@@ -16832,6 +16841,11 @@ async function renderTcgSets(forceRefresh = false) {
   const section = createTcgSeriesSection(group, index);
   const list = section.querySelector('.tcg-series-sets');
   for (const set of group.sets) {
+  if (fromDock && performance.now() - batchStarted >= 8) {
+    await nextPaint();
+    if (!stillOpen()) return;
+    batchStarted = performance.now();
+  }
   const item = document.createElement('button');
   item.type = 'button';
   item.className = 'tcg-set-item';
@@ -16926,6 +16940,7 @@ async function renderTcgSets(forceRefresh = false) {
   }
   frag.appendChild(section);
 }
+loading.style.display = 'none';
 grid.appendChild(frag);
 fitSetOverviewTitles(grid);
 refreshVisibleSetOverviewProgress();
@@ -18610,7 +18625,7 @@ function stopHubSheetMotion(modal) {
   modal.style.clipPath = motion.clipPath;
 }
 
-function animateHubSheet(modal, closing = false, onClose) {
+function animateHubSheet(modal, closing = false, onClose, fromDockTab = false) {
   const panel = modal && getHubModalPanel(modal);
   if (!panel || modal.style.display !== 'flex' || typeof panel.animate !== 'function' ||
       matchMedia('(prefers-reduced-motion: reduce)').matches || modal.dataset.pullClosing === '1') return false;
@@ -18622,13 +18637,16 @@ function animateHubSheet(modal, closing = false, onClose) {
   stopHubSheetMotion(modal);
   const panelTop = panel.getBoundingClientRect().top;
   const backdrop = modal.getBoundingClientRect();
-  const distance = Math.ceil(backdrop.bottom - panelTop + 2);
+  // An already open tab only needs a short entrance; the wheel still uses
+  // the full sheet slide. Keep the backdrop steady during a tab switch.
+  const distance = fromDockTab && !closing ? 22 : Math.ceil(backdrop.bottom - panelTop + 2);
   if (distance <= 2) return false;
   const parked = 'translateY(' + distance + 'px)';
   const current = 'translateY(' + Math.max(0, (offset ?? panelTop) - panelTop) + 'px)';
   const stable = getComputedStyle(panel).transform;
   const base = stable === 'none' ? '' : ' ' + stable;
-  const options = {duration:closing ? 285 : 380, easing:closing ? 'cubic-bezier(.45,0,.8,.55)' : 'cubic-bezier(.18,.8,.3,1)', fill:'both'};
+  const options = {duration:closing ? 285 : fromDockTab ? 290 : 380,
+    easing:closing ? 'cubic-bezier(.45,0,.8,.55)' : 'cubic-bezier(.18,.8,.3,1)', fill:'both'};
   const state = {panel, closing, animations:[], wasInert:panel.inert, clipPath:modal.style.clipPath};
   hubSheetMotions.set(modal, state);
   // Clip only during the transition so that the card cannot sweep over the dock.
@@ -18641,7 +18659,7 @@ function animateHubSheet(modal, closing = false, onClose) {
     {transform:(closing ? current : parked) + base},
     {transform:(closing ? parked : 'translateY(0)') + base}
   ], options));
-  state.animations.push(modal.animate(closing ? [{opacity}, {opacity:0}] :
+  if (!fromDockTab || closing) state.animations.push(modal.animate(closing ? [{opacity}, {opacity:0}] :
     [{opacity:0}, {opacity:.8, offset:.22}, {opacity:1}], options));
   state.animations[0].onfinish = () => {
     if (hubSheetMotions.get(modal) !== state) return;
@@ -18672,9 +18690,11 @@ function navigateHub(id) {
     return;
   }
   openModal(id, true);
-  if (id === 'setsModal') renderTcgSets();
+  if (id === 'setsModal') {
+    animateHubSheet(document.getElementById(id), false, undefined, !fromWheel);
+    renderTcgSets(false, true);
+  } else if (fromWheel) animateHubSheet(document.getElementById(id));
   if (id === 'battleModal') battleRenderLeaderboard();
-  if (fromWheel) animateHubSheet(document.getElementById(id));
 }
 
 function openModal(id, forceOpen = false) {
