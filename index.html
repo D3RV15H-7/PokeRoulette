@@ -6104,8 +6104,30 @@ function getSetCardVariantsStorageKey() {
     : `p_set_card_variants_guest`;
 }
 
+// BW77/BW78 are official digital artwork references, not collectable English
+// printings. Keep their cards and historical keys; count only released promos.
+const BW_RELEASED_PROMO_TOTAL = 99;
+const isBwPromoSetId = id => String(id || '').trim().toLowerCase() === 'bwp';
+function bwPromoReferenceNumber(number) {
+  return /^(?:bw[ -]?)?0*7[78]$/i.test(String(number || '').trim());
+}
+function isBwPromoArtworkReference(card) {
+  if (!card) return false;
+  for (const id of [card.id, card._tcgDexDetailId]) {
+    if (/^bwp-(?:bw[ -]?)?0*7[78]$/i.test(String(id || '').trim())) return true;
+  }
+  return (isBwPromoSetId(card.setId) || isBwPromoSetId(card.set?.id)) &&
+    [card.localId, card.number, card.printedNumber].some(bwPromoReferenceNumber);
+}
+function isBwPromoReferenceOwnershipKey(key) {
+  return /^(?:bwp-|fp_(?:bw|blackwhite|blackandwhite)(?:blackstar)?promos?_|fp_standalone_bwp-)(?:bw[ -]?)?0*7[78](?:__|$)/i
+    .test(String(key || '').trim());
+}
+function isUnreleasedEnglishPromo(card) {
+  return card?._sharedPriceMissingReason === 'unreleased_english_promo' || isBwPromoArtworkReference(card);
+}
 function getSetCardVariantKey(card, variant) {
-  if (!card || !variant) return '';
+  if (!card || !variant || (typeof isBwPromoArtworkReference === 'function' && isBwPromoArtworkReference(card))) return '';
   const fingerprint = getCardFingerprint(card);
   if (!fingerprint) return '';
   return `${fingerprint}__${variant}`;
@@ -6127,6 +6149,7 @@ function isStoredSetVariantName(value) {
   return !!printing && !isMissingExpansionSymbolPrinting(printing);
 }
 function getOwnedSetCardVariants(card) {
+  if (typeof isBwPromoArtworkReference === 'function' && isBwPromoArtworkReference(card)) return [];
   const fingerprint = getCardFingerprint(card);
   if (!fingerprint) return [];
   if (!setVariantOwnershipIndex || setVariantOwnershipIndex.ref !== memSetCardVariants ||
@@ -8819,6 +8842,7 @@ function getAvailableSetCardVariants(card) {
   return sortSetCardVariantDefinitions(card, definitions);
 }
 function migrateNamedSetCardVariants(card) {
+  if (typeof isBwPromoArtworkReference === 'function' && isBwPromoArtworkReference(card)) return false;
   const definitions = getNamedCardVariantDefinitions(card);
   const sveNumber = getScarletVioletEnergyVariantNumber(card);
   if (sveNumber >= 1 && sveNumber <= 8) {
@@ -9081,7 +9105,7 @@ function getSetVariantDisplayLabel(card, option, options) {
   return parts[2] + ' · ' + parts[1] + label.slice(parts[0].length);
 }
 function getSetCollectionDotGroups(card, options = getAvailableSetCardVariants(card), ownedKeys = new Set(getOwnedSetCardVariants(card))) {
-  if (card?._sharedPriceMissingReason === 'unreleased_english_promo') return [];
+  if (isUnreleasedEnglishPromo(card)) return [];
   const groups = {base: [], reverse: [], alternative: []};
   for (const {key, label} of options) {
     groups[getSetVariantCategory(card, key, label, options)].push({label: getSetVariantDisplayLabel(card, {key,label}, options), owned: ownedKeys.has(key)});
@@ -9129,7 +9153,7 @@ function updateSetCardOwnershipIndicators(card) {
   });
 }
 function getSetVariantOptionsMarkup(card, zoom = false, options = getAvailableSetCardVariants(card), readOnly = false, links = null) {
-  if (card?._sharedPriceMissingReason === 'unreleased_english_promo') {
+  if (isUnreleasedEnglishPromo(card)) {
     return '<span class="zoom-variant-notice">Artwork only · No physical English release</span>';
   }
   const optionClass = zoom ? 'tcg-zoom-variant-option' : 'tcg-variant-option';
@@ -9239,6 +9263,7 @@ function hasAnySetCardVariant(card) {
 // ownership keys are removed so the new variant data becomes the source of truth.
 function migrateLegacySetCardOwnership(cards) {
   if (!Array.isArray(cards) || !cards.length) return false;
+  if (typeof isBwPromoArtworkReference === 'function') cards = cards.filter(card => !isBwPromoArtworkReference(card));
   let changed = migrateReprintSetCardVariants(cards);
   for (const card of cards) if (card && migrateNamedSetCardVariants(card)) changed = true;
   cards.forEach(card => {
@@ -9273,7 +9298,7 @@ function migrateLegacySetCardOwnership(cards) {
 }
 
 function isSetCardCollected(card) {
-  if (!card) return false;
+  if (!card || (typeof isBwPromoArtworkReference === 'function' && isBwPromoArtworkReference(card))) return false;
   // New Sets ownership: any owned variant means the numbered card is owned.
   if (hasAnySetCardVariant(card)) return true;
   // Temporary legacy fallback until a cached/opened set has been migrated.
@@ -9413,7 +9438,8 @@ function toggleCardCollection(cardId, pokemonId = null) {
 }
 
 function toggleSetCardVariant(card, variant) {
-  if (!card || !variant || isMissingSymbolSetVariant({key:variant})) return;
+  if (!card || !variant || (typeof isBwPromoArtworkReference === 'function' && isBwPromoArtworkReference(card)) ||
+      isMissingSymbolSetVariant({key:variant})) return;
   migrateReprintSetCardVariants([card]);
   initAudio();
   playTick();
@@ -13357,6 +13383,8 @@ function is30thClassicCollectionSet(set) {
 }
 
 function getDisplayedSetCardTotal(set, cards = null) {
+  // Same total before a checklist is loaded, or if a response is partial.
+  if (typeof isBwPromoSetId === 'function' && isBwPromoSetId(set?.id)) return BW_RELEASED_PROMO_TOTAL;
   if (is30thClassicCollectionSet(set)) {
     return THIRTIETH_CLASSIC_COLLECTION_COUNT;
   }
@@ -15669,7 +15697,7 @@ document.addEventListener('pointerdown', event => {
 });
 
 function getSetBulkAddVariants(card, kind) {
-  if (card?._sharedPriceMissingReason === 'unreleased_english_promo') return [];
+  if (isUnreleasedEnglishPromo(card)) return [];
   const options = getAvailableSetCardVariants(card);
   if (kind === 'base') {
     const base = options.find(v => v.primary) || options.find(v => v.key === 'standard') ||
@@ -15728,6 +15756,7 @@ function applyConfirmedSetCardBulkAction() {
       !document.getElementById('tcgSetCards')) return;
   let changed = false;
   for (const card of pending.cards) {
+    if (typeof isBwPromoArtworkReference === 'function' && isBwPromoArtworkReference(card)) continue;
     for (const variant of getOwnedSetCardVariants(card)) {
       if (memSetCardVariants.delete(getSetCardVariantKey(card, variant))) changed = true;
     }
@@ -16199,12 +16228,19 @@ function savedSetCardCount(set, index) {
   const clean = name => String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   const names = [set.name, resolveSetName(set), getMcDonaldsSetInfo(set.id)?.name];
   const owned = new Set();
+  const bw = typeof isBwPromoSetId === 'function' && isBwPromoSetId(set.id);
+  const remember = number => {
+    if (!bw) { owned.add(number); return; }
+    if (bwPromoReferenceNumber(number)) return;
+    const match = /^(?:bw)?0*(\d+)$/i.exec(String(number));
+    if (match) owned.add(String(Number(match[1])));
+  };
   for (const name of names) {
     const numbers = index.byName.get(clean(name));
-    if (numbers) for (const number of numbers) owned.add(number);
+    if (numbers) for (const number of numbers) remember(number);
   }
   const legacy = index.byId.get(String(set.id || '').toLowerCase());
-  if (legacy) for (const number of legacy) owned.add(number);
+  if (legacy) for (const number of legacy) remember(number);
   return owned.size;
 }
 
@@ -18103,6 +18139,7 @@ function calculateProfileStats(sets) {
     return prefixes.find(entry => fp.startsWith(entry.prefix))?.set || null;
   };
   const add = (fp, set, finishes = []) => {
+    if (typeof isBwPromoReferenceOwnershipKey === 'function' && isBwPromoReferenceOwnershipKey(fp)) return;
     owned.add(fp);
     // Even older selections without a currently available catalogue entry
     // contribute to totals; their set is grouped by its stored fingerprint.
@@ -18119,7 +18156,8 @@ function calculateProfileStats(sets) {
     }
     if (!Array.isArray(cards)) continue;
     cards = filterCollectorCards(cards);
-    cachedTotals.set(set.id, new Set(cards.map(getCardFingerprint)).size);
+    cachedTotals.set(set.id, typeof isBwPromoSetId === 'function' && isBwPromoSetId(set.id)
+      ? getDisplayedSetCardTotal(set,cards) : new Set(cards.map(getCardFingerprint)).size);
     for (const card of cards) {
       const fp = getCardFingerprint(card);
       const finishes = getOwnedSetCardVariants(card);
@@ -19623,7 +19661,7 @@ function renderZoomCardMeta(container,card){
   if(!container)return;
   const label=document.createElement('span');
   label.className='tcg-zoom-meta-label';
-  const unreleased=card._sharedPriceMissingReason==='unreleased_english_promo';
+  const unreleased=isUnreleasedEnglishPromo(card);
   label.textContent=`${collectorDisplaySetName(card)} · #${getCardDisplayNumber(card)}${unreleased?' · Unreleased':''}`;
   container.replaceChildren(label);
 }
@@ -21213,7 +21251,7 @@ function getZoomVariantEbayMarkup(card, option, terms, kind) {
     '" aria-label="' + description + '">' + mark + '</a>';
 }
 function getZoomEbayLinksByVariant(card, options) {
-  if (card?._sharedPriceMissingReason === 'unreleased_english_promo') return new Map();
+  if (isUnreleasedEnglishPromo(card)) return new Map();
   // "other" is a legacy ownership placeholder, not a searchable printing.
   const printings = options.filter(option => option.key !== 'other');
   const base = printings.find(option => option.primary) || printings.find(option => option.key === 'standard') || printings[0];

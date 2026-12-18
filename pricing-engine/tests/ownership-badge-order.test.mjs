@@ -19,6 +19,7 @@ async function setup() {
     decodeNamedVariantKey: () => null, isRegularExpansionReverse: () => false,
     openSetCardVariantSelector: null
   });
+  vm.runInContext(html.slice(html.indexOf('const BW_RELEASED_PROMO_TOTAL'),html.indexOf('function getSetCardVariantKey(')),ctx);
   vm.runInContext(html.slice(html.indexOf('function getSetVariantCategory('),
     html.indexOf('function dexCollectionDotMarkup(')), ctx);
   const attributes = new Map();

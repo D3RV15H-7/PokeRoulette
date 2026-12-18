@@ -6,6 +6,7 @@ import {auditPrintingPrices,readSupplementalSets} from '../scripts/audit-printin
 
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const sets=readSupplementalSets(html);
+const promoEligibility=html.slice(html.indexOf('const BW_RELEASED_PROMO_TOTAL'),html.indexOf('function getSetCardVariantKey('));
 function extract(name) {
   const start=html.indexOf('function '+name+'(');
   assert.ok(start>=0,name);
@@ -19,7 +20,7 @@ const names=['getReviewedWizardsMovieNumber','isReviewedIvyPikachu','getReviewed
 const sandbox={SUPPLEMENTAL_PROMO_BY_CARD:new Map(sets.flatMap(set => set.cards.map(c=>[c.id,{...c,setId:set.id}]))),
  decodeNamedVariantKey:()=>null, memSetCardVariants:new Set(), printingPriceLabel:()=> '£0.30'};
 const holidayFoils=/^const HOLIDAY_CALENDAR_FOILS = .*$/m.exec(html)[0];
-const api=runInNewContext(holidayFoils+'\n'+names.map(extract).join('\n')+'\n;({'+names.join(',')+'})',sandbox);
+const api=runInNewContext(promoEligibility+'\n'+holidayFoils+'\n'+names.map(extract).join('\n')+'\n;({'+names.join(',')+'})',sandbox);
 test('exact 2024 Cosmos checklist displays one green option using the existing ownership key',()=>{
   const cos=sets.find(s=>s.id==='tot24').cards.filter(c=>c.finish==='holo');
   assert.equal(cos.length,10);
@@ -91,7 +92,7 @@ test('blue stamped labels lead with the documented finish without renaming keys'
   const card = {id:'dp6-2', name:'Dragonite'};
   const base = {key:'standard', label:'Holo'};
   const alt = {key:'national', label:'Stamp (National Championships) · Non Holo'};
-  const formatter = runInNewContext(
+  const formatter = runInNewContext(promoEligibility+'\n'+
     ['getSetVariantDisplayLabel','getSetVariantCategory','getSetVariantOptionsMarkup',
       'getSetVariantLabelMarkup','escapeSetVariantHtml'].map(extract).join('\n') +
     '\n;({getSetVariantDisplayLabel,getSetVariantOptionsMarkup})',
@@ -127,7 +128,7 @@ test('Pokémon League variants are blue even with a reverse finish, unless they 
   const league = {key:'unchanged-league-printing-key',label:'Crosshatch Holo (Pokémon League)',printing:{type:'reverse',foil:'league'}};
   const rounds = {key:'thirtieth',label:'Reverse · Stamp (30th Anniversary)',printing:{type:'reverse',stamp:['30th-anniversary']}};
   const options = [base,reverse,league,rounds];
-  const api = runInNewContext(
+  const api = runInNewContext(promoEligibility+'\n'+
     ['getSetVariantCategory','getSetVariantDisplayLabel','getSetCollectionDotGroups'].map(extract).join('\n') +
     '\n;({getSetVariantCategory,getSetCollectionDotGroups})',
     {decodeNamedVariantKey:()=>null, isRegularExpansionReverse:()=>false});
