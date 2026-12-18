@@ -1153,19 +1153,7 @@ body.has-active .hub-item-label { font-size: 0.56rem; }
   margin-bottom: 0.5rem;
 }
 .dex-search-input:focus { border-color: var(--red); }
-.tabs { display: flex; gap: 0.35rem; margin-bottom: 0.55rem; }
-.tabs button {
-  flex: 1;
-  background: var(--bg);
-  border: 1px solid #334155;
-  color: var(--sub);
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 0.45rem 0;
-  border-radius: 8px;
-  cursor: pointer;
-}
-.tabs button.active { background: var(--red); border-color: var(--red); color: #fff; }
+.dex-ownership-filter { margin-bottom: 0.55rem; }
 .list-view {
   list-style: none;
   overflow-y: auto;
@@ -1591,19 +1579,6 @@ body.has-active .hub-item-label { font-size: 0.56rem; }
   margin-top: 12px;
   width: 100%;
 }
-.tcg-set-filter-btn {
-  flex: 1;
-  padding: 8px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--sub);
-  font-size: 0.75rem;
-  font-weight: 800;
-  font-family: inherit;
-  cursor: pointer;
-}
-.tcg-set-filter-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
 /*Sets modal mobile scrolling*/
 #setsModal { overflow: hidden; }
 #setsModal .modal-body {
@@ -1974,7 +1949,6 @@ body.has-active .hub-item-label { font-size: 0.56rem; }
   flex: none;
 }
 #setsModal.viewing-set .tcg-set-filter { margin-top: 0.48rem; }
-#setsModal.viewing-set .tcg-set-filter-btn { font-size: 0.68rem; }
 /*Reserve three centred variant rows so browsing cards keeps the preview steady.*/
 .tcg-zoom-variants {
   --tcg-zoom-variant-row-height: 28px;
@@ -3035,11 +3009,10 @@ body:not(.has-active) #wheelWrap #wheel {
 #setsModal.viewing-set .tcg-set-card-search-wrap { display: block; }
 #setsModal.viewing-set .tcg-set-filter {
   display: grid;
-  grid-template-columns: 44px repeat(3, minmax(0, 1fr)) 44px;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
   gap: 4px;
   align-items: stretch;
 }
-#setsModal.viewing-set .tcg-set-filter-btn { min-width: 0; min-height: 34px; padding: 0.12rem 0.2rem; }
 .tcg-set-bulk-btn {
   display: flex;
   flex-direction: column;
@@ -3090,24 +3063,24 @@ body:not(.has-active) #wheelWrap #wheel {
 .tcg-set-add-options button:focus-visible { outline: 2px solid white; outline-offset: 1px; }
 .tcg-set-bulk-btn.is-remove { color: #f87171; border-color: rgba(248,113,113,0.45); background: rgba(248,113,113,0.1); }
 .tcg-set-bulk-icon { font-size: 1rem; line-height: 1; }
-.tcg-set-bulk-label { font-size: 0.43rem; line-height: 1.2; white-space: nowrap; }
+.tcg-set-bulk-label { font-size: 0.40rem; line-height: 1.2; white-space: nowrap; }
 .tcg-set-bulk-btn:active { transform: scale(0.95); }
 .tcg-set-bulk-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .tcg-set-cards .tcg-set-search-empty { grid-column: 1 / -1; }
-.tcg-set-layout-picker {
+.collection-segmented {
   display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0,1fr);
   gap: 3px;
   width: 100%;
   box-sizing: border-box;
-  max-width: 27rem;
-  margin: 0 auto 2px;
   padding: 2px;
   background: rgba(255,255,255,.045);
   border: 1px solid rgba(255,255,255,.12);
   border-radius: 10px;
 }
-.tcg-set-layout-picker button {
+.tcg-set-layout-picker { max-width: 27rem; margin: 0 auto 2px; }
+.collection-segmented > button {
   min-width: 0;
   min-height: 30px;
   padding: 2px 3px;
@@ -3123,12 +3096,12 @@ body:not(.has-active) #wheelWrap #wheel {
   cursor: pointer;
   touch-action: manipulation;
 }
-.tcg-set-layout-picker button[aria-pressed="true"] {
+.collection-segmented > button[aria-pressed="true"] {
   background: rgba(16,185,129,.16);
   border-color: rgba(16,185,129,.55);
   color: #e6fff2;
 }
-.tcg-set-layout-picker button:focus-visible { outline: 2px solid #a7f3d0; outline-offset: -2px; }
+.collection-segmented > button:focus-visible { outline: 2px solid #a7f3d0; outline-offset: -2px; }
 #setsModal.viewing-set .tcg-set-cards.is-binder {
   grid-template-columns: minmax(0,1fr) !important;
   gap: .95rem;
@@ -4897,7 +4870,6 @@ body.has-active #wheelWrap {
   #setsModal.viewing-set .tcg-set-progress { grid-column:3; grid-row:1; margin:0; width:100%; }
   #setsModal.viewing-set .tcg-set-progress-info { font-size:11px; }
   #setsModal.viewing-set .tcg-set-filter { grid-column:3; grid-row:2 / 4; margin:0; gap:4px; }
-  #setsModal.viewing-set .tcg-set-filter-btn { min-height:34px; font-size:11px; }
   #setsModal.viewing-set .tcg-set-bulk-btn { min-height:34px; }
   .tcg-set-back-top { left:auto!important; right:18px!important; bottom:max(18px,env(safe-area-inset-bottom))!important; }
   #setCardsBackTop, #dexBackTop { right:70px!important; }
@@ -5535,10 +5507,10 @@ body.has-active #wheelWrap {
       <button style="background:#334155;color:#fff;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;" onclick="closeModal(null, 'dexModal')">✕</button>
     </div>
     <input type="text" id="dexFilterInput" class="dex-search-input" placeholder="Search by Name or #" autocomplete="off" oninput="handleDexFilterSearch(this.value)" />
-    <div class="tabs">
-      <button class="active" id="tab-all" onclick="setDexTab('all')">All (1025)</button>
-      <button id="tab-owned" onclick="setDexTab('owned')">Owned (<span id="tOwned">0</span>)</button>
-      <button id="tab-missing" onclick="setDexTab('missing')">Missing (<span id="tMissing">1025</span>)</button>
+    <div class="dex-ownership-filter collection-segmented" role="group" aria-label="Dex ownership filter">
+      <button type="button" id="tab-all" aria-controls="dexGrid" aria-pressed="true" onclick="setDexTab('all')">All (1025)</button>
+      <button type="button" id="tab-owned" aria-controls="dexGrid" aria-pressed="false" onclick="setDexTab('owned')">Owned (<span id="tOwned">0</span>)</button>
+      <button type="button" id="tab-missing" aria-controls="dexGrid" aria-pressed="false" onclick="setDexTab('missing')">Missing (<span id="tMissing">1025</span>)</button>
     </div>
     <div class="list-view grid" id="dexGrid"></div>
   </div>
@@ -14916,26 +14888,11 @@ const progress = getSetDetailProgress(collectedCount, totalCount);
       <button type="button" data-add-kind="reverse">Add All Reverse</button>
     </div>
   </div>
-  <button
-    type="button"
-    class="tcg-set-filter-btn active"
-    data-filter="all">
-    All
-  </button>
-
-  <button
-    type="button"
-    class="tcg-set-filter-btn"
-    data-filter="owned">
-    Owned
-  </button>
-
-  <button
-    type="button"
-    class="tcg-set-filter-btn"
-    data-filter="not-owned">
-    Not Owned
-  </button>
+  <div class="collection-segmented" role="group" aria-label="Set ownership filter">
+    <button type="button" class="tcg-set-filter-btn" data-filter="all" aria-controls="tcgSetCards">All</button>
+    <button type="button" class="tcg-set-filter-btn" data-filter="owned" aria-controls="tcgSetCards">Owned</button>
+    <button type="button" class="tcg-set-filter-btn" data-filter="not-owned" aria-controls="tcgSetCards">Not Owned</button>
+  </div>
   <button type="button" class="tcg-set-bulk-btn is-remove" onclick="confirmSetCardBulkRemoval()"
     aria-label="Remove all cards from this set" title="Remove all cards from this set">
     <span class="tcg-set-bulk-icon" aria-hidden="true">−</span>
@@ -14946,7 +14903,7 @@ const progress = getSetDetailProgress(collectedCount, totalCount);
 </div>
 
 
-<div class="tcg-set-layout-picker" role="group" aria-label="Set card layout">
+<div class="tcg-set-layout-picker collection-segmented" role="group" aria-label="Set card layout">
   <button type="button" data-set-layout="default" aria-controls="tcgSetCards">Default</button>
   <button type="button" data-set-layout="4" aria-controls="tcgSetCards">4 pocket</button>
   <button type="button" data-set-layout="9" aria-controls="tcgSetCards">9 pocket</button>
@@ -15570,10 +15527,7 @@ function renderCurrentSetCards() {
   const filterButtons = document.querySelectorAll('.tcg-set-filter-btn');
   filterButtons.forEach(btn => {
     const filter = btn.dataset.filter;
-    btn.classList.toggle(
-      'active',
-      filter === activeTcgSetFilter
-    );
+    btn.setAttribute('aria-pressed', String(filter === activeTcgSetFilter));
     btn.onclick = () => {
       activeTcgSetFilter = filter;
       renderCurrentSetCards();
@@ -18610,7 +18564,7 @@ function setDexTab(t) {
   tabFilter = t;
   ['all', 'owned', 'missing'].forEach(x => {
     const btn = document.getElementById(`tab-${x}`);
-    if (btn) btn.classList.toggle('active', x === t);
+    if (btn) btn.setAttribute('aria-pressed', String(x === t));
   });
   renderDex();
 }
