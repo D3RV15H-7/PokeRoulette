@@ -1,3 +1,4 @@
+import {applyBlackWhiteBasePrices} from './black-white-base-prices.mjs';
 import {applyCallOfLegendsPrices} from './call-of-legends-prices.mjs';
 import {applyUndauntedPrices} from './undaunted-prices.mjs';
 import {applyUnleashedPrices} from './unleashed-prices.mjs';
@@ -472,6 +473,7 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  Object.assign(summary,applyPlatinumArceusPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyHeartGoldSoulSilverPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyUnleashedPrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyBlackWhiteBasePrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyCallOfLegendsPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyUndauntedPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyExDragonPrices(snapshot,previous,reviewedVariantPrices,directData,now));

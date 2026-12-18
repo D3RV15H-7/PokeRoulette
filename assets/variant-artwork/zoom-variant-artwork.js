@@ -246,7 +246,7 @@
     if (Date.now() < assetsRetryAfter) return Promise.resolve({});
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
-    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=43', document.baseURI), {
+    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=44', document.baseURI), {
       signal:controller.signal, credentials:'same-origin'
     }).then(response => {
       if (!response.ok) throw new Error('Artwork index unavailable');
@@ -267,6 +267,9 @@
     // Only visually verified catalogue fronts for exact promo printings.
     if (typeof value === 'string' &&
         /^https:\/\/tcgplayer-cdn\.tcgplayer\.com\/product\/(?:92415|92416|93183|123630|174489|232764|232767|475984|475992|476009|476015|489300|489306|278705|246275|268709|168212|168213|168246|168247|219066|219067|219106|219107|140165|161463|161464|161465|161466|190940|188320|188321|188322|123183|123185|123187)_in_1000x1000\.jpg$/.test(value)) return value;
+    // Exact numbered Black & White booster and deck images.
+    if (typeof value === 'string' &&
+        /^https:\/\/tcgplayer-cdn\.tcgplayer\.com\/product\/(?:88101_400w|90749_200w|235686_400w)\.jpg$/.test(value)) return value;
     // Exact English Canadian maple-leaf stamp, visually verified.
     if (value === 'https://heycoolbinder.com/api/thumbnail/var%3A40674?v=1791644608&w=720') return value;
     // Verified official Game On! and established Ace Trainer MEP 120 fronts.
@@ -361,7 +364,7 @@
     // Reviewed default fronts prevent a generic provider image from
     // showing the logo of a different printing, including on adjacent cards.
     const reviewedDefault=String(card.id).toLowerCase()+':standard';
-    const mayHaveReviewedDefault=/^(?:smp-sm(?:04|127|128|170|190|198|199|200)|mep-(?:093|120)|basep-[2-5]|dp7-(?:10[1-3]|sh[1-3])|pl1-(?:8|23|12[89]|130|sh[4-6])|pl3-(?:12|13|14[89]|150|sh[7-9])|pl4-(?:1|5|9|10|9[4-6]|ar[1-9]|sh1[0-2])|hgss1-(?:1|4|7|8|10|11[1-4]|123|one)|hgss2-(?:9[0-5]|two)|hgss3-(?:1|2|9|10|17|8[7-9]|90|three)|col1-(?:[1-9][0-9]?|sl(?:[1-9]|1[01]))|ex13-111|swshp-swsh(?:013|029|152|167|178)):standard$/.test(reviewedDefault);
+    const mayHaveReviewedDefault=/^(?:smp-sm(?:04|127|128|170|190|198|199|200)|mep-(?:093|120)|basep-[2-5]|dp7-(?:10[1-3]|sh[1-3])|pl1-(?:8|23|12[89]|130|sh[4-6])|pl3-(?:12|13|14[89]|150|sh[7-9])|pl4-(?:1|5|9|10|9[4-6]|ar[1-9]|sh1[0-2])|hgss1-(?:1|4|7|8|10|11[1-4]|123|one)|hgss2-(?:9[0-5]|two)|hgss3-(?:1|2|9|10|17|8[7-9]|90|three)|bw1-(?:[1-9][0-9]?|10[0-9]|11[0-5])|col1-(?:[1-9][0-9]?|sl(?:[1-9]|1[01]))|ex13-111|swshp-swsh(?:013|029|152|167|178)):standard$/.test(reviewedDefault);
     const scanRequest=mayHaveReviewedDefault ? artworkManifest().then(manifest=>
       approvedImageUrl(manifest[reviewedDefault]?.image) ? manifest[reviewedDefault]
       : resolveCorpus(card,printing,true)) : resolveCorpus(card,printing,true);
@@ -485,6 +488,9 @@
     const fallback = Object.hasOwn(manifest,lookupKey) ? manifest[lookupKey] : null;
     const verified = approvedImageUrl(fallback?.image);
     if (verified) return verified;
+    // For the audited set, only a verified per-printing image is allowed.
+    // The source uses the base scan for all 104 ordinary Reverses.
+    if (typeof reviewedBlackWhiteBaseNumber==='function' && reviewedBlackWhiteBaseNumber(card)) return '';
     const hgss = typeof reviewedHeartGoldSoulSilverNumber==='function' && reviewedHeartGoldSoulSilverNumber(card);
     if (hgss && (key==='reverseHolo' || ['20','26'].includes(hgss) && p?.foil==='pixel-cosmos')) return '';
     if (key==='reverseHolo' && typeof reviewedPlatinumArceusNumber==='function' &&
