@@ -7293,6 +7293,54 @@ function getHeartGoldSoulSilverOwnershipAlias(card,key) {
   if([39,40,90,97,98,103,104].includes(n)&&p.type==='holo'&&p.foil==='league')return to('reverse','league');
   return key;
 }
+const UNLEASHED_NAMES=Object.freeze(["Jirachi","Magmortar","Manaphy","Metagross","Mismagius","Octillery","Politoed","Shaymin","Sudowoodo","Torterra","Xatu","Beedrill","Blastoise","Crobat","Fearow","Floatzel","Kingdra","Lanturn","Lucario","Ninetales","Poliwrath","Primeape","Roserade","Steelix","Torkoal","Tyranitar","Ursaring","Cherrim","Dunsparce","Golbat","Grotle","Kakuna","Metang","Minun","Numel","Plusle","Poliwhirl","Pupitar","Pupitar","Seadra","Tauros","Wartortle","Aipom","Beldum","Buizel","Carnivine","Cherubi","Chinchou","Horsea","Larvitar","Larvitar","Magmar","Mankey","Misdreavus","Natu","Onix","Onix","Poliwag","Remoraid","Riolu","Roselia","Spearow","Squirtle","Stantler","Teddiursa","Tropius","Turtwig","Vulpix","Weedle","Zubat","Cheerleader's Cheer","Dual Ball","Emcee's Chatter","Energy Returner","Engineer's Adjustments","Good Rod","Interviewer's Questions","Judge","Life Herb","PlusPower","Pokémon Circulator","Rare Candy","Super Scoop Up","Crobat","Kingdra","Lanturn","Steelix","Tyranitar","Ursaring","Entei & Raikou LEGEND","Entei & Raikou LEGEND","Raikou & Suicune LEGEND","Raikou & Suicune LEGEND","Suicune & Entei LEGEND","Suicune & Entei LEGEND","Alph Lithograph"]);
+const UNLEASHED_EXTRAS=Object.freeze({"5":[["normal","",[],"Non Holo (Chaos Control Deck)",""]],"7":[["holo","crosshatch",[],"Crosshatch Holo · Stamp (National Championships)","unleashed-uk-national"]],"13":[["normal","",["pre-release"],"Stamp (Prerelease)",""]],"14":[["reverse","league",[],"Crosshatch Holo (Pokémon League)",""]],"24":[["holo","pixel-cosmos",[],"Pixel Cosmos Holo (Steel Sentinel Deck)",""],["reverse","league",[],"Crosshatch Holo (Pokémon League)",""]],"26":[["holo","pixel-cosmos",[],"Pixel Cosmos Holo (Chaos Control Deck)",""]],"58":[["holo","crosshatch",[],"Crosshatch Holo · Stamp (City Championships)","unleashed-uk-city"]],"78":[["holo","professor-program",[],"Crosshatch Holo (Professor Program)",""]]});
+function reviewedUnleashedNumber(card) {
+  const id=/^hgss2-(?:0*(\d+)|(two))$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  if (!id || ['originalSetId','setId'].some(k=>card[k] && String(card[k]).toLowerCase()!=='hgss2')) return '';
+  if (card.language && !/^en(?:glish|[-_]|$)/i.test(card.language)) return '';
+  const n=id[1]?+id[1]:96;
+  const raw=/^(?:0*(\d+)|(two))(?:\/95)?$/i.exec(String(card.printedNumber || card.number || card.localId || ''));
+  const norm=v=>String(v||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[’‘]/g,"'").replace(/\s+lv\.?x$/,'').replace(/\s*\(shiny\)$/,'').trim();
+  if(!raw || (id[1] ? !raw[1] || +raw[1]!==n || n<1 || n>95 : raw[2]?.toLowerCase()!==id[2].toLowerCase()) ||
+     norm(card.name)!==norm(UNLEASHED_NAMES[n-1]))return '';
+  return id[1]?String(n):id[2].toUpperCase();
+}
+function getReviewedUnleashedOptions(card) {
+  const number=reviewedUnleashedNumber(card);
+  if(!number)return null;
+  const n=Number(number);
+  const type=n<=11||n>=84?'holo':'normal';
+  const half=({90:'Top Half',91:'Bottom Half',92:'Top Half',93:'Bottom Half',94:'Top Half',95:'Bottom Half'})[n];
+  const label=half?'Holo ('+half+')':type==='holo'?'Holo':'Standard';
+  const rows=[{key:'standard',label,printing:normaliseNamedPrinting({type}),requiresExactBaseQuote:true}];
+  if(n<=83)rows.push({key:'reverseHolo',label:'Reverse Holo',printing:normaliseNamedPrinting({type:'reverse'})});
+  for(const extra of UNLEASHED_EXTRAS[number]||[]){
+    const [type,foil,stamp,label,subtype]=extra, printing=normaliseNamedPrinting({type,foil,stamp,subtype});
+    if(printing)rows.push({key:namedVariantKey(printing),label,printing});
+  }
+  return rows;
+}
+
+function getUnleashedOwnershipAlias(card,key) {
+  const number=reviewedUnleashedNumber(card);
+  if(!number)return key;
+  const n=Number(number), base=n<=11||n>=84?'holo':'normal';
+  if(key==='holo'&&(base==='holo'||number==='TWO'))return 'standard';
+  const p=decodeNamedVariantKey(key);
+  if(!p||p.subtype||p.size!=='standard')return key;
+  const to=(type,foil='',stamp=[],subtype='')=>namedVariantKey(normaliseNamedPrinting({type,foil,stamp,subtype}));
+  if(n===13&&p.type==='holo'&&!p.foil&&p.stamp.join()==='pre-release')return to('normal','',['pre-release']);
+  if(p.stamp.length)return key;
+  if(!p.foil&&(p.type===base||number==='TWO'&&p.type==='holo'))return 'standard';
+  if(n<=83&&p.type==='reverse'&&(!p.foil||p.foil==='mirror'))return 'reverseHolo';
+  if(n===7&&p.foil==='league'&&p.type==='reverse')return to('holo','crosshatch',[],'unleashed-uk-national');
+  if(n===58&&p.foil==='league'&&p.type==='reverse')return to('holo','crosshatch',[],'unleashed-uk-city');
+  if(n===78&&p.foil==='league'&&p.type==='reverse')return to('holo','professor-program');
+  if([24,26].includes(n)&&p.type==='holo'&&p.foil==='cosmos')return to('holo','pixel-cosmos');
+  if([14,24].includes(n)&&p.foil==='league'&&p.type==='holo')return to('reverse','league');
+  return key;
+}
 function reviewedLegendsAwakenedNumber(card) {
   const id=/^dp6-0*(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
   if (!id || ['originalSetId','setId'].some(k=>card[k] && String(card[k]).toLowerCase()!=='dp6')) return 0;
@@ -8135,6 +8183,8 @@ function getNamedCardVariantDefinitions(card) {
   if (!card) return [];
   const reviewedOptions = getReviewedWizardsPrintingOptions(card) || getReviewedFossilAerodactylOptions(card) || getReviewedFossilZapdosOptions(card);
   if (reviewedOptions) return reviewedOptions;
+  const unleashedOptions=typeof getReviewedUnleashedOptions==='function' && getReviewedUnleashedOptions(card);
+  if (unleashedOptions) return unleashedOptions;
   const heartGoldSoulSilverOptions=typeof getReviewedHeartGoldSoulSilverOptions==='function' && getReviewedHeartGoldSoulSilverOptions(card);
   if (heartGoldSoulSilverOptions) return heartGoldSoulSilverOptions;
   const platinumArceusOptions=typeof getReviewedPlatinumArceusOptions==='function' && getReviewedPlatinumArceusOptions(card);
@@ -8479,6 +8529,7 @@ function getAvailableSetCardVariants(card) {
   if (typeof reviewedRocketReturnsNumber==='function' && reviewedRocketReturnsNumber(card)) return definitions;
   if (typeof reviewedGreatEncountersNumber==='function' && reviewedGreatEncountersNumber(card)) return definitions;
   if (typeof reviewedMajesticDawnNumber==='function' && reviewedMajesticDawnNumber(card)) return definitions;
+  if (typeof reviewedUnleashedNumber==='function' && reviewedUnleashedNumber(card)) return definitions;
   if (typeof reviewedHeartGoldSoulSilverNumber==='function' && reviewedHeartGoldSoulSilverNumber(card)) return definitions;
   if (typeof reviewedPlatinumArceusNumber==='function' && reviewedPlatinumArceusNumber(card)) return definitions;
   if (typeof reviewedSupremeVictorsNumber==='function' && reviewedSupremeVictorsNumber(card)) return definitions;
@@ -8621,6 +8672,10 @@ function migrateNamedSetCardVariants(card) {
       const reviewed = canonicalJungleScratchPrinting(jungleNumber,p);
       if (reviewed && reviewed !== p && namedVariantKey(reviewed) !== key) move(key,namedVariantKey(reviewed));
     }
+  }
+  if (typeof reviewedUnleashedNumber==='function' && reviewedUnleashedNumber(card)) {
+    for(const key of getOwnedSetCardVariants(card))move(key,getUnleashedOwnershipAlias(card,key));
+    return changed;
   }
   if (typeof reviewedHeartGoldSoulSilverNumber==='function' && reviewedHeartGoldSoulSilverNumber(card)) {
     for(const key of getOwnedSetCardVariants(card))move(key,getHeartGoldSoulSilverOwnershipAlias(card,key));
@@ -17026,10 +17081,11 @@ function selectedSetPriceKeys(card,aliases=[]){
           (!p.stamp.length||p.stamp.every(stamp=>stamp==='30th-anniversary')))key='standard';
     }
     if(key.startsWith('v141:')){try{const p=JSON.parse(decodeURIComponent(key.slice(5)));if(!p[1]&&!p[2]&&p[3]==='standard'&&Array.isArray(p[4])&&!p[4].length){if(p[0]===card.baseFinish)key='standard';else if(p[0]==='reverse')key='reverseHolo';}}catch{}}
-    if(key==='other' && !(typeof reviewedHeartGoldSoulSilverNumber==='function' && reviewedHeartGoldSoulSilverNumber(card)) && !(typeof reviewedPlatinumArceusNumber==='function' && reviewedPlatinumArceusNumber(card)) && !(typeof reviewedSupremeVictorsNumber==='function' && reviewedSupremeVictorsNumber(card)) && !(typeof reviewedPlatinumNumber==='function' && reviewedPlatinumNumber(card)) && !(typeof reviewedStormfrontNumber==='function' && reviewedStormfrontNumber(card)) && !(typeof reviewedLegendsAwakenedNumber==='function' && reviewedLegendsAwakenedNumber(card)) && !(typeof reviewedMajesticDawnNumber==='function' && reviewedMajesticDawnNumber(card)) && !(typeof reviewedGreatEncountersNumber==='function' && reviewedGreatEncountersNumber(card)) && !(typeof reviewedSecretWondersNumber==='function' && reviewedSecretWondersNumber(card)) && !(typeof reviewedMysteriousTreasuresNumber==='function' && reviewedMysteriousTreasuresNumber(card)) && !(typeof reviewedDiamondPearlBaseNumber==='function' && reviewedDiamondPearlBaseNumber(card)) && !(typeof reviewedExRubySapphireNumber==='function' && reviewedExRubySapphireNumber(card)) && !(typeof reviewedExSandstormNumber==='function' && reviewedExSandstormNumber(card)) && !(typeof reviewedExDragonNumber==='function' && reviewedExDragonNumber(card)) && !(typeof reviewedTeamMagmaAquaNumber==='function' && reviewedTeamMagmaAquaNumber(card))){const extras=(card._printingQuotes||[]).filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');if(extras.length===1){const p=extras[0].printing;key='v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));}}
+    if(key==='other' && !(typeof reviewedUnleashedNumber==='function' && reviewedUnleashedNumber(card)) && !(typeof reviewedHeartGoldSoulSilverNumber==='function' && reviewedHeartGoldSoulSilverNumber(card)) && !(typeof reviewedPlatinumArceusNumber==='function' && reviewedPlatinumArceusNumber(card)) && !(typeof reviewedSupremeVictorsNumber==='function' && reviewedSupremeVictorsNumber(card)) && !(typeof reviewedPlatinumNumber==='function' && reviewedPlatinumNumber(card)) && !(typeof reviewedStormfrontNumber==='function' && reviewedStormfrontNumber(card)) && !(typeof reviewedLegendsAwakenedNumber==='function' && reviewedLegendsAwakenedNumber(card)) && !(typeof reviewedMajesticDawnNumber==='function' && reviewedMajesticDawnNumber(card)) && !(typeof reviewedGreatEncountersNumber==='function' && reviewedGreatEncountersNumber(card)) && !(typeof reviewedSecretWondersNumber==='function' && reviewedSecretWondersNumber(card)) && !(typeof reviewedMysteriousTreasuresNumber==='function' && reviewedMysteriousTreasuresNumber(card)) && !(typeof reviewedDiamondPearlBaseNumber==='function' && reviewedDiamondPearlBaseNumber(card)) && !(typeof reviewedExRubySapphireNumber==='function' && reviewedExRubySapphireNumber(card)) && !(typeof reviewedExSandstormNumber==='function' && reviewedExSandstormNumber(card)) && !(typeof reviewedExDragonNumber==='function' && reviewedExDragonNumber(card)) && !(typeof reviewedTeamMagmaAquaNumber==='function' && reviewedTeamMagmaAquaNumber(card))){const extras=(card._printingQuotes||[]).filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');if(extras.length===1){const p=extras[0].printing;key='v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));}}
     if(exclusive && (key===namedVariantKey(exclusive)||['holo','reverseHolo'].includes(key)||isGenericPromoFinish(decodeNamedVariantKey(key),exclusive)))key='standard';
     if(typeof getGreatEncountersOwnershipAlias==='function')key=getGreatEncountersOwnershipAlias(card,key);
     if(typeof getMajesticDawnOwnershipAlias==='function')key=getMajesticDawnOwnershipAlias(card,key);
+    if(typeof getUnleashedOwnershipAlias==='function')key=getUnleashedOwnershipAlias(card,key);
     if(typeof getHeartGoldSoulSilverOwnershipAlias==='function')key=getHeartGoldSoulSilverOwnershipAlias(card,key);
     if(typeof getPlatinumArceusOwnershipAlias==='function')key=getPlatinumArceusOwnershipAlias(card,key);
     if(typeof getSupremeVictorsOwnershipAlias==='function')key=getSupremeVictorsOwnershipAlias(card,key);
@@ -17054,6 +17110,7 @@ function selectedSetPriceKeys(card,aliases=[]){
     (typeof getReviewedFireRedLeafGreenOptions==='function' && getReviewedFireRedLeafGreenOptions(card)) ||
     (typeof getReviewedGreatEncountersOptions==='function' && getReviewedGreatEncountersOptions(card)) ||
     (typeof getReviewedMajesticDawnOptions==='function' && getReviewedMajesticDawnOptions(card)) ||
+    (typeof getReviewedUnleashedOptions==='function' && getReviewedUnleashedOptions(card)) ||
     (typeof getReviewedHeartGoldSoulSilverOptions==='function' && getReviewedHeartGoldSoulSilverOptions(card)) ||
     (typeof getReviewedPlatinumArceusOptions==='function' && getReviewedPlatinumArceusOptions(card)) ||
     (typeof getReviewedSupremeVictorsOptions==='function' && getReviewedSupremeVictorsOptions(card)) ||
@@ -25526,7 +25583,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=12"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=40"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=41"></script>
 </body>
 </html>
 

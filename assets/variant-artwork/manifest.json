@@ -1,6 +1,66 @@
 {
   "version": 1,
   "byVariant": {
+    "hgss2-5:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/unleashed/5?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/85857488da66ecfdbd09ede14137660b.avif"
+    },
+    "hgss2-7:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22unleashed-uk-national%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/unleashed/7?copy=crosshatch-holo-national-championships-stamp",
+      "image": "https://img.cardcorpus.com/s1/480/37a6c8587f2b1a6c349f79b63686d2d7.avif"
+    },
+    "hgss2-13:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pre-release%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/unleashed/13?copy=non-holo-prerelease",
+      "image": "https://img.cardcorpus.com/s1/480/812f441c28278b289d5db0e87a128093.avif"
+    },
+    "hgss2-14:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/unleashed/14?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/a6ae010ec26939fe15639dfc093c2503.avif"
+    },
+    "hgss2-24:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/unleashed/24?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/3c6a1bc46797d3070a4f1b2c4d054584.avif"
+    },
+    "hgss2-26:v141:%5B%22holo%22%2C%22pixel-cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/unleashed/26?copy=cosmos-holo",
+      "image": "https://img.cardcorpus.com/s1/480/cd2db3748d7016f6b346cb7161e7f758.avif"
+    },
+    "hgss2-58:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22unleashed-uk-city%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/unleashed/58?copy=crosshatch-holo-city-championships-stamp",
+      "image": "https://img.cardcorpus.com/s1/480/1b2e61d599228cf3487b8d140cdf9879.avif"
+    },
+    "hgss2-78:v141:%5B%22holo%22%2C%22professor-program%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://www.tcgplayer.com/product/123183",
+      "image": "https://tcgplayer-cdn.tcgplayer.com/product/123183_in_1000x1000.jpg"
+    },
+    "hgss2-90:standard": {
+      "reference": "https://pennysleeve.app/sets/english/unleashed/90",
+      "image": "https://img.cardcorpus.com/s1/480/724c364019889ef6cf7a82330e86c644.avif"
+    },
+    "hgss2-91:standard": {
+      "reference": "https://pennysleeve.app/sets/english/unleashed/91",
+      "image": "https://img.cardcorpus.com/s1/480/e5d6ef05b19d656541952223d47a072d.avif"
+    },
+    "hgss2-92:standard": {
+      "reference": "https://pennysleeve.app/sets/english/unleashed/92",
+      "image": "https://img.cardcorpus.com/s1/480/57ac087a30b298370724d7b8f6ff4837.avif"
+    },
+    "hgss2-93:standard": {
+      "reference": "https://pennysleeve.app/sets/english/unleashed/93",
+      "image": "https://img.cardcorpus.com/s1/480/d750b3781649869e65306affb55ef5c7.avif"
+    },
+    "hgss2-94:standard": {
+      "reference": "https://pennysleeve.app/sets/english/unleashed/94",
+      "image": "https://img.cardcorpus.com/s1/480/0dd8259e41b5371ca889fe0766741733.avif"
+    },
+    "hgss2-95:standard": {
+      "reference": "https://pennysleeve.app/sets/english/unleashed/95",
+      "image": "https://img.cardcorpus.com/s1/480/e64c674de07a0092bd9ddbba3bb56034.avif"
+    },
+    "hgss2-two:standard": {
+      "reference": "https://pennysleeve.app/sets/english/unleashed/two",
+      "image": "https://img.cardcorpus.com/s1/480/9abee45b73ed5c25246efd54f719a565.avif"
+    },
     "hgss1-1:standard": {
       "reference": "https://pennysleeve.app/sets/english/heartgold-soulsilver/1?copy=holo",
       "image": "https://img.cardcorpus.com/s1/480/63b55d73646a3902826d03d2f205a08a.avif"
