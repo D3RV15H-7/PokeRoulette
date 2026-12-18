@@ -1,6 +1,462 @@
 {
   "version": 1,
   "byVariant": {
+    "col1-1:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e2f284312b1e04f803029668f2fc284e.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/1"
+    },
+    "col1-2:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/07c5b61d8e0353f45d715a9c81312cc2.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/2"
+    },
+    "col1-3:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4892efb4b43b94864f64950785951af7.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/3"
+    },
+    "col1-4:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d1e48ba4b74833d3148ce0580b5f39d9.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/4"
+    },
+    "col1-5:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a84ba8aaf866fec1c2843deb9e8c62e8.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/5"
+    },
+    "col1-6:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/54c026efce55fbc1a8ae88d4954d80aa.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/6"
+    },
+    "col1-7:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/541d2fbea94dafacd5b3fdca280f46b7.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/7"
+    },
+    "col1-8:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3309e13c1a1a7a5c37d237a773ad0310.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/8"
+    },
+    "col1-9:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/17fa02053f047932cd056956fdd377aa.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/9"
+    },
+    "col1-10:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7c718a4b6d74c0d6a94c1feb81521ae1.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/10"
+    },
+    "col1-11:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/33eaa2dcd03602261287c3c72fce0b98.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/11"
+    },
+    "col1-12:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/da40f4cc92da994aab7cb5d414971362.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/12"
+    },
+    "col1-13:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b2c35e72d8929c981ef824d8ce42f57c.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/13"
+    },
+    "col1-14:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0b7545554217806d2f11ab70f9aafcd3.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/14"
+    },
+    "col1-15:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/99a0194b6f802a81fce46443cc8c4482.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/15"
+    },
+    "col1-16:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cdcb4a76342efe20e3c6f76e9c3ebea0.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/16"
+    },
+    "col1-17:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/66c23f9fc700f76bcc21ac6e9696dd9e.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/17"
+    },
+    "col1-18:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a051835364327ea4a7e8ff7809b7fc90.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/18"
+    },
+    "col1-19:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/804a28a6d23c1acccded2e8ad16645a4.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/19"
+    },
+    "col1-20:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cbf5ac03cf15451ac36a9d730ff34e48.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/20"
+    },
+    "col1-21:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/887e1030a14d978f106394538f7a5e46.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/21"
+    },
+    "col1-22:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/08e99ef1696b269e4c5e6b51a1c98a9d.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/22"
+    },
+    "col1-23:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/27d0f44b7cc376088924ea1a835de291.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/23"
+    },
+    "col1-24:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4b315baecdc3660d81a2703676ff4662.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/24"
+    },
+    "col1-25:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6ca26ec612d86b68c0e73af86ff973d6.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/25"
+    },
+    "col1-26:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/21f606f7fa1db0fe809bc9029cd6a6e5.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/26"
+    },
+    "col1-27:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a4d52f1e46158a3753083aa9fd0bcfc2.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/27"
+    },
+    "col1-28:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dc2ce13a10d9192f92603e8eb950fa9f.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/28"
+    },
+    "col1-29:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9c5d0b70b61cc0358ec56c26dc27356d.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/29"
+    },
+    "col1-30:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f4527eeddb68c9528ef399cdd57d6382.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/30"
+    },
+    "col1-31:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fcdffd892bb1595efd5c233e0fede605.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/31"
+    },
+    "col1-32:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/961e7e17eae2391691a9dbfbb76d3215.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/32"
+    },
+    "col1-33:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/74b0386e7835f23f8166137fd4b03be0.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/33"
+    },
+    "col1-34:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1e2c3b986012815f75796f90b84894d0.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/34"
+    },
+    "col1-35:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/133787c761bd4f48944960c079ca9475.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/35"
+    },
+    "col1-36:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e2bd0c0b7dd06a330af8f7ca30b7cffb.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/36"
+    },
+    "col1-37:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d44b73337c9b74581d01b988b0b1b455.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/37"
+    },
+    "col1-38:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4054d3af6cdb605b07b669659bd6fd4d.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/38"
+    },
+    "col1-39:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8812b38049a47871e6eb6ee1dc79577c.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/39"
+    },
+    "col1-40:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8a48a14df744d29bee3f0ad0af378416.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/40"
+    },
+    "col1-41:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/956870ba96e5a44f16f4f2f918a45d36.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/41"
+    },
+    "col1-42:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bf57b19cb8b96cbcb3f69778f3fb4e4d.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/42"
+    },
+    "col1-43:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fadd18dc02250c9b0d9137523946768c.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/43"
+    },
+    "col1-44:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/aee3cdbe245d9ef51b4f69751d7d2ff8.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/44"
+    },
+    "col1-45:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3e339810fb4265c92be971535aa45f7e.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/45"
+    },
+    "col1-46:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/392307200b6399d5fd4a869dec7d9a56.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/46"
+    },
+    "col1-47:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/db08f8a673e63100a0363103e4b4e9f1.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/47"
+    },
+    "col1-48:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f6ad7d15922cbd4c966c06d2b619cedd.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/48"
+    },
+    "col1-49:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7e1c65b202ddcf25c0f667bfba21b920.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/49"
+    },
+    "col1-50:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e653841aeb6be821e62abd92efa14f27.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/50"
+    },
+    "col1-51:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f692210bd4c15057d3e5d5fc459b76b0.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/51"
+    },
+    "col1-52:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/550b1df7c56fd8339166d5681f5c8212.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/52"
+    },
+    "col1-53:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/59dde4c55f22fea46820a732e8994ce5.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/53"
+    },
+    "col1-54:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5af7663da69d474cc8900c32af5dccee.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/54"
+    },
+    "col1-55:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/804a656de29236ade6f501b25fa1ca4a.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/55"
+    },
+    "col1-56:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/420f3ef334cd1f68c5bc1c03d39569db.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/56"
+    },
+    "col1-57:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b82cd333bdd7ef58833e1760c0566ab9.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/57"
+    },
+    "col1-58:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7d469f41fe97081b7fec02884f9c57db.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/58"
+    },
+    "col1-59:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/02365d36caf6b3b06e04ecb833442092.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/59"
+    },
+    "col1-60:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/45ec2ace466137920c116108967af87c.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/60"
+    },
+    "col1-61:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a2efd8bc882d1c6d3dad8f82d6d4d584.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/61"
+    },
+    "col1-62:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f2585a89acb97ec05e572e0e3b40ee63.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/62"
+    },
+    "col1-63:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/af43fc1c217f21542fce29ab0aa12de6.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/63"
+    },
+    "col1-64:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f180ff7789355cf06e76367ba240d77d.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/64"
+    },
+    "col1-65:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d7aa2face1c6a34d06a59c276047bb48.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/65"
+    },
+    "col1-66:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fcbff3f33d0dbbe9ca4e0714d2881885.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/66"
+    },
+    "col1-67:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/83a8a6b98f5af5458599a4790f421aed.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/67"
+    },
+    "col1-68:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8ff8eeb0e2ad0fa14ddae93e0c5062b9.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/68"
+    },
+    "col1-69:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dd14ca90915053b115e3b77a0ac8c9d5.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/69"
+    },
+    "col1-70:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2fa43cb4a15bfd45c92f10fe48974933.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/70"
+    },
+    "col1-71:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d622bd850a3947947e515f0063eef1d1.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/71"
+    },
+    "col1-72:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6999b79ed8f13d14a2e285ecfa14a666.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/72"
+    },
+    "col1-73:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ae0831776762a8635d8fbc6c67cf2825.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/73"
+    },
+    "col1-74:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/412d7a82bf577d75cb2577759d84378c.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/74"
+    },
+    "col1-75:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d663c7712b05fa32d0ff66b34a237379.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/75"
+    },
+    "col1-76:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3d27570603ac2091a26f8384527f81d8.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/76"
+    },
+    "col1-77:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/33be27ebbf8871217530961b2cbdf74e.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/77"
+    },
+    "col1-78:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cb72c4f989fc8dd71162b482c21612d3.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/78"
+    },
+    "col1-79:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b3178c5534f5ae411dbcbbffe23197d2.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/79"
+    },
+    "col1-80:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d9b9367a79568eb66e6588f1bd437957.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/80"
+    },
+    "col1-81:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/43025e5a153699cf53a29e4600f6b1d2.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/81"
+    },
+    "col1-82:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/32c75c14efd1b58d9e497c3cf8dc4cec.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/82"
+    },
+    "col1-83:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b3703cba88c13e333d80a92a760c274a.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/83"
+    },
+    "col1-84:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5c972236a721bf3cb1d3258055feeb9e.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/84"
+    },
+    "col1-85:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7edcffb7d350dd7e766cf498292008fa.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/85"
+    },
+    "col1-86:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5243e6dd2250b3f1901c749a8157ccd3.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/86"
+    },
+    "col1-87:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/725cd720935019e2f8bdea8d100b8521.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/87"
+    },
+    "col1-88:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6220af5d7604d6337d1c1cf38d711ba9.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/88"
+    },
+    "col1-89:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/91c4e261450a66f4fe968895671fe8af.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/89"
+    },
+    "col1-90:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/21f45df64eb4c07d042dbedf9cbafd3b.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/90"
+    },
+    "col1-91:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f5f84474cc24e2e6d861f0b43b720d40.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/91"
+    },
+    "col1-92:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f45c237bba119d6945d151679fb9beb8.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/92"
+    },
+    "col1-93:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/964a91570a69f30637c271b1bb53efc0.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/93"
+    },
+    "col1-94:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f34e736017d1d07b4d778a58064099f5.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/94"
+    },
+    "col1-95:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/053879724e7cb76ff3794fd695c1d12b.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/95"
+    },
+    "col1-sl1:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a533efd7e5801b9bc462d575ee37ab95.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/sl1"
+    },
+    "col1-sl2:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/21eb41245678f86a5117750dd83c4894.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/sl2"
+    },
+    "col1-sl3:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4673e52f06b615e842a2cdd61dd63240.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/sl3"
+    },
+    "col1-sl4:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fdb8920bca5f7a95bcbb644a8e4c391e.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/sl4"
+    },
+    "col1-sl5:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2b37660da9adabe7f9809c8e56f84eb1.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/sl5"
+    },
+    "col1-sl6:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c756edc191b949d790eeb51faf8931fa.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/sl6"
+    },
+    "col1-sl7:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/784682b94d3598ed76cd715a312209c8.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/sl7"
+    },
+    "col1-sl8:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/26b66d0c00081ceb7f64ec5b9e2de54b.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/sl8"
+    },
+    "col1-sl9:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/348ce1afc664ac215402df96d8bb8751.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/sl9"
+    },
+    "col1-sl10:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1405415b2561a26c83013af750100205.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/sl10"
+    },
+    "col1-sl11:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0c5f3017130553c5d2eab10174f17a2b.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/sl11"
+    },
+    "col1-6:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/987bea1ea0b0307d21617684919feafe.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/6?copy=non-holo"
+    },
+    "col1-8:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/fc6973ce1f98eebb01ae4afd94f15681.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/8?copy=non-holo"
+    },
+    "col1-14:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/cfa48c028eebdce9eaf8eaf9b2a1139c.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/14?copy=cracked-ice-holo"
+    },
+    "col1-14:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/66714e5d5304f56a43a7323f65be2fd3.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/14?copy=non-holo"
+    },
+    "col1-16:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/3b359418652e1a5f8fdf076f9f470764.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/16?copy=non-holo"
+    },
+    "col1-17:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/78f2d668d7d7e5e02108229bebef3268.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/17?copy=non-holo"
+    },
+    "col1-33:v141:%5B%22holo%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pre-release%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/f2cc91082abc3f728f07ba98d722eae4.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/33?copy=non-holo-prerelease"
+    },
+    "col1-34:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/bb08c98996542bb396dbe6e0fada77c9.avif",
+      "reference": "https://pennysleeve.app/sets/english/call-of-legends/34?copy=cracked-ice-holo"
+    },
     "hgss3-1:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
       "reference": "https://pennysleeve.app/sets/english/undaunted/1?copy=non-holo",
       "image": "https://img.cardcorpus.com/s1/480/e3e3482011045379853778c66872b61b.avif"
