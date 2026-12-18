@@ -18455,11 +18455,23 @@ function updateHubActiveTab() {
   updateHubActiveTab();
 }
 // Dock destinations are accessible even while a nested card window is open.
+function animateWheelDockEntry(panel) {
+  if (panel?.style.display !== 'flex' || typeof panel.animate !== 'function' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Fade the whole surface without translating any fixed-position controls.
+  // Navigation and rendering still happen immediately.
+  const animation = panel.animate([{opacity:0.12}, {opacity:1}], {
+    duration:220, easing:'cubic-bezier(.2,.65,.25,1)'
+  });
+  animation.id = 'wheel-dock-entry';
+}
 function navigateHub(id) {
   if (!['accountModal', 'dexModal', 'setsModal', 'infoModal', 'battleModal'].includes(id)) return;
   document.activeElement?.blur();
   // A second tap also minimises nested cards belonging to that dock view.
   const zoomOpen = document.getElementById('tcgZoomModal')?.style.display === 'flex';
+  const fromWheel = !zoomOpen && !Array.from(document.querySelectorAll('.modal, .dex-cards-modal'))
+    .some(panel => panel.style.display === 'flex');
   const isAlreadyOpen = document.getElementById(id)?.style.display === 'flex' ||
     (id === 'dexModal' && (document.getElementById('dexCardsModal')?.style.display === 'flex' ||
       (zoomOpen && openedFromDexModal)));
@@ -18475,6 +18487,7 @@ function navigateHub(id) {
   openModal(id, true);
   if (id === 'setsModal') renderTcgSets();
   if (id === 'battleModal') battleRenderLeaderboard();
+  if (fromWheel) animateWheelDockEntry(document.getElementById(id));
 }
 
 function openModal(id, forceOpen = false) {
@@ -18553,6 +18566,9 @@ function getHubModalPanel(modal) {
 
 function resetHubModalPull(modal) {
   if (!modal) return;
+  for (const animation of modal.getAnimations?.() || []) {
+    if (animation.id === 'wheel-dock-entry') animation.cancel();
+  }
   clearTimeout(modal._pullCloseTimer);
   delete modal._pullCloseTimer;
   delete modal.dataset.pullClosing;
