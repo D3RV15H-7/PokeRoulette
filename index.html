@@ -18454,19 +18454,62 @@ function updateHubActiveTab() {
   }
   updateHubActiveTab();
 }
-// Dock destinations are accessible even while a nested card window is open.
-function animateWheelDockEntry(panel) {
-  if (panel?.style.display !== 'flex' || typeof panel.animate !== 'function' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // Fade the whole surface without translating any fixed-position controls.
-  // Navigation and rendering still happen immediately.
-  const animation = panel.animate([{opacity:0.12}, {opacity:1}], {
-    duration:220, easing:'cubic-bezier(.2,.65,.25,1)'
-  });
-  animation.id = 'wheel-dock-entry';
+const HUB_DOCK_MODAL_IDS = new Set(['accountModal', 'dexModal', 'setsModal', 'infoModal', 'battleModal']);
+const hubSheetMotions = new WeakMap();
+
+function stopHubSheetMotion(modal) {
+  const motion = hubSheetMotions.get(modal);
+  if (!motion) return;
+  hubSheetMotions.delete(modal);
+  for (const animation of motion.animations) animation.cancel();
+  motion.panel.inert = motion.wasInert;
+  modal.style.clipPath = motion.clipPath;
 }
+
+function animateHubSheet(modal, closing = false, onClose) {
+  const panel = modal && getHubModalPanel(modal);
+  if (!panel || modal.style.display !== 'flex' || typeof panel.animate !== 'function' ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches || modal.dataset.pullClosing === '1') return false;
+  const motion = hubSheetMotions.get(modal);
+  if (motion?.closing) return true;
+  // Preserve the on-screen position if the user closes during the entrance.
+  const offset = motion ? panel.getBoundingClientRect().top : null;
+  const opacity = motion ? Number(getComputedStyle(modal).opacity) : 1;
+  stopHubSheetMotion(modal);
+  const panelTop = panel.getBoundingClientRect().top;
+  const backdrop = modal.getBoundingClientRect();
+  const distance = Math.ceil(backdrop.bottom - panelTop + 2);
+  if (distance <= 2) return false;
+  const parked = 'translateY(' + distance + 'px)';
+  const current = 'translateY(' + Math.max(0, (offset ?? panelTop) - panelTop) + 'px)';
+  const stable = getComputedStyle(panel).transform;
+  const base = stable === 'none' ? '' : ' ' + stable;
+  const options = {duration:closing ? 285 : 380, easing:closing ? 'cubic-bezier(.45,0,.8,.55)' : 'cubic-bezier(.18,.8,.3,1)', fill:'both'};
+  const state = {panel, closing, animations:[], wasInert:panel.inert, clipPath:modal.style.clipPath};
+  hubSheetMotions.set(modal, state);
+  // Clip only during the transition so that the card cannot sweep over the dock.
+  modal.style.clipPath = 'inset(0)';
+  if (closing) {
+    if (panel.contains(document.activeElement)) document.activeElement.blur();
+    panel.inert = true;
+  }
+  state.animations.push(panel.animate([
+    {transform:(closing ? current : parked) + base},
+    {transform:(closing ? parked : 'translateY(0)') + base}
+  ], options));
+  state.animations.push(modal.animate(closing ? [{opacity}, {opacity:0}] :
+    [{opacity:0}, {opacity:.8, offset:.22}, {opacity:1}], options));
+  state.animations[0].onfinish = () => {
+    if (hubSheetMotions.get(modal) !== state) return;
+    if (closing) onClose(); // Hide before clearing the animation's final frame.
+    else stopHubSheetMotion(modal);
+  };
+  return true;
+}
+
+// Dock destinations are accessible even while a nested card window is open.
 function navigateHub(id) {
-  if (!['accountModal', 'dexModal', 'setsModal', 'infoModal', 'battleModal'].includes(id)) return;
+  if (!HUB_DOCK_MODAL_IDS.has(id)) return;
   document.activeElement?.blur();
   // A second tap also minimises nested cards belonging to that dock view.
   const zoomOpen = document.getElementById('tcgZoomModal')?.style.display === 'flex';
@@ -18487,7 +18530,7 @@ function navigateHub(id) {
   openModal(id, true);
   if (id === 'setsModal') renderTcgSets();
   if (id === 'battleModal') battleRenderLeaderboard();
-  if (fromWheel) animateWheelDockEntry(document.getElementById(id));
+  if (fromWheel) animateHubSheet(document.getElementById(id));
 }
 
 function openModal(id, forceOpen = false) {
@@ -18566,9 +18609,7 @@ function getHubModalPanel(modal) {
 
 function resetHubModalPull(modal) {
   if (!modal) return;
-  for (const animation of modal.getAnimations?.() || []) {
-    if (animation.id === 'wheel-dock-entry') animation.cancel();
-  }
+  stopHubSheetMotion(modal);
   clearTimeout(modal._pullCloseTimer);
   delete modal._pullCloseTimer;
   delete modal.dataset.pullClosing;
@@ -18591,7 +18632,7 @@ function installHubPullToClose() {
     const body = getHubModalPanel(modal);
     body?.classList.add('pull-dismiss-panel');
     modal.addEventListener('touchstart', event => {
-      if (event.touches.length !== 1 || modal.dataset.pullClosing === '1') return;
+      if (event.touches.length !== 1 || modal.dataset.pullClosing === '1' || hubSheetMotions.has(modal)) return;
       if (id === 'accountModal' && (modal.classList.contains('auth-editing') || event.target.closest('#authLoggedOutView'))) { tracking = false; return; }
       const scroller = getHubModalScroller(modal);
       if (!scroller || scroller.scrollTop > 1) {
@@ -18666,9 +18707,11 @@ function installHubPullToClose() {
   });
 }
 installHubPullToClose();
-function closeModal(e, id) {
+function closeModal(e, id, immediate = false) {
   if (!e || e.target.id === id) {
     const el = document.getElementById(id);
+    if (!immediate && HUB_DOCK_MODAL_IDS.has(id) &&
+        animateHubSheet(el, true, () => closeModal(null, id, true))) return;
     if (el) {
       resetHubModalPull(el);
       el.style.display = 'none';
@@ -22621,7 +22664,7 @@ function smartSearchRender(reset=false) {
 function smartRestoreResults(){
   if(!smartSearchReturn)return;
   smartSearchReturn=false;
-  closeModal(null,'setsModal');
+  closeModal(null,'setsModal',true);
   const overlay=document.getElementById('smartSearchOverlay');if(!overlay)return;
   const list=document.getElementById('smartSearchResults');const top=list?.scrollTop||0;
   overlay.style.display='flex';smartSearchRender(true);if(list)list.scrollTop=top;
