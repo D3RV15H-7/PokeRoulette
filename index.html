@@ -1235,6 +1235,7 @@ body.has-active .hub-item-label { font-size: 0.56rem; }
 }
 .dex-cards-grid {
   display: grid;
+  align-content: start;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
   overflow-y: auto;
@@ -18826,6 +18827,8 @@ function restoreDexPreviewGrid(state, selectedId) {
   });
   return true;
 }
+// Keep the last usable Dex grid even if storage is full or a source is down.
+const dexCardSnapshots = new Map();
 async function openDexCardsModal(p, bypassCache = false) {
   cancelDexCardsTopScroll();
   const requestId = ++dexCardsRequestId;
@@ -18833,42 +18836,70 @@ async function openDexCardsModal(p, bypassCache = false) {
   const modal = document.getElementById('dexCardsModal');
   const grid = document.getElementById('dexCardsGrid');
   const cleanName = getCleanNationalDexName(p.name, p.species?.name);
-  updateDexCardsTitle(cleanName);
-  if (grid) {
-    grid.scrollTop = 0;
-    grid.innerHTML = '<div style="grid-column:span 3;text-align:center;color:var(--sub);padding:2rem 0;font-size:0.8rem;">Loading cards...</div>';
-  }
+  const key = cleanName.toLowerCase();
+  let visible = null;
+  const isCurrent = () => requestId === dexCardsRequestId && activeDexModalPoke === p && modal?.style.display === 'flex';
+  const showMessage = message => {
+    if (grid) grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--sub);padding:1.5rem 0;font-size:0.8rem;">${message}</div>`;
+  };
+  if (grid) grid.scrollTop = 0;
   if (modal) {
     resetHubModalPull(modal);
     modal.style.display = 'flex';
   }
-  updateDexCardsBackTop();
-  try {
-    const publish = cards => paintCatalogueWhenReady('dex', () => {
-      if (requestId !== dexCardsRequestId || activeDexModalPoke !== p || modal?.style.display !== 'flex') return;
-      const status = tcgCardListStatus.get(cards);
+  const publish = cards => {
+    // A request may finish while the large preview is open or after the sheet is closed.
+    // Save results independently of whether this sheet can paint them right now.
+    const status = tcgCardListStatus.get(cards);
+    const incomplete = isTcgCardListIncomplete(cards, status);
+    const prior = dexCardSnapshots.get(key);
+    if ((incomplete || status?.stale) && prior && cards.length < prior.length) return;
+    if (cards.length) setBoundedCache(dexCardSnapshots, key, cards, 32);
+    else if (!incomplete) dexCardSnapshots.delete(key);
+    if (!isCurrent()) return;
+    paintCatalogueWhenReady('dex', () => {
+      if (!isCurrent() || visible === cards) return;
+      visible = cards;
       updateDexCardsTitle(cleanName, cards, status);
       currentCardsList = cards; sortCardsList(cards); renderDexCardsGrid(cards);
       if (zoomDexReturnCardId) {
-        const desiredId=zoomDexReturnCardId;
-        zoomDexReturnCardId=null;
+        const desiredId = zoomDexReturnCardId;
+        zoomDexReturnCardId = null;
         requestAnimationFrame(() => {
-          const target=Array.from(grid?.querySelectorAll('.dex-card-thumb-cell') || [])
-            .find(cell => cell.querySelector('.tcg-card-thumb')?.dataset?.cardId === desiredId);
-          const found=target || Array.from(grid?.querySelectorAll('.dex-card-thumb-cell') || [])
-            .find(cell => cell.dataset.liveCardId===desiredId);
-          found?.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+          if (!isCurrent()) return;
+          const target = Array.from(grid?.querySelectorAll('.dex-card-thumb-cell') || [])
+            .find(cell => cell.dataset.liveCardId === String(desiredId));
+          target?.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
         });
       }
     });
-    const cardsList = await fetchTcgCardsData(p.name, p.species?.name, bypassCache, publish);
-    if (requestId !== dexCardsRequestId || activeDexModalPoke !== p) return;
-    const status = tcgCardListStatus.get(cardsList);
-    updateDexCardsTitle(cleanName, cardsList, status);
-    publish(cardsList);
-  } catch (e) {
-    if (requestId !== dexCardsRequestId || activeDexModalPoke !== p) return;
-    if (grid) grid.innerHTML = '<div style="grid-column:span 3;text-align:center;color:var(--sub);padding:1.5rem 0;font-size:0.8rem;">Failed to load cards. Tap Refresh Cards to retry.</div>';
+  };
+  const snapshot = dexCardSnapshots.get(key);
+  if (snapshot) publish(snapshot);
+  else {
+    updateDexCardsTitle(cleanName);
+    showMessage('Loading cards…');
+  }
+  updateDexCardsBackTop();
+  // Sources already retry individually. Give an empty lookup one bounded recovery
+  // pass; a painted grid never disappears because of a transient failure.
+  for (let attempt = 0; attempt < 2 && isCurrent(); attempt++) {
+    try {
+      const cards = await fetchTcgCardsData(p.name, p.species?.name, bypassCache || attempt > 0, progress => {
+        if (progress.length || !isTcgCardListIncomplete(progress)) publish(progress);
+      }, attempt ? 12000 : undefined);
+      if (cards.length || !isTcgCardListIncomplete(cards)) {
+        publish(cards);
+        return;
+      }
+    } catch (_) {}
+    if (!isCurrent() || visible?.length) return;
+    if (!attempt) {
+      showMessage('Connection interrupted. Retrying…');
+      await new Promise(resolve => setTimeout(resolve, 800));
+    } else {
+      showMessage('Failed to load cards. Tap Refresh Cards to retry.');
+    }
   }
 }
 // Display formatting only: keep provider names intact for matching and storage.
