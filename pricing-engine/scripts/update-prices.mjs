@@ -1,3 +1,4 @@
+import {applyRemainingBasePrices} from './remaining-base-prices.mjs';
 import {applyEmergingPowersPrices} from './emerging-powers-prices.mjs';
 import {applyBlackWhiteBasePrices} from './black-white-base-prices.mjs';
 import {applyCallOfLegendsPrices} from './call-of-legends-prices.mjs';
@@ -484,6 +485,7 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  Object.assign(summary,applyFireRedLeafGreenPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyRocketReturnsPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyDeoxysPrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyRemainingBasePrices(snapshot,previous,numberedBaseRepairs,directData,now));
  for(const [cardId,record] of Object.entries(cards)){if(!record.quote)snapshot.diagnostics.unpriced.push({cardId,name:record.name,setId:record.setId,checkedAt:record.checkedAt,reason:record.marketMatchReason||record.noPriceReason||'source_has_no_supported_market_quote'});if(record.quote)summary.priced++;else summary.unpriced++;if(record.retained)summary.retained++;}
  if(!Object.keys(cards).length||(!summary.succeeded&&!summary.reused)){const error=new Error('No successful price checks; previous published snapshot is untouched.');error.diagnostics=snapshot.diagnostics;throw error;}
  summary.publishedIdentityApplied=Object.values(cards).filter(r=>r.identitySourceApplied).length;

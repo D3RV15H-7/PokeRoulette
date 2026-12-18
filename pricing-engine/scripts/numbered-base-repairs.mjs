@@ -1,3 +1,4 @@
+import {reviewedGapPrices} from './remaining-base-prices.mjs';
 import {fetchRisingRivalsPrices as fetchGroup} from './rising-rivals-prices.mjs';
 import {trendProblem,usableWeekly} from './weekly-market-policy.mjs';
 
@@ -84,7 +85,7 @@ const positive=n=>typeof n==='number'&&Number.isFinite(n)&&n>0;
 const via='verified numbered base printing via TCGCSV';
 
 export async function fetchNumberedBaseRepairs(fetchImpl=fetch,now=new Date().toISOString()){
- const groups=[...new Set([2175,...Object.values(reviewedBaseRepairs).map(r=>r[1])])];
+ const groups=[...new Set([2175,...Object.values(reviewedBaseRepairs).map(r=>r[1]),...Object.values(reviewedGapPrices).map(r=>r[3][0])])];
  return Object.fromEntries(await Promise.all(groups.map(async group=>[group,await fetchGroup(fetchImpl,now,group)])));
 }
 

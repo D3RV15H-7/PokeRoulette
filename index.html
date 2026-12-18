@@ -9697,7 +9697,8 @@ function isJumboOnlyCard(card) {
   return false;
 }
 function isExcludedCollectorCard(card) {
-  return /^wp-/i.test(String(card?.id || '').trim()) || isRetiredWStampSet(card?.set || {name:card?.setName}) ||
+  // Lt. Yoshida 025 belongs to the Japanese movie pack only.
+  return /^det1-0*25$/i.test(String(card?.id || '').trim()) || /^wp-/i.test(String(card?.id || '').trim()) || isRetiredWStampSet(card?.set || {name:card?.setName}) ||
     isDigitalOnlyCard(card) || isExcludedDeckProductSet(card?.set) || isJumboOnlyCard(card);
 }
 function filterCollectorCards(cards) {
