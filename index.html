@@ -5104,6 +5104,7 @@ body.has-active #wheelWrap {
 #sList li:not(.smart-autocomplete-option) .suggestion-name{flex:0 1 auto;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <style id="v431-floating-dock">
+.dock-selection-highlight { display:none; }
 @media not all and (orientation:landscape) and (min-width:600px) {
   html body .hub-outer-wrap, html body.has-active .hub-outer-wrap {
     background:transparent!important; border:0!important; box-shadow:none!important;
@@ -5123,6 +5124,23 @@ body.has-active #wheelWrap {
   .hub .hub-item-label {display:block; max-height:18px; opacity:1; margin-top:3px; overflow:hidden; transform:translateY(0); transition:max-height .22s ease,opacity .16s ease,margin-top .22s ease,transform .22s ease;}
   .hub.dock-compact .hub-item-label {max-height:0; opacity:0; margin-top:0; transform:translateY(4px);}
   .hub.dock-compact .is-active-tab .btn-hub {border-color:rgba(74,222,128,.65);}
+  .hub.has-sliding-highlight {position:relative;}
+  .hub.has-sliding-highlight .hub-item-wrap {z-index:1;}
+  .hub.has-sliding-highlight .is-active-tab .btn-hub {background:transparent;border-color:transparent;}
+  .hub .dock-selection-highlight {
+    display:block; position:absolute; left:0; top:var(--dock-highlight-top,0px);
+    width:var(--dock-highlight-width,42px); height:var(--dock-highlight-height,42px);
+    box-sizing:border-box; border:1.5px solid rgba(74,222,128,.45);
+    border-radius:var(--dock-highlight-radius,13px); background:rgba(74,222,128,.09);
+    transform:translateX(var(--dock-highlight-left,0px));
+    pointer-events:none; visibility:hidden;
+  }
+  .hub.has-active-tab.has-sliding-highlight .dock-selection-highlight {visibility:visible;}
+  .hub.dock-compact .dock-selection-highlight {border-color:rgba(74,222,128,.65);}
+  .hub.dock-highlight-in-motion .dock-selection-highlight {transition:transform 260ms cubic-bezier(.2,.75,.25,1);}
+  @media (prefers-reduced-motion:reduce) {
+    .hub.dock-highlight-in-motion .dock-selection-highlight {transition:none;}
+  }
 }
 @media(prefers-reduced-motion:reduce){.hub .hub-item-label{transition:none!important;}}
 </style>
@@ -5323,6 +5341,7 @@ body.has-active #wheelWrap {
 
  <div class="hub-outer-wrap">
   <div class="hub">
+    <span class="dock-selection-highlight" aria-hidden="true"></span>
 
     <div class="hub-item-wrap">
       <button class="btn-hub" data-hub-modal="accountModal" onclick="navigateHub('accountModal')" title="Account" id="btnAccount">
@@ -25462,6 +25481,45 @@ function updateCatalogueGridProgress(item,total,collected,progress){
 })();
 </script>
 
+<script id="sliding-dock-highlight">
+(()=>{
+ const hub=document.querySelector('.hub');
+ const highlight=hub?.querySelector('.dock-selection-highlight');
+ if(!highlight)return;
+ const sideRail=matchMedia('(orientation:landscape) and (min-width:600px)');
+ let selected=null;
+ function alignHighlight(){
+   const next=sideRail.matches?null:hub.querySelector('[data-hub-modal][aria-current="page"]');
+   if(!next || !next.offsetWidth){
+     selected=null;
+     hub.classList.remove('has-sliding-highlight','dock-highlight-in-motion');
+     return;
+   }
+   // Retarget from the current on-screen position during rapid tab changes.
+   // From the wheel (no selection), show the surround directly on the new tab.
+   if(next!==selected)hub.classList.toggle('dock-highlight-in-motion',Boolean(selected));
+   selected=next;
+   const track=hub.getBoundingClientRect(), button=next.getBoundingClientRect();
+   const width=next.offsetWidth, height=next.offsetHeight;
+   // Use the unpressed size: :active briefly scales the button about its centre.
+   highlight.style.setProperty('--dock-highlight-left', (button.left+button.width/2-width/2-track.left-hub.clientLeft)+'px');
+   highlight.style.setProperty('--dock-highlight-top', (button.top+button.height/2-height/2-track.top-hub.clientTop)+'px');
+   highlight.style.setProperty('--dock-highlight-width',width+'px');
+   highlight.style.setProperty('--dock-highlight-height',height+'px');
+   highlight.style.setProperty('--dock-highlight-radius',getComputedStyle(next).borderTopLeftRadius);
+   hub.classList.add('has-sliding-highlight');
+ }
+ new MutationObserver(alignHighlight).observe(hub,{subtree:true,attributes:true,attributeFilter:['aria-current']});
+ if(typeof ResizeObserver==='function'){
+   const observer=new ResizeObserver(alignHighlight);
+   observer.observe(hub);
+   hub.querySelectorAll('.hub-item-wrap, .btn-hub').forEach(el=>observer.observe(el));
+ }
+ window.addEventListener('resize',alignHighlight,{passive:true});
+ sideRail.addEventListener?.('change',alignHighlight);
+ alignHighlight();
+})();
+</script>
 <style id="v434-floating-collection-panels">
 @media not all and (orientation:landscape) and (min-width:600px) {
   #setsModal, #dexModal, #dexCardsModal {
