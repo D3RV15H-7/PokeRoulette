@@ -1,6 +1,86 @@
 {
   "version": 1,
   "byVariant": {
+    "hgss3-1:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/1?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/e3e3482011045379853778c66872b61b.avif"
+    },
+    "hgss3-2:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/2?copy=cracked-ice-holo",
+      "image": "https://img.cardcorpus.com/s1/480/1495d21dca468c43c077ce27beed3bde.avif"
+    },
+    "hgss3-2:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/2?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/b5b6315a3aa06b920c5a5d9ca14403f7.avif"
+    },
+    "hgss3-5:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/5?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/0feeb470d54015c159abd8a78da3bdff.avif"
+    },
+    "hgss3-9:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/9?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/76adf5d3b19e4080ad4d3df60e09040b.avif"
+    },
+    "hgss3-10:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/10?copy=cracked-ice-holo",
+      "image": "https://img.cardcorpus.com/s1/480/eb7be4ca0874d5c69fd03f1d96398467.avif"
+    },
+    "hgss3-10:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/10?copy=non-holo",
+      "image": "https://img.cardcorpus.com/s1/480/f5ac37c079c3961c583f26b310f560aa.avif"
+    },
+    "hgss3-17:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pre-release%22%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/17?copy=non-holo-prerelease",
+      "image": "https://img.cardcorpus.com/s1/480/7ff6582a047ae3105ab7544af3039263.avif"
+    },
+    "hgss3-79:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/79?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/c1695d2e974859cbbc32ac52ca653d76.avif"
+    },
+    "hgss3-80:v141:%5B%22reverse%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/80?copy=crosshatch-holo-league",
+      "image": "https://img.cardcorpus.com/s1/480/676dc8142d1973141526c081112c9621.avif"
+    },
+    "hgss3-1:standard": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/1",
+      "image": "https://img.cardcorpus.com/s1/480/26e9fa630a92fac3bee765e7d696d7d7.avif"
+    },
+    "hgss3-2:standard": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/2",
+      "image": "https://img.cardcorpus.com/s1/480/fc59f17a8cf8aba58d19f1a48b2cd3f5.avif"
+    },
+    "hgss3-9:standard": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/9",
+      "image": "https://img.cardcorpus.com/s1/480/0a2eb8ab4c290c2236ece9111d3a394a.avif"
+    },
+    "hgss3-10:standard": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/10",
+      "image": "https://img.cardcorpus.com/s1/480/d57327c96ad86ec048fde577d5ca9563.avif"
+    },
+    "hgss3-17:standard": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/17",
+      "image": "https://img.cardcorpus.com/s1/480/ea2ab1cdef5d726909e98e8453c92b44.avif"
+    },
+    "hgss3-87:standard": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/87",
+      "image": "https://img.cardcorpus.com/s1/480/f4604599708c2ab59b3cbdaba55a505b.avif"
+    },
+    "hgss3-88:standard": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/88",
+      "image": "https://img.cardcorpus.com/s1/480/7ef60fd77cc0dd57ac6849ed9648aa69.avif"
+    },
+    "hgss3-89:standard": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/89",
+      "image": "https://img.cardcorpus.com/s1/480/baa618e34bfc0729d958b84fcce6a690.avif"
+    },
+    "hgss3-90:standard": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/90",
+      "image": "https://img.cardcorpus.com/s1/480/947176076fc87ec5ca57617e69dc0a62.avif"
+    },
+    "hgss3-three:standard": {
+      "reference": "https://pennysleeve.app/sets/english/undaunted/three",
+      "image": "https://img.cardcorpus.com/s1/480/a218e6ed5cda1ec1041accc76b5eded6.avif"
+    },
     "hgss2-5:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
       "reference": "https://pennysleeve.app/sets/english/unleashed/5?copy=non-holo",
       "image": "https://img.cardcorpus.com/s1/480/85857488da66ecfdbd09ede14137660b.avif"
