@@ -9154,7 +9154,8 @@ function updateSetCardOwnershipIndicators(card) {
 }
 function getSetVariantOptionsMarkup(card, zoom = false, options = getAvailableSetCardVariants(card), readOnly = false, links = null) {
   if (isUnreleasedEnglishPromo(card)) {
-    return '<span class="zoom-variant-notice">Artwork only · No physical English release</span>';
+    const notice = isBwPromoArtworkReference(card) ? 'Artwork only · Unreleased' : 'Artwork only · No physical English release';
+    return '<span class="zoom-variant-notice">' + notice + '</span>';
   }
   const optionClass = zoom ? 'tcg-zoom-variant-option' : 'tcg-variant-option';
   const circleClass = zoom ? 'tcg-zoom-variant-circle' : 'tcg-variant-circle';
