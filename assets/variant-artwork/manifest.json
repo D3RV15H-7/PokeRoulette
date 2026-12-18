@@ -1,6 +1,418 @@
 {
   "version": 1,
   "byVariant": {
+    "bw2-1:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cc244c7e052c7aa64fdfc43d73238d0a.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/1"
+    },
+    "bw2-2:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/abff8a537a15ebb9691312d8049e3f0c.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/2"
+    },
+    "bw2-3:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b5d5d9e5afe6ad8dcee67823cf25b2b8.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/3"
+    },
+    "bw2-4:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2ce26836ef8f53e23efcb40040f4a181.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/4"
+    },
+    "bw2-5:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/55f027989bb14f783ab793fab9e773ee.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/5"
+    },
+    "bw2-6:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/058b4ea74f05a16130239de76c0c3abd.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/6"
+    },
+    "bw2-7:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/17b53a127f7d567f654ae9c512e7f18a.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/7"
+    },
+    "bw2-8:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/067f9930857d7030f43f3f91235d9c46.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/8"
+    },
+    "bw2-9:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fbe8dfdacaa66f3c415cd39d2200e2d2.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/9"
+    },
+    "bw2-10:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d3cfb249ab543f8470c58f0a57a48797.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/10"
+    },
+    "bw2-11:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/df93d8b7c9d9dd4e7515475ba62307a7.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/11"
+    },
+    "bw2-12:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5d54f945e934c4395487028cfe800312.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/12"
+    },
+    "bw2-13:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c874585019246810d8d9bc95d97ba7da.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/13"
+    },
+    "bw2-14:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/aab82a434f1a1bdbae0c78bb733ac6fe.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/14"
+    },
+    "bw2-15:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/da74284b8029893dbae5c8bdeabdf2bd.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/15"
+    },
+    "bw2-16:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/88656339c3fb5f0dbfe00e556ab71e13.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/16"
+    },
+    "bw2-17:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f8a621fcc12ce8e03e50909f1582ca02.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/17"
+    },
+    "bw2-18:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/eeb136c208a31980a4b04aabd16be5cd.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/18"
+    },
+    "bw2-19:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/887ba88d3a02fe07703eb06437c3acea.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/19"
+    },
+    "bw2-20:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a557edea2d1060a99e085403592fcf9c.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/20"
+    },
+    "bw2-21:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8e22706c6ec2217ae9b928c68ce1cee1.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/21"
+    },
+    "bw2-22:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/17d54a95023801af64adf91ea1b05c2d.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/22"
+    },
+    "bw2-23:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e86c418d56c3c8bc181163aa77dc3c93.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/23"
+    },
+    "bw2-24:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fce707050647ceaf06542036ded1b42a.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/24"
+    },
+    "bw2-25:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9f337971a36deba07b9e28e61b395d23.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/25"
+    },
+    "bw2-26:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cd7c1c6ce74466f4912a2441391f5565.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/26"
+    },
+    "bw2-27:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/98d39e37becf00420170be49024e7aba.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/27"
+    },
+    "bw2-28:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/90488e0556520921ceec8312505cfa85.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/28"
+    },
+    "bw2-29:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bc27843b0f4cedb6b335abb6b4fddda6.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/29"
+    },
+    "bw2-30:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/edf5b08659adfe8f7c25cc312a2ed9fa.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/30"
+    },
+    "bw2-31:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e363b7507c66c12c0785afa9be03b978.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/31"
+    },
+    "bw2-32:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6a8c4630ae4d6b9fcea5768bc0e83c96.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/32"
+    },
+    "bw2-33:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2618f6707e65b2bf0371db76374108e4.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/33"
+    },
+    "bw2-34:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0a63cfcaa12e84a1815abcf1b7cfeea5.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/34"
+    },
+    "bw2-35:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0ac395c2dbe768a07bb1c76ef8b5c9cf.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/35"
+    },
+    "bw2-36:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/be37071a7b083b2a2033c01fb5b206eb.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/36"
+    },
+    "bw2-37:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b4fc9e98f2f913daad2cc3c4a0b269bf.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/37"
+    },
+    "bw2-38:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/11102fe3aece717b7cd585d2a5e9701c.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/38"
+    },
+    "bw2-39:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e17e6ea64cb93d98541d2b5202fd5d28.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/39"
+    },
+    "bw2-40:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e0d37a7c362ab0ace0a661c57949b4b2.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/40"
+    },
+    "bw2-40:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/3f5e5eedb965434a538c3cb8226d5621.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/40?copy=cracked-ice-holo"
+    },
+    "bw2-41:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cd82aef28323d9a302f491b0588a90a0.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/41"
+    },
+    "bw2-42:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2bab30337491aeafdbfd63dd682d1752.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/42"
+    },
+    "bw2-43:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b5af1cc164d5477e5c4d9a21d1b47ee2.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/43"
+    },
+    "bw2-44:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/993229d9fc1a4f8abfde73b5976f9c11.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/44"
+    },
+    "bw2-45:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1ca1ee9d6d09afdb3649c218f4201e5f.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/45"
+    },
+    "bw2-46:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9cc32303d3f8d7180ca34147f0e2f935.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/46"
+    },
+    "bw2-47:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/15944b9d7fc31e6546e9cbe1686a802e.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/47"
+    },
+    "bw2-48:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8360920df352cab185c471e986b93dcb.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/48"
+    },
+    "bw2-49:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b7224e847ce36b588d9834a9f181484b.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/49"
+    },
+    "bw2-50:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1f79284a5e730a6ff7d012276b4c9a7a.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/50"
+    },
+    "bw2-51:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ad1b743b91f8a55518fa3f73080847ce.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/51"
+    },
+    "bw2-52:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2d84d8e6b96297267c8a59e38dbde96c.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/52"
+    },
+    "bw2-53:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8a5d25d432bd9a6135cb6e9c856830cb.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/53"
+    },
+    "bw2-53:v141:%5B%22holo%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pre-release%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/52eb6a280f0b26b6209e2bd62afd5314.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/53?copy=non-holo-prerelease"
+    },
+    "bw2-54:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/106d6141a213c39aa1e2ee1f9d5a7015.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/54"
+    },
+    "bw2-55:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c60c39c2b7743b735c67b48c4ed8c068.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/55"
+    },
+    "bw2-56:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/268b2b18083803868273c71844709921.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/56"
+    },
+    "bw2-56:v141:%5B%22holo%22%2C%22pixel-cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/2365c219959af27b43838a0adab42fed.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/56?copy=pixel-cosmos-holo"
+    },
+    "bw2-57:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/561f0c71b152f66296468a193de17fb0.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/57"
+    },
+    "bw2-58:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e1aa38fbd5f3974966510cc5ac63200b.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/58"
+    },
+    "bw2-59:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/04d8762ee6fdf492779adf8c4d2cc204.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/59"
+    },
+    "bw2-60:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bdc59274e46c3c25b7e0bce62d5727e1.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/60"
+    },
+    "bw2-61:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c6e003a39e136832420eb2a909cfe092.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/61"
+    },
+    "bw2-62:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/17ee15b724f6dd36a4b2704495cdd038.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/62"
+    },
+    "bw2-62:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/b0b0928f25b271f57c535ec487dd99a8.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/62?copy=cracked-ice-holo"
+    },
+    "bw2-63:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f10620e831530247515c139a53da169c.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/63"
+    },
+    "bw2-64:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f11e690386def26e427418e2ef85e206.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/64"
+    },
+    "bw2-65:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fa25181a8434a238162800c1ac32624b.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/65"
+    },
+    "bw2-66:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/30d21012e6330fe8e4c1f89fec0ef080.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/66"
+    },
+    "bw2-67:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d23e3214cfe21e3de8ecf144adb56ea3.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/67"
+    },
+    "bw2-68:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/added33dac929b28e0096189e56ab223.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/68"
+    },
+    "bw2-69:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cc94117a5b36fa178150a43cab9b4089.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/69"
+    },
+    "bw2-70:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/704db8b113f7239f3c5aaea7a68d29e4.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/70"
+    },
+    "bw2-71:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/926f10bb0a641adde207c5adec967743.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/71"
+    },
+    "bw2-72:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/222c5ed59af5550ed1b63521bc89e92c.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/72"
+    },
+    "bw2-73:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/af769921d6d24a5caf33a3dfd88571ca.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/73"
+    },
+    "bw2-74:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/04810147cf1c8734f9a341bb03e369d2.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/74"
+    },
+    "bw2-75:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e7ac1ad0c7023565b41291c6f85d1057.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/75"
+    },
+    "bw2-76:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/22d17deaa157a1b3eb0bb437623b0151.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/76"
+    },
+    "bw2-77:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/444400d4e5838fed636c15f5e61db666.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/77"
+    },
+    "bw2-78:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fd215f7ca65bc279002075a8857c0980.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/78"
+    },
+    "bw2-79:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/eaf129e165608f2aeedc60a2656f39a8.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/79"
+    },
+    "bw2-80:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/64505bb30c5cfd24936a0b1713b88efa.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/80"
+    },
+    "bw2-81:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e6a7f05c8bc7f5a5ed94815674ada4b1.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/81"
+    },
+    "bw2-82:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c5ac0330903921f1df8c108d9c13326a.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/82"
+    },
+    "bw2-82:v141:%5B%22holo%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/44b1dc5be5a11a4425735eb118d176b8.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/82?copy=crosshatch-holo-play-pokemon-stamp"
+    },
+    "bw2-83:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4b743eaf3c7d1f928d6bc4e37005ca59.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/83"
+    },
+    "bw2-84:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/614d5d6e531ae51fa35ead9af63f22c1.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/84"
+    },
+    "bw2-85:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8285a51d996ccb04d3d18ff69ac1c49e.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/85"
+    },
+    "bw2-86:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fef428f2ad5a0ebcbcfd2bcf03c58a9d.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/86"
+    },
+    "bw2-87:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/429f8eb490a421943b5f5ed48382361c.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/87"
+    },
+    "bw2-88:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bcf423975cfd1c5c9ba032f4c4888002.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/88"
+    },
+    "bw2-89:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7790ce8536ffd22552eab23afbc93ac3.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/89"
+    },
+    "bw2-90:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/92c98a9d03f55056f067215e6c4912d1.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/90"
+    },
+    "bw2-91:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/eb90832d6f050d4b3574608d5ba1bdda.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/91"
+    },
+    "bw2-92:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/22630181da8ee0ee9032086bfe2fc1f6.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/92"
+    },
+    "bw2-93:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b5680fb2585e2b1cedfa918565803f0a.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/93"
+    },
+    "bw2-94:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b3868fe74b2084af8b4715bbed85ebde.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/94"
+    },
+    "bw2-95:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/87cb0c9bf3790dabfb4ee067f1d77a42.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/95"
+    },
+    "bw2-96:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a3e6ca05cc17a7bb6d6b54eadada7c41.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/96"
+    },
+    "bw2-97:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0ead37d1edd979830e4bdab236cf3496.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/97"
+    },
+    "bw2-98:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/68a1d14264545eb5b370107d96141ddf.avif",
+      "reference": "https://pennysleeve.app/sets/english/emerging-powers/98"
+    },
     "bw1-1:standard": {
       "image": "https://img.cardcorpus.com/s1/480/6165392811cd15148a895b76a29633e5.avif",
       "reference": "https://pennysleeve.app/sets/english/black-white/1"
