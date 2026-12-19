@@ -469,7 +469,7 @@
       "image": "https://img.cardcorpus.com/s1/480/a4bfa029163c6bc24a491da3f572a6dd.avif",
       "reference": "https://pennysleeve.app/sets/english/dark-explorers/17?copy=pixel-cosmos-holo"
     },
-    "bw5-25:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22regional-championships%22%5D%5D": {
+    "bw5-25:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22dex-eu-regional%22%2C%22standard%22%2C%5B%5D%5D": {
       "image": "https://img.cardcorpus.com/s1/480/121cc14ccc83f5b7b25b0d4598e11fcd.avif",
       "reference": "https://pennysleeve.app/sets/english/dark-explorers/25?copy=crosshatch-holo-regional-championships-stamp"
     },
@@ -477,7 +477,7 @@
       "image": "https://img.cardcorpus.com/s1/480/881558196b845f9f10e8af152f890746.avif",
       "reference": "https://pennysleeve.app/sets/english/dark-explorers/29?copy=non-holo"
     },
-    "bw5-48:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22national-championships%22%5D%5D": {
+    "bw5-48:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22dex-national%22%2C%22standard%22%2C%5B%5D%5D": {
       "image": "https://img.cardcorpus.com/s1/480/d5cad8f8a1dd35da2e2b5c45cb6e2ee5.avif",
       "reference": "https://pennysleeve.app/sets/english/dark-explorers/48?copy=crosshatch-holo-national-championships-stamp"
     },
@@ -501,7 +501,7 @@
       "image": "https://img.cardcorpus.com/s1/480/0db89f3daa3f2829dfee9e75c66f1492.avif",
       "reference": "https://pennysleeve.app/sets/english/dark-explorers/82?copy=non-holo"
     },
-    "bw5-84:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22city-championships%22%5D%5D": {
+    "bw5-84:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22dex-city%22%2C%22standard%22%2C%5B%5D%5D": {
       "image": "https://img.cardcorpus.com/s1/480/0d4454c5a3851320bdabeff7e8823da7.avif",
       "reference": "https://pennysleeve.app/sets/english/dark-explorers/84?copy=crosshatch-holo-city-championships-stamp"
     },

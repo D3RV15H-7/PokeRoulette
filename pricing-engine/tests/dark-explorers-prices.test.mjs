@@ -61,12 +61,9 @@ test('price resolution rejects variant cross-matches and stale or invalid booste
 test('viewer rows match price signatures without borrowed artwork or unsupported UK variants',()=>{
  const html=readFileSync('index.html','utf8');
  const from=html.indexOf('const DARK_EXPLORERS_NAMES='),end=html.indexOf('const NEXT_DESTINIES_NAMES=',from);
- const norm=p=>({type:p.type,foil:p.foil||'',subtype:p.subtype||'',size:'standard',stamp:p.stamp||[]});
- const key=p=>'v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));
- const ctx=vm.createContext({normaliseNamedPrinting:norm,namedVariantKey:key,sortSetCardVariantDefinitions:(_,rows)=>rows,decodeNamedVariantKey:s=>{
-  if(!s.startsWith('v141:'))return null;
-  const [type,foil,subtype,size,stamp]=JSON.parse(decodeURIComponent(s.slice(5)));return {type,foil,subtype,size,stamp};
- }});
+ const ctx=vm.createContext({sortSetCardVariantDefinitions:(_,rows)=>rows});
+ vm.runInContext(html.slice(html.indexOf('function normaliseVariantToken('), html.indexOf('function variantDisplayName('))+'\n globalThis.printKey=namedVariantKey;',ctx);
+ const key=ctx.printKey;
  vm.runInContext(html.slice(from,end),ctx);
  const [s,f,d]=make();applyDarkExplorersPrices(s,null,f,d);
  const manifest=JSON.parse(readFileSync('../assets/variant-artwork/manifest.json','utf8')).byVariant;
