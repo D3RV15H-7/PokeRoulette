@@ -5108,6 +5108,12 @@ body.has-active #wheelWrap {
 #sList li:not(.smart-autocomplete-option) .suggestion-name{flex:0 1 auto;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <style id="v431-floating-dock">
+/* Keep the outgoing page visible for its slide, but not active or clickable. */
+html body .modal.dock-page-leaving {
+  display:flex!important; pointer-events:none!important; z-index:101!important;
+  background:transparent!important; backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important; clip-path:inset(0)!important;
+}
 .dock-selection-highlight { display:none; }
 @media not all and (orientation:landscape) and (min-width:600px) {
   html body .hub-outer-wrap, html body.has-active .hub-outer-wrap {
@@ -18669,12 +18675,63 @@ function animateHubSheet(modal, closing = false, onClose, fromDockTab = false) {
   return true;
 }
 
+let dockPageSlide = null;
+function resetInactiveDockPage(modal) {
+  if (modal.id === 'accountModal') resetAccountAuthViewport();
+  if (modal.id === 'dexModal') resetDexScrollToTop();
+  if (modal.id === 'setsModal') {
+    disposeSetThumbnails();
+    resetSetsScrollToTop();
+  }
+}
+function finishDockPageSlide() {
+  const state = dockPageSlide;
+  if (!state) return;
+  dockPageSlide = null;
+  state.outgoing.classList.remove('dock-page-leaving');
+  state.outgoing.inert = state.wasInert;
+  state.incoming.style.clipPath = state.clipPath;
+  state.animations.forEach(animation => animation.cancel());
+  resetInactiveDockPage(state.outgoing);
+}
+function beginDockPageSlide(outgoing, incoming, direction, priorOffset = 0, wasInert = false) {
+  const oldPanel = getHubModalPanel(outgoing), panel = getHubModalPanel(incoming);
+  const oldRect = oldPanel.getBoundingClientRect(), nextRect = panel.getBoundingClientRect();
+  const edge = window.innerWidth;
+  const distance = 1 + Math.max(
+    direction > 0 ? edge - nextRect.left : nextRect.right,
+    direction > 0 ? oldRect.right : edge - oldRect.left);
+  const horizontal = (x, base) => 'translateX(' + x + 'px)' + (base === 'none' ? '' : ' ' + base);
+  const oldBase = getComputedStyle(oldPanel).transform, nextBase = getComputedStyle(panel).transform;
+  const options = {duration:350, easing:'cubic-bezier(.28,.42,.3,1)', fill:'both'};
+  const state = {outgoing,incoming,wasInert,clipPath:incoming.style.clipPath,animations:[]};
+  dockPageSlide = state;
+  incoming.style.clipPath = 'inset(0)';
+  state.animations.push(oldPanel.animate([
+    {transform:horizontal(priorOffset,oldBase)}, {transform:horizontal(-direction * distance,oldBase)}
+  ],options));
+  state.animations.push(panel.animate([
+    {transform:horizontal(priorOffset + direction * distance,nextBase)}, {transform:horizontal(0,nextBase)}
+  ],options));
+  state.animations[1].onfinish = () => { if (dockPageSlide === state) finishDockPageSlide(); };
+}
+const dockPageReduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+dockPageReduceMotion.addEventListener?.('change',finishDockPageSlide);
+
 // Dock destinations are accessible even while a nested card window is open.
 function navigateHub(id) {
   if (!HUB_DOCK_MODAL_IDS.has(id)) return;
   document.activeElement?.blur();
+  const order = [...document.querySelectorAll('.hub [data-hub-modal]')].map(button => button.dataset.hubModal);
+  const previousId = order.find(name => document.getElementById(name)?.style.display === 'flex');
+  const previous = previousId && document.getElementById(previousId), incoming = document.getElementById(id);
+  const movingPanel = previous && dockPageSlide?.incoming === previous ? getHubModalPanel(previous) : null;
+  const priorOffset = movingPanel && typeof DOMMatrixReadOnly === 'function'
+    ? new DOMMatrixReadOnly(getComputedStyle(movingPanel).transform === 'none' ? undefined : getComputedStyle(movingPanel).transform).m41 : 0;
+  finishDockPageSlide();
   // A second tap also minimises nested cards belonging to that dock view.
   const zoomOpen = document.getElementById('tcgZoomModal')?.style.display === 'flex';
+  const nestedDex = document.getElementById('dexCardsModal')?.style.display === 'flex';
   const fromWheel = !zoomOpen && !Array.from(document.querySelectorAll('.modal, .dex-cards-modal'))
     .some(panel => panel.style.display === 'flex');
   const isAlreadyOpen = document.getElementById(id)?.style.display === 'flex' ||
@@ -18689,15 +18746,22 @@ function navigateHub(id) {
     closeModal(null, id);
     return;
   }
-  openModal(id, true);
-  if (id === 'setsModal') {
-    animateHubSheet(document.getElementById(id), false, undefined, !fromWheel);
-    renderTcgSets(false, true);
-  } else if (fromWheel) animateHubSheet(document.getElementById(id));
+  const direction = Math.sign(order.indexOf(id) - order.indexOf(previousId));
+  const slide = previous && previousId !== id && direction && !zoomOpen && !nestedDex && !dockPageReduceMotion.matches &&
+    typeof getHubModalPanel(previous)?.animate === 'function' && typeof getHubModalPanel(incoming)?.animate === 'function';
+  const wasInert = !!previous?.inert;
+  openModal(id, true, slide ? previous : null);
+  if (slide) beginDockPageSlide(previous,incoming,direction,priorOffset,wasInert);
+  else if (fromWheel) animateHubSheet(incoming);
+  // A drill-down overlay is not a main page; retain the short Sets entrance
+  // when returning from a nested card window instead of sliding that overlay.
+  else if (id === 'setsModal') animateHubSheet(incoming,false,undefined,true);
+  if (id === 'setsModal') renderTcgSets(false,true);
   if (id === 'battleModal') battleRenderLeaderboard();
 }
 
-function openModal(id, forceOpen = false) {
+function openModal(id, forceOpen = false, outgoing = null) {
+  finishDockPageSlide();
   const el = document.getElementById(id);
   if (!el) return;
   // Hub/modal navigation is exclusive:
@@ -18706,17 +18770,22 @@ function openModal(id, forceOpen = false) {
   document.querySelectorAll('.modal').forEach(modal => {
     if (modal.id !== id && modal.style.display !== 'none') {
       resetHubModalPull(modal);
+      if (modal === outgoing) {
+        modal.classList.add('dock-page-leaving');
+        modal.inert = true;
+        // Blur/focus affordances on Profile must not hide the dock.
+        if (modal.id === 'accountModal') resetAccountAuthViewport();
+      }
+      // The dock and other routing read this inline state. CSS keeps the
+      // departing panel painted without registering it as another active tab.
       modal.style.display = 'none';
-      if (modal.id === 'accountModal') resetAccountAuthViewport();
-      if (modal.id === 'dexModal') resetDexScrollToTop();
       if (modal.id === 'setsModal') {
         closeSetCardBulkConfirmation();
-        disposeSetThumbnails();
         ++setsViewRequestId;
         tcgSetsListScrollTop = 0;
-        resetSetsScrollToTop();
         activeTcgSet = null;
       }
+      if (modal !== outgoing) resetInactiveDockPage(modal);
     }
   });
   if (isAlreadyOpen) {
@@ -18796,7 +18865,8 @@ function installHubPullToClose() {
     const body = getHubModalPanel(modal);
     body?.classList.add('pull-dismiss-panel');
     modal.addEventListener('touchstart', event => {
-      if (event.touches.length !== 1 || modal.dataset.pullClosing === '1' || hubSheetMotions.has(modal)) return;
+      if (event.touches.length !== 1 || modal.dataset.pullClosing === '1' || hubSheetMotions.has(modal) ||
+          dockPageSlide?.incoming === modal) return;
       if (id === 'accountModal' && (modal.classList.contains('auth-editing') || event.target.closest('#authLoggedOutView'))) { tracking = false; return; }
       const scroller = getHubModalScroller(modal);
       if (!scroller || scroller.scrollTop > 1) {
@@ -18874,6 +18944,7 @@ installHubPullToClose();
 function closeModal(e, id, immediate = false) {
   if (!e || e.target.id === id) {
     const el = document.getElementById(id);
+    if (dockPageSlide?.incoming === el) finishDockPageSlide();
     if (!immediate && HUB_DOCK_MODAL_IDS.has(id) &&
         animateHubSheet(el, true, () => closeModal(null, id, true))) return;
     if (el) {
