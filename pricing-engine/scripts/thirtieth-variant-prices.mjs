@@ -209,7 +209,7 @@ export async function fetchReviewedVariantPrices(fetchImpl=fetch,now=new Date().
   if(!res.ok)throw Error('TCGCSV '+res.status);
   return res;
  };
- const groups=[...new Set([...printings,...deltaReignPrintings,...perfectOrderStamps,...raichuDeckStamps,...pikachuDeckStamps,...swshPromoReviewSpecs,...arceusShinySpecs,...wotcNySpecs].map(p=>p.group).concat(numberedSmPromoTrainerKitGroup,1368,1369,1376,1377,1378,1380,1383,1384,1385,1386,1390,1392,1393,1395,1398,1399,1400,1402,1403,1404,1405,1406,1407,1410,1411,1412,1415,1416,1417,1419,1421,1423,1424,1428,1430,1539,1840,2289,2332,2374))];
+ const groups=[...new Set([...printings,...deltaReignPrintings,...perfectOrderStamps,...raichuDeckStamps,...pikachuDeckStamps,...swshPromoReviewSpecs,...arceusShinySpecs,...wotcNySpecs].map(p=>p.group).concat(numberedSmPromoTrainerKitGroup,1368,1369,1376,1377,1378,1380,1383,1384,1385,1386,1390,1392,1393,1394,1395,1398,1399,1400,1402,1403,1404,1405,1406,1407,1410,1411,1412,1415,1416,1417,1419,1421,1423,1424,1428,1430,1539,1840,2289,2332,2374))];
  const updated=get('/last-updated.txt').then(r=>r.text()).then(t=>t.trim()).catch(()=>null);
  const results=await Promise.all(groups.map(async group=>{
   try{

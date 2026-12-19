@@ -1,6 +1,550 @@
 {
   "version": 1,
   "byVariant": {
+    "bw6-1:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f167a2b089ef151c723be78fca26bad2.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/1?copy=non-holo"
+    },
+    "bw6-2:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/11002a24caeac138401ae5858a8bf312.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/2?copy=non-holo"
+    },
+    "bw6-3:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c31e44e4ca6c3b4c46ef387543c421b3.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/3?copy=non-holo"
+    },
+    "bw6-4:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e1e328db8140a785721f01e35da400d6.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/4?copy=non-holo"
+    },
+    "bw6-5:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/19a56eaa5903179a5765d66f751ccaa5.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/5?copy=non-holo"
+    },
+    "bw6-6:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0fef8f85a0f7f3b99fe1366088745a22.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/6?copy=non-holo"
+    },
+    "bw6-7:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6f4b64eab8bdaa3f23a2d4cc2288b10b.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/7?copy=non-holo"
+    },
+    "bw6-8:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d423bfe914ecbcf6591e7eee0c57520b.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/8?copy=non-holo"
+    },
+    "bw6-9:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9d0a97f3a14cfda9c92cab6f66354314.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/9?copy=non-holo"
+    },
+    "bw6-10:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7d90dfbe2c607340388fa47e2f20235f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/10?copy=non-holo"
+    },
+    "bw6-11:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8bf6b9da71fa16bcbc027d3fe1f076a0.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/11?copy=non-holo"
+    },
+    "bw6-12:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6932bff05c0855cd927c29c11a76c2da.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/12?copy=non-holo"
+    },
+    "bw6-13:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/06be14585559d6253675cba3ff5aeb59.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/13?copy=non-holo"
+    },
+    "bw6-14:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9022ce8ab0f6bd50b8f9b08642470c5c.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/14?copy=non-holo"
+    },
+    "bw6-15:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/efd97b8d32edfebfd375946134e0c818.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/15?copy=non-holo"
+    },
+    "bw6-16:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/23eccbf0730c3b9d59b165c1defbdb39.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/16?copy=non-holo"
+    },
+    "bw6-17:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0791af58b69115577c7fb5a1371b55e1.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/17?copy=non-holo"
+    },
+    "bw6-18:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/15f9167b631490b5f659f6b90f05aa83.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/18?copy=non-holo"
+    },
+    "bw6-19:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b0ce27be20d83ca172328e488f0c12b9.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/19?copy=holo"
+    },
+    "bw6-20:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/20bac3f66910503acf511ab42a13a2b3.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/20?copy=non-holo"
+    },
+    "bw6-21:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9f3e48a70894d535c3d34490d1c0f592.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/21?copy=non-holo"
+    },
+    "bw6-22:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b9015b0778dd1d68f283205454a03e9c.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/22?copy=holo"
+    },
+    "bw6-23:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5a733091fde1da0760c0091588debd0e.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/23?copy=non-holo"
+    },
+    "bw6-24:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d60be801af72e44e12db1b7a63f1a3ee.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/24?copy=non-holo"
+    },
+    "bw6-24:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/04aed2b804679dc03de66411127dee9a.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/24?copy=cosmos-holo"
+    },
+    "bw6-25:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c880b7b54ba3000eca2ef09b6e159470.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/25?copy=non-holo"
+    },
+    "bw6-26:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a49b4c3187a284106c32ee5339d23b51.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/26?copy=holo"
+    },
+    "bw6-27:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c21d0ae83489f49d510ac6220d1544ce.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/27?copy=non-holo"
+    },
+    "bw6-28:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/794889b2b1a30339ae055b261e2113f9.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/28?copy=holo"
+    },
+    "bw6-28:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/eae936d5a0dabbab98f6ce5719d00e2e.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/28?copy=non-holo"
+    },
+    "bw6-29:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/16a44fc3402a4dee2830b41ca16c30b4.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/29?copy=non-holo"
+    },
+    "bw6-30:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/95bcf530350acb48174d9c0789bdd6b4.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/30?copy=non-holo"
+    },
+    "bw6-31:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1f39c09f1df0166cb6f8fe70c68b2ec2.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/31?copy=non-holo"
+    },
+    "bw6-32:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fda6228da8faf2f6d9d9245ab2947b2e.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/32?copy=non-holo"
+    },
+    "bw6-33:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/81bf12669f7479f5a51a78341dc56775.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/33?copy=non-holo"
+    },
+    "bw6-34:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/31daaaf0f760e464df439600ca545970.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/34?copy=non-holo"
+    },
+    "bw6-35:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/468b0f98a24a7c01cdf58890769f027d.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/35?copy=non-holo"
+    },
+    "bw6-36:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d3af11eba4a1918583ae73897ff6b355.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/36?copy=non-holo"
+    },
+    "bw6-37:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/613c7c8f0ebb3a5294da710edcd0ab5a.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/37?copy=non-holo"
+    },
+    "bw6-38:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b6aa241cebd396c8eb711f2f0e80ea2f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/38?copy=non-holo"
+    },
+    "bw6-39:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0cb1472f3cd9e35dfe60cf678a612218.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/39?copy=non-holo"
+    },
+    "bw6-40:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4dc2b4151cc4325bb763a1836e2bd095.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/40?copy=holo"
+    },
+    "bw6-40:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/8c2ac7da95b66b355671907eac776620.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/40?copy=cosmos-holo"
+    },
+    "bw6-41:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/eb5903a3ccc9213ceeba1124dcf65a3c.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/41?copy=non-holo"
+    },
+    "bw6-42:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d1be38a7d1aa2b3c1c64ae24780cd1e2.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/42?copy=non-holo"
+    },
+    "bw6-43:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/97741bae3f1d117184fe1b520866870d.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/43?copy=non-holo"
+    },
+    "bw6-44:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c776b40e728540d47f339cc5e0051bec.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/44?copy=non-holo"
+    },
+    "bw6-45:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/23844aaa7ee24e70ea0e18fa87135b07.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/45?copy=non-holo"
+    },
+    "bw6-46:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ee8b06463b22d52ab1fcbd758851ac8f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/46?copy=holo"
+    },
+    "bw6-47:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7367df6816b26eb595936e9eff3629c5.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/47?copy=non-holo"
+    },
+    "bw6-48:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fc3f63c3e3a3d899ddc01f54bdb7d47b.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/48?copy=non-holo"
+    },
+    "bw6-49:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/41ffc019ad2cf94853ca98fd696e5bfe.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/49?copy=non-holo"
+    },
+    "bw6-50:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e83888cc91dd2a6ee7456c823ed1b0ad.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/50?copy=non-holo"
+    },
+    "bw6-51:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b5e4fb2dc07a542cb24e6be494e88436.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/51?copy=non-holo"
+    },
+    "bw6-52:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c61b71a172271df923c8b9265f06e39a.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/52?copy=holo"
+    },
+    "bw6-52:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/fe5f4f658e9e93ce82614acf779566ee.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/52?copy=non-holo"
+    },
+    "bw6-53:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/373d3880671edc3a016e646145678fb7.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/53?copy=non-holo"
+    },
+    "bw6-54:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/10ff999787d9e0dc7be365d701d496a6.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/54?copy=holo"
+    },
+    "bw6-55:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c4c5cebc255b9bbff79c2fe48d41b207.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/55?copy=non-holo"
+    },
+    "bw6-56:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a2bb4cb6852a105f6089ab9fd266409d.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/56?copy=non-holo"
+    },
+    "bw6-57:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/972ab09669a9829fe5b5a8319c04fd33.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/57?copy=non-holo"
+    },
+    "bw6-58:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a0578b45d6598f925ea5f98d67d3ff0b.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/58?copy=non-holo"
+    },
+    "bw6-59:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/81a216243e01e07de27e18f94abc592d.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/59?copy=holo"
+    },
+    "bw6-59:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/cbf533db28c64607cad691dba7e0a6c3.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/59?copy=non-holo"
+    },
+    "bw6-60:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a03a023bd8543cca78f252aed1ce0963.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/60?copy=non-holo"
+    },
+    "bw6-61:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5d6a296711d7aa03aba45c65663b7d98.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/61?copy=non-holo"
+    },
+    "bw6-62:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/432cdce680f84394aea790d8459d4cc9.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/62?copy=non-holo"
+    },
+    "bw6-63:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ab3744a6a4acda3c3bc492c63e0555d7.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/63?copy=non-holo"
+    },
+    "bw6-64:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/de92e29afc02e4079531f516ad21e029.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/64?copy=non-holo"
+    },
+    "bw6-65:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/789efcfacc3e8174804cb0896c59ae23.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/65?copy=non-holo"
+    },
+    "bw6-66:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a697f6f3d89a45f8ab878ddcedfccd71.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/66?copy=non-holo"
+    },
+    "bw6-67:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2c50f1cb56d8b316a9c7756c68ef3110.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/67?copy=holo"
+    },
+    "bw6-68:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0173d46717066a2501880a04e52eda22.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/68?copy=non-holo"
+    },
+    "bw6-69:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bfe6f17b3463eaa799cc242cc93c97ea.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/69?copy=non-holo"
+    },
+    "bw6-70:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7e38840883bf8e796a7b30e2f59eb4ec.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/70?copy=non-holo"
+    },
+    "bw6-71:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1ffd2261f9c76f3bf1ed607a510ad819.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/71?copy=holo"
+    },
+    "bw6-72:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2d927aa03b696a1d2f002324d2460071.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/72?copy=non-holo"
+    },
+    "bw6-73:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/59e881072fd9e6609ddcca668bc01627.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/73?copy=non-holo"
+    },
+    "bw6-74:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b62a82afc653b12848b990ee930b6608.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/74?copy=non-holo"
+    },
+    "bw6-75:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/90cb8a8dd79ba9a420bea1aec3b0e215.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/75?copy=non-holo"
+    },
+    "bw6-76:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/af0f5aac0f41891ad504a26af565fd3a.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/76?copy=non-holo"
+    },
+    "bw6-77:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b4da1b8e234d4107a9044eb29664a85a.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/77?copy=non-holo"
+    },
+    "bw6-78:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8965e4b01fcc51212484617167fb0f82.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/78?copy=non-holo"
+    },
+    "bw6-79:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b5ba6eeef3337f311630aa01e225b3e0.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/79?copy=non-holo"
+    },
+    "bw6-80:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/97716cac068c6aa77d7e551dab538b2f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/80?copy=holo"
+    },
+    "bw6-80:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/adcf036873f0bc7d7dac3786b0325494.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/80?copy=cosmos-holo"
+    },
+    "bw6-81:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1c0203c45d5ab7fcb0e4e2cf27046e57.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/81?copy=holo"
+    },
+    "bw6-82:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/256ae67eed10f3f5bd178e3bc4a44a85.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/82?copy=non-holo"
+    },
+    "bw6-83:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6048753078a6018c6f4c2dd966923e0c.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/83?copy=non-holo"
+    },
+    "bw6-84:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/10a4e37130ed5fc0fa12df5ead9af554.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/84?copy=holo"
+    },
+    "bw6-85:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/38026cd37cd8a6700dc03ef907a040e6.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/85?copy=holo"
+    },
+    "bw6-86:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/aede7621883b17bfc78d60cb20234b72.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/86?copy=non-holo"
+    },
+    "bw6-87:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/629feaca6b2dcbc27057249eb14ae227.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/87?copy=non-holo"
+    },
+    "bw6-88:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/24b5af0ddd98b1406f4821496fce4d85.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/88?copy=non-holo"
+    },
+    "bw6-89:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f47f40fe4cdd45cc5dc59a258e138ad4.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/89?copy=non-holo"
+    },
+    "bw6-90:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a4dd3583819d98e99e38b7268eba8d4f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/90?copy=holo"
+    },
+    "bw6-91:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c41c44af18f80af6e597fe987c5714da.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/91?copy=non-holo"
+    },
+    "bw6-91:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/61ff11ce1c124b18ade274bde3008891.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/91?copy=cracked-ice-holo"
+    },
+    "bw6-92:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/47308d2e2cbfa0f6fc22ef5586851a5e.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/92?copy=holo"
+    },
+    "bw6-93:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/15c62b68b60a4832a9b770bfe7150414.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/93?copy=non-holo"
+    },
+    "bw6-94:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8b708c2144d2d9e29e06a43b32eb59c8.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/94?copy=non-holo"
+    },
+    "bw6-95:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7c85b8675e2d25bd5ecf96dd093fc748.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/95?copy=non-holo"
+    },
+    "bw6-96:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e02a2f33e0779f1f7fdcf8ac217c0b76.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/96?copy=non-holo"
+    },
+    "bw6-97:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b210a87b44a40ba9f887dc04687e755f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/97?copy=holo"
+    },
+    "bw6-98:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/992ece5d8650a5ca0ba3503a5f94eb25.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/98?copy=non-holo"
+    },
+    "bw6-98:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/246ab2469641f0e15b24ad684698fb1a.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/98?copy=cracked-ice-holo"
+    },
+    "bw6-99:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bdf4e304e4f1fe4b60738c74826ff797.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/99?copy=non-holo"
+    },
+    "bw6-100:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/eac4d59a99edd9cc4dcf3be5b9dca771.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/100?copy=non-holo"
+    },
+    "bw6-101:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/edd9f4cec4f612f30050571b81f5756d.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/101?copy=non-holo"
+    },
+    "bw6-102:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/81f3cd3baafc4821002890143508966e.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/102?copy=non-holo"
+    },
+    "bw6-103:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/777215df9737889e5f1113a727f44983.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/103?copy=holo"
+    },
+    "bw6-104:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/838b9b35315af4d141f4a474c61221ad.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/104?copy=non-holo"
+    },
+    "bw6-105:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/77b9a2c1caede51364532eda958fd7c6.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/105?copy=non-holo"
+    },
+    "bw6-106:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e9bf9a08784cf246d138905c78a001e3.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/106?copy=non-holo"
+    },
+    "bw6-107:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e79ab92f72513b7f73c7abcd07ad79e7.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/107?copy=non-holo"
+    },
+    "bw6-108:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/367b0725a4c6c135009223b78e5f1533.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/108?copy=non-holo"
+    },
+    "bw6-109:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0b280425cbf21d8741e7fa387ef9ddef.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/109?copy=non-holo"
+    },
+    "bw6-110:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f3dc6a687310fe713a92f1ce100ab836.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/110?copy=non-holo"
+    },
+    "bw6-111:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4e8c03f21bb650eacb53e005d31560a3.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/111?copy=non-holo"
+    },
+    "bw6-112:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f5332ea1de269ef734f4325d5367aeee.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/112?copy=non-holo"
+    },
+    "bw6-113:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/20990b358e5d6e834042ef8a2634f06a.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/113?copy=non-holo"
+    },
+    "bw6-114:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9e4ef13e45426aee5699983a3c8a4ea9.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/114?copy=non-holo"
+    },
+    "bw6-115:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6ecca82c153acc2c563577bb1060e4ce.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/115?copy=non-holo"
+    },
+    "bw6-116:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/981a4cba8c0e2e6fdab2a6bbf4eb8862.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/116?copy=non-holo"
+    },
+    "bw6-117:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e86f5b620ab1fbf2d48a12ec321105a5.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/117?copy=non-holo"
+    },
+    "bw6-118:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dd5f3eecc59e0e914ae72591b4293e61.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/118?copy=non-holo"
+    },
+    "bw6-119:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b3c328e16b879ac7b50b7d707cb8b10d.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/119?copy=holo"
+    },
+    "bw6-120:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3fb64927de25e2ec55a4ac5f4154dc04.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/120?copy=holo"
+    },
+    "bw6-121:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dac09d18de5c2591df57bf54b2f08f19.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/121?copy=holo"
+    },
+    "bw6-122:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c582d8fe9d0b20c38f43ae00d0abf771.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/122?copy=holo"
+    },
+    "bw6-123:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2486337e477dc1183b4a002d46af4efb.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/123?copy=holo"
+    },
+    "bw6-124:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/774b0888da9988677bb5bc79aad35db4.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/124?copy=holo"
+    },
+    "bw6-125:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a85484546b3c3c41abfb67ab59779420.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/125?copy=holo"
+    },
+    "bw6-126:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3bf12ff33ceeb488db3c28c58ab654cb.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/126?copy=holo"
+    },
+    "bw6-127:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d4719e46ceb33285da73451c96da088f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/127?copy=holo"
+    },
+    "bw6-128:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2b80389562fb7879550eecd53adf8b96.avif",
+      "reference": "https://pennysleeve.app/sets/english/dragons-exalted/128?copy=holo"
+    },
     "bw5-1:standard": {
       "image": "https://img.cardcorpus.com/s1/480/3b10368d29c780302c0e4d176fe7e2ee.avif",
       "reference": "https://pennysleeve.app/sets/english/dark-explorers/1?copy=non-holo"

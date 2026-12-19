@@ -7393,6 +7393,46 @@ function getUnleashedOwnershipAlias(card,key) {
   if([14,24].includes(n)&&p.foil==='league'&&p.type==='holo')return to('reverse','league');
   return key;
 }
+const DRAGONS_EXALTED_NAMES=Object.freeze(["Hoppip","Skiploom","Jumpluff","Yanma","Yanmega","Wurmple","Silcoon","Beautifly","Cascoon","Nincada","Ninjask","Roselia","Roselia","Roserade","Roserade","Maractus","Foongus","Vulpix","Ninetales","Magmar","Magmortar","Ho-Oh-EX","Magikarp","Gyarados","Wailmer","Wailord","Feebas","Milotic","Spheal","Sealeo","Walrein","Buizel","Floatzel","Tympole","Palpitoad","Seismitoad","Alomomola","Mareep","Flaaffy","Ampharos","Electrike","Electrike","Manectric","Manectric","Emolga","Mew-EX","Dustox","Shedinja","Drifloon","Drifloon","Drifblim","Sigilyph","Trubbish","Garbodor","Gothita","Gothorita","Gothitelle","Golett","Golurk","Cubone","Marowak","Nosepass","Baltoy","Claydol","Roggenrola","Boldore","Gigalith","Throh","Sawk","Stunfisk","Terrakion-EX","Murkrow","Honchkrow","Houndour","Houndoom","Stunky","Skuntank","Aron","Lairon","Aggron","Registeel-EX","Probopass","Durant","Altaria","Rayquaza-EX","Gible","Gible","Gabite","Gabite","Garchomp","Garchomp","Giratina-EX","Deino","Deino","Zweilous","Zweilous","Hydreigon","Hydreigon","Aipom","Ambipom","Slakoth","Vigoroth","Slaking","Swablu","Swablu","Bidoof","Bibarel","Audino","Minccino","Bouffalant","Rufflet","Braviary","Devolution Spray","Giant Cape","Rescue Scarf","Tool Scrapper","Blend Energy Grass Fire Psychic Darkness","Blend Energy Water Lightning Fighting Metal","Ho-Oh-EX","Mew-EX","Terrakion-EX","Registeel-EX","Rayquaza-EX","Giratina-EX","Serperior","Reuniclus","Krookodile","Rayquaza"]);
+const DRAGONS_EXALTED_HOLOS=new Set([19,22,26,28,40,46,52,54,59,67,71,80,81,84,85,90,92,97,103,119,120,121,122,123,124,125,126,127,128]);
+const DRAGONS_EXALTED_NO_PARALLEL=new Set([22,46,71,81,85,92,119,120,121,122,123,124,125,126,127,128]);
+const DRAGONS_EXALTED_EXTRAS=Object.freeze({"1":[["normal","",[],"Standard (Pokédex Entry Error)","dex-error"],["reverse","",[],"Reverse Holo (Pokédex Entry Error)","dex-error"]],"22":[["holo","sheen",[],"Sheen Holo (Legendary Battle Deck)",""]],"24":[["holo","cosmos",[],"Cosmos Holo (XY Blister)",""]],"28":[["normal","",[],"Non Holo (DragonSpeed Deck)",""]],"40":[["holo","cosmos",[],"Cosmos Holo (Legendary Treasures Blister)",""]],"52":[["normal","",[],"Non Holo (Lugia Legendary Battle Deck)",""]],"59":[["normal","",[],"Non Holo (DragonSnarl Deck)",""]],"80":[["holo","cosmos",[],"Cosmos Holo (Legendary Treasures Blister)",""]],"85":[["holo","sheen",[],"Sheen Holo (Battle Arena Deck)",""]],"91":[["holo","cracked-ice",[],"Cracked Ice Holo (DragonSpeed Deck)",""]],"98":[["holo","cracked-ice",[],"Cracked Ice Holo (DragonSnarl Deck)",""]]});
+function reviewedDragonsExaltedNumber(card){
+  const id=/^bw6-0*(\d+)$/i.exec(String(card?._tcgDexDetailId || card?.id || ''));
+  if(!id||['originalSetId','setId'].some(k=>card[k]&&String(card[k]).toLowerCase()!=='bw6'))return 0;
+  if(card.language&&!/^en(?:glish|[-_]|$)/i.test(card.language))return 0;
+  const n=Number(id[1]), raw=/^0*(\d+)(?:\/0*124)?$/.exec(String(card.printedNumber||card.number||card.localId||''));
+  const clean=v=>String(v||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
+    .replace(/[-–](?=ex\b)/g,' ')
+    .replace(/\bblend energy (?:grpd|gfpd|grass fire psychic darkness)\b/,'blend energy grpd')
+    .replace(/\bblend energy (?:wlfm|water lightning fighting metal)\b/,'blend energy wlfm').replace(/^(?:basic)\s+/, '').replace(/\s*\((?:basic|full art)\)$/,'').trim();
+  return raw&&Number(raw[1])===n&&DRAGONS_EXALTED_NAMES[n-1]&&
+    clean(card.name)===clean(DRAGONS_EXALTED_NAMES[n-1])?n:0;
+}
+function getReviewedDragonsExaltedOptions(card){
+  const n=reviewedDragonsExaltedNumber(card);
+  if(!n)return null;
+  const type=DRAGONS_EXALTED_HOLOS.has(n)?'holo':'normal';
+  const label=n>=125?'Shiny Holo (Secret Rare)':n>=119?'Full Art Holo':[22,85].includes(n)?'Mirror Holo (Booster)':type==='holo'?'Holo':'Standard';
+  const rows=[{key:'standard',label,printing:normaliseNamedPrinting({type}),requiresExactBaseQuote:true}];
+  if(!DRAGONS_EXALTED_NO_PARALLEL.has(n))rows.push({key:'reverseHolo',label:'Reverse Holo',printing:normaliseNamedPrinting({type:'reverse'})});
+  for(const [type,foil,stamp,label,subtype] of DRAGONS_EXALTED_EXTRAS[n]||[]){
+    const printing=normaliseNamedPrinting({type,foil,stamp,subtype});
+    if(printing)rows.push({key:namedVariantKey(printing),label,printing});
+  }
+  return sortSetCardVariantDefinitions(card,rows);
+}
+function getDragonsExaltedOwnershipAlias(card,key){
+  const n=reviewedDragonsExaltedNumber(card);
+  if(!n)return key;
+  const base=DRAGONS_EXALTED_HOLOS.has(n)?'holo':'normal';
+  if(key==='holo'&&base==='holo')return 'standard';
+  const p=decodeNamedVariantKey(key);
+  if(!p||p.subtype||p.size!=='standard')return key;
+  if(!p.stamp.length&&!p.foil&&p.type==='reverse'&&!DRAGONS_EXALTED_NO_PARALLEL.has(n))return 'reverseHolo';
+  if(!p.stamp.length&&!p.foil&&(p.type===base||n>=119&&n<=124&&p.type==='normal'))return 'standard';
+  return key;
+}
 const DARK_EXPLORERS_NAMES=Object.freeze(["Bulbasaur","Ivysaur","Venusaur","Scyther","Carnivine","Leafeon","Dwebble","Crustle","Karrablast","Shelmet","Accelgor","Flareon","Entei-EX","Torchic","Torchic","Combusken","Blaziken","Torkoal","Heatmor","Larvesta","Larvesta","Volcarona","Slowpoke","Slowbro","Vaporeon","Kyogre-EX","Piplup","Prinplup","Empoleon","Glaceon","Tympole","Palpitoad","Vanillite","Vanillish","Ducklett","Swanna","Jolteon","Raikou-EX","Plusle","Minun","Joltik","Joltik","Galvantula","Tynamo","Tynamo","Eelektrik","Eelektross","Espeon","Slowking","Woobat","Yamask","Cofagrigus","Aerodactyl","Groudon-EX","Drilbur","Excadrill","Excadrill","Timburr","Gurdurr","Umbreon","Umbreon","Sableye","Darkrai-EX","Sandile","Krokorok","Krookodile","Scraggy","Scrafty","Zorua","Zorua","Zoroark","Bisharp","Vullaby","Escavalier","Klink","Klang","Klinklang","Pawniard","Bisharp","Chansey","Chansey","Blissey","Eevee","Eevee","Chatot","Lillipup","Herdier","Stoutland","Haxorus","Tornadus-EX","Cheren","Dark Claw","Dark Patch","Enhanced Hammer","Hooligans Jim & Cas","N","Old Amber Aerodactyl","Professor Juniper","Random Receiver","Rare Candy","Twist Mountain","Ultra Ball","Entei-EX","Kyogre-EX","Raikou-EX","Groudon-EX","Darkrai-EX","Tornadus-EX","Gardevoir","Archeops","Pokémon Catcher"]);
 const DARK_EXPLORERS_HOLOS=new Set([3,13,17,22,26,29,38,47,54,63,66,77,82,89,90,103,104,105,106,107,108,109,110,111]);
 const DARK_EXPLORERS_NO_PARALLEL=new Set([13,26,38,54,63,90,103,104,105,106,107,108,109,110,111]);
@@ -8537,6 +8577,8 @@ function getNamedCardVariantDefinitions(card) {
   if (!card) return [];
   const reviewedOptions = getReviewedWizardsPrintingOptions(card) || getReviewedFossilAerodactylOptions(card) || getReviewedFossilZapdosOptions(card);
   if (reviewedOptions) return reviewedOptions;
+  const dragonsExaltedOptions=typeof getReviewedDragonsExaltedOptions==='function' && getReviewedDragonsExaltedOptions(card);
+  if(dragonsExaltedOptions)return dragonsExaltedOptions;
   const darkExplorersOptions=typeof getReviewedDarkExplorersOptions==='function' && getReviewedDarkExplorersOptions(card);
   if (darkExplorersOptions) return darkExplorersOptions;
   const nextDestiniesOptions=typeof getReviewedNextDestiniesOptions==='function' && getReviewedNextDestiniesOptions(card);
@@ -8897,6 +8939,7 @@ function getAvailableSetCardVariants(card) {
   if (typeof reviewedRocketReturnsNumber==='function' && reviewedRocketReturnsNumber(card)) return definitions;
   if (typeof reviewedGreatEncountersNumber==='function' && reviewedGreatEncountersNumber(card)) return definitions;
   if (typeof reviewedMajesticDawnNumber==='function' && reviewedMajesticDawnNumber(card)) return definitions;
+  if(typeof reviewedDragonsExaltedNumber==='function' && reviewedDragonsExaltedNumber(card))return definitions;
   if (typeof reviewedDarkExplorersNumber==='function' && reviewedDarkExplorersNumber(card)) return definitions;
   if (typeof reviewedNextDestiniesNumber==='function' && reviewedNextDestiniesNumber(card)) return definitions;
   if (typeof reviewedNobleVictoriesNumber==='function' && reviewedNobleVictoriesNumber(card)) return definitions;
@@ -9048,6 +9091,9 @@ function migrateNamedSetCardVariants(card) {
       const reviewed = canonicalJungleScratchPrinting(jungleNumber,p);
       if (reviewed && reviewed !== p && namedVariantKey(reviewed) !== key) move(key,namedVariantKey(reviewed));
     }
+  }
+  if(typeof reviewedDragonsExaltedNumber==='function' && reviewedDragonsExaltedNumber(card)) {
+    for(const key of getOwnedSetCardVariants(card))move(key,getDragonsExaltedOwnershipAlias(card,key));
   }
   if (typeof reviewedDarkExplorersNumber==='function' && reviewedDarkExplorersNumber(card)) {
     for(const key of getOwnedSetCardVariants(card))move(key,getDarkExplorersOwnershipAlias(card,key));
@@ -17506,10 +17552,11 @@ function selectedSetPriceKeys(card,aliases=[]){
           (!p.stamp.length||p.stamp.every(stamp=>stamp==='30th-anniversary')))key='standard';
     }
     if(key.startsWith('v141:')){try{const p=JSON.parse(decodeURIComponent(key.slice(5)));if(!p[1]&&!p[2]&&p[3]==='standard'&&Array.isArray(p[4])&&!p[4].length){if(p[0]===card.baseFinish)key='standard';else if(p[0]==='reverse')key='reverseHolo';}}catch{}}
-    if(key==='other' && !(typeof reviewedDarkExplorersNumber==='function' && reviewedDarkExplorersNumber(card)) && !(typeof reviewedNextDestiniesNumber==='function' && reviewedNextDestiniesNumber(card)) && !(typeof reviewedNobleVictoriesNumber==='function' && reviewedNobleVictoriesNumber(card)) && !(typeof reviewedEmergingPowersNumber==='function' && reviewedEmergingPowersNumber(card)) && !(typeof reviewedBlackWhiteBaseNumber==='function' && reviewedBlackWhiteBaseNumber(card)) && !(typeof reviewedCallOfLegendsNumber==='function' && reviewedCallOfLegendsNumber(card)) && !(typeof reviewedUndauntedNumber==='function' && reviewedUndauntedNumber(card)) && !(typeof reviewedUnleashedNumber==='function' && reviewedUnleashedNumber(card)) && !(typeof reviewedHeartGoldSoulSilverNumber==='function' && reviewedHeartGoldSoulSilverNumber(card)) && !(typeof reviewedPlatinumArceusNumber==='function' && reviewedPlatinumArceusNumber(card)) && !(typeof reviewedSupremeVictorsNumber==='function' && reviewedSupremeVictorsNumber(card)) && !(typeof reviewedPlatinumNumber==='function' && reviewedPlatinumNumber(card)) && !(typeof reviewedStormfrontNumber==='function' && reviewedStormfrontNumber(card)) && !(typeof reviewedLegendsAwakenedNumber==='function' && reviewedLegendsAwakenedNumber(card)) && !(typeof reviewedMajesticDawnNumber==='function' && reviewedMajesticDawnNumber(card)) && !(typeof reviewedGreatEncountersNumber==='function' && reviewedGreatEncountersNumber(card)) && !(typeof reviewedSecretWondersNumber==='function' && reviewedSecretWondersNumber(card)) && !(typeof reviewedMysteriousTreasuresNumber==='function' && reviewedMysteriousTreasuresNumber(card)) && !(typeof reviewedDiamondPearlBaseNumber==='function' && reviewedDiamondPearlBaseNumber(card)) && !(typeof reviewedExRubySapphireNumber==='function' && reviewedExRubySapphireNumber(card)) && !(typeof reviewedExSandstormNumber==='function' && reviewedExSandstormNumber(card)) && !(typeof reviewedExDragonNumber==='function' && reviewedExDragonNumber(card)) && !(typeof reviewedTeamMagmaAquaNumber==='function' && reviewedTeamMagmaAquaNumber(card))){const extras=(card._printingQuotes||[]).filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');if(extras.length===1){const p=extras[0].printing;key='v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));}}
+    if(key==='other' && !(typeof reviewedDragonsExaltedNumber==='function' && reviewedDragonsExaltedNumber(card)) && !(typeof reviewedDarkExplorersNumber==='function' && reviewedDarkExplorersNumber(card)) && !(typeof reviewedNextDestiniesNumber==='function' && reviewedNextDestiniesNumber(card)) && !(typeof reviewedNobleVictoriesNumber==='function' && reviewedNobleVictoriesNumber(card)) && !(typeof reviewedEmergingPowersNumber==='function' && reviewedEmergingPowersNumber(card)) && !(typeof reviewedBlackWhiteBaseNumber==='function' && reviewedBlackWhiteBaseNumber(card)) && !(typeof reviewedCallOfLegendsNumber==='function' && reviewedCallOfLegendsNumber(card)) && !(typeof reviewedUndauntedNumber==='function' && reviewedUndauntedNumber(card)) && !(typeof reviewedUnleashedNumber==='function' && reviewedUnleashedNumber(card)) && !(typeof reviewedHeartGoldSoulSilverNumber==='function' && reviewedHeartGoldSoulSilverNumber(card)) && !(typeof reviewedPlatinumArceusNumber==='function' && reviewedPlatinumArceusNumber(card)) && !(typeof reviewedSupremeVictorsNumber==='function' && reviewedSupremeVictorsNumber(card)) && !(typeof reviewedPlatinumNumber==='function' && reviewedPlatinumNumber(card)) && !(typeof reviewedStormfrontNumber==='function' && reviewedStormfrontNumber(card)) && !(typeof reviewedLegendsAwakenedNumber==='function' && reviewedLegendsAwakenedNumber(card)) && !(typeof reviewedMajesticDawnNumber==='function' && reviewedMajesticDawnNumber(card)) && !(typeof reviewedGreatEncountersNumber==='function' && reviewedGreatEncountersNumber(card)) && !(typeof reviewedSecretWondersNumber==='function' && reviewedSecretWondersNumber(card)) && !(typeof reviewedMysteriousTreasuresNumber==='function' && reviewedMysteriousTreasuresNumber(card)) && !(typeof reviewedDiamondPearlBaseNumber==='function' && reviewedDiamondPearlBaseNumber(card)) && !(typeof reviewedExRubySapphireNumber==='function' && reviewedExRubySapphireNumber(card)) && !(typeof reviewedExSandstormNumber==='function' && reviewedExSandstormNumber(card)) && !(typeof reviewedExDragonNumber==='function' && reviewedExDragonNumber(card)) && !(typeof reviewedTeamMagmaAquaNumber==='function' && reviewedTeamMagmaAquaNumber(card))){const extras=(card._printingQuotes||[]).filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');if(extras.length===1){const p=extras[0].printing;key='v141:'+encodeURIComponent(JSON.stringify([p.type,p.foil,p.subtype,p.size,p.stamp]));}}
     if(exclusive && (key===namedVariantKey(exclusive)||['holo','reverseHolo'].includes(key)||isGenericPromoFinish(decodeNamedVariantKey(key),exclusive)))key='standard';
     if(typeof getGreatEncountersOwnershipAlias==='function')key=getGreatEncountersOwnershipAlias(card,key);
     if(typeof getMajesticDawnOwnershipAlias==='function')key=getMajesticDawnOwnershipAlias(card,key);
+    if(typeof getDragonsExaltedOwnershipAlias==='function')key=getDragonsExaltedOwnershipAlias(card,key);
     if(typeof getDarkExplorersOwnershipAlias==='function')key=getDarkExplorersOwnershipAlias(card,key);
     if(typeof getNextDestiniesOwnershipAlias==='function')key=getNextDestiniesOwnershipAlias(card,key);
     if(typeof getNobleVictoriesOwnershipAlias==='function')key=getNobleVictoriesOwnershipAlias(card,key);
@@ -17542,6 +17589,7 @@ function selectedSetPriceKeys(card,aliases=[]){
     (typeof getReviewedFireRedLeafGreenOptions==='function' && getReviewedFireRedLeafGreenOptions(card)) ||
     (typeof getReviewedGreatEncountersOptions==='function' && getReviewedGreatEncountersOptions(card)) ||
     (typeof getReviewedMajesticDawnOptions==='function' && getReviewedMajesticDawnOptions(card)) ||
+    (typeof getReviewedDragonsExaltedOptions==='function' && getReviewedDragonsExaltedOptions(card)) ||
     (typeof getReviewedDarkExplorersOptions==='function' && getReviewedDarkExplorersOptions(card)) ||
     (typeof getReviewedNextDestiniesOptions==='function' && getReviewedNextDestiniesOptions(card)) ||
     (typeof getReviewedNobleVictoriesOptions==='function' && getReviewedNobleVictoriesOptions(card)) ||
@@ -26192,7 +26240,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=12"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=50"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=51"></script>
 </body>
 </html>
 
