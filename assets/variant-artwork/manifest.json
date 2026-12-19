@@ -1,6 +1,446 @@
 {
   "version": 1,
   "byVariant": {
+    "bw4-1:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/76a63cbc2ece45ded3acd0e2fe9a5ee7.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/1?copy=non-holo"
+    },
+    "bw4-2:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/78b6aee7ec4d96111a340621b86ae111.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/2?copy=non-holo"
+    },
+    "bw4-3:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0ed44662f2ba5d73c132638acc765e7b.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/3?copy=non-holo"
+    },
+    "bw4-4:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8a2223d1813ee5b27309c8800135c204.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/4?copy=non-holo"
+    },
+    "bw4-5:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e63e10df850392e4fc879aebf0aca7e1.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/5?copy=holo"
+    },
+    "bw4-6:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dfdcc397bb91ea15e0b699909367a6c0.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/6?copy=non-holo"
+    },
+    "bw4-7:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/64a71734b5f63c5d5d72f37205ac4d5b.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/7?copy=non-holo"
+    },
+    "bw4-8:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/703531da2842b81cbf09a07861bfbcc9.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/8?copy=non-holo"
+    },
+    "bw4-9:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d463c4d243b0037469b598a2f4fb7ff2.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/9?copy=non-holo"
+    },
+    "bw4-10:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ce0c6398409a4a9cee197be1646fe65a.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/10?copy=non-holo"
+    },
+    "bw4-11:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7c4e2e886833b6820be1bdbf191ca72b.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/11?copy=non-holo"
+    },
+    "bw4-12:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/685f85e8daf176afee66c6967d71ca77.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/12?copy=non-holo"
+    },
+    "bw4-13:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c15593ff343b4b728efe28f3688a8af8.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/13?copy=non-holo"
+    },
+    "bw4-14:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d172a81a6ac02d086bc3da5e1db03868.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/14?copy=holo"
+    },
+    "bw4-15:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/74d0d4b65193d6ce895c8e80f85a7068.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/15?copy=non-holo"
+    },
+    "bw4-16:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b096a36978584c94430e6697e947cc77.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/16?copy=non-holo"
+    },
+    "bw4-17:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a32ecdc2ba3195bbd997cc635c76f2de.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/17?copy=non-holo"
+    },
+    "bw4-18:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8f0e9f5afc0979d3e788fa9fbf348282.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/18?copy=non-holo"
+    },
+    "bw4-19:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a4b10fa38f301e6d1e99785cf30021b8.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/19?copy=non-holo"
+    },
+    "bw4-20:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1052914e9c729f8949a2d43cd298a3ca.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/20?copy=holo"
+    },
+    "bw4-21:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/49ea5260458eae1ff251fca4bfd868aa.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/21?copy=non-holo"
+    },
+    "bw4-22:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/eab426d6fb88fa9307b70466ffe8ad90.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/22?copy=holo"
+    },
+    "bw4-23:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8683fc04483dd1f297be05b8e8423043.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/23?copy=non-holo"
+    },
+    "bw4-24:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5ee7332d1e3e81c0c9da3d9a05db21c4.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/24?copy=non-holo"
+    },
+    "bw4-25:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/24bd1710a2f2e9217e7bdecfcfa6524e.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/25?copy=non-holo"
+    },
+    "bw4-26:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7479040d47f3c2642d85c37e3735588d.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/26?copy=non-holo"
+    },
+    "bw4-27:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2206b4c29a02b28b5c5a9eead4e06365.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/27?copy=holo"
+    },
+    "bw4-28:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ffa81ecffa86b6e20a7e9afad17d19fc.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/28?copy=non-holo"
+    },
+    "bw4-29:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d37125a709ba46f4bd237d2e4f9e7ec7.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/29?copy=non-holo"
+    },
+    "bw4-30:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8b98e826f96e36d8b9a5ea4b2bf54288.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/30?copy=non-holo"
+    },
+    "bw4-31:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0c0006cef487ceca3fe80dff5a1b1216.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/31?copy=non-holo"
+    },
+    "bw4-32:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c446601a37f457f897c6ddead4f89d44.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/32?copy=non-holo"
+    },
+    "bw4-33:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0352a751541123d27edeea776576d161.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/33?copy=holo"
+    },
+    "bw4-34:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/95f0bceff886de9cc8b39dc3be72e7eb.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/34?copy=non-holo"
+    },
+    "bw4-35:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e0cbe38e07d59bb9bc52c8bcf2bf787a.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/35?copy=non-holo"
+    },
+    "bw4-36:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/aa1b29fe8694feeadd5a926f8c2cd2ba.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/36?copy=non-holo"
+    },
+    "bw4-37:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d9247c9c8ad023d145cc94c03aeeae03.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/37?copy=non-holo"
+    },
+    "bw4-38:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a8ce6760eab2c18f2c27f512aebef6a0.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/38?copy=holo"
+    },
+    "bw4-39:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4b7ad3a2ff099179e963980043298088.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/39?copy=non-holo"
+    },
+    "bw4-40:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c1ec6d044c2840f26ff9ab3357f9deed.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/40?copy=non-holo"
+    },
+    "bw4-41:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3e99d0df2f434824daadead314841631.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/41?copy=holo"
+    },
+    "bw4-42:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/388c5a15139d67295f5af36e40689d94.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/42?copy=non-holo"
+    },
+    "bw4-43:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5cf22e40b1eabae022c8471c0e41a65d.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/43?copy=non-holo"
+    },
+    "bw4-44:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/216e479bbfefd1664edc979b8640edef.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/44?copy=non-holo"
+    },
+    "bw4-45:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1b3b5692a78fd9880e0fad966c6dd1b2.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/45?copy=non-holo"
+    },
+    "bw4-46:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d00ef777bd0d68f2e3137db503de784c.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/46?copy=holo"
+    },
+    "bw4-47:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1a77592d7325f2976bde104f612e7364.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/47?copy=non-holo"
+    },
+    "bw4-48:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/32aafeb3f9f164ffe8d47b8344aa8dcc.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/48?copy=non-holo"
+    },
+    "bw4-49:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5d71174408b815c08808c3234f528caf.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/49?copy=non-holo"
+    },
+    "bw4-50:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/71231cd703d00bb06c4e05fcc0fb041e.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/50?copy=non-holo"
+    },
+    "bw4-51:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/90acaf7aec5189d89b77663a5addbfbc.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/51?copy=holo"
+    },
+    "bw4-52:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/084fe26ef5ce15f7c554209eae1f058f.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/52?copy=non-holo"
+    },
+    "bw4-53:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/30c92558dd0257504aa8aaeb8e6d88a8.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/53?copy=non-holo"
+    },
+    "bw4-54:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0023166961f4b2de7ac3937a33de9519.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/54?copy=holo"
+    },
+    "bw4-55:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fd607afaf6dd077d12903c89e4f7850f.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/55?copy=non-holo"
+    },
+    "bw4-56:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9f63fa6de9879b8c41e8d22559715a91.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/56?copy=non-holo"
+    },
+    "bw4-57:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fef4b0d31b60d111d1b4f569af7c83b0.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/57?copy=holo"
+    },
+    "bw4-58:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6d9c2f0ef46d914ae861a590271f811d.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/58?copy=non-holo"
+    },
+    "bw4-59:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/39c5e2d2c9ad7f74f458f93c3394c4d7.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/59?copy=non-holo"
+    },
+    "bw4-60:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/13e5b80642961a1db0d7dc8c9772cf4e.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/60?copy=non-holo"
+    },
+    "bw4-61:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2b672b9705c1aff3f11608ad81918729.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/61?copy=non-holo"
+    },
+    "bw4-62:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/416d6c6c26df88c42f31d3769afe95bd.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/62?copy=non-holo"
+    },
+    "bw4-63:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7e79a450e408244418293e59aeddd185.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/63?copy=non-holo"
+    },
+    "bw4-64:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/58743e88a5335d6a29a7798c463453ed.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/64?copy=holo"
+    },
+    "bw4-65:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6018ef0364d054fdd1c360fb1c0e7df0.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/65?copy=non-holo"
+    },
+    "bw4-66:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2acdaf61b59fdbacf55dad82fa09a4d2.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/66?copy=non-holo"
+    },
+    "bw4-67:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b74e598a99bc03bdbaea02400d9a0476.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/67?copy=non-holo"
+    },
+    "bw4-68:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/47deb360f01d56fc8dc8ff2979b12012.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/68?copy=non-holo"
+    },
+    "bw4-69:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0e62c63e8ed9b5d83ad0968e25a277eb.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/69?copy=non-holo"
+    },
+    "bw4-70:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bc6b730eb8b8e4b209274d3363af546f.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/70?copy=non-holo"
+    },
+    "bw4-71:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/28750de884025dfbf9882d65920fc52c.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/71?copy=non-holo"
+    },
+    "bw4-72:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ae597de6e129c013a647cd635f2e4548.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/72?copy=non-holo"
+    },
+    "bw4-73:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/829a45177805b2b539d2088be740dad1.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/73?copy=non-holo"
+    },
+    "bw4-74:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/926c46bad94c634eb260282ba4c866a6.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/74?copy=holo"
+    },
+    "bw4-75:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5c21d7ba568e0e063fa1ead2e11a5b53.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/75?copy=non-holo"
+    },
+    "bw4-76:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/84bd8b438efeb86c56a91759e4150a53.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/76?copy=non-holo"
+    },
+    "bw4-77:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8814dbfd4bb82248c20cc7d938e55eac.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/77?copy=non-holo"
+    },
+    "bw4-78:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4608d1dc90c0237ce484b834ae4fc88a.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/78?copy=non-holo"
+    },
+    "bw4-79:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/286ece3a2a672c4a5e310a3eca8256d7.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/79?copy=non-holo"
+    },
+    "bw4-80:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b16499bab69a5072f6ad30c03f8facd8.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/80?copy=non-holo"
+    },
+    "bw4-81:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/eb9af7707f98b0bbfd644afbdd719760.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/81?copy=non-holo"
+    },
+    "bw4-82:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/67221529c9dc7d4587050cf23ce81c02.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/82?copy=holo"
+    },
+    "bw4-83:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8e57ed10864c20a1c38ab6bda456419e.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/83?copy=non-holo"
+    },
+    "bw4-84:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d37c5f9cba5b00647bea15f75374b5f8.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/84?copy=non-holo"
+    },
+    "bw4-85:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f82836a4938c7f22ea4f69edeb7ce6b5.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/85?copy=holo"
+    },
+    "bw4-86:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bbfdea6199986e2943856f04d9578d25.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/86?copy=non-holo"
+    },
+    "bw4-87:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b8d4c272cea6e75b295e11e09ea903b0.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/87?copy=non-holo"
+    },
+    "bw4-88:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6a39384db8c16bdf7fe509ef5aeea827.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/88?copy=non-holo"
+    },
+    "bw4-89:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ae6ae23eff7e642c284d38e80d2684c3.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/89?copy=non-holo"
+    },
+    "bw4-90:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ff57607157cd34c935266652c4b3c50e.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/90?copy=non-holo"
+    },
+    "bw4-91:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7dd4f84a50e6987372366bb1fbe81d8d.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/91?copy=non-holo"
+    },
+    "bw4-92:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/df5993d8cd85e1e90fd3f0f05408aed1.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/92?copy=non-holo"
+    },
+    "bw4-93:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7460fae99f8ffbe44ef42171733eb7bd.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/93?copy=non-holo"
+    },
+    "bw4-94:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/334cc310ca69276db5ff979d55082b49.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/94?copy=holo"
+    },
+    "bw4-95:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/309e356b90fd5e72d00214f31f74f372.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/95?copy=holo"
+    },
+    "bw4-96:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6dde74d58116aeec658b6b959285b9b3.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/96?copy=holo"
+    },
+    "bw4-97:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/610538ad53a7dfe7bf767d7e4cf4ff3b.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/97?copy=holo"
+    },
+    "bw4-98:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6bd004708d1be91afeb2abf3b324765a.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/98?copy=holo"
+    },
+    "bw4-99:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/aea225793f7d480d973cb2a965d8f87d.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/99?copy=holo"
+    },
+    "bw4-100:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/90638fd5e276f8780576f0306d6709fb.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/100?copy=holo"
+    },
+    "bw4-101:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f13baf75fbbb74195c276b10527c162c.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/101?copy=holo"
+    },
+    "bw4-102:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/afe6285e33e1a08f79b19160255bcb72.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/102?copy=holo"
+    },
+    "bw4-103:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1f53784e54de76c45fedf62a9f820677.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/103?copy=holo"
+    },
+    "bw4-12:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pre-release%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/2e66033e2e046e10154ddcb66f6f6ee6.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/12?copy=non-holo-prerelease"
+    },
+    "bw4-20:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/9b393e1cefa867b92e070477d13bd2c3.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/20?copy=cracked-ice-holo"
+    },
+    "bw4-20:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/c64884a1fc2d403c98229ae39c684a99.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/20?copy=non-holo"
+    },
+    "bw4-21:v141:%5B%22holo%22%2C%22tinsel%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/54af07337f7df802d38ef8eccc681fb6.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/21?copy=tinsel-holo"
+    },
+    "bw4-46:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/e8ad550ea647c28c54a9b0645c78508e.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/46?copy=non-holo"
+    },
+    "bw4-50:v141:%5B%22holo%22%2C%22tinsel%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/468dba64db7607dc0bf6df3b4c6461eb.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/50?copy=tinsel-holo"
+    },
+    "bw4-74:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/1f95efd57e6203ca2accbbc0095023f0.avif",
+      "reference": "https://pennysleeve.app/sets/english/next-destinies/74?copy=non-holo"
+    },
     "bw3-1:standard": {
       "image": "https://img.cardcorpus.com/s1/480/403f4a9d7147bbeca44af2a3641b8ead.avif",
       "reference": "https://pennysleeve.app/sets/english/noble-victories/1?copy=non-holo"

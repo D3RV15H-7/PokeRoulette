@@ -246,7 +246,7 @@
     if (Date.now() < assetsRetryAfter) return Promise.resolve({});
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
-    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=46', document.baseURI), {
+    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=47', document.baseURI), {
       signal:controller.signal, credentials:'same-origin'
     }).then(response => {
       if (!response.ok) throw new Error('Artwork index unavailable');
@@ -364,7 +364,7 @@
     // Reviewed default fronts prevent a generic provider image from
     // showing the logo of a different printing, including on adjacent cards.
     const reviewedDefault=String(card.id).toLowerCase()+':standard';
-    const mayHaveReviewedDefault=/^(?:smp-sm(?:04|127|128|170|190|198|199|200)|mep-(?:093|120)|basep-[2-5]|dp7-(?:10[1-3]|sh[1-3])|pl1-(?:8|23|12[89]|130|sh[4-6])|pl3-(?:12|13|14[89]|150|sh[7-9])|pl4-(?:1|5|9|10|9[4-6]|ar[1-9]|sh1[0-2])|hgss1-(?:1|4|7|8|10|11[1-4]|123|one)|hgss2-(?:9[0-5]|two)|hgss3-(?:1|2|9|10|17|8[7-9]|90|three)|bw3-(?:[1-9][0-9]?|10[0-2])|30th-c-021|bw2-(?:[1-9]|[1-8][0-9]|9[0-8])|bw1-(?:[1-9][0-9]?|10[0-9]|11[0-5])|col1-(?:[1-9][0-9]?|sl(?:[1-9]|1[01]))|ex13-111|swshp-swsh(?:013|029|152|167|178)):standard$/.test(reviewedDefault);
+    const mayHaveReviewedDefault=/^(?:smp-sm(?:04|127|128|170|190|198|199|200)|mep-(?:093|120)|basep-[2-5]|dp7-(?:10[1-3]|sh[1-3])|pl1-(?:8|23|12[89]|130|sh[4-6])|pl3-(?:12|13|14[89]|150|sh[7-9])|pl4-(?:1|5|9|10|9[4-6]|ar[1-9]|sh1[0-2])|hgss1-(?:1|4|7|8|10|11[1-4]|123|one)|hgss2-(?:9[0-5]|two)|hgss3-(?:1|2|9|10|17|8[7-9]|90|three)|bw4-(?:[1-9][0-9]?|10[0-3])|bw3-(?:[1-9][0-9]?|10[0-2])|30th-c-021|bw2-(?:[1-9]|[1-8][0-9]|9[0-8])|bw1-(?:[1-9][0-9]?|10[0-9]|11[0-5])|col1-(?:[1-9][0-9]?|sl(?:[1-9]|1[01]))|ex13-111|swshp-swsh(?:013|029|152|167|178)):standard$/.test(reviewedDefault);
     const scanRequest=mayHaveReviewedDefault ? artworkManifest().then(manifest=>
       approvedImageUrl(manifest[reviewedDefault]?.image) ? manifest[reviewedDefault]
       : resolveCorpus(card,printing,true)) : resolveCorpus(card,printing,true);
@@ -490,6 +490,7 @@
     if (verified) return verified;
     // For the audited set, only a verified per-printing image is allowed.
     // The source uses the base scan for all 104 ordinary Reverses.
+    if (typeof reviewedNextDestiniesNumber==='function' && reviewedNextDestiniesNumber(card)) return '';
     if (typeof reviewedNobleVictoriesNumber==='function' && reviewedNobleVictoriesNumber(card)) return '';
     if (typeof reviewedEmergingPowersNumber==='function' && reviewedEmergingPowersNumber(card)) return '';
     if (typeof reviewedBlackWhiteBaseNumber==='function' && reviewedBlackWhiteBaseNumber(card)) return '';
