@@ -82,7 +82,7 @@ test('audited viewer rows match price signatures, exact artwork and conservative
    if(v.key==='reverseHolo')assert.equal(art,undefined);
   }
  }
- assert.deepEqual([count,base,extra],[198,103,7]);
+ assert.deepEqual([count,base,extra],[198,103,8]);
  const promo={id:'bw4-12',...at(s,12)};
  assert.equal(ctx.getNextDestiniesOwnershipAlias(promo,key(norm({type:'holo',stamp:['set-logo']}))),key(norm({type:'normal',stamp:['pre-release']})));
  const staff=key(norm({type:'holo',stamp:['staff','pre-release']}));
@@ -91,5 +91,9 @@ test('audited viewer rows match price signatures, exact artwork and conservative
  const full={id:'bw4-98',...at(s,98)};
  assert.equal(ctx.getReviewedNextDestiniesOptions(full)[0].label,'Full Art Holo');
  const regular={id:'bw4-54',...at(s,54)};
- assert.equal(ctx.getReviewedNextDestiniesOptions({...regular,name:'Mewtwo-EX'})[1].label,'Sheen Holo (Battle Arena Deck)');
+ const sheen=ctx.getReviewedNextDestiniesOptions({...regular,name:'Mewtwo-EX'})[1];
+ assert.equal(sheen.label,'Sheen Holo (Battle Arena Deck)');
+ assert.equal(manifest['bw4-54:'+sheen.key]?.image,'images/card-variants/IMG_2103.jpeg');
+ assert.notEqual(manifest['bw4-54:standard']?.image,manifest['bw4-54:'+sheen.key]?.image);
+ assert.equal(at(s,54).printingQuotes[1].quote,null);
 });
