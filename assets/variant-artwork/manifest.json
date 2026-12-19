@@ -1,6 +1,518 @@
 {
   "version": 1,
   "byVariant": {
+    "bw5-1:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3b10368d29c780302c0e4d176fe7e2ee.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/1?copy=non-holo"
+    },
+    "bw5-2:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5f3815a59f4327f4ce04a810302986f2.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/2?copy=non-holo"
+    },
+    "bw5-3:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c2d5811273e6be5ac11249282416a375.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/3?copy=holo"
+    },
+    "bw5-4:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1eba0268b79838d065a1338a92a61a7f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/4?copy=non-holo"
+    },
+    "bw5-5:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fc9e97bea84070a99c45b4d882a5cd05.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/5?copy=non-holo"
+    },
+    "bw5-6:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b25a6a2d09f2c8f3b150a7ae958158aa.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/6?copy=non-holo"
+    },
+    "bw5-7:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7fe08d17beeb26a67dd42b05112f2706.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/7?copy=non-holo"
+    },
+    "bw5-8:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a832eb4f712790523576a4b57abb71cf.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/8?copy=non-holo"
+    },
+    "bw5-9:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7a67ff2b81f0b7782d5297ada394de06.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/9?copy=non-holo"
+    },
+    "bw5-10:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/26e50ca8c9b77941658a01b3d546ec47.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/10?copy=non-holo"
+    },
+    "bw5-11:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/18e3e129db17153ea8552376b736f521.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/11?copy=non-holo"
+    },
+    "bw5-12:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/76955cd44960b3aca33ac186cb5ae9e2.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/12?copy=non-holo"
+    },
+    "bw5-13:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1d5682b6e518562c28d56841edf7d08a.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/13?copy=holo"
+    },
+    "bw5-14:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ad365e694b32514f56402f88489c724a.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/14?copy=non-holo"
+    },
+    "bw5-15:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e7a51f004b21ba57fcbc91cc60c8a855.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/15?copy=non-holo"
+    },
+    "bw5-16:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1940fb030ce114647f3e4a14588ace69.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/16?copy=non-holo"
+    },
+    "bw5-17:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b0ede14cbe803ba07e0b1336f42cc993.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/17?copy=holo"
+    },
+    "bw5-18:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/18019ddca6ef19e4af6efce80d73e688.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/18?copy=non-holo"
+    },
+    "bw5-19:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b8b638f6bc0215cddd1414f419075b11.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/19?copy=non-holo"
+    },
+    "bw5-20:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/449bd629d913c2db39b63ca4420b650f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/20?copy=non-holo"
+    },
+    "bw5-21:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a34dab28a77b1901dd440adac2e2d718.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/21?copy=non-holo"
+    },
+    "bw5-22:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/56e573cbce7f299f40d459287c1ace3e.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/22?copy=holo"
+    },
+    "bw5-23:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a7e4960ba0b503d62a88c82fde18af49.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/23?copy=non-holo"
+    },
+    "bw5-24:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5802b6feb7a3dc333065d9870a5a953b.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/24?copy=non-holo"
+    },
+    "bw5-25:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4a86d79ed88e980fe095c04decc00cd4.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/25?copy=non-holo"
+    },
+    "bw5-26:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/aedb68d04bf1033145055333079f7977.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/26?copy=holo"
+    },
+    "bw5-27:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d22793eff121d0782facfc75ec6a89ea.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/27?copy=non-holo"
+    },
+    "bw5-28:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f47055d8d57ecb6dcf49f77dda9336c5.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/28?copy=non-holo"
+    },
+    "bw5-29:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b8d6720821b3aaabb7facc68ab7e94ae.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/29?copy=holo"
+    },
+    "bw5-30:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3d2c4302e14d964f7f8b6034665a53be.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/30?copy=non-holo"
+    },
+    "bw5-31:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/208b140fa1563ace8178d21c9e60446f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/31?copy=non-holo"
+    },
+    "bw5-32:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8667a7170df4d1fbd047d7d179745297.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/32?copy=non-holo"
+    },
+    "bw5-33:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6a9c4a00829a6bfca3bf521a477f32ab.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/33?copy=non-holo"
+    },
+    "bw5-34:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cb8a54c1bbb6c898ac702fcf9ef3a950.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/34?copy=non-holo"
+    },
+    "bw5-35:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9034aac7a0bffd0dcf4ed26a8ec9ed2e.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/35?copy=non-holo"
+    },
+    "bw5-36:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c4c8ae91955d01e61fb933ae6f9af334.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/36?copy=non-holo"
+    },
+    "bw5-37:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f82eca91fbff8c8c5384f31205f2e63c.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/37?copy=non-holo"
+    },
+    "bw5-38:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/24925ebcbb773d360a73e4359bdecc46.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/38?copy=holo"
+    },
+    "bw5-39:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/896880c49c2cbbf4a396b505cdd77a72.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/39?copy=non-holo"
+    },
+    "bw5-40:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0381574e503f317ca991163ed3f1dd3b.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/40?copy=non-holo"
+    },
+    "bw5-41:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ec680dad37d17e73b987fd00672365af.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/41?copy=non-holo"
+    },
+    "bw5-42:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0bd03fa8cdaff526b58de5c862337b2c.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/42?copy=non-holo"
+    },
+    "bw5-43:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8cb17323d8c1a4dc8b6a15056fee954b.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/43?copy=non-holo"
+    },
+    "bw5-44:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/149a36949aa724517511e371596529ef.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/44?copy=non-holo"
+    },
+    "bw5-45:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3a367fba9233219779f44da4bfb9445f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/45?copy=non-holo"
+    },
+    "bw5-46:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/546f3bc99cb188b4dc90cd6fd5cd41b6.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/46?copy=non-holo"
+    },
+    "bw5-47:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6bacdd4ff0d857ccd66aed0527aaff8e.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/47?copy=holo"
+    },
+    "bw5-48:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dadd280575111fe01324fc18b0747c0a.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/48?copy=non-holo"
+    },
+    "bw5-49:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1205bc5969e9c87ae081b4d4a4ffc108.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/49?copy=non-holo"
+    },
+    "bw5-50:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/84d4e0da693cbd3bb5679a47888fd61b.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/50?copy=non-holo"
+    },
+    "bw5-51:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/01be78648b59c6352b8162d15a54d4f9.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/51?copy=non-holo"
+    },
+    "bw5-52:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4cb2199ca125ece383529474b2d23d20.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/52?copy=non-holo"
+    },
+    "bw5-53:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d21eb62e371ce9dfd49a75e39d753c11.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/53?copy=non-holo"
+    },
+    "bw5-54:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/aacb295c177495e24ea3579b5f77ce19.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/54?copy=holo"
+    },
+    "bw5-55:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5346335dee82b89a158812846edc1a34.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/55?copy=non-holo"
+    },
+    "bw5-56:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9917cf409dd530ed720ff046c389800d.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/56?copy=non-holo"
+    },
+    "bw5-57:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2ece12654680158f8d2898f18a72d807.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/57?copy=non-holo"
+    },
+    "bw5-58:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/76fa01d57af608530984f710ce34c99f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/58?copy=non-holo"
+    },
+    "bw5-59:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/92bd1999a327bdfe2e78d3f17569589a.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/59?copy=non-holo"
+    },
+    "bw5-60:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/82fde20875d6912b8fd69531b9e37526.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/60?copy=non-holo"
+    },
+    "bw5-61:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5533e205ee6d4c378fbd80a8476b27ef.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/61?copy=non-holo"
+    },
+    "bw5-62:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6c0de82c3ab083fa806034ba79806ece.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/62?copy=non-holo"
+    },
+    "bw5-63:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/39bde24ff74052898b25c639723a7afc.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/63?copy=holo"
+    },
+    "bw5-64:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/28a4faa88aeea1a8f2557e573b581508.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/64?copy=non-holo"
+    },
+    "bw5-65:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/00456a4f9ab594ff35eae3f0b977b38f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/65?copy=non-holo"
+    },
+    "bw5-66:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a160d4dbc129f023a98dae113649ee48.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/66?copy=holo"
+    },
+    "bw5-67:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a92c7b6e985ee1c1c8d9eac45e9bbeb1.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/67?copy=non-holo"
+    },
+    "bw5-68:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/830f0dd50492c176b61ff5636ea00002.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/68?copy=non-holo"
+    },
+    "bw5-69:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/02a888fc7f09203f76ddb61f4463ae3c.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/69?copy=non-holo"
+    },
+    "bw5-70:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7a4a54bc295ff0aec23f39f017195cb0.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/70?copy=non-holo"
+    },
+    "bw5-71:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5dbc7b8b76042a6abcc26a01b3f0b278.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/71?copy=non-holo"
+    },
+    "bw5-72:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5e1642ce9d7d30ed9500dfc4328c4562.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/72?copy=non-holo"
+    },
+    "bw5-73:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/92d5feffdcdff252faf8a2a20a9afcdf.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/73?copy=non-holo"
+    },
+    "bw5-74:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/497dcdcaad7d9f3a8e0a913840309dcf.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/74?copy=non-holo"
+    },
+    "bw5-75:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/60b10c3032f10c690a12c9ea722c6605.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/75?copy=non-holo"
+    },
+    "bw5-76:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/70dfa74b9c6a48a3d7b5e39777fcddb7.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/76?copy=non-holo"
+    },
+    "bw5-77:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3202aa59b92375605612de747ed87904.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/77?copy=holo"
+    },
+    "bw5-78:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2d279d6483027827425509291bdc3f8f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/78?copy=non-holo"
+    },
+    "bw5-79:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dfdc2f5496c54a4b9c5075dda53ebaf7.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/79?copy=non-holo"
+    },
+    "bw5-80:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3cba5859482270e31681cf1e316325bb.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/80?copy=non-holo"
+    },
+    "bw5-81:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/aab4cc785557ae9adbd5e821857607fa.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/81?copy=non-holo"
+    },
+    "bw5-82:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/726e49aac90bb645f06660a742ed3a11.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/82?copy=holo"
+    },
+    "bw5-83:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b7fcca850a62da0c0a35583680d14f84.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/83?copy=non-holo"
+    },
+    "bw5-84:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/113046456a2679729a5d2e84146b58df.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/84?copy=non-holo"
+    },
+    "bw5-85:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/af1db92d26a587e27d0fa3cc844ee019.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/85?copy=non-holo"
+    },
+    "bw5-86:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d095792531b78f8470ddba0afac22f05.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/86?copy=non-holo"
+    },
+    "bw5-87:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9da1ed2388e985ac0d1a83429d6d60db.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/87?copy=non-holo"
+    },
+    "bw5-88:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8f5db4b6ab70ca2a57f65873d7b3c305.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/88?copy=non-holo"
+    },
+    "bw5-89:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d02b8c7d00ce5c3f2953174bea17dd67.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/89?copy=holo"
+    },
+    "bw5-90:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ff46acc556996f643f9ca69e22ebe015.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/90?copy=holo"
+    },
+    "bw5-91:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4458a03e0f1eec2a09874194c0e064cc.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/91?copy=non-holo"
+    },
+    "bw5-92:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6abc9442f79260c6e98c21f69a0f058e.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/92?copy=non-holo"
+    },
+    "bw5-93:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ca4fed274cfdb364fe4da0518a1cfd9f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/93?copy=non-holo"
+    },
+    "bw5-94:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d9535ca885807e0c47413c336584808a.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/94?copy=non-holo"
+    },
+    "bw5-95:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/27ba490e1a0e727e7564d1c44c48d228.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/95?copy=non-holo"
+    },
+    "bw5-96:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e1c99f9c4cffd95900bf0b43fc9c4e43.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/96?copy=non-holo"
+    },
+    "bw5-97:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/48e99d512e201e34dfec8ff94158035a.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/97?copy=non-holo"
+    },
+    "bw5-98:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/eb4d380c5cd2e80c6173d080e9cc6cb3.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/98?copy=non-holo"
+    },
+    "bw5-99:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/91ed201355785c7900bdf170e296637f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/99?copy=non-holo"
+    },
+    "bw5-100:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7e8d05b476c4e85163300455094d05b5.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/100?copy=non-holo"
+    },
+    "bw5-101:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9ad08c109577838ba7164eac0d8709fa.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/101?copy=non-holo"
+    },
+    "bw5-102:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3c8c8fa97d218540b96e11b6c9a055da.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/102?copy=non-holo"
+    },
+    "bw5-103:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8b457810c33670fe491509def2348f2e.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/103?copy=holo"
+    },
+    "bw5-104:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5bf70a1366902c2cd733a96eafa889b8.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/104?copy=holo"
+    },
+    "bw5-105:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d16e1db30ba5a65ffe52619132952959.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/105?copy=holo"
+    },
+    "bw5-106:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fe97e6f4b35643294891e652f7ce0b36.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/106?copy=holo"
+    },
+    "bw5-107:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/98ed0650e209042e4b4cab2b6b61bca4.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/107?copy=holo"
+    },
+    "bw5-108:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/da4118fbeec33e5b81d0f149a0b160a8.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/108?copy=holo"
+    },
+    "bw5-109:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d94a040e754161845ead4833c340db63.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/109?copy=holo"
+    },
+    "bw5-110:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2a387382ed15d85fecc980deadf55d01.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/110?copy=holo"
+    },
+    "bw5-111:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dc7da6ad99c43434378848b9021d70a1.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/111?copy=holo"
+    },
+    "bw5-1:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22build-a-bear%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/5a3a90586728c9b1ab266ffc159cd89a.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/1?copy=non-holo-build-a-bear-workshop-stamp"
+    },
+    "bw5-4:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-1st-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/b0b7e19799ac02077033060614174c1f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/4?copy=crosshatch-holo-1st-place-league-challenge-stamp"
+    },
+    "bw5-4:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-2nd-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/d1434f9761153a6f1a804dfa29d916e1.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/4?copy=crosshatch-holo-2nd-place-league-challenge-stamp"
+    },
+    "bw5-4:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-3rd-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/60df2a0b3f6e3130ccec3a9097c3e7e6.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/4?copy=crosshatch-holo-3rd-place-league-challenge-stamp"
+    },
+    "bw5-4:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-4th-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/f3d61346ac94f5fc7afd40dbb7be746c.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/4?copy=crosshatch-holo-4th-place-league-challenge-stamp"
+    },
+    "bw5-17:v141:%5B%22holo%22%2C%22pixel-cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/a4bfa029163c6bc24a491da3f572a6dd.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/17?copy=pixel-cosmos-holo"
+    },
+    "bw5-25:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22regional-championships%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/121cc14ccc83f5b7b25b0d4598e11fcd.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/25?copy=crosshatch-holo-regional-championships-stamp"
+    },
+    "bw5-29:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/881558196b845f9f10e8af152f890746.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/29?copy=non-holo"
+    },
+    "bw5-48:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22national-championships%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/d5cad8f8a1dd35da2e2b5c45cb6e2ee5.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/48?copy=crosshatch-holo-national-championships-stamp"
+    },
+    "bw5-52:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/4ef000fa141e6ea9414e88f6cb4d4a3c.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/52?copy=cracked-ice-holo"
+    },
+    "bw5-66:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/fbcc38609d8e54ded89025a14c089b92.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/66?copy=non-holo"
+    },
+    "bw5-66:v141:%5B%22holo%22%2C%22pixel-cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/631b8f37377a25d1d53145ce00e56f37.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/66?copy=pixel-cosmos-holo"
+    },
+    "bw5-71:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/a75fe57ee4667e994427c0e7da3f2e2f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/71?copy=cracked-ice-holo"
+    },
+    "bw5-82:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/0db89f3daa3f2829dfee9e75c66f1492.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/82?copy=non-holo"
+    },
+    "bw5-84:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22city-championships%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/0d4454c5a3851320bdabeff7e8823da7.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/84?copy=crosshatch-holo-city-championships-stamp"
+    },
+    "bw5-94:v141:%5B%22holo%22%2C%22mirror%22%2C%22%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/1be39738d5076109b0edd77419c1b42d.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/94?copy=crosshatch-holo-league"
+    },
+    "bw5-98:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22professor-program%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/edc95b1ff242ba7233164fda56f2bf2f.avif",
+      "reference": "https://pennysleeve.app/sets/english/dark-explorers/98?copy=crosshatch-holo-professor-program-stamp"
+    },
     "bw4-1:standard": {
       "image": "https://img.cardcorpus.com/s1/480/76a63cbc2ece45ded3acd0e2fe9a5ee7.avif",
       "reference": "https://pennysleeve.app/sets/english/next-destinies/1?copy=non-holo"
