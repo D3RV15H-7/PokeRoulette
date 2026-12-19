@@ -1,4 +1,5 @@
 import {applyRemainingBasePrices} from './remaining-base-prices.mjs';
+import {applyNobleVictoriesPrices} from './noble-victories-prices.mjs';
 import {applyEmergingPowersPrices} from './emerging-powers-prices.mjs';
 import {applyBlackWhiteBasePrices} from './black-white-base-prices.mjs';
 import {applyCallOfLegendsPrices} from './call-of-legends-prices.mjs';
@@ -477,6 +478,7 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  Object.assign(summary,applyUnleashedPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyBlackWhiteBasePrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyEmergingPowersPrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyNobleVictoriesPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyCallOfLegendsPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyUndauntedPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyExDragonPrices(snapshot,previous,reviewedVariantPrices,directData,now));

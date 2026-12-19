@@ -1,6 +1,466 @@
 {
   "version": 1,
   "byVariant": {
+    "bw3-1:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/403f4a9d7147bbeca44af2a3641b8ead.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/1?copy=non-holo"
+    },
+    "bw3-2:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/67519714d4eca9f43de4faa5ac86f187.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/2?copy=non-holo"
+    },
+    "bw3-3:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9d838811fb646a39aa52318e79bd089c.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/3?copy=holo"
+    },
+    "bw3-4:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/033e3fd1083f3aca109ab468abdd38d6.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/4?copy=non-holo"
+    },
+    "bw3-5:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ad3fcf6532828b85f1de89911839716f.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/5?copy=non-holo"
+    },
+    "bw3-6:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/136f692fa1219476b0ccf7b27a78eccb.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/6?copy=non-holo"
+    },
+    "bw3-7:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a30121876d5d537fea60e3d64cd6b70a.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/7?copy=non-holo"
+    },
+    "bw3-8:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d7e04c87601700f8f5ba87d67add877a.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/8?copy=non-holo"
+    },
+    "bw3-9:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/20c74984b577e1d3387aaa5dd4c093f8.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/9?copy=non-holo"
+    },
+    "bw3-10:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/64040cc8afb752c3878eeb771853b286.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/10?copy=non-holo"
+    },
+    "bw3-11:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/59442479a668dec4acb3ada22b131e0b.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/11?copy=non-holo"
+    },
+    "bw3-12:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d08362d2d4ae5a64b301e7fd31ab7083.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/12?copy=non-holo"
+    },
+    "bw3-13:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6f446ba8766a23ccea627742556cfd0e.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/13?copy=holo"
+    },
+    "bw3-14:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/09f7013f5f6b68cb8b95c8a5d5b52dc4.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/14?copy=holo"
+    },
+    "bw3-15:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7acbe41c7587785c27502a42d2eea441.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/15?copy=holo"
+    },
+    "bw3-16:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f4e88e0b458ab128f459850c7dba1ae4.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/16?copy=non-holo"
+    },
+    "bw3-17:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9f802c32d413bd11cdff93c48b1b6613.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/17?copy=non-holo"
+    },
+    "bw3-18:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/37d9e7291c6183e7459f5f3ba6daa4cc.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/18?copy=non-holo"
+    },
+    "bw3-19:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7be262e7ba43b6eda3dc435ee99f15bc.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/19?copy=non-holo"
+    },
+    "bw3-20:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a67709f7150434b09d490e02c3fab323.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/20?copy=non-holo"
+    },
+    "bw3-21:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d639e06a0d0bb1e252906a29e2235e8d.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/21?copy=non-holo"
+    },
+    "bw3-22:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cbf37da03a506e04aea5b4c5f46b8d7e.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/22?copy=non-holo"
+    },
+    "bw3-23:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cf9245c6b6e0756d004c60b9b9df8cac.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/23?copy=non-holo"
+    },
+    "bw3-24:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1fdad3ae824a2f459999f9e84f08181e.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/24?copy=non-holo"
+    },
+    "bw3-25:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c702b9b551d8f0e11385450af48df708.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/25?copy=non-holo"
+    },
+    "bw3-26:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fda987e00ab453fd472597b340579389.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/26?copy=non-holo"
+    },
+    "bw3-27:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f5fec06795c43fafaddf31d4fa0aec1c.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/27?copy=non-holo"
+    },
+    "bw3-28:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7e11ddc0827442acded3a46608d29536.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/28?copy=non-holo"
+    },
+    "bw3-29:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ee78624c14a9596f189b01b3629349e4.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/29?copy=non-holo"
+    },
+    "bw3-30:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0f160b620b5a1242b734d8a337f9094d.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/30?copy=non-holo"
+    },
+    "bw3-31:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e0dfeec78403c8d3aecee8ae64d6c2d4.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/31?copy=non-holo"
+    },
+    "bw3-32:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1b7c5027a49dd60cdad35d4bb63fe1bb.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/32?copy=non-holo"
+    },
+    "bw3-33:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8738ebc074c8783baba80e2d50740b32.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/33?copy=non-holo"
+    },
+    "bw3-34:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d3142a9395117821d6f3a52a059cd5bc.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/34?copy=holo"
+    },
+    "bw3-35:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6bbbc5363b643b7901976a17c9329072.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/35?copy=non-holo"
+    },
+    "bw3-36:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7b921a1a6338d39911718dfe08e0ab0f.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/36?copy=non-holo"
+    },
+    "bw3-37:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ae8388dbfd4cf1a619ebc7e498e86ff1.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/37?copy=non-holo"
+    },
+    "bw3-38:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2927fa3f32f51258a8a2df283f0cb388.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/38?copy=non-holo"
+    },
+    "bw3-39:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2bf90e6b6f924aa45d7e0e4b6fca9f59.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/39?copy=non-holo"
+    },
+    "bw3-40:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ae8ba2a3ac0f96577a82db8ad44d67c9.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/40?copy=non-holo"
+    },
+    "bw3-41:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/661bffe8d074ae5eada7924450c318ed.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/41?copy=holo"
+    },
+    "bw3-42:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/557db3b2c029308579969f0983a46f46.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/42?copy=non-holo"
+    },
+    "bw3-43:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4c5f8c117c2b79fad877d5ee208d8c28.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/43?copy=non-holo"
+    },
+    "bw3-44:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a48eac167f9f84407979b84692facc8c.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/44?copy=non-holo"
+    },
+    "bw3-45:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/549efa42fefd5519d2f520aa40403bed.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/45?copy=non-holo"
+    },
+    "bw3-46:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/10e35611490d86bec89353cd5f0742d2.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/46?copy=non-holo"
+    },
+    "bw3-47:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/544942b6e159a7165a109d54618b05b3.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/47?copy=non-holo"
+    },
+    "bw3-48:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3c677403a60b6cfd9e055eb79165d3f1.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/48?copy=non-holo"
+    },
+    "bw3-49:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0aded9e7d01ec7ffbf660f8094013a2c.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/49?copy=non-holo"
+    },
+    "bw3-50:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f098080484a6edb9b847ec0017ea884f.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/50?copy=non-holo"
+    },
+    "bw3-51:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0b8900160e26c384b11560c19fbef6a2.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/51?copy=non-holo"
+    },
+    "bw3-52:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3e0eedc2ccb42018ba3690813e888a60.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/52?copy=non-holo"
+    },
+    "bw3-53:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e2e49f65c661ec32f9393d8c8d6fbecb.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/53?copy=non-holo"
+    },
+    "bw3-54:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8ba7b5be0abc5661ca812dfb3d9722bd.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/54?copy=non-holo"
+    },
+    "bw3-55:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/61e969ca60d8b53dacdafd0aa578b638.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/55?copy=non-holo"
+    },
+    "bw3-56:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/03b6dcde77ce814b1a9dba047869b7f6.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/56?copy=non-holo"
+    },
+    "bw3-57:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a75f64781f703533287468290d950516.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/57?copy=non-holo"
+    },
+    "bw3-58:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/df7f5867639d30696e20f31610026f40.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/58?copy=non-holo"
+    },
+    "bw3-59:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fc65c23a061af67796da64b2a30a6a86.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/59?copy=non-holo"
+    },
+    "bw3-60:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0c47171065126de9c80cbaf8b008e2bc.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/60?copy=non-holo"
+    },
+    "bw3-61:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b786cc8f0e969ec5fdf57ce728159051.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/61?copy=non-holo"
+    },
+    "bw3-62:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/27ab9f17abf5a0b497b9a8f9ea662c03.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/62?copy=non-holo"
+    },
+    "bw3-63:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3c3547758d38b7c557a5ff155cdb4f85.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/63?copy=non-holo"
+    },
+    "bw3-64:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8cff0b56328810713438a68b76b0f1ea.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/64?copy=holo"
+    },
+    "bw3-65:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b0fa8f3b6d13c4813d5ffa7cd202ea51.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/65?copy=non-holo"
+    },
+    "bw3-66:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/54c1aa779a5f9ea5a895583eae4e71ae.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/66?copy=non-holo"
+    },
+    "bw3-67:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c1af743b78f06211faa2252c6bb2e443.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/67?copy=non-holo"
+    },
+    "bw3-68:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d0d888de0dd64b55a7337532222ce407.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/68?copy=non-holo"
+    },
+    "bw3-69:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4a7809e860291a77ba18ca69223b3987.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/69?copy=non-holo"
+    },
+    "bw3-70:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/94d814e0655590a07ffbd36fc2416921.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/70?copy=non-holo"
+    },
+    "bw3-71:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1eaadd1b957add8ca1d985a8bbcae98c.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/71?copy=non-holo"
+    },
+    "bw3-72:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a3c2dfa212d26f4af5ee76f5f7fe8754.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/72?copy=non-holo"
+    },
+    "bw3-73:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bda1f7e2933a901cd48fecf509f3522f.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/73?copy=holo"
+    },
+    "bw3-74:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/99c4fb71ef5a4d48ea2496764ed7a272.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/74?copy=holo"
+    },
+    "bw3-75:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/29e57c07c06a234ce529087e2303289b.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/75?copy=non-holo"
+    },
+    "bw3-76:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/831a7cc9be52317af4bdc69d31079b7f.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/76?copy=non-holo"
+    },
+    "bw3-77:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/df2008bec280c43fe9e5e672585e8c5c.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/77?copy=non-holo"
+    },
+    "bw3-78:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/96f41003dad87fa0f15eecbcccdd303e.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/78?copy=non-holo"
+    },
+    "bw3-79:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/87b8a1e86f8e9a87de1b30228825ccba.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/79?copy=holo"
+    },
+    "bw3-80:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b1aea847e27874843cc7edb1ebc2c6e5.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/80?copy=non-holo"
+    },
+    "bw3-81:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9b09b02b1c0a49f92f1c2216b6c41404.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/81?copy=non-holo"
+    },
+    "bw3-82:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/098254d461d7194df3dc3e3355b33f2c.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/82?copy=holo"
+    },
+    "bw3-83:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1a463d9d5c40683c8ed379c7825f4ae5.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/83?copy=non-holo"
+    },
+    "bw3-84:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/26f42d2369be8395b52e12bb6dfbbe10.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/84?copy=holo"
+    },
+    "bw3-85:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bf32fd8bc504f716abb6752be2e078de.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/85?copy=non-holo"
+    },
+    "bw3-86:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/273e5ecac8c66004e4aaf1e56547248c.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/86?copy=non-holo"
+    },
+    "bw3-87:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/64baba809dc6156939d21d5ad0561a11.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/87?copy=non-holo"
+    },
+    "bw3-88:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9a92c127a8abf4960f71c8830f93ab4d.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/88?copy=holo"
+    },
+    "bw3-89:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5ed15fc869e8895caf0ab08d4692ce34.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/89?copy=non-holo"
+    },
+    "bw3-90:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fa4a6e6b1b10a553e5a0724a7ccc9ac1.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/90?copy=non-holo"
+    },
+    "bw3-91:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/65442b3e6eabfa4bb8afad28e8923b6e.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/91?copy=non-holo"
+    },
+    "bw3-92:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a191992f10b55dfde4b45ed5c2cd905d.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/92?copy=non-holo"
+    },
+    "bw3-93:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/433dfb777beee1f111e54bb616e0dde0.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/93?copy=non-holo"
+    },
+    "bw3-94:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f6860449932cfaf37052b1d8a3ca2e00.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/94?copy=non-holo"
+    },
+    "bw3-95:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/921b599a3853bc001f0212d759003c62.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/95?copy=non-holo"
+    },
+    "bw3-96:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/132762d2e6da7e6a70af99d19444fc29.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/96?copy=non-holo"
+    },
+    "bw3-97:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1af31bb6295c845f8c64c26357dbd78b.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/97?copy=holo"
+    },
+    "bw3-98:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ae2da873cb8cdfe46e6938d4c2d80989.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/98?copy=holo"
+    },
+    "bw3-99:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1e7543a3379e9a0909305b9c50219631.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/99?copy=holo"
+    },
+    "bw3-100:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d00fb53d3e345fd1cdb0abbe7a2f78b5.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/100?copy=holo"
+    },
+    "bw3-101:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/637df33de6dfb9975225de2f861cb7c0.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/101?copy=holo"
+    },
+    "bw3-102:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b49f04630348159727c01e57faf49481.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/102?copy=non-holo"
+    },
+    "bw3-3:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/db32090315a282ebbb7d5667f0c663e0.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/3?copy=non-holo"
+    },
+    "bw3-8:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22city-championships%22%5D%5D": {
+      "image": "https://tcgplayer-cdn.tcgplayer.com/product/163858_in_1000x1000.jpg",
+      "reference": "https://www.tcgplayer.com/product/163858"
+    },
+    "bw3-11:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22regional-championships%22%5D%5D": {
+      "image": "https://tcgplayer-cdn.tcgplayer.com/product/126198_in_1000x1000.jpg",
+      "reference": "https://www.tcgplayer.com/product/126198"
+    },
+    "bw3-12:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/066961755ce2989e6c0fac4da985a85f.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/12?copy=cracked-ice-holo"
+    },
+    "bw3-15:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/c3e7bd8c3430558c8af1eacf80c4ced9.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/15?copy=non-holo"
+    },
+    "bw3-32:v141:%5B%22holo%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/8dd10ba1562b2a260719eb27a08ac20f.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/32?copy=crosshatch-holo-play-pokemon-stamp"
+    },
+    "bw3-41:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/0b2b3cb1ce64e15b459801938c1d0fba.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/41?copy=non-holo"
+    },
+    "bw3-43:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pre-release%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/d5134ee5c1e350daa430e057be7f50f6.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/43?copy=non-holo-prerelease"
+    },
+    "bw3-80:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/5d2f009ac4021d77e6eeed92bc39643b.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/80?copy=cracked-ice-holo"
+    },
+    "bw3-80:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22national-championships%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/452b72c0935140842de80943042cbd7a.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/80?copy=crosshatch-holo-national-championships-stamp"
+    },
+    "bw3-84:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/b04a52f9a8d6854c30f56acc2e0d9c60.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/84?copy=non-holo"
+    },
+    "bw3-87:v141:%5B%22holo%22%2C%22league%22%2C%22%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/2725074c39444b8e8d691c697922cb71.avif",
+      "reference": "https://pennysleeve.app/sets/english/noble-victories/87?copy=crosshatch-holo-play-pokemon-stamp"
+    },
+    "30th-c-021:standard": {
+      "image": "https://tcgplayer-cdn.tcgplayer.com/product/716202_in_1000x1000.jpg",
+      "reference": "https://www.tcgplayer.com/product/716202"
+    },
     "bw2-1:standard": {
       "image": "https://img.cardcorpus.com/s1/480/cc244c7e052c7aa64fdfc43d73238d0a.avif",
       "reference": "https://pennysleeve.app/sets/english/emerging-powers/1"
