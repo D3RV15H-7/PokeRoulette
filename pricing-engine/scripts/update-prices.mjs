@@ -1,3 +1,8 @@
+import {applyKalosStarterSetPrices} from './kalos-starter-set-prices.mjs';
+import {applyXyBasePrices} from './xy-base-prices.mjs';
+import {applyFlashfirePrices} from './flashfire-prices.mjs';
+import {applyFuriousFistsPrices} from './furious-fists-prices.mjs';
+import {applyPhantomForcesPrices} from './phantom-forces-prices.mjs';
 import {applyRemainingBasePrices} from './remaining-base-prices.mjs';
 import {applyNextDestiniesPrices} from './next-destinies-prices.mjs';
 import {applyBoundariesCrossedPrices} from './boundaries-crossed-prices.mjs';
@@ -493,6 +498,11 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  Object.assign(summary,applyPlasmaFreezePrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyPlasmaBlastPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyLegendaryTreasuresPrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyKalosStarterSetPrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyXyBasePrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyFlashfirePrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyFuriousFistsPrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyPhantomForcesPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyDragonsExaltedPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyDarkExplorersPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyCallOfLegendsPrices(snapshot,previous,reviewedVariantPrices,directData,now));

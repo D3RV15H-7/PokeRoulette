@@ -8191,6 +8191,2438 @@
     "bw1-71:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
       "image": "https://tcgplayer-cdn.tcgplayer.com/product/235686_400w.jpg",
       "reference": "https://www.tcgplayer.com/product/235686"
+    },
+    "xy0-1:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bfa5eb6e22263c9d5d366783a6041d93.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/1?copy=non-holo"
+    },
+    "xy0-2:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6782509afb19755f298580bf402bd175.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/2?copy=non-holo"
+    },
+    "xy0-3:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6dd4e6068ad19771b4911a04b0d24f18.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/3?copy=non-holo"
+    },
+    "xy0-4:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c6b0dc01ec8a32da840eea22a6d1fc54.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/4?copy=non-holo"
+    },
+    "xy0-5:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3c5479f71d6aa34fba819036c1175b05.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/5?copy=non-holo"
+    },
+    "xy0-6:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b76c36ea81a131664e70d209a061384e.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/6?copy=non-holo"
+    },
+    "xy0-7:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cf4d49c1a5dec5481d2a93f43c90d815.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/7?copy=non-holo"
+    },
+    "xy0-8:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/250bfdf87984d02df4073cfaac292377.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/8?copy=non-holo"
+    },
+    "xy0-9:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bc067aa8edeaff8adc8530b94a253b49.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/9?copy=non-holo"
+    },
+    "xy0-10:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/04cba327199a2eb3fbb56065205f6e79.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/10?copy=non-holo"
+    },
+    "xy0-11:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ad4efde425dcef6ed47b3b2a2086d555.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/11?copy=non-holo"
+    },
+    "xy0-12:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/af3f706a6d88049afeea47ca2bfcbc7a.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/12?copy=non-holo"
+    },
+    "xy0-13:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c6c136a60624670274bf52ca52632512.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/13?copy=non-holo"
+    },
+    "xy0-14:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e8a9d32e5b1b6f01399c813c680bf30e.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/14?copy=non-holo"
+    },
+    "xy0-15:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5592f1de26752be81aeee742de2d2a14.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/15?copy=non-holo"
+    },
+    "xy0-16:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f9531cc9ea668039ea0348236e73e00f.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/16?copy=non-holo"
+    },
+    "xy0-17:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6d3c681ccb00b3399e5fc4a974cd3b76.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/17?copy=non-holo"
+    },
+    "xy0-18:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b59673be2042ecbd8b372c6ac576ea73.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/18?copy=non-holo"
+    },
+    "xy0-19:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/309bbdced7a7cfab718cce739d36c612.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/19?copy=non-holo"
+    },
+    "xy0-20:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/25ac14d10c7cbb003686ea2c34e0790d.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/20?copy=non-holo"
+    },
+    "xy0-21:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a506364cb5ef2caf79e156757851b619.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/21?copy=non-holo"
+    },
+    "xy0-22:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1a9f0d90e5a6a3d9c4a8046b94bf6256.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/22?copy=non-holo"
+    },
+    "xy0-23:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/90b16b5156547f83a83a9209dd296944.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/23?copy=non-holo"
+    },
+    "xy0-24:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/51a4d74192c88b56d2fbe2c08647082e.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/24?copy=non-holo"
+    },
+    "xy0-25:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/75d263289871e69370861d3d2e115509.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/25?copy=non-holo"
+    },
+    "xy0-26:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/94074742beaf5126e49dd5a61222f95e.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/26?copy=non-holo"
+    },
+    "xy0-27:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ebf196573ea97318318d1f72946f6a60.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/27?copy=non-holo"
+    },
+    "xy0-28:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9edadadf466b6beab2e244d7b661271b.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/28?copy=non-holo"
+    },
+    "xy0-29:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2d8085e824460f16ff78025812ae3c1e.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/29?copy=non-holo"
+    },
+    "xy0-30:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8d4b4d36c49a4bc1b2a47146ae2d799c.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/30?copy=non-holo"
+    },
+    "xy0-31:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a6c96a2276e8817b18d3c51a1acdf944.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/31?copy=non-holo"
+    },
+    "xy0-32:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f5fa3889269fa187ec97b56995e63e0d.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/32?copy=non-holo"
+    },
+    "xy0-33:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/90661301289418441f6245b0aff78d57.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/33?copy=non-holo"
+    },
+    "xy0-34:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b03cfc1abb74c33dfb5f24d4b328bb5c.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/34?copy=non-holo"
+    },
+    "xy0-35:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1381a131ee36a60e87d8e68ff11bb52c.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/35?copy=non-holo"
+    },
+    "xy0-36:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1f505bcee5bf3318e6e831181b85ebb3.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/36?copy=non-holo"
+    },
+    "xy0-37:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e4eed3d96439a80b9ab3e90f2aca4aa0.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/37?copy=non-holo"
+    },
+    "xy0-38:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0834b5c5c3418b4b8f1c6473042e7350.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/38?copy=non-holo"
+    },
+    "xy0-39:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/785d7e050685584b41b4837b762357c9.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/39?copy=non-holo"
+    },
+    "xy0-36:v141:%5B%22holo%22%2C%22mirror%22%2C%22%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/bad54efc1d8c12f3dce105ef4a93ce8a.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/36?copy=crosshatch-holo-league"
+    },
+    "xy0-39:v141:%5B%22holo%22%2C%22mirror%22%2C%22%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/d9c2f6ebe83bae62460b2cc273ff9273.avif",
+      "reference": "https://pennysleeve.app/sets/english/kalos-starter-set/39?copy=crosshatch-holo-league"
+    },
+    "xy0-34:v141:%5B%22holo%22%2C%22mirror%22%2C%22%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://tcgplayer-cdn.tcgplayer.com/product/126176_in_1000x1000.jpg",
+      "reference": "https://www.tcgplayer.com/product/126176/pokemon-league-and-championship-cards-crushing-hammer-34-39-pokemon-league"
+    },
+    "xy1-1:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a18a162c2e2a9e8e05f71a904094ce89.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/1?copy=holo"
+    },
+    "xy1-2:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5fcd2b87804bb65d6fe16f7c9cdfc51a.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/2?copy=holo"
+    },
+    "xy1-3:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8ca338b0c061db5470c2c3800decfc68.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/3?copy=non-holo"
+    },
+    "xy1-4:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6000eb0201fa14292bb040b115ea5173.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/4?copy=non-holo"
+    },
+    "xy1-5:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6d000b76b145c1f02dc3bcb74a160d49.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/5?copy=non-holo"
+    },
+    "xy1-6:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6517a47813c36908c979cd3e2adcf0c6.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/6?copy=non-holo"
+    },
+    "xy1-7:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3c07a175f3389f4faef2158e24966343.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/7?copy=non-holo"
+    },
+    "xy1-8:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1b49bfdc99b4bbad25c88da3c5ac17b4.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/8?copy=non-holo"
+    },
+    "xy1-9:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a08d38ea2133ef08c9d13026e15e5c64.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/9?copy=non-holo"
+    },
+    "xy1-10:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d73fd02725b2506daf702e44a7f88ef4.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/10?copy=non-holo"
+    },
+    "xy1-11:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/406cb0db903c5a2c87b7222ad2ce8245.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/11?copy=non-holo"
+    },
+    "xy1-12:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/85dfed8b8956066bf20aa7f83db0e501.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/12?copy=non-holo"
+    },
+    "xy1-13:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0e07b4420df5bf303e9fd399a10b288e.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/13?copy=non-holo"
+    },
+    "xy1-14:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4a0bb2883b9dff549f8b332cb509567c.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/14?copy=holo"
+    },
+    "xy1-15:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c60f2926441cf2d634b9f8121a5d7cba.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/15?copy=non-holo"
+    },
+    "xy1-16:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/93595a84ec5d71d990f46cfd1d3e044e.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/16?copy=non-holo"
+    },
+    "xy1-17:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c5303cbe3909f2ecc9942f17a72fd47d.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/17-vivillon?copy=holo"
+    },
+    "xy1-18:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c4c5fbbe378a93a253c956a02a62fb3b.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/18?copy=non-holo"
+    },
+    "xy1-19:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0d5195a3f231b7472a37aa272a0c5adc.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/19?copy=holo"
+    },
+    "xy1-20:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4f99b2f07f6b1311cddaa2b66423a24d.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/20?copy=non-holo"
+    },
+    "xy1-21:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/66934a3dcce243770d226f8183a41fc2.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/21?copy=non-holo"
+    },
+    "xy1-22:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/039cc9bb718d70f260d857b062634b6d.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/22?copy=non-holo"
+    },
+    "xy1-23:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/206b81b1c434fef17ef8925e7640b172.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/23?copy=non-holo"
+    },
+    "xy1-24:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/90a7226c1738028076061c02c57a29da.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/24?copy=non-holo"
+    },
+    "xy1-25:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f3ad616568f1d669d83b96f09b24f3ce.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/25?copy=non-holo"
+    },
+    "xy1-26:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b38e9d030a112a6764d1982c9ee497ec.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/26?copy=holo"
+    },
+    "xy1-27:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/23170a0d6eb59542ace4de2d332045c4.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/27?copy=non-holo"
+    },
+    "xy1-28:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/555f22ed1e7e183f3babda7d07e4a1ad.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/28?copy=holo"
+    },
+    "xy1-29:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/38e32ded9c167d2980efa7d56a8759c5.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/29?copy=holo"
+    },
+    "xy1-30:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d3a3c03339bc222d69728560727d9e45.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/30?copy=holo"
+    },
+    "xy1-31:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f07c561fc6609d46a85b459f3c1bfe0c.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/31?copy=non-holo"
+    },
+    "xy1-32:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/03b7c0d009dd8172db99ce6f6104018f.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/32?copy=non-holo"
+    },
+    "xy1-33:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fbaed683c209aaf8ebd372c695efff9d.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/33?copy=non-holo"
+    },
+    "xy1-34:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/12c14bdb449eba3eea85557f16886671.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/34?copy=non-holo"
+    },
+    "xy1-35:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4d827a866a929d5216286fcb53f1c47e.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/35?copy=holo"
+    },
+    "xy1-36:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3b9f855b8b925a3d703697ce1f51fcb7.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/36?copy=non-holo"
+    },
+    "xy1-37:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/08835bf389a8f2b5857df458042082b8.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/37?copy=non-holo"
+    },
+    "xy1-38:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/15ec1d9215709904ebca03163e40739b.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/38?copy=non-holo"
+    },
+    "xy1-39:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cf511376f64a2c4873020ccc80d59e78.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/39?copy=non-holo"
+    },
+    "xy1-40:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d1f4946a71fb8664ae548a00690e4eee.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/40?copy=non-holo"
+    },
+    "xy1-41:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/44bb0894107ad384efd4446682d08083.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/41?copy=holo"
+    },
+    "xy1-42:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/012daaafa29ecb027afb94c046a5fc04.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/42?copy=non-holo"
+    },
+    "xy1-43:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/787d8d7fb5bec30e71cbce28a20bb2be.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/43?copy=holo"
+    },
+    "xy1-44:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b0b93a424f0835694823484b402d7c17.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/44?copy=non-holo"
+    },
+    "xy1-45:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d0c98869104bf497699c2620fb2fb13e.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/45?copy=non-holo"
+    },
+    "xy1-46:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ddb0078a84146fea4dc34ac2b2eaf03a.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/46?copy=holo"
+    },
+    "xy1-47:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/864fb8fc29c7d511af2d6fae8e705e4f.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/47?copy=non-holo"
+    },
+    "xy1-48:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/302a9da48bacee8776ad91cbfe9db9f1.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/48?copy=non-holo"
+    },
+    "xy1-49:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/93ee899e01c7823092ae4f6514d13aca.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/49?copy=non-holo"
+    },
+    "xy1-50:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/477d5940cfb5cc36a6b5e4ec39e13fd5.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/50?copy=non-holo"
+    },
+    "xy1-51:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c683bd63d492bddc5fcd8fed5ea78e70.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/51?copy=non-holo"
+    },
+    "xy1-52:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/59e739fa6c568801b7d24b47ffc0e144.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/52?copy=non-holo"
+    },
+    "xy1-53:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/097ae42f7519c87bf988aed34fb02654.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/53?copy=non-holo"
+    },
+    "xy1-54:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ca88d1237fc480dbb0cb13eb3b37f657.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/54?copy=non-holo"
+    },
+    "xy1-55:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/877c51ad3ddc37659d18845f16a50e8f.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/55?copy=holo"
+    },
+    "xy1-56:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8d8f9ffdf8ef0e9305a15a81254af728.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/56?copy=non-holo"
+    },
+    "xy1-57:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/112750c25230ed1e6e9ef8ebfd9c6b45.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/57?copy=holo"
+    },
+    "xy1-58:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/68e044857cf1c01323822c5965ee3a9c.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/58?copy=non-holo"
+    },
+    "xy1-59:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/677456b765812818a864a8a5ef6287ae.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/59?copy=non-holo"
+    },
+    "xy1-60:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cb33493863d149059a592c9faa7566c2.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/60?copy=non-holo"
+    },
+    "xy1-61:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6fbedaaaa42b7bdd38ecf64dcc33d353.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/61?copy=non-holo"
+    },
+    "xy1-62:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d1865470655413841a8d806f4756f245.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/62?copy=holo"
+    },
+    "xy1-63:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/db1e99610f1398f913943bf8467fcd7a.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/63?copy=non-holo"
+    },
+    "xy1-64:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3a3f22887a96ad1fe44e75c91f00fd93.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/64?copy=non-holo"
+    },
+    "xy1-65:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3ad5779671c7ce8639d89aaa5eccf44d.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/65?copy=non-holo"
+    },
+    "xy1-66:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cb8ec3338c8b5040143aab5d8cbd7136.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/66?copy=non-holo"
+    },
+    "xy1-67:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f29ee09afacae276b105b2622a22b71b.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/67?copy=non-holo"
+    },
+    "xy1-68:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dfdaea3b7be07c04c6f56d0f39f4ebc9.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/68?copy=non-holo"
+    },
+    "xy1-69:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/87e4899124ceced8de15fd4b9546265a.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/69?copy=non-holo"
+    },
+    "xy1-70:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/822ea98832ba38c54769d4bba08adb04.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/70?copy=non-holo"
+    },
+    "xy1-71:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/741685d7711723efafb871ffda8d4980.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/71?copy=non-holo"
+    },
+    "xy1-72:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e64fd188f3f900e733c6ca5d265bb0a0.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/72?copy=non-holo"
+    },
+    "xy1-73:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6b5f458c40ad569d35098dfd33a14faf.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/73?copy=holo"
+    },
+    "xy1-74:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9197034fd18dd78f0548351575df3c9c.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/74?copy=non-holo"
+    },
+    "xy1-75:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f7e1eff1a6974e4b0f45de6e01fa9a3f.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/75?copy=non-holo"
+    },
+    "xy1-76:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f07bf70d3655996ad8d544b3e067d1bd.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/76?copy=non-holo"
+    },
+    "xy1-77:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e6c85b98ca23ec7e03a859a0b8f25abc.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/77?copy=non-holo"
+    },
+    "xy1-78:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0a567eed2e3ed3b7f4d8e8838535f1d3.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/78?copy=non-holo"
+    },
+    "xy1-79:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8383e62d19c01cf20ab727fdc17e7929.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/79?copy=holo"
+    },
+    "xy1-80:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c2bcf2e52c128ed0d6dd170410d50a32.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/80?copy=holo"
+    },
+    "xy1-81:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2536465129717c8afe1f2b75b7fe3bb6.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/81?copy=non-holo"
+    },
+    "xy1-82:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5dd882fd161307e313c71868528db220.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/82?copy=non-holo"
+    },
+    "xy1-83:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dfa1719f4861991175b2358de10139ec.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/83?copy=non-holo"
+    },
+    "xy1-84:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fd44e4733fc4cf12b1d5c98cfb8bf85e.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/84?copy=non-holo"
+    },
+    "xy1-85:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/771f48b983c6960e779923718f84ac88.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/85?copy=non-holo"
+    },
+    "xy1-86:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/79228fa4ef1396390019ac8c810fc225.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/86?copy=holo"
+    },
+    "xy1-87:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d072273370de2cd871ee12aa6fb536b8.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/87?copy=non-holo"
+    },
+    "xy1-88:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6b422e8452081720335e8af503ab199e.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/88?copy=non-holo"
+    },
+    "xy1-89:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1f410576616068d20db95d9bb794f61a.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/89?copy=non-holo"
+    },
+    "xy1-90:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/faeab2ebe2977460129294a708deaaac.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/90?copy=non-holo"
+    },
+    "xy1-91:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c47f24eba5c778084ebff1482fdc3059.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/91?copy=non-holo"
+    },
+    "xy1-92:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5c5c0e221e635ce02f94d79dc2bb36f4.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/92?copy=non-holo"
+    },
+    "xy1-93:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3896db6186b714913a2ae22056832ee9.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/93?copy=holo"
+    },
+    "xy1-94:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f8c998a723badc16d27b8f9f236fff00.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/94?copy=non-holo"
+    },
+    "xy1-95:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/182feec664109edfffb7dc0d5aabeb86.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/95?copy=holo"
+    },
+    "xy1-96:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2b107a961814c82397f99bc7861534f8.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/96?copy=non-holo"
+    },
+    "xy1-97:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4f7fb4a12a6ca4b4c845d79053f511c4.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/97?copy=holo"
+    },
+    "xy1-98:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2797d1c233254c6210a4943d6bc2a518.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/98?copy=non-holo"
+    },
+    "xy1-99:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8f256929902ecc14848c47666ca87c23.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/99?copy=non-holo"
+    },
+    "xy1-100:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/08f917de180616726359cb49c8a7de24.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/100?copy=non-holo"
+    },
+    "xy1-101:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2756e332da746c1799d1514f7fb54e8a.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/101?copy=non-holo"
+    },
+    "xy1-102:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/74ccfe7aa9d0e946b96e01f641f32d0a.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/102?copy=non-holo"
+    },
+    "xy1-103:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/06abff19e088ddf163ab04297a2371d5.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/103?copy=non-holo"
+    },
+    "xy1-104:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d7f0c706a9db7038699a6998dd9ea935.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/104?copy=non-holo"
+    },
+    "xy1-105:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7fad2b05ba3cd99db6b0e67a027f9fc8.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/105?copy=non-holo"
+    },
+    "xy1-106:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e7bc1fc1ac785a2ff052a849fcdaf8aa.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/106?copy=non-holo"
+    },
+    "xy1-107:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7404b12cc39a95cf77161116ba496c49.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/107?copy=non-holo"
+    },
+    "xy1-108:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/20bf08ee368e1b4d3a8bcbe419a44bda.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/108?copy=non-holo"
+    },
+    "xy1-109:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/72fa377a6d217508c825b86accc259fa.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/109?copy=non-holo"
+    },
+    "xy1-110:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d171e2fa426011b9119df1b822b2b0ad.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/110?copy=non-holo"
+    },
+    "xy1-111:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9f031d8e40958e8d314ad72a86c56e80.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/111?copy=non-holo"
+    },
+    "xy1-112:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/21a9fb4f8402412f9f34682b13fcc753.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/112?copy=non-holo"
+    },
+    "xy1-113:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f715b0257d33823cd0b6020558198d63.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/113?copy=non-holo"
+    },
+    "xy1-114:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9c1e772515b5e3dba107664ab6d5f432.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/114?copy=holo"
+    },
+    "xy1-115:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b2a2cefcfdb2ce07685ce33aed24286b.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/115?copy=non-holo"
+    },
+    "xy1-116:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/76d9e1d6dae74b7826e3e04074502a53.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/116?copy=non-holo"
+    },
+    "xy1-117:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4e8aa5e5e213d24dbda55899479f3592.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/117?copy=non-holo"
+    },
+    "xy1-118:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6b981f447d07be8bdb00ab245acf91a7.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/118?copy=non-holo"
+    },
+    "xy1-119:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/daa28c769d5bbd44373a6d38864669e4.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/119?copy=non-holo"
+    },
+    "xy1-120:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9ef54bed194b3595d828c55c9922f1a0.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/120?copy=non-holo"
+    },
+    "xy1-121:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9776ed145f360848a517d3bba9ae16e4.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/121?copy=non-holo"
+    },
+    "xy1-122:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b3816d4bc8f79772e89c611d61c2fa7d.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/122?copy=non-holo"
+    },
+    "xy1-123:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/aede5fe0d2a300080d7683954c9df198.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/123?copy=non-holo"
+    },
+    "xy1-124:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/548653b7eba195d1c28c863a672b4033.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/124?copy=non-holo"
+    },
+    "xy1-125:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fa3305fe03ebb137ba47366f46f5b7f1.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/125?copy=non-holo"
+    },
+    "xy1-126:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/08e04abb286346386ff9b89fb4105af7.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/126?copy=non-holo"
+    },
+    "xy1-127:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e55f5b02b45d091367afe553349787a5.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/127?copy=non-holo"
+    },
+    "xy1-128:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c499feba04684f2c9bd4c1ef8fe53636.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/128?copy=non-holo"
+    },
+    "xy1-129:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f82662dc4e0fe3189cf1573218ec3e5d.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/129?copy=non-holo"
+    },
+    "xy1-130:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c6d9b03091556ebf56b05c145faba56d.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/130?copy=non-holo"
+    },
+    "xy1-131:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/18c13d1f8eb96c142975fb1b53762b3e.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/131?copy=non-holo"
+    },
+    "xy1-132:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/74c7dee28cd31bcd23b558d759ea27b3.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/132?copy=non-holo"
+    },
+    "xy1-133:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8727f527ee379a4e7237a8b2262277e4.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/133?copy=non-holo"
+    },
+    "xy1-134:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bfa5107d2baa3c31d86387cd98dccdb9.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/134?copy=non-holo"
+    },
+    "xy1-135:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6326055169190a082be818249cfb4868.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/135?copy=non-holo"
+    },
+    "xy1-136:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ab1d966401464e92d955e421ec5d11bd.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/136?copy=non-holo"
+    },
+    "xy1-137:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a0aa32123b2ad0c622a86ebdbcf06470.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/137?copy=non-holo"
+    },
+    "xy1-138:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f4eb4b266294857ffcf39f04384a2481.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/138?copy=non-holo"
+    },
+    "xy1-139:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5db775e4d8395f783301b440bc06f419.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/139?copy=non-holo"
+    },
+    "xy1-140:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/033cf4364364de8fce8d770e982ad16e.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/140?copy=non-holo"
+    },
+    "xy1-141:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/33bd2082b48a29d75a2da3a08adb3bba.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/141?copy=holo"
+    },
+    "xy1-142:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/df46ecca9eed8607c8d2c8ee59675160.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/142?copy=holo"
+    },
+    "xy1-143:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c5c0290064428f4188ab0cee8c31ba6e.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/143?copy=holo"
+    },
+    "xy1-144:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d36c81bbce4e88e1eabc8de5886118a2.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/144?copy=holo"
+    },
+    "xy1-145:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/aeda3235b66159877807713ec8346087.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/145?copy=holo"
+    },
+    "xy1-146:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a618b77f65d569a486709fb2129a3eb4.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/146?copy=holo"
+    },
+    "xy1-17:v141:%5B%22holo%22%2C%22%22%2C%22high-plains%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/d8c6f684b7236135ecf4c27152ca9d36.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/17-vivillon-high-plains-orange?copy=holo"
+    },
+    "xy1-14:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/a383f62e620811a02526691be5a7fafc.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/14?copy=cosmos-holo"
+    },
+    "xy1-17:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/9f6d164d6357da2c4b7c6e5060e3c2fa.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/17-vivillon?copy=cosmos-holo"
+    },
+    "xy1-19:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/8989e25ef12d866f622cfe22facea448.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/19?copy=cosmos-holo"
+    },
+    "xy1-26:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/6cf0214eaa606ff65f746445e013357b.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/26?copy=cosmos-holo"
+    },
+    "xy1-28:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/ab7702e6e2d6ed996a41bbfaef36b793.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/28?copy=cosmos-holo"
+    },
+    "xy1-41:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/693b72ea092d9d55868b7088b8948ce1.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/41?copy=cosmos-holo"
+    },
+    "xy1-42:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/6b61419a6619f44288308298c60d5b49.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/42?copy=cosmos-holo"
+    },
+    "xy1-43:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/24dde1830d4b05a9c0bc60565c2d58ef.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/43?copy=cosmos-holo"
+    },
+    "xy1-62:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/5954d9d613f8bd2b1cb8f2918e7332b1.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/62?copy=cosmos-holo"
+    },
+    "xy1-73:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/12eea4571c8de003bb6f0ad54cc2ff47.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/73?copy=cosmos-holo"
+    },
+    "xy1-114:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/81c59e05b09bd6e3f23c833aa8491c07.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/114?copy=cosmos-holo"
+    },
+    "xy1-43:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/e0af49d4213426f6d9ee4f0ed6fd61d0.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/43?copy=non-holo"
+    },
+    "xy1-93:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/ccc66a0484e7bd77606ef70bf70f8a3c.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/93?copy=non-holo"
+    },
+    "xy1-95:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/a1db3479079daf7770fe4477ca384377.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/95?copy=non-holo"
+    },
+    "xy1-78:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/664f3c56cedbab79a9f5a969c854fc9c.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/78?copy=cracked-ice-holo"
+    },
+    "xy1-96:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/d6f8b0f863326b5a26d4cc310d463f40.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/96?copy=cracked-ice-holo"
+    },
+    "xy1-56:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-1st-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/de4a121864e5cb863f24aa79268c855b.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/56?copy=crosshatch-holo-1st-place-league-challenge-stamp"
+    },
+    "xy1-56:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-2nd-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/dbddc56c10c94b0955a13eea92864153.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/56?copy=crosshatch-holo-2nd-place-league-challenge-stamp"
+    },
+    "xy1-56:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-3rd-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/cf646946604ffddfe17c52d357e35ef0.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/56?copy=crosshatch-holo-3rd-place-league-challenge-stamp"
+    },
+    "xy1-56:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-4th-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/53ac0874862e40dd798848afc1a8f437.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/56?copy=crosshatch-holo-4th-place-league-challenge-stamp"
+    },
+    "xy1-64:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-1st-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/95c8901c672b43c628e3a0889e881389.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/64?copy=crosshatch-holo-1st-place-league-challenge-stamp"
+    },
+    "xy1-64:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-2nd-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/8b54c6a106520f61f4df204a0daabfc7.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/64?copy=crosshatch-holo-2nd-place-league-challenge-stamp"
+    },
+    "xy1-64:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-3rd-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/d75b0c2c105166dcaa86f96987f95ed6.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/64?copy=crosshatch-holo-3rd-place-league-challenge-stamp"
+    },
+    "xy1-64:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-4th-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/f3af8c6cc39a804b828ab78570c52b91.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/64?copy=crosshatch-holo-4th-place-league-challenge-stamp"
+    },
+    "xy1-85:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22xy-spring-regional%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/946408ded091663f322df6b2f8f3280c.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/85?copy=crosshatch-holo-regional-championships-stamp"
+    },
+    "xy1-86:v141:%5B%22holo%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pre-release%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/40f10259cd9f3429e4862e14a227821d.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/86?copy=holo-prerelease"
+    },
+    "xy1-121:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/4ef734ba469c45004a61b8452a7fe3f1.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/121?copy=crosshatch-holo-league"
+    },
+    "xy1-122:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22professor-program%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/ea6dc8f9ff16f31ea16d00db26a3a28a.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/122?copy=crosshatch-holo-professor-program-stamp"
+    },
+    "xy1-123:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/72dbd8593efc0b003359f8f9a81a35fb.avif",
+      "reference": "https://pennysleeve.app/sets/english/xy-base-set/123?copy=crosshatch-holo-league"
+    },
+    "xy2-1:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d81e0cc94876f829380ae57d314237a2.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/1?copy=non-holo"
+    },
+    "xy2-2:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/712943aa1b45a3950cb4d2ef2c6aef59.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/2?copy=non-holo"
+    },
+    "xy2-3:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/94834f91051f41d87614d95d6eb5f288.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/3?copy=non-holo"
+    },
+    "xy2-4:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/222fcac1b489349febd71b00959d31d9.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/4?copy=non-holo"
+    },
+    "xy2-5:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/28dfd7c0da4217ab1c33a57ae645046b.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/5?copy=non-holo"
+    },
+    "xy2-6:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b82db5b7358cdf3bea1f00ede5df538f.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/6?copy=non-holo"
+    },
+    "xy2-7:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9ffbb526f1951d315d53a5732b7cefdc.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/7?copy=holo"
+    },
+    "xy2-8:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c09d3b86766cf9e3fc77934e189bce46.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/8?copy=non-holo"
+    },
+    "xy2-9:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/45b12fb374348a32a84e1e60a2069743.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/9?copy=non-holo"
+    },
+    "xy2-10:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1e8944fdd5ff4f8ef13619162f63ca8d.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/10?copy=non-holo"
+    },
+    "xy2-11:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/029747c0f803493c004d9ccbf12cee4f.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/11?copy=holo"
+    },
+    "xy2-12:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e3f411dbfa078f6466ebab1f3a6071ae.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/12?copy=holo"
+    },
+    "xy2-13:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3d7fc202f3bb59c6caef8817ad41039f.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/13?copy=holo"
+    },
+    "xy2-14:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3ff93a4d7ce05fd42c120f5d05fa84ad.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/14?copy=non-holo"
+    },
+    "xy2-15:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/eb1d2d089b0af038b372e56126c5efc2.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/15?copy=non-holo"
+    },
+    "xy2-16:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/29d0bcba699f9a1773694d311ec49e3b.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/16?copy=non-holo"
+    },
+    "xy2-17:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/66d7f8fa618264706966111b839aad3d.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/17?copy=non-holo"
+    },
+    "xy2-18:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1ac6b78dcf78229a572be211a2bb8606.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/18?copy=non-holo"
+    },
+    "xy2-19:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ff27d84d6a5e91d88620761020d59167.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/19?copy=non-holo"
+    },
+    "xy2-20:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/47805f022f6e491ff02034a9d710d45c.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/20?copy=holo"
+    },
+    "xy2-21:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/eeed1c3dd477492eb24e5dfac0cc7f84.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/21?copy=non-holo"
+    },
+    "xy2-22:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/936e41c25f6b19189f8f0b1392869e95.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/22?copy=non-holo"
+    },
+    "xy2-23:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/47441777c74b7da56293cd570b75c460.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/23?copy=holo"
+    },
+    "xy2-23:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/f49fb0d17666cf09c0f3297ce350d724.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/23?copy=non-holo"
+    },
+    "xy2-24:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7bfc93380be51d7729b81ca2f0076c95.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/24?copy=non-holo"
+    },
+    "xy2-25:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3928334b8567fbb5f461a21ab02a9fe2.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/25?copy=non-holo"
+    },
+    "xy2-26:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1c19f699f21db2e8e6d202d9636f0f56.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/26?copy=non-holo"
+    },
+    "xy2-27:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/85bcfd170b6252961c1d9020ff2df538.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/27?copy=non-holo"
+    },
+    "xy2-28:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8bf3ade111b25438db1c6c90d6f51596.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/28?copy=non-holo"
+    },
+    "xy2-29:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/efae108e2e4fc8b461face370288c5b5.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/29?copy=non-holo"
+    },
+    "xy2-30:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e7fcf59257a91429d5f9c1ea913a2ca8.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/30?copy=non-holo"
+    },
+    "xy2-31:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/585f3161928c5259fc5e60300ace39c0.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/31?copy=non-holo"
+    },
+    "xy2-31:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-1st-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/6a334a19dc352c6709b8ca741447b83b.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/31?copy=crosshatch-holo-1st-place-league-challenge-stamp"
+    },
+    "xy2-31:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-2nd-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/eaff6984ac87ce8f592673b6c80e3239.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/31?copy=crosshatch-holo-2nd-place-league-challenge-stamp"
+    },
+    "xy2-31:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-3rd-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/cb8f28eda6d84c9e5a2cc0d9fc27f0dc.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/31?copy=crosshatch-holo-3rd-place-league-challenge-stamp"
+    },
+    "xy2-31:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-4th-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/8aed2edab6d5b2ca6d19fe08f1883c7b.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/31?copy=crosshatch-holo-4th-place-league-challenge-stamp"
+    },
+    "xy2-32:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d4c60f5905ad4d6a0a5ee9eeab70ae1a.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/32?copy=non-holo"
+    },
+    "xy2-33:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b8153f68998a86f0f013ff29fecd5652.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/33?copy=non-holo"
+    },
+    "xy2-34:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/69f71fb989432cb9a0d1ea1adc2d641b.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/34?copy=non-holo"
+    },
+    "xy2-35:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6a9d990f4581991c2731fed9892dccfb.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/35?copy=holo"
+    },
+    "xy2-36:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9fc9b260f1c4dc5481013050ad28e1ee.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/36?copy=non-holo"
+    },
+    "xy2-37:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3b446b204980465d52ec5ab815a0de76.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/37?copy=non-holo"
+    },
+    "xy2-37:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/f11d5218c68ce5362cea4c320ffd21c8.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/37?copy=cracked-ice-holo"
+    },
+    "xy2-38:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bbf020c6206da6c44be769f32059e28e.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/38?copy=non-holo"
+    },
+    "xy2-39:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fea07fd2b20ba736fbde4f21e1868436.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/39?copy=non-holo"
+    },
+    "xy2-40:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/90103fd7d6f1ef4244ebb58bbd2e6172.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/40?copy=holo"
+    },
+    "xy2-41:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/049db90aa69e3d44e7bcf939900957e6.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/41?copy=holo"
+    },
+    "xy2-42:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d48c6e12b0d92c89238b1d2da5f9f8df.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/42?copy=non-holo"
+    },
+    "xy2-43:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/176605d97bad5ad736fab3e288ff5949.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/43?copy=non-holo"
+    },
+    "xy2-43:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/ec4ea61ef311f066f926a3adf61e3dc7.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/43?copy=cracked-ice-holo"
+    },
+    "xy2-44:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/601d7dedf3793f295ae2d5b4ea24a581.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/44?copy=non-holo"
+    },
+    "xy2-45:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5d18ef0108828f159d4961c89e9eb200.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/45?copy=non-holo"
+    },
+    "xy2-46:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d5f36025ff33a4bfc096574ac7f03452.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/46?copy=non-holo"
+    },
+    "xy2-47:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/14b118b9b87be5cf0cde689837d007bb.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/47?copy=non-holo"
+    },
+    "xy2-48:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2284f450c7ad9b4445b4c3aa5716d31e.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/48?copy=non-holo"
+    },
+    "xy2-49:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/92b6e8f0e77c4ee3690dc535a5200484.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/49?copy=non-holo"
+    },
+    "xy2-50:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/58a30cfc9f2eb59585ac3d713adbe636.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/50?copy=non-holo"
+    },
+    "xy2-51:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0f66106033fd92f2ff6a79194ab25151.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/51?copy=non-holo"
+    },
+    "xy2-52:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3f91d0e71c764fe126bd0c335c78e066.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/52?copy=non-holo"
+    },
+    "xy2-53:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/157bf47f916bd7700392fcc5693a9722.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/53?copy=non-holo"
+    },
+    "xy2-54:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f721dd02bed718cb4f6ba8bbb5be23db.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/54?copy=non-holo"
+    },
+    "xy2-55:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/acc809292f72a9bf1eb37086fd12d007.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/55?copy=non-holo"
+    },
+    "xy2-56:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7c56581bb36ba140883898eb1b4e0cb9.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/56?copy=non-holo"
+    },
+    "xy2-57:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/002ab751f3c0ed3b1e6b2405905fcca8.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/57?copy=non-holo"
+    },
+    "xy2-58:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/df347c6eee48cf1a2533327a00fc5281.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/58?copy=non-holo"
+    },
+    "xy2-59:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/38a3078a668d203782993b68ab7e928b.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/59?copy=non-holo"
+    },
+    "xy2-60:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/02a76677e0c23765861e9abb66913baf.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/60?copy=non-holo"
+    },
+    "xy2-61:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0f1318ba52d47878292b92104371317e.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/61?copy=non-holo"
+    },
+    "xy2-62:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/644133e20cac8400dbb96228506bd39e.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/62?copy=non-holo"
+    },
+    "xy2-63:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7b7fad031aecb7f8c8c6c212a1d93334.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/63?copy=non-holo"
+    },
+    "xy2-64:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3c4db1cff0f3df10c2de0f206752091c.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/64?copy=non-holo"
+    },
+    "xy2-65:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/31b11437aa422b13970429b023b6e6cc.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/65?copy=non-holo"
+    },
+    "xy2-66:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f0c5de4a1f6cda0fac2ad14355c31a7d.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/66?copy=holo"
+    },
+    "xy2-67:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cb0ba98df4b614b6cfa9a60a51d8201b.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/67?copy=non-holo"
+    },
+    "xy2-68:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/19489f5c79bf886fc14598ddbc6199cd.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/68?copy=holo"
+    },
+    "xy2-69:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/de219ea0fcea5e4e41d05090a9b51120.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/69?copy=holo"
+    },
+    "xy2-70:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/86820c12ef7563138db36dc8f5694bd7.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/70?copy=holo"
+    },
+    "xy2-70:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/79c74cbb60eb1e8266d0f257f04cccdc.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/70?copy=non-holo"
+    },
+    "xy2-71:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ffcc38f5323a37c73bcc0f3886ad5a33.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/71?copy=non-holo"
+    },
+    "xy2-72:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fcf92d4fec0341aef179ff872044584f.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/72?copy=non-holo"
+    },
+    "xy2-73:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a21956f1d8ad3470fa854c74998b60b4.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/73?copy=non-holo"
+    },
+    "xy2-74:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8e78dcd2a6284bd086dbb5949c6ea987.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/74?copy=holo"
+    },
+    "xy2-75:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/38661f6222e0f802b27c0630109862d0.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/75?copy=non-holo"
+    },
+    "xy2-76:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8a044ed7d9140d31b2d57e4360878de6.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/76?copy=non-holo"
+    },
+    "xy2-77:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4143fc53f3e303df31e372587d63cf7a.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/77?copy=non-holo"
+    },
+    "xy2-78:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/09cb25eb1239f151f32a40f047cbaa4c.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/78?copy=holo"
+    },
+    "xy2-79:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/704e6145c4b7fedca952cc11acadf01a.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/79?copy=holo"
+    },
+    "xy2-80:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6a7a16cec235e0c28968702540500355.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/80?copy=non-holo"
+    },
+    "xy2-80:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22build-a-bear%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/ec9c6aab0cf269ee3e89b224505b5b18.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/80?copy=non-holo-build-a-bear-workshop-stamp"
+    },
+    "xy2-81:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f481c10e1ec6ae04cf9b076308749fdc.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/81?copy=non-holo"
+    },
+    "xy2-82:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5e88171ccfae74eea32865429dda7807.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/82?copy=non-holo"
+    },
+    "xy2-83:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/19214848269f67b1006a6e2789eb2480.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/83?copy=non-holo"
+    },
+    "xy2-84:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8b75dd153b0437d3c0e46b1e6cc2cf48.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/84?copy=non-holo"
+    },
+    "xy2-85:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/713f94583a375bea881004d52fb97a77.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/85?copy=non-holo"
+    },
+    "xy2-86:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/27d84a0bb1dcd5a682d2e26215c1062a.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/86?copy=non-holo"
+    },
+    "xy2-87:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a4f4bb098cd6aa437ea4288f261f0235.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/87?copy=non-holo"
+    },
+    "xy2-88:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/35d8cfa94da38585188ab16144037044.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/88?copy=non-holo"
+    },
+    "xy2-89:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/26cd138199b5262c7714c529ff31fab6.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/89?copy=non-holo"
+    },
+    "xy2-89:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/d877d6fc485fd3b199f79828d5f4c74a.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/89?copy=crosshatch-holo-league"
+    },
+    "xy2-90:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2573f0b991144ef5237a922bdd3842ff.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/90?copy=non-holo"
+    },
+    "xy2-91:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/168697a65fd68091623584b40b92c6a3.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/91?copy=non-holo"
+    },
+    "xy2-91:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/27e08c080bf0aa50430675bf5b932eca.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/91?copy=crosshatch-holo-league"
+    },
+    "xy2-92:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/69f721ab566ad5dc2a9d032a472f8f33.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/92?copy=non-holo"
+    },
+    "xy2-93:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f4a7f57db8483a5dda0dbb91d369ba6f.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/93?copy=non-holo"
+    },
+    "xy2-94:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f6827707f8b2539c94e1e9757911789a.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/94?copy=non-holo"
+    },
+    "xy2-94:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/1bc20450a544dad6ea6223480eb49727.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/94?copy=crosshatch-holo-league"
+    },
+    "xy2-95:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e797657539f0ef2710469199c91b4add.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/95?copy=non-holo"
+    },
+    "xy2-96:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9ab20ceb5fa73dfa50a373eed557b5b8.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/96?copy=non-holo"
+    },
+    "xy2-97:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b414fa5ea1a7d032a69c9a8ea914301e.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/97?copy=non-holo"
+    },
+    "xy2-98:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f10c2f5be07b7923247dbc121f11ecac.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/98?copy=non-holo"
+    },
+    "xy2-99:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/185bd174256a83bbb958fb716be23307.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/99?copy=non-holo"
+    },
+    "xy2-100:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/21b1083bd97968139f84d54216823bda.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/100?copy=holo"
+    },
+    "xy2-101:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/90ea9284cc548898588807658d6557c1.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/101?copy=holo"
+    },
+    "xy2-102:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fb19f6d50522d5eb7227942a546d8f0e.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/102?copy=holo"
+    },
+    "xy2-103:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/de9aeb61f6bd6d6417e40c93025a773e.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/103?copy=holo"
+    },
+    "xy2-104:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b0355e62d2ca88fa20bccfa15461e3d5.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/104?copy=holo"
+    },
+    "xy2-105:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/082209f4d8d8bd6e77f29e660c40e82c.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/105?copy=holo"
+    },
+    "xy2-106:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/27e331750dca2683257a13c6f3933418.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/106?copy=holo"
+    },
+    "xy2-107:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0beaebae358ac70b84e6a5b1633ebd56.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/107?copy=holo"
+    },
+    "xy2-108:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cc26ed3be5d5ed6fc5002b3775814b9b.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/108?copy=holo"
+    },
+    "xy2-109:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/386724203190b9fff0cbb02fa6b3da6b.avif",
+      "reference": "https://pennysleeve.app/sets/english/flashfire/109?copy=holo"
+    },
+    "xy2-68:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://tcgplayer-cdn.tcgplayer.com/product/236076_in_1000x1000.jpg",
+      "reference": "https://www.tcgplayer.com/product/236076/pokemon-deck-exclusives-carbink-68-106"
+    },
+    "xy2-88:v141:%5B%22holo%22%2C%22sheen%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://tcgplayer-cdn.tcgplayer.com/product/189838_in_1000x1000.jpg",
+      "reference": "https://www.tcgplayer.com/product/189838/pokemon-miscellaneous-cards-and-products-blacksmith-88-106-sheen-holo"
+    },
+    "xy2-89:v141:%5B%22holo%22%2C%22sheen%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://tcgplayer-cdn.tcgplayer.com/product/138127_in_1000x1000.jpg",
+      "reference": "https://www.tcgplayer.com/product/138127/pokemon-miscellaneous-cards-and-products-fiery-torch-89-106-sheen-holo"
+    },
+    "xy3-1:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/28c597051c2763a3d5f86e1bec9d5f31.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/1?copy=non-holo"
+    },
+    "xy3-2:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/41eb482e8feb4cb362f68d5a20c9c172.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/2?copy=non-holo"
+    },
+    "xy3-3:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ac5690cb6cf7dbb8de13e4775a06323d.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/3?copy=holo"
+    },
+    "xy3-4:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/84670d2c76065d3c9261b2f5c1dd888b.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/4?copy=holo"
+    },
+    "xy3-5:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fb2ad4bad0279b34f6c7f91ee9d2909c.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/5?copy=holo"
+    },
+    "xy3-6:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2c4e66fbf62ee238683c21e72f957269.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/6?copy=non-holo"
+    },
+    "xy3-7:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9919e24d5d6dbb2d39df92fa1b4d4e99.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/7?copy=non-holo"
+    },
+    "xy3-8:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a2bbe3937f74a8c81f15936b3221425f.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/8?copy=non-holo"
+    },
+    "xy3-9:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d946e3b08d2f530eb7874406923c9ea7.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/9?copy=non-holo"
+    },
+    "xy3-10:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7ee189c72b2eb8aef9182a9934a67211.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/10?copy=non-holo"
+    },
+    "xy3-11:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6a68663c1fa267e241f167bd5dc7a5b7.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/11?copy=non-holo"
+    },
+    "xy3-12:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/adefbd1f99448e8d3fc214d526908e9d.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/12?copy=non-holo"
+    },
+    "xy3-13:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0473d4296f18d10ff6c6f6544717403d.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/13?copy=non-holo"
+    },
+    "xy3-14:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4d2a7e153d871a69d93199d58deae929.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/14?copy=holo"
+    },
+    "xy3-15:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/edcdebb019ebf4227f8a28702f272754.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/15?copy=non-holo"
+    },
+    "xy3-16:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c1a27e8f2d7034af8d07e6136b3d187e.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/16?copy=non-holo"
+    },
+    "xy3-17:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/565fc29ae1782232881899fca54e049f.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/17?copy=holo"
+    },
+    "xy3-18:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b45013cb6049725eb4c7b5641a4aa333.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/18?copy=non-holo"
+    },
+    "xy3-19:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1d9ad7693282baef7549dbc0ec2ae327.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/19?copy=non-holo"
+    },
+    "xy3-20:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d80aa9178283d4ed83154eb651e017a7.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/20?copy=holo"
+    },
+    "xy3-21:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/05e4ba7e3826759044f66f4d0d22a4de.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/21?copy=non-holo"
+    },
+    "xy3-22:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a7509d2f8451bcfa31e4a2430c69561e.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/22?copy=non-holo"
+    },
+    "xy3-23:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ca88b4218394461c8e2949992c6398ff.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/23?copy=non-holo"
+    },
+    "xy3-24:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/141502a238a5a2c407706ab77a81595c.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/24?copy=holo"
+    },
+    "xy3-25:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/aa12925594f8b7795eb70384ece84ba0.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/25?copy=non-holo"
+    },
+    "xy3-26:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ca04bd49dd2b3c84f3e10457a05b4b89.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/26?copy=non-holo"
+    },
+    "xy3-27:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/42a4c8e692b6475f312fa4b78499a1ad.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/27?copy=non-holo"
+    },
+    "xy3-28:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f2236fc903e32dc32c3fbff395d8eb49.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/28?copy=non-holo"
+    },
+    "xy3-29:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/908a48934467f5e9f117ceb6146db669.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/29?copy=non-holo"
+    },
+    "xy3-30:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1078be2cb1b6b2aec2965d749987de0e.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/30?copy=non-holo"
+    },
+    "xy3-31:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6c1870b0f934130fae091166046e1edc.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/31?copy=non-holo"
+    },
+    "xy3-32:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0edc9ed7e92a06f272c4eeb03345831c.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/32?copy=non-holo"
+    },
+    "xy3-33:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3f73bce088102f2c50ee89651842520e.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/33?copy=non-holo"
+    },
+    "xy3-34:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5c4190a687cd6ccd3c0ad8c54489d114.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/34?copy=non-holo"
+    },
+    "xy3-35:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fa3d4ecf00b40dd1b2af86fa690b4691.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/35?copy=non-holo"
+    },
+    "xy3-36:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5c30c8ea009200ec09b3f3e31b626f51.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/36?copy=non-holo"
+    },
+    "xy3-37:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/91aea0ec69975d1492d7528af6cda878.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/37?copy=non-holo"
+    },
+    "xy3-38:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/af714c8b2a70933abc1c672a43911f95.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/38?copy=non-holo"
+    },
+    "xy3-39:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/93e648dbc67cfafd0e6bdf92fff2a1bd.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/39?copy=non-holo"
+    },
+    "xy3-40:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fa3f827b71eaa3843b647bfba39ee8e8.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/40?copy=non-holo"
+    },
+    "xy3-41:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/70c145f8947443e160be74730ffa304d.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/41?copy=non-holo"
+    },
+    "xy3-42:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/54c9d50ac208ea98642e752f74747d35.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/42?copy=non-holo"
+    },
+    "xy3-43:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/836b563dc76f718f89f8846b656b3d89.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/43?copy=non-holo"
+    },
+    "xy3-44:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9b928dfdd83ce88ea2d98f07408b1d5e.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/44?copy=non-holo"
+    },
+    "xy3-45:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dd39df3a7a0fcbff53db108765b24cb8.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/45?copy=non-holo"
+    },
+    "xy3-46:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b1f96aa337adeb8827136dc7ca02b8e7.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/46?copy=holo"
+    },
+    "xy3-47:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b7c60caec84476445b1b5876934a025b.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/47?copy=non-holo"
+    },
+    "xy3-48:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b6684a6693b578111cc94c4b397225c7.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/48?copy=non-holo"
+    },
+    "xy3-49:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b527994e48d10ca7beac4af0d928cb7c.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/49?copy=non-holo"
+    },
+    "xy3-50:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ed272c4533855863342c9231542ecd22.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/50?copy=non-holo"
+    },
+    "xy3-51:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/eb4a49427cad71832858e9c3355b87fa.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/51?copy=non-holo"
+    },
+    "xy3-52:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/41e62e62c67b2af8740b1e5f75dc4d09.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/52?copy=non-holo"
+    },
+    "xy3-53:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/53c9695a29664c66cafc5819457bd145.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/53?copy=non-holo"
+    },
+    "xy3-54:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7199492dfc255f2d3f7d4f8aeac56739.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/54?copy=holo"
+    },
+    "xy3-55:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/93b0f52eb428433742f9237299255c05.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/55?copy=holo"
+    },
+    "xy3-56:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d181e26416d32d286e4df9edf8727997.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/56?copy=non-holo"
+    },
+    "xy3-57:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dfce192620454ae2abc6cf800c88e139.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/57?copy=non-holo"
+    },
+    "xy3-58:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/79bc9145f16fa569b18172369141f338.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/58?copy=holo"
+    },
+    "xy3-59:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a8d1a1258f5561c561f8f46e650931ed.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/59?copy=non-holo"
+    },
+    "xy3-60:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/07458cc352bc8c75afd28eeacf8c1f8d.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/60?copy=non-holo"
+    },
+    "xy3-61:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8f477651cfbb939ad084702cb17ce9bb.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/61?copy=non-holo"
+    },
+    "xy3-62:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8562f754e138951fe8b0c34bce01c3cc.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/62?copy=non-holo"
+    },
+    "xy3-63:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/678a7ba20509079288d2f15b2eb0c174.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/63?copy=holo"
+    },
+    "xy3-64:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ace9f3c3f99ee1775be7c39e129782c0.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/64?copy=holo"
+    },
+    "xy3-65:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/15699f530053c89313b935e53962819e.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/65?copy=non-holo"
+    },
+    "xy3-66:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/89a962cec8f2ae64e6f21c48383a1d68.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/66?copy=non-holo"
+    },
+    "xy3-67:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/be54f7d322e923262bf1f17083049220.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/67?copy=non-holo"
+    },
+    "xy3-68:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e6dd8bc2510680db38b113b0b25bfe97.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/68?copy=non-holo"
+    },
+    "xy3-69:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/02879cf31d4d3806b5d6aead90306798.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/69?copy=non-holo"
+    },
+    "xy3-70:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d5e43604f10b49eeedbe2c901d7b2921.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/70?copy=non-holo"
+    },
+    "xy3-71:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c0eaae0e61c4ce231683eb1ca44e7786.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/71?copy=non-holo"
+    },
+    "xy3-72:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0cc27f7a1184016a098876262e733bd8.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/72?copy=non-holo"
+    },
+    "xy3-73:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9bb8e32fb7769a9eb8628653e61b9576.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/73?copy=non-holo"
+    },
+    "xy3-74:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/51c2cc1a2367bbbcd04dddfc218f4770.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/74?copy=holo"
+    },
+    "xy3-75:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5f362a65e291d5375886ac9a40a5a4d0.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/75?copy=non-holo"
+    },
+    "xy3-76:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8039de0df90484289d05f2f794119888.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/76?copy=non-holo"
+    },
+    "xy3-77:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/384a80287dd52ed418874371a64c4a59.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/77?copy=holo"
+    },
+    "xy3-78:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6bd4b490ba9f6aa3643814e5f76e221b.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/78?copy=non-holo"
+    },
+    "xy3-79:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cdf0439f08173e4a6ed01f6395a84436.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/79?copy=non-holo"
+    },
+    "xy3-80:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/66bbf18089835bf6decf3222ab6e95e9.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/80?copy=non-holo"
+    },
+    "xy3-81:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/de04648a2f185c512ae3b3a218b723fc.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/81?copy=non-holo"
+    },
+    "xy3-82:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/858856481b4d5931c47f224c399b0ba1.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/82?copy=non-holo"
+    },
+    "xy3-83:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a508c194a1e21eb45d6cd6797f1f03dd.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/83?copy=holo"
+    },
+    "xy3-84:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/305c68cab0482e32cac394d5c84c28ad.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/84?copy=non-holo"
+    },
+    "xy3-85:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2904750aa6f2e7977197c23e6292b046.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/85?copy=non-holo"
+    },
+    "xy3-86:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3aa93abb28fc418518fff11479fa492f.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/86?copy=non-holo"
+    },
+    "xy3-87:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a1da09376527347aba65b74b67dd7797.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/87?copy=non-holo"
+    },
+    "xy3-88:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0814aff970db28477cf775e3175d4339.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/88?copy=non-holo"
+    },
+    "xy3-89:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c474efb836a3be8a66821621e86b3241.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/89?copy=non-holo"
+    },
+    "xy3-90:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3b52fec366b919e3d7f8cb94bb759368.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/90?copy=non-holo"
+    },
+    "xy3-91:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fdee6445272c269dea884a7af64a4d33.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/91?copy=non-holo"
+    },
+    "xy3-92:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d0a21f95bb16287a0f9e0c00eb7155ae.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/92?copy=non-holo"
+    },
+    "xy3-93:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4c4c5e5e29122c91450e98503173c183.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/93?copy=non-holo"
+    },
+    "xy3-94:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/846a64c50904d43e99246d7b9cc531ce.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/94?copy=non-holo"
+    },
+    "xy3-95:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/98e82e83e76d7361f569ea42771c47a5.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/95?copy=non-holo"
+    },
+    "xy3-96:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8abf57b05ef6149e8b1cab5062ad5f14.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/96?copy=non-holo"
+    },
+    "xy3-97:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/424aba003cb7b3e00c015285d821e8d9.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/97?copy=non-holo"
+    },
+    "xy3-98:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2a00588a0bd97c5278aba75f6fafb51f.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/98?copy=non-holo"
+    },
+    "xy3-99:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9b0bbc1c92a458206641a9f2671d7f9f.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/99?copy=non-holo"
+    },
+    "xy3-100:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8c814f0ddecac023fcd8608c1d4aaeb7.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/100?copy=non-holo"
+    },
+    "xy3-101:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c6df5b08e8f1cf3d4f0e9e9f55a18cd2.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/101?copy=non-holo"
+    },
+    "xy3-102:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c04675d830931fa91c9156d90f36a57d.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/102?copy=non-holo"
+    },
+    "xy3-103:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ca003cb04b4b3f5df1313045df16bd98.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/103?copy=non-holo"
+    },
+    "xy3-104:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/39164f2087a0d0b804e27a18ee884da6.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/104?copy=non-holo"
+    },
+    "xy3-105:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7ce7785255df938f95ee61ec38a47486.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/105?copy=holo"
+    },
+    "xy3-106:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/28bb23d220aa3e695e0d658f3f53a1ea.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/106?copy=holo"
+    },
+    "xy3-107:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/87c86c98b0cf49d2d096c02cb0805ca3.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/107?copy=holo"
+    },
+    "xy3-108:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b5b8130af153bfaef9cd2b5fa326eaee.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/108?copy=holo"
+    },
+    "xy3-109:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f0d7021aa9b339074c1d4a1d26df2778.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/109?copy=holo"
+    },
+    "xy3-110:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5c9e1cd81d0b406444fd65e1f71e18a0.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/110?copy=holo"
+    },
+    "xy3-111:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/131fb2cb6843dfcf95f119df84e05211.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/111?copy=holo"
+    },
+    "xy3-112:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e2ece191b9d6d6a2f4b18146f918eb91.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/112?copy=holo"
+    },
+    "xy3-113:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1223d9fe5d85f13e4a774419caa9b619.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/113?copy=holo"
+    },
+    "xy3-3:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/863cb2a5a93bece46be84dafabcc790a.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/3?copy=non-holo"
+    },
+    "xy3-8:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-1st-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/578fe94951a81e26c3bd3f1a25d26200.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/8?copy=crosshatch-holo-1st-place-league-challenge-stamp"
+    },
+    "xy3-8:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-2nd-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/33feff0cd984e93289af7afeb098c0bd.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/8?copy=crosshatch-holo-2nd-place-league-challenge-stamp"
+    },
+    "xy3-8:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-3rd-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/cbfd388c4d6ed28d96797a251e0f41fa.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/8?copy=crosshatch-holo-3rd-place-league-challenge-stamp"
+    },
+    "xy3-8:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-4th-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/ed001b162738ae6842ef806f39f0a44b.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/8?copy=crosshatch-holo-4th-place-league-challenge-stamp"
+    },
+    "xy3-12:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22ffi-city%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/09e3b92df77f4df612d0537e355719e9.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/12?copy=crosshatch-holo-city-championships-stamp"
+    },
+    "xy3-14:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22ffi-national%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/480f8a79574a8dfd94f1b4b7fb5a3e29.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/14?copy=crosshatch-holo-national-championships-stamp"
+    },
+    "xy3-25:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/4abd7436e7980a07e77928a833d32a20.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/25?copy=cosmos-holo"
+    },
+    "xy3-26:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/0592f95a4ca7ecf793cca1c285b2581c.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/26?copy=cosmos-holo"
+    },
+    "xy3-61:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/045023613027a1ade9514ca0a6d8928c.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/61?copy=cosmos-holo"
+    },
+    "xy3-92:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://tcgplayer-cdn.tcgplayer.com/product/210205_400w.jpg",
+      "reference": "https://www.tcgplayer.com/product/210205"
+    },
+    "xy3-46:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/69d53637310fe7fb18a336fad49d0d85.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/46?copy=non-holo"
+    },
+    "xy3-58:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/e8814cb11d99ce212cceb96f9a8fab5d.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/58?copy=non-holo"
+    },
+    "xy3-68:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/fb0d13b6f7466c114eeabefed5cffbc4.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/68?copy=cracked-ice-holo"
+    },
+    "xy3-72:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/b100617eb57d2030e98ba2a81ef4e1d1.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/72?copy=cracked-ice-holo"
+    },
+    "xy3-88:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/8cbd693e912422f469f03b03a19b8e23.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/88?copy=crosshatch-holo-league"
+    },
+    "xy3-102:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/ece14a5ebfd785137b964424e673a743.avif",
+      "reference": "https://pennysleeve.app/sets/english/furious-fists/102?copy=crosshatch-holo-league"
+    },
+    "xy4-1:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ed548d6c46fa38125f4cc8e3ea67ad8e.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/1?copy=non-holo"
+    },
+    "xy4-2:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cf602a0180b8d768d5a268afcdcfebc8.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/2?copy=non-holo"
+    },
+    "xy4-3:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/196d7cb3e045b289665ad0005a181ec8.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/3?copy=non-holo"
+    },
+    "xy4-4:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2f6b664fd6cd2c40b1dd0c643c12c276.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/4?copy=non-holo"
+    },
+    "xy4-5:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5721ff30043c2d8137d853ac968b531b.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/5?copy=non-holo"
+    },
+    "xy4-6:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c9b573619f789bcc5077e19e51363cb0.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/6?copy=non-holo"
+    },
+    "xy4-7:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5ef2225e415ae168a074329c02bc28ae.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/7?copy=non-holo"
+    },
+    "xy4-8:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/764e40bac2e5d145fd47f137e4ad1c18.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/8?copy=non-holo"
+    },
+    "xy4-9:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/96db06140adf9490c9f37702a83509c1.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/9?copy=non-holo"
+    },
+    "xy4-10:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/352a646a8f6fe88fef6305b9d8f1dc1e.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/10?copy=non-holo"
+    },
+    "xy4-11:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/588873ab3886e5e51e07e75251216456.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/11?copy=non-holo"
+    },
+    "xy4-12:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a6926377280837306e9d9c26722c61b2.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/12?copy=holo"
+    },
+    "xy4-13:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/01f587e879c05b0b1b49edae8f492ae5.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/13?copy=non-holo"
+    },
+    "xy4-14:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ec7c97b887a8301ce748d27884a9e3e5.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/14?copy=non-holo"
+    },
+    "xy4-15:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1ea77f194cb99cadc38505230fc41441.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/15?copy=non-holo"
+    },
+    "xy4-16:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5fc4f92460c4414f10eda01330cc85a6.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/16?copy=non-holo"
+    },
+    "xy4-17:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b0ecf53f7f448d07254dc0d8116cde9b.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/17?copy=holo"
+    },
+    "xy4-18:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/13fff308d4cd05de417e0b902b99cfd0.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/18?copy=non-holo"
+    },
+    "xy4-19:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bb1309382b4ef0c03ad9eceb37ff2b03.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/19?copy=non-holo"
+    },
+    "xy4-20:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/64495d45dadeb96bc1f60a5a32c9fc0e.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/20?copy=non-holo"
+    },
+    "xy4-21:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a409887fe6c402a2eb5adeb58f1c8d79.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/21?copy=non-holo"
+    },
+    "xy4-22:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dfcb1b84dfaeb13e491dc31e7dc4d47c.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/22?copy=non-holo"
+    },
+    "xy4-23:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5fdafffa7ef376b9279d5860a506aa46.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/23?copy=holo"
+    },
+    "xy4-24:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9fc55a575ce3d7a308b6042e933f07c9.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/24?copy=holo"
+    },
+    "xy4-25:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dbbf7c7eafaf4805e03d72dda5ccdda3.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/25?copy=non-holo"
+    },
+    "xy4-26:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fd407568c133271c33439036f21ef2eb.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/26?copy=non-holo"
+    },
+    "xy4-27:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f1530b6975ca94b7b00ccd32f745282c.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/27?copy=non-holo"
+    },
+    "xy4-28:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c938bb5f2740b71b82127e9d4302f11c.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/28?copy=non-holo"
+    },
+    "xy4-29:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/49e3c9de4bf7cc8852aba08e3107a495.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/29?copy=non-holo"
+    },
+    "xy4-30:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d77d8c9892dc6b40ced2b7727e6991cc.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/30?copy=holo"
+    },
+    "xy4-31:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f0366b18e652928de05c40c0f611013b.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/31?copy=non-holo"
+    },
+    "xy4-32:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/367a30dcad5050aae5cb573c1ba4fb46.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/32?copy=non-holo"
+    },
+    "xy4-33:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5ab5f3310a7cc1c6d26371e1af07288f.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/33?copy=non-holo"
+    },
+    "xy4-34:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2b68bd670e30261ebc62d553cc115fbe.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/34?copy=holo"
+    },
+    "xy4-35:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f49c3c40c0e44d62030e3c0ed0f4ad2d.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/35?copy=holo"
+    },
+    "xy4-36:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c1883987464b39c3b29b7ca315ef64b3.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/36?copy=non-holo"
+    },
+    "xy4-37:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9b834cdaba38e2ccc3efc6e9a748a056.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/37?copy=non-holo"
+    },
+    "xy4-38:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4ece123b1005bd2af05f6264da8dbc31.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/38?copy=non-holo"
+    },
+    "xy4-39:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bfbf8fab280e6b875b1d7a294f70cf2e.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/39?copy=non-holo"
+    },
+    "xy4-40:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b24cc49af815f53bac186a42dc2e8c02.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/40?copy=non-holo"
+    },
+    "xy4-41:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8bcf5ce006c70a0092ffb2d177f0f405.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/41?copy=non-holo"
+    },
+    "xy4-42:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ec63d2b84abce39e401ea6ecbb3db7fc.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/42?copy=non-holo"
+    },
+    "xy4-43:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/002bdf81f3a10f563c74ac34fc58fa3d.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/43?copy=holo"
+    },
+    "xy4-44:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/84dc997b3128693dd0dd414a0efea52e.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/44?copy=non-holo"
+    },
+    "xy4-45:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0b5eddf967f87405e34fd10ca09980d5.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/45?copy=holo"
+    },
+    "xy4-46:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7818433e70d45ca1042968f5f676270e.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/46?copy=non-holo"
+    },
+    "xy4-47:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a38ff62fc75449e7819ce2e55efde987.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/47?copy=non-holo"
+    },
+    "xy4-48:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a3aad58e954756af945f7d561f8e0585.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/48?copy=non-holo"
+    },
+    "xy4-49:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8c431b43f3103055557095a8fd00a927.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/49?copy=non-holo"
+    },
+    "xy4-50:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/711f6aec2b739d0e680daf3d476f2f46.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/50?copy=holo"
+    },
+    "xy4-51:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/061725ea5b102058029e97e6c9057a17.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/51?copy=non-holo"
+    },
+    "xy4-52:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cc9356e1e0b8c07f67936ba746f3f8c1.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/52?copy=non-holo"
+    },
+    "xy4-53:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5d3807ff287d49f39e37c3e6a1ec4804.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/53?copy=non-holo"
+    },
+    "xy4-54:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b8fa8f7a4aecfdda63821e4ccdac2784.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/54?copy=non-holo"
+    },
+    "xy4-55:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/662c247ee3b2f0295311f9ca01e00111.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/55?copy=non-holo"
+    },
+    "xy4-56:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b549f4f5de0ac48e2aa6ebe5ca844ae6.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/56?copy=non-holo"
+    },
+    "xy4-57:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8848c73e7da00b0056513e4543315528.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/57?copy=non-holo"
+    },
+    "xy4-58:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/df4b1bb5cfd971079b0635d1d46b8f06.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/58?copy=holo"
+    },
+    "xy4-59:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/af49bcb8fc0451965b9accfd19958921.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/59?copy=non-holo"
+    },
+    "xy4-60:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e4c9ea18c228825bcc42655237b00a99.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/60?copy=non-holo"
+    },
+    "xy4-61:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ed0b646e33bc9de912d8e5952005bd7a.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/61?copy=non-holo"
+    },
+    "xy4-62:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2a4e272e637c91dd64c42b838590c484.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/62?copy=holo"
+    },
+    "xy4-63:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e44ce46ef53a05f9f7ef8f62c2886e99.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/63?copy=holo"
+    },
+    "xy4-64:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ad9624b676259528dbd2593bf253ddb9.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/64?copy=non-holo"
+    },
+    "xy4-65:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3e5c67a228b8aa4d7bd157d0b560bbc0.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/65?copy=holo"
+    },
+    "xy4-66:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d86f2420e459b7afe42466c445d28c29.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/66?copy=non-holo"
+    },
+    "xy4-67:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1d930b0b5e9ab65b631ffa7da1ad3a9c.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/67?copy=holo"
+    },
+    "xy4-68:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5dec0b5b4670fb6c48f38bd00f6fba5c.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/68?copy=non-holo"
+    },
+    "xy4-69:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/91c9a86fc15cf97c4f5c3bd567fa3d41.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/69?copy=holo"
+    },
+    "xy4-70:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/217569273e7656414d63ff5a7f5604a0.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/70?copy=non-holo"
+    },
+    "xy4-71:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1d00c1e5da570aed9e87cbc70c407655.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/71?copy=holo"
+    },
+    "xy4-72:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/92871e051bd9e92e6d40fa608910552e.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/72?copy=non-holo"
+    },
+    "xy4-73:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5462aa0c521a169f6a194becfaac8c65.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/73?copy=non-holo"
+    },
+    "xy4-74:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/547278f59bdb97ab4526de634314d784.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/74?copy=holo"
+    },
+    "xy4-75:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fb3754d51a014959e18d265e4e97c087.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/75?copy=non-holo"
+    },
+    "xy4-76:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cad5f6eb2fd94e2ebfade06a9be4d13e.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/76?copy=non-holo"
+    },
+    "xy4-77:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0ef1e3bbd44da864967295711a8df853.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/77?copy=holo"
+    },
+    "xy4-78:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d903c52c21ecb103f768ccf4dff7dbbb.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/78?copy=non-holo"
+    },
+    "xy4-79:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9574cf554a081d99d27f27e6c1c7418b.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/79?copy=non-holo"
+    },
+    "xy4-80:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/26bca149821c98d2b53e09cf91135c03.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/80?copy=non-holo"
+    },
+    "xy4-81:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/628554ac3994c573712180a7cad7c333.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/81?copy=non-holo"
+    },
+    "xy4-82:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/607bd9eef6af0e91c4819a0fe6e2c3f6.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/82?copy=non-holo"
+    },
+    "xy4-83:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/30499690b9bcd6a962f0129f033714c0.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/83?copy=non-holo"
+    },
+    "xy4-84:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/02ab5b9f9e5f3b3eeb055c75c640a6f9.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/84?copy=non-holo"
+    },
+    "xy4-85:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/daae4517614792818f2fa89f9ce715c4.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/85?copy=non-holo"
+    },
+    "xy4-86:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c8cb3c83731ff71028177fd8f3858847.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/86?copy=holo"
+    },
+    "xy4-87:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/770ce8ce48898ab7a7c1a0a874f582e8.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/87?copy=non-holo"
+    },
+    "xy4-88:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/09ce410edcf25a6d6c85c34765f0b3fc.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/88?copy=non-holo"
+    },
+    "xy4-89:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e574d781055e00acaf8503ab3b7336de.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/89?copy=non-holo"
+    },
+    "xy4-90:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d93372709db8e73e0512cef2061eca31.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/90?copy=non-holo"
+    },
+    "xy4-91:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/05de5864f35b12ac2880e59a51d2267d.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/91?copy=non-holo"
+    },
+    "xy4-92:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e8d239ee5bb503f5e6a10e3e458d5e28.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/92?copy=non-holo"
+    },
+    "xy4-93:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/52b28256157dbf2947bcba6b12d3db3c.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/93?copy=non-holo"
+    },
+    "xy4-94:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b0d4db36b85c7ba68664f59cadcf55fd.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/94?copy=non-holo"
+    },
+    "xy4-95:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3cf8ccd425b795065bf0b17d72e8cfee.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/95?copy=non-holo"
+    },
+    "xy4-96:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9d2a3d7206b942fc1e3f5867d54e2775.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/96?copy=non-holo"
+    },
+    "xy4-97:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e6ca7bdac12410114ab54ee0210ead3f.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/97?copy=holo"
+    },
+    "xy4-98:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ee7f1e3431db7d55b069e8c8e5b7eae9.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/98?copy=holo"
+    },
+    "xy4-99:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7185a56267996e7aefa55b364376744e.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/99?copy=non-holo"
+    },
+    "xy4-100:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7b2c7ced0b57487bcb7ebc9729861abe.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/100?copy=non-holo"
+    },
+    "xy4-101:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d2e4f1e9b990045e0cfb0ece1116fb75.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/101?copy=non-holo"
+    },
+    "xy4-102:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cd8be45804df6541a115d40e535c7702.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/102?copy=non-holo"
+    },
+    "xy4-103:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/234a3eb401c5ddc4cf03fd2be9d36044.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/103?copy=non-holo"
+    },
+    "xy4-104:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/729f39ca13d041a63b042bc81a7a0b7e.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/104?copy=non-holo"
+    },
+    "xy4-105:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8974f62f5434a9d89a7ab1beb28e1f36.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/105?copy=non-holo"
+    },
+    "xy4-106:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dba9ee683b1358da6516163ee50c62a8.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/106?copy=non-holo"
+    },
+    "xy4-107:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bd9c92378ea2f6fed48f60d8d7a7046f.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/107?copy=non-holo"
+    },
+    "xy4-108:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/27ad605a0fe95fc33dfec5c0ea94aca4.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/108?copy=non-holo"
+    },
+    "xy4-109:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f9bb814a06142ede777adcc3dfe33382.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/109?copy=non-holo"
+    },
+    "xy4-110:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dff1c5253b3d41d0b80513fb10f1e32a.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/110?copy=non-holo"
+    },
+    "xy4-111:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2208d078fd6cb985b079093b08361d78.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/111?copy=non-holo"
+    },
+    "xy4-112:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/66301291b11a10e3aebd6cba3912c4c5.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/112?copy=non-holo"
+    },
+    "xy4-113:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3ffaf4bc6fb32732e1e3c7325b90dd92.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/113?copy=holo"
+    },
+    "xy4-114:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6696abd34efb67510e9a5f8493259fe4.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/114?copy=holo"
+    },
+    "xy4-115:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cf38c23e2887750bcd7124ce95e46516.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/115?copy=holo"
+    },
+    "xy4-116:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7ea52b77f34ab614d8b1d6a5d196d7c6.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/116?copy=holo"
+    },
+    "xy4-117:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/209103b4e8ac4f8e00951a69c92f1a2e.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/117?copy=holo"
+    },
+    "xy4-118:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/80dc51926d7162a25d10e58562720a6e.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/118?copy=holo"
+    },
+    "xy4-119:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fa4c8eaf1c96fdaf3b66c58b708812bc.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/119?copy=holo"
+    },
+    "xy4-120:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9136bd24d79512eb5b04933ecef9782f.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/120?copy=holo"
+    },
+    "xy4-121:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/169e918468d566c75d0bf7459af01eac.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/121?copy=holo"
+    },
+    "xy4-122:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c8f2eadb607cc9d3cd771506c374529d.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/122?copy=holo"
+    },
+    "xy4-10:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/9b95c7f50ba035e68fdf676559b4a30a.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/10?copy=cracked-ice-holo"
+    },
+    "xy4-12:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/b6d3e8ed4686c50fc99b9c02747989e6.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/12?copy=non-holo"
+    },
+    "xy4-12:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/6a64bdad1e12a9c861dd5e750de5cb00.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/12?copy=cosmos-holo"
+    },
+    "xy4-17:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/8fada374a3c6bfdfbaf070656e5dc4d9.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/17?copy=non-holo"
+    },
+    "xy4-17:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/b33cdf99c8f2cc4d53eedaabb7ca26d1.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/17?copy=cosmos-holo"
+    },
+    "xy4-27:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/c2c55ad3207251305c27100d3e1efe06.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/27?copy=cracked-ice-holo"
+    },
+    "xy4-30:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/c9c9f287164107c5b9b870e7c1d976d8.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/30?copy=non-holo"
+    },
+    "xy4-66:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-1st-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/73e482938970b911564a317c65fc0b27.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/66?copy=crosshatch-holo-1st-place-league-challenge-stamp"
+    },
+    "xy4-66:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-2nd-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/601fac2092d0adbe8fad4c87f785c351.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/66?copy=crosshatch-holo-2nd-place-league-challenge-stamp"
+    },
+    "xy4-66:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-3rd-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/4a3affe167e587bca6b292f943653cb0.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/66?copy=crosshatch-holo-3rd-place-league-challenge-stamp"
+    },
+    "xy4-66:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22league-challenge-4th-place%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/a8e44663d875f9427bdd09f6596847e7.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/66?copy=crosshatch-holo-4th-place-league-challenge-stamp"
+    },
+    "xy4-74:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/0e13a1cf619c9628c7919efc8cc53af9.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/74?copy=cosmos-holo"
+    },
+    "xy4-77:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/9d7c9a3dbd1463ef8f956f6c21b45ac3.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/77?copy=cosmos-holo"
+    },
+    "xy4-93:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/8b53e3712060362577f264279f4c665b.avif",
+      "reference": "https://pennysleeve.app/sets/english/phantom-forces/93?copy=crosshatch-holo-league"
     }
   }
 }
