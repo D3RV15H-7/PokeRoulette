@@ -1,5 +1,10 @@
 import {applyRemainingBasePrices} from './remaining-base-prices.mjs';
 import {applyNextDestiniesPrices} from './next-destinies-prices.mjs';
+import {applyBoundariesCrossedPrices} from './boundaries-crossed-prices.mjs';
+import {applyPlasmaStormPrices} from './plasma-storm-prices.mjs';
+import {applyPlasmaFreezePrices} from './plasma-freeze-prices.mjs';
+import {applyPlasmaBlastPrices} from './plasma-blast-prices.mjs';
+import {applyLegendaryTreasuresPrices} from './legendary-treasures-prices.mjs';
 import {applyDragonsExaltedPrices} from './dragons-exalted-prices.mjs';
 import {applyDarkExplorersPrices} from './dark-explorers-prices.mjs';
 import {applyNobleVictoriesPrices} from './noble-victories-prices.mjs';
@@ -483,6 +488,11 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  Object.assign(summary,applyEmergingPowersPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyNobleVictoriesPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyNextDestiniesPrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyBoundariesCrossedPrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyPlasmaStormPrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyPlasmaFreezePrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyPlasmaBlastPrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyLegendaryTreasuresPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyDragonsExaltedPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyDarkExplorersPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyCallOfLegendsPrices(snapshot,previous,reviewedVariantPrices,directData,now));

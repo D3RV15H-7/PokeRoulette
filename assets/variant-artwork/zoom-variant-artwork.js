@@ -246,7 +246,7 @@
     if (Date.now() < assetsRetryAfter) return Promise.resolve({});
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
-    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=51', document.baseURI), {
+    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=52', document.baseURI), {
       signal:controller.signal, credentials:'same-origin'
     }).then(response => {
       if (!response.ok) throw new Error('Artwork index unavailable');
@@ -490,6 +490,7 @@
     if (verified) return verified;
     // For the audited set, only a verified per-printing image is allowed.
     // The source uses the base scan for all 87 ordinary Reverses.
+    if (typeof reviewedLateBlackWhiteCard==='function' && reviewedLateBlackWhiteCard(card)) return '';
     if (typeof reviewedDragonsExaltedNumber==='function' && reviewedDragonsExaltedNumber(card)) return '';
     if (typeof reviewedDarkExplorersNumber==='function' && reviewedDarkExplorersNumber(card)) return '';
     if (typeof reviewedNextDestiniesNumber==='function' && reviewedNextDestiniesNumber(card)) return '';
