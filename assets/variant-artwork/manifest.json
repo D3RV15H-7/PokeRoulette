@@ -10623,6 +10623,698 @@
     "xy4-93:v141:%5B%22holo%22%2C%22crosshatch%22%2C%22%22%2C%22standard%22%2C%5B%22play-pokemon%22%5D%5D": {
       "image": "https://img.cardcorpus.com/s1/480/8b53e3712060362577f264279f4c665b.avif",
       "reference": "https://pennysleeve.app/sets/english/phantom-forces/93?copy=crosshatch-holo-league"
+    },
+    "xy5-1:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b591e50a8e5313e1fb721b3e0d9bebc7.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/1?copy=non-holo"
+    },
+    "xy5-2:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fa69730cd60ffcf2a3560e7ba12daa0b.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/2?copy=non-holo"
+    },
+    "xy5-3:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b40d5234f50e7c0fad4ae33f4d119744.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/3?copy=non-holo"
+    },
+    "xy5-4:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/58f6e417557c6993875130c23a5d7f89.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/4?copy=non-holo"
+    },
+    "xy5-5:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3b1f7cf3dc9a35acee8537deb2e84508.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/5?copy=non-holo"
+    },
+    "xy5-6:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9d621a50ff76275642709efdeadfa203.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/6?copy=non-holo"
+    },
+    "xy5-6:v141:%5B%22holo%22%2C%22sheen%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/1148a46670b63f2e3a0f930c68db2dc3.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/6?copy=sheen-holo"
+    },
+    "xy5-7:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ecc74782910971db47420be6a31c19c0.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/7?copy=non-holo"
+    },
+    "xy5-8:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d79e32eddf6e154f980baa87ef5d27c9.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/8?copy=non-holo"
+    },
+    "xy5-9:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/889021034d71a3a6efd759afc734fec2.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/9?copy=holo"
+    },
+    "xy5-10:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e1a216ab3cd540253e894e0669ddc5a4.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/10?copy=non-holo"
+    },
+    "xy5-11:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4b9882ef636c38f4c73c1df87120f362.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/11?copy=non-holo"
+    },
+    "xy5-12:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/95fb796687bf441a9ad2f6007b75a978.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/12?copy=holo"
+    },
+    "xy5-13:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/21810cd54c972741f7878ec2ff449066.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/13?copy=non-holo"
+    },
+    "xy5-14:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2bbba454547c2bbcc96707d3683f9eef.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/14?copy=non-holo"
+    },
+    "xy5-15:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6d19e946bcb351bc4d1fb03d37accd95.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/15?copy=non-holo"
+    },
+    "xy5-16:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2b519721c360ea2b53d30f22029a024f.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/16?copy=non-holo"
+    },
+    "xy5-17:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9e07b1d8921b760b6c86f2e97a56e284.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/17?copy=non-holo"
+    },
+    "xy5-18:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f3d8e7bc491db29cb3ba5385fe4fb186.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/18?copy=non-holo"
+    },
+    "xy5-19:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c8017a6135217054f080333b68217174.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/19?copy=holo"
+    },
+    "xy5-20:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/79a4edb32715da5cf82838e4489df0c0.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/20?copy=non-holo"
+    },
+    "xy5-20:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22build-a-bear%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/3af982506a299f28e5496d501efd6083.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/20?copy=non-holo-build-a-bear-workshop-stamp"
+    },
+    "xy5-21:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2a3e597a79c1ecb41ba3ec1a664bfe77.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/21?copy=non-holo"
+    },
+    "xy5-22:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/76c2c632d12f6345d7b69b73c546ec59.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/22?copy=non-holo"
+    },
+    "xy5-23:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5be991f71876e4055a7e8b1d9bc40ca9.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/23?copy=non-holo"
+    },
+    "xy5-24:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9d11bb215d9e61c1eedca6497a51a507.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/24?copy=non-holo"
+    },
+    "xy5-25:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/496bab6de0b3e104c6f4303832c5bd84.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/25?copy=non-holo"
+    },
+    "xy5-25:v141:%5B%22holo%22%2C%22sheen%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/b9a9dd4325abf9adafffe9ab22ec491e.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/25?copy=sheen-holo"
+    },
+    "xy5-26:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3e88feae2309c33f51d56068d13e74dc.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/26?copy=non-holo"
+    },
+    "xy5-27:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/de5fe126c3f3e8f703c581d69a174d44.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/27?copy=non-holo"
+    },
+    "xy5-28:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c631a46ec24a0d22608a81e97931b859.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/28?copy=holo"
+    },
+    "xy5-29:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/800449731c6a50df34c33ecd33587d8d.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/29?copy=holo"
+    },
+    "xy5-30:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/915c20768b55daf318471012b1808189.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/30?copy=non-holo"
+    },
+    "xy5-31:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3c24f713a4a34e822a6393f22c6cd30f.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/31?copy=non-holo"
+    },
+    "xy5-32:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f08bccaaaf6b5a7574458540d2e01966.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/32?copy=non-holo"
+    },
+    "xy5-33:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9a04c3ceaa125d0cefd4e74077bc022a.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/33?copy=non-holo"
+    },
+    "xy5-33:v141:%5B%22holo%22%2C%22sheen%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/cb77ecf521ff6edfc86a3d43fbc22e1d.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/33?copy=sheen-holo"
+    },
+    "xy5-34:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/25c71d97667391746d781491103eb819.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/34?copy=non-holo"
+    },
+    "xy5-35:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a1cd1d4cd375960a13f464314ca54be0.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/35?copy=non-holo"
+    },
+    "xy5-36:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/881dcc95ac7cbc326d6df97af6e99f99.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/36?copy=holo"
+    },
+    "xy5-37:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7a6e8db2eb01403f9794855e18220fba.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/37?copy=non-holo"
+    },
+    "xy5-38:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e98bb063b6445579293b47367b6d055d.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/38?copy=holo"
+    },
+    "xy5-39:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0098bcbc00a169af4cd09a364681d260.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/39?copy=non-holo"
+    },
+    "xy5-40:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/de0d1a4350d63ff0257e2a8779c63842.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/40?copy=non-holo"
+    },
+    "xy5-41:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/595bf4f7081bf6177cfcd9ed6528b59c.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/41?copy=non-holo"
+    },
+    "xy5-42:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/131f5f55c8d2c7c5a345a4aad78f25db.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/42?copy=non-holo"
+    },
+    "xy5-43:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/572683debc895815c79f58168d9f82d1.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/43?copy=non-holo"
+    },
+    "xy5-44:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/09f0deb2a0f610dbee5c5424fc27020d.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/44?copy=holo"
+    },
+    "xy5-44:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/840d4fe60cb03b0ec02128990e691d73.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/44?copy=non-holo"
+    },
+    "xy5-45:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/13623f4d794ad8edcfb0f9a7ae7c94a9.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/45?copy=non-holo"
+    },
+    "xy5-46:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c774ec0584d307a18db8270827aebd83.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/46?copy=non-holo"
+    },
+    "xy5-47:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6bc086898e1754eb76ee0a821d6e9600.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/47?copy=non-holo"
+    },
+    "xy5-48:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/521d91f462aad8c0e1471284a4dbe22e.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/48?copy=non-holo"
+    },
+    "xy5-49:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/84e139907646a45bf7b4fa4ddc3b3583.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/49?copy=non-holo"
+    },
+    "xy5-50:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8e115dc04ea20b4dadf2e67f2cb9da60.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/50?copy=holo"
+    },
+    "xy5-51:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/082adeb5ca2ed5ffcd9db98f09352bcb.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/51?copy=non-holo"
+    },
+    "xy5-52:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cd80a6718df825f1e7aee8c9b8a9bdc0.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/52?copy=non-holo"
+    },
+    "xy5-53:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a14e736e7c793675565d6aa3542ee71a.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/53?copy=non-holo"
+    },
+    "xy5-53:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/2629171e222ea71213ed0528230e0530.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/53?copy=cracked-ice-holo"
+    },
+    "xy5-54:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/08f08c1d16ce92031231f5b2461f3a8d.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/54?copy=holo"
+    },
+    "xy5-55:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7054a3ce776c0d41027aafef6e45b232.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/55?copy=holo"
+    },
+    "xy5-56:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5e9dbf1be76f0f902e79493ceb95ebd0.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/56?copy=holo"
+    },
+    "xy5-56:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/bf82c2decf78082b00bac9bb250fd5e9.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/56?copy=non-holo"
+    },
+    "xy5-57:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/92b6c774088a7530192ee98ca646734e.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/57?copy=non-holo"
+    },
+    "xy5-58:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2fc30e0fa0b4e39ba38854b958fe14de.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/58?copy=non-holo"
+    },
+    "xy5-59:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ec0d59e38b9bb844af162f3ea6c1658a.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/59?copy=non-holo"
+    },
+    "xy5-60:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b458a1fba01afd3b2b68c5a0691625c9.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/60?copy=non-holo"
+    },
+    "xy5-61:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7a07d276bee6bd86ad31cdcd489ecbdd.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/61?copy=holo"
+    },
+    "xy5-61:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/973ccb9c31731c55721c4a68b73b3791.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/61?copy=non-holo"
+    },
+    "xy5-62:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a534c1078e26d53a7ba8a01d722f4e04.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/62?copy=non-holo"
+    },
+    "xy5-63:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/20ff2e23ef614f07419cb9b73beb98d3.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/63?copy=non-holo"
+    },
+    "xy5-64:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/47dc95bbd682bc41a7df611d8bcaefe0.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/64?copy=non-holo"
+    },
+    "xy5-65:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/872dab979c3289e42de7ea06bf5c63d5.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/65?copy=holo"
+    },
+    "xy5-66:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a888fbf8626431a9c0004226ab263c9d.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/66?copy=non-holo"
+    },
+    "xy5-67:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7a91201a1b3423bc1fc5434147223e65.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/67?copy=non-holo"
+    },
+    "xy5-68:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cca6467dd1e2d8ba01523e81814ee787.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/68?copy=non-holo"
+    },
+    "xy5-69:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7265fee1e5baace780a9af6aef285f63.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/69?copy=non-holo"
+    },
+    "xy5-70:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/11f511c740231caedd53d528f9587c90.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/70?copy=non-holo"
+    },
+    "xy5-71:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bea49f69aea6b3a6303a82a665cf4b65.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/71?copy=non-holo"
+    },
+    "xy5-72:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9abcc2fdde0c48c4997a7a8483499b39.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/72?copy=non-holo"
+    },
+    "xy5-73:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/94eb5ec4942b99a51fb43e1ce193a037.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/73?copy=non-holo"
+    },
+    "xy5-74:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b8e6f56f7b5a8a1766e1eb36c5ab7a82.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/74?copy=non-holo"
+    },
+    "xy5-75:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5b947573df6b1f9e22d3ef766658d953.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/75?copy=non-holo"
+    },
+    "xy5-76:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3fe924f0e7b88a45d0369213fab9a9a8.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/76?copy=non-holo"
+    },
+    "xy5-77:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a669e34893f0f13d36e128104e91fca5.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/77?copy=holo"
+    },
+    "xy5-78:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4e791c270aec5d240f7d6fca9e0fe084.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/78?copy=non-holo"
+    },
+    "xy5-79:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b491cc025844c31858b10e854bf85653.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/79?copy=non-holo"
+    },
+    "xy5-80:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/917667aeea709fbb17c70f556bf2f7cb.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/80?copy=holo"
+    },
+    "xy5-81:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/14fe28b1b62e108be42c1e74f099ab96.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/81?copy=non-holo"
+    },
+    "xy5-82:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f19ea42cdaac142771b13a65afd3e324.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/82?copy=non-holo"
+    },
+    "xy5-83:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/405dcc80a21f49a7ad6b4d61eb084c26.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/83?copy=non-holo"
+    },
+    "xy5-84:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/edbf44452192f89e0108e8b293f4d029.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/84?copy=non-holo"
+    },
+    "xy5-84:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/03c2e945cb92e2405b0cbfce4ee50920.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/84?copy=cracked-ice-holo"
+    },
+    "xy5-85:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6c080617bd33b08b136fe695d6764cba.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/85?copy=holo"
+    },
+    "xy5-86:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/db85bed3d6eaabeabf13db7ff0ee6c0b.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/86?copy=holo"
+    },
+    "xy5-87:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/91403aad5263100ba94c4bc9cfdba114.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/87?copy=non-holo"
+    },
+    "xy5-88:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6e378475fee0e7fad0e0947ad78c48c9.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/88?copy=holo"
+    },
+    "xy5-89:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/573652664d871732ee7534427afcf5af.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/89?copy=non-holo"
+    },
+    "xy5-90:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0d81e02ed04ed927bb22fdb13809f2b5.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/90?copy=non-holo"
+    },
+    "xy5-91:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9023f495d16a3fdce3ffc6c56e9e9036.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/91?copy=holo"
+    },
+    "xy5-92:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c09954dffeb7d294149aa0e1e246d1fc.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/92?copy=holo"
+    },
+    "xy5-93:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5be9a11ae525bfcf0444a87974ae5c62.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/93?copy=holo"
+    },
+    "xy5-94:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/89a4d3024633d6eea0442515437be7d5.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/94?copy=holo"
+    },
+    "xy5-95:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ccadc7b662c49b35d16dd7008e7c7622.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/95?copy=non-holo"
+    },
+    "xy5-96:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c3f67331a486598959e1cbcabca6ac4f.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/96?copy=non-holo"
+    },
+    "xy5-97:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3f22d36888d89c3c71e85d0d813d1e74.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/97?copy=holo"
+    },
+    "xy5-98:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fe3417ce7fb8042e00295311a7ea8a90.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/98?copy=non-holo"
+    },
+    "xy5-99:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/066a368f7631f9d3e1de9888126222bd.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/99?copy=non-holo"
+    },
+    "xy5-100:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/400eee1e7b3e9e25c9860a117e771d21.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/100?copy=holo"
+    },
+    "xy5-101:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/60499d76bf6ff3926b0f4a6ba8d07293.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/101?copy=non-holo"
+    },
+    "xy5-102:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d3ab455e3d7a66e97c8a9d70cd7c020c.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/102?copy=non-holo"
+    },
+    "xy5-103:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d52d8671da85870ebd982cbe63e398f9.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/103?copy=non-holo"
+    },
+    "xy5-104:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1230b58d4d432a6e31b2dba211e6f570.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/104?copy=holo"
+    },
+    "xy5-105:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8e282ebb3885f5ffbd499b5ad1e5e10a.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/105?copy=holo"
+    },
+    "xy5-106:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d1b20ada20ad27b7aab48c6b4a6db9ef.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/106?copy=holo"
+    },
+    "xy5-107:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/955322e339b13e1a4ef02ff0e1c29fc7.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/107?copy=non-holo"
+    },
+    "xy5-108:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1df3c66a3f36a1da63e3d38f0da680b5.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/108?copy=holo"
+    },
+    "xy5-109:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a60af528489def21f16adbc5a90586b4.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/109?copy=non-holo"
+    },
+    "xy5-110:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f7735957499e93dbef5bf235779b7b54.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/110?copy=holo"
+    },
+    "xy5-111:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/59ad7a6c6c532ff996cc60697ddaac2a.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/111?copy=non-holo"
+    },
+    "xy5-112:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0f3a76d709e57856d662c2b8f84c63bc.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/112?copy=non-holo"
+    },
+    "xy5-113:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/81e1abfe785f4e51278d6277a4d44e2f.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/113?copy=non-holo"
+    },
+    "xy5-114:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c227547d37ad672c9164ae7affbcb600.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/114?copy=non-holo"
+    },
+    "xy5-115:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2b2b5733e7df6b6d2bfaecb5dbbd7f3f.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/115?copy=non-holo"
+    },
+    "xy5-116:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/07a06f80385e1c2fcf105412ae4b90a5.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/116?copy=non-holo"
+    },
+    "xy5-117:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b4d41fe7ecdb1c1114c7582f9da52a69.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/117?copy=non-holo"
+    },
+    "xy5-118:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0e293982b2fdb92681779f4328bd9041.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/118?copy=non-holo"
+    },
+    "xy5-119:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/802db06e9ba946b8a8df3c698705ac55.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/119?copy=non-holo"
+    },
+    "xy5-120:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/72fd624e89ddc1fa71bbb302452677b7.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/120?copy=non-holo"
+    },
+    "xy5-121:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/50de7b5ee2b5b238ae5798c838b4fdf6.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/121?copy=non-holo"
+    },
+    "xy5-122:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/951c122cc25eba1a597e77fd1275af90.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/122?copy=non-holo"
+    },
+    "xy5-123:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7c9500cd78bbd0794eabf694df1becdd.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/123?copy=non-holo"
+    },
+    "xy5-124:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/73efa848eca1efc6768bf30250a5459a.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/124?copy=non-holo"
+    },
+    "xy5-125:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8a2d9a4ef994791a9f83d28d2dc9bbcb.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/125?copy=non-holo"
+    },
+    "xy5-126:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/84dad51d11373fb945d638c909677c6a.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/126?copy=non-holo"
+    },
+    "xy5-127:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/64e1525fc0725ffa91dfa4f106def0bb.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/127?copy=non-holo"
+    },
+    "xy5-128:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9f3d8c28c2ab498a63b1dbe4acd590a4.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/128?copy=non-holo"
+    },
+    "xy5-129:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/099138217fa32e5c0ae74e1034c20062.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/129?copy=non-holo"
+    },
+    "xy5-130:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b4e3594e19bad28fa68eeba51e53aa43.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/130?copy=non-holo"
+    },
+    "xy5-131:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8a2783cd4a4f5af622e6475aece08771.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/131?copy=non-holo"
+    },
+    "xy5-132:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b1efc71aae5689c94e3c69d76b0cc36f.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/132?copy=non-holo"
+    },
+    "xy5-133:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7e3b78843db3335bf1c146063f8c9e92.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/133?copy=non-holo"
+    },
+    "xy5-134:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/21a2cd2e46dbf5bdabbf770d0f7e4c82.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/134?copy=non-holo"
+    },
+    "xy5-135:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3b73cbe83c75e3bdc11d929a04ffc526.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/135?copy=non-holo"
+    },
+    "xy5-136:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ce7ecc3819b3703107a6e38418855043.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/136?copy=non-holo"
+    },
+    "xy5-137:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c162dfd36916ddd509131a269cb768d6.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/137?copy=non-holo"
+    },
+    "xy5-138:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/003c5e16f2280919921549695f40bea9.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/138?copy=non-holo"
+    },
+    "xy5-139:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e018abe8a8b69bb7c4ec5d2e27d1e5ac.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/139?copy=non-holo"
+    },
+    "xy5-140:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/eff2fb6e033670acc759fc722c5b9a39.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/140?copy=non-holo"
+    },
+    "xy5-141:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d63523da8d73a91f342ced196dcb2479.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/141?copy=non-holo"
+    },
+    "xy5-142:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/37f99cc895764c1be220b7540932c7b4.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/142?copy=non-holo"
+    },
+    "xy5-143:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ba23392f239ab9a1b350f3b227076553.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/143?copy=non-holo"
+    },
+    "xy5-144:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3891bd0324616cc1423b751daf354d23.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/144?copy=non-holo"
+    },
+    "xy5-145:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9f2188bc216d69c64e3e1d967b2de0a7.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/145?copy=holo"
+    },
+    "xy5-146:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5bbc329abc602b4285a2a051571cc6d0.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/146?copy=holo"
+    },
+    "xy5-147:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7483481cda8c9b29bb16b518768ff557.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/147?copy=holo"
+    },
+    "xy5-148:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d5bbe75503df41bdb59d1f744acf2d08.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/148?copy=holo"
+    },
+    "xy5-149:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/43070552adf0c2e614551b9703185ca3.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/149?copy=holo"
+    },
+    "xy5-150:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/abf9bf3b9ca89e80499d242b4ac66fa9.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/150?copy=holo"
+    },
+    "xy5-151:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8b66cf07874cf92e2973772a7341a090.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/151?copy=holo"
+    },
+    "xy5-152:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ee7a9fa5189fb2fe0b742f04acf2f53a.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/152?copy=holo"
+    },
+    "xy5-153:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/76a48a7da4362e5a9d35a8dba2d7bf1f.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/153?copy=holo"
+    },
+    "xy5-154:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8b92f9c2abdcf596fe2ab45b95f32126.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/154?copy=holo"
+    },
+    "xy5-155:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/583cb6beb4e3442fe7c4f0d6bec01e00.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/155?copy=holo"
+    },
+    "xy5-156:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/59abf301c2489b024c3ea9853677fc88.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/156?copy=holo"
+    },
+    "xy5-157:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b31e0565234bacd44d0418f2f559d04c.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/157?copy=holo"
+    },
+    "xy5-158:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/743630cbf6869fa59f53d81dd684e946.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/158?copy=holo"
+    },
+    "xy5-159:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/691554b88940357f458aee51ac2c4109.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/159?copy=holo"
+    },
+    "xy5-160:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ec54be2809aa0ad10004fd5412c74472.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/160?copy=holo"
+    },
+    "xy5-161:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ef70eac9bef3ba4eac33b036b6466f64.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/161?copy=holo"
+    },
+    "xy5-162:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/55b583604e7269241a3426a59654fae0.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/162?copy=holo"
+    },
+    "xy5-163:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/12e0c11c3d0e8d89cf7e7365a5f3e48b.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/163?copy=holo"
+    },
+    "xy5-164:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/775f263a0bcbf283249b4bbbfc88a63d.avif",
+      "reference": "https://pennysleeve.app/sets/english/primal-clash/164?copy=holo"
     }
   }
 }

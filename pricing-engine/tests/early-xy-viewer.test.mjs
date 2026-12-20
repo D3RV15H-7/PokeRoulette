@@ -12,7 +12,7 @@ vm.runInContext(part('const LATE_BLACK_WHITE_REVIEW=','const DRAGONS_EXALTED_NAM
 
 test('reviewed early XY entries are exact, and the Kalos Starter Set has no ordinary Reverse Holos',()=>{
  const groups=Object.keys(context.xy);
- assert.deepEqual(groups,['xy0','xy1','xy2','xy3','xy4']);
+ assert.deepEqual(groups,['xy0','xy1','xy2','xy3','xy4','xy5']);
  for (const [set,def] of Object.entries(context.xy))for(const [i,name] of def.names.entries()){
   if(!name)continue;
   const number=i+1,id=set+'-'+number;
@@ -39,7 +39,7 @@ test('reviewed early XY entries are exact, and the Kalos Starter Set has no ordi
 test('each curated early XY scan is accepted by the actual artwork viewer',()=>{
  const viewer=readFileSync('../assets/variant-artwork/zoom-variant-artwork.js','utf8');
  const gate=vm.runInNewContext(viewer.slice(viewer.indexOf('  function approvedImageUrl('),viewer.indexOf('  // The old render scans'))+'\napprovedImageUrl;', {});
- const scans=Object.entries(art).filter(([key])=>/^xy[0-4]-/.test(key));
+ const scans=Object.entries(art).filter(([key])=>/^xy[0-5]-/.test(key));
  assert(scans.length>500);
  for(const [key,value] of scans)assert.equal(gate(value.image),value.image,key);
 });
