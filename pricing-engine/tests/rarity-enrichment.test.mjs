@@ -98,7 +98,7 @@ test('all nine guide symbols use a verified catalogue rarity',async()=>{
 });
 test('verified print marks distinguish GX, legacy Ultra and Rainbow Rare even with the same star',async()=>{
   await sandbox.loadPublishedCardRarities();
-  for(const [id,label] of [['sm12-4','Rare Holo GX'],['sm12-211','Ultra Rare'],['sm12-258','Rainbow Rare'],['swsh1-138','Rare Holo V'],['xy7-87','Ultra Rare']]){
+  for(const [id,label] of [['sm12-4','Rare Holo GX'],['sm12-211','Ultra Rare'],['sm12-258','Rainbow Rare'],['swsh1-138','Rare Holo V'],['xy7-87','Ultra Rare'],['sm10-1','Rare Holo GX'],['sm10-234','Secret Rare']]){
     const row=record.cards[id];
     assert.ok(row,'requires exact catalogue record '+id);
     assert.equal(row.printedSymbol,'silver-star');
