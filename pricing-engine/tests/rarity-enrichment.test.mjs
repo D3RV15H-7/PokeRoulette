@@ -22,7 +22,7 @@ const metaStart=source.indexOf('const ZOOM_RARITY_GUIDE_ROWS=');
 const metaEnd=source.indexOf('function renderZoomCardIdentity(',metaStart);
 assert.ok(metaStart>0 && metaEnd>metaStart);
 function element(tag){
-  return {tag,children:[],attributes:{},listeners:{},setAttribute(k,v){this.attributes[k]=v;},removeAttribute(k){delete this.attributes[k];},
+  return {tag,children:[],attributes:{},listeners:{},style:{setProperty(){}},setAttribute(k,v){this.attributes[k]=v;},removeAttribute(k){delete this.attributes[k];},
     addEventListener(k,fn){this.listeners[k]=fn;},append(...children){this.children.push(...children);},
     replaceChildren(...children){this.children=children;}};
 }
@@ -79,8 +79,8 @@ test('all nine guide symbols use a verified catalogue rarity',async()=>{
       tcgZoomVariants:variants,zoomRarityAction:{querySelector:()=>button}})[id];
     sandbox.stopZoomAutoplay=()=>{};
     button.listeners.click();
-    assert.equal(list.children.length,cases.length+1);
-    assert.deepEqual(list.children.map(r=>r.children[1].textContent),[...cases.map(row=>row[2]),'Silver Star (Legacy)']);
+    const expected=sandbox.getZoomSetRarityRows(card,sandbox.resolveZoomRarityGuideRow(card));
+    assert.deepEqual(list.children.map(r=>r.children[1].textContent),Array.from(expected,r=>r[0]));
     assert.equal(list.children.find(r=>r.attributes['aria-current']==='true').children[1].textContent,name);
     assert.equal(guide.hidden,false);
     assert.ok(Object.hasOwn(variants.attributes,'inert'));
@@ -141,6 +141,31 @@ test('special printed symbols follow the verified set and rarity, not foil or nu
   const [unknownId,unknown]=Object.entries(record.cards).find(([,r])=>r.rarity==='None');
   assert.equal(sandbox.resolveZoomRarityGuideRow({id:unknownId,name:unknown.name,number:unknown.number}),null);
 });
+test('the key uses the exact printed set, including verified Triumphant Prime and LEGEND marks',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  const rows=(id,otherSet)=>{
+    const row=record.cards[id];
+    assert.ok(row,'requires exact catalogue print '+id);
+    const card={id,setId:otherSet||row.setId,name:row.name,number:row.number};
+    return Array.from(sandbox.getZoomSetRarityRows(card,sandbox.resolveZoomRarityGuideRow(card)),r=>Array.from(r));
+  };
+  const triumphant=rows('hgss4-1','me06');
+  assert.deepEqual(triumphant.map(r=>r[0]),['Common','Uncommon','Rare','Holo Rare','Rare Prime','LEGEND']);
+  assert.deepEqual(triumphant.slice(-2).map(r=>r.slice(1,3)),[['★','silver'],['★','gold']]);
+  assert.equal(rows('hgss4-91').find(r=>r[0]==='Rare Prime')[2],'silver');
+  const delta=rows('me06-141');
+  assert.ok(delta.some(r=>r[0]==='Mega Hyper Rare'));
+  for (const name of ['Rare Prime','LEGEND','ACE SPEC Rare','Rainbow Rare'])assert.ok(!delta.some(r=>r[0]===name),name);
+  const fates=rows('sv04.5-092');
+  for (const name of ['Shiny Rare','Shiny Ultra Rare'])assert.ok(fates.some(r=>r[0]===name),name);
+  assert.ok(!fates.some(r=>r[0]==='Mega Hyper Rare'));
+  const cosmic=rows('sm12-4');
+  assert.ok(cosmic.some(r=>r[0]==='Rare Holo GX'));
+  assert.ok(cosmic.some(r=>r[0]==='Rainbow Rare'));
+  assert.ok(!cosmic.some(r=>r[0]==='Double Rare'));
+  assert.equal(cosmic.filter(r=>r[0]==='Ultra Rare').length,1);
+});
+
 test('exact Delta Reign Energy aliases match only their verified number',async()=>{
   await sandbox.loadPublishedCardRarities();
   for(const [number,name] of [['132','Bubbly W Energy'],['133','Growing G Energy'],['134','Nitro R Energy']]){

@@ -20046,11 +20046,16 @@ const ZOOM_SPECIAL_RARITY_RULES={
   'black white rare':[/^sv10\.5[bw]$/,'Black White Rare','★☆','black-white'],
   'radiant rare':[/^swsh(?:10(?:\.5)?|11|12(?:\.5)?)$/,'Radiant Rare','★','silver','legacy silver star'],
   'amazing rare':[/^swsh4(?:\.5)?$/,'Amazing Rare','A','amazing'],
+  // HS—Triumphant checklist and the English Prime and LEGEND card scans.
+  'rare prime':[/^hgss4$/,'Rare Prime','★','silver'],
+  'legend':[/^hgss4$/,'LEGEND','★','gold'],
 };
 function resolveZoomRarityGuideRow(card){
   // Only exact catalogue identities are trusted. Never infer a printed mark
   // from a foil, a collector-number range or the card's artwork.
-  const record=resolvePublishedCardRarity(card);
+  return resolveZoomRarityRecord(resolvePublishedCardRarity(card));
+}
+function resolveZoomRarityRecord(record){
   const key=normalizeRarityIdentity(record?.rarity).replace(/[-_]/g,' ').replace(/\s+/g,' ');
   if(!key||['none','unknown','not applicable'].includes(key))return null;
   // Prefer the symbol verified from an exact scan over a generic rarity tier.
@@ -20113,6 +20118,40 @@ function createZoomRarityGuideSymbol(row){
   });
   return symbol;
 }
+const ZOOM_RARITY_ORDER=[
+  'common','uncommon','rare','holo rare','double rare','ultra rare','rare holo ex',
+  'rare holo gx','rare holo v','rare holo vmax','rare holo vstar','rare prime','legend',
+  'illustration rare (ir)','special illustration rare (sir)','hyper rare','mega hyper rare',
+  'shiny rare','shiny ultra rare','ace spec rare','mega attack rare','black white rare',
+  'radiant rare','amazing rare','rainbow rare','secret rare','promo'
+];
+let zoomRaritySetCache={index:null,rows:new Map()};
+const zoomRarityRowIdentity=row=>row.slice(0,3).join('|');
+function getZoomSetRarityRows(card,activeRow){
+  const setId=resolvePublishedCardRarity(card)?.setId;
+  if(!setId)return activeRow?[activeRow]:[];
+  if(zoomRaritySetCache.index!==publishedRarityIndex){
+    zoomRaritySetCache={index:publishedRarityIndex,rows:new Map()};
+  }
+  let rows=zoomRaritySetCache.rows.get(setId);
+  if(!rows){
+    const unique=new Map();
+    for(const record of Object.values(publishedRarityIndex.cards)){
+      if(record.setId!==setId)continue;
+      const row=resolveZoomRarityRecord(record);
+      if(row)unique.set(zoomRarityRowIdentity(row),row);
+    }
+    const known=new Set([...unique.values()].filter(row=>row[2]!=='neutral').map(row=>row[0].toLowerCase()));
+    const order=row=>{
+      const i=ZOOM_RARITY_ORDER.indexOf(row[0].toLowerCase());
+      return i<0?ZOOM_RARITY_ORDER.length:i;
+    };
+    rows=[...unique.values()].filter(row=>row[2]!=='neutral'||!known.has(row[0].toLowerCase()))
+      .sort((a,b)=>order(a)-order(b)||a[0].localeCompare(b[0]));
+    zoomRaritySetCache.rows.set(setId,rows);
+  }
+  return rows;
+}
 let zoomRarityKeyCard=null;
 function closeZoomRarityGuide(){
   if(!zoomRarityKeyCard)return;
@@ -20132,14 +20171,24 @@ function toggleZoomRarityGuide(activeRow,card,trigger){
   if(!guide||!list||!extra||!variants)return;
   if(zoomRarityKeyCard){closeZoomRarityGuide();return;}
   stopZoomAutoplay();
-  // Fill the left column through Ultra Rare; finish the right with the legacy example.
-  extra.hidden=ZOOM_RARITY_GUIDE_ROWS.some(row=>row[3]===activeRow[3]&&row[0]===activeRow[0]);
+  const rows=getZoomSetRarityRows(card,activeRow);
+  const activeKey=zoomRarityRowIdentity(activeRow);
+  extra.hidden=activeRow[2]!=='neutral'&&rows.some(row=>zoomRarityRowIdentity(row)===activeKey);
   extra.textContent=extra.hidden?'':`This card: ${activeRow[0]}${activeRow[2]==='neutral'?' (printed symbol not confirmed)':''}`;
-  list.replaceChildren(...ZOOM_RARITY_GUIDE_ROWS.map(row=>{
+  const split=Math.ceil(rows.length/2);
+  const weight=list=>Math.max(1,...list.map(row=>row[0].length*.55+5));
+  const leftWeight=weight(rows.slice(0,split)),rightWeight=weight(rows.slice(split));
+  const share=Math.max(37,Math.min(63,100*leftWeight/(leftWeight+rightWeight)));
+  list.style.setProperty('--rarity-key-rows',String(Math.max(split,1)));
+  list.style.setProperty('--rarity-key-left',share.toFixed(1)+'%');
+  if(rows.length===1)list.setAttribute('data-single-column','');else list.removeAttribute('data-single-column');
+  list.replaceChildren(...rows.map((row,index)=>{
     const item=document.createElement('li');
     const label=document.createElement('span');
     label.textContent=row[0];
-    if(row[3]===activeRow[3]){
+    if(index>=split)item.setAttribute('data-key-right','');
+    if(row[2]==='neutral')item.setAttribute('title','Printed symbol not confirmed');
+    if(zoomRarityRowIdentity(row)===activeKey){
       item.className='is-current';
       item.setAttribute('aria-current','true');
     }
@@ -25768,11 +25817,11 @@ async function battleStart(){
 .tcg-rarity-guide h2{font-size:.76rem;line-height:1.18;text-align:center;margin:0 0 3px;}
 .tcg-rarity-guide-extra{color:#ffda91;font-size:.64rem;margin:0 0 3px;text-align:center;}
 .tcg-rarity-guide{container-type:inline-size;}
-.tcg-rarity-guide-list{display:grid;grid-auto-flow:column;grid-template-columns:minmax(0,37fr) minmax(0,63fr);grid-template-rows:repeat(5,minmax(19px,auto));gap:1px 4px;list-style:none;margin:0;padding:0;}
+.tcg-rarity-guide-list{display:grid;grid-auto-flow:column;grid-template-columns:minmax(0,var(--rarity-key-left,50%)) minmax(0,1fr);grid-template-rows:repeat(var(--rarity-key-rows,1),minmax(var(--rarity-key-row-height,19px),auto));gap:1px 4px;list-style:none;margin:0;padding:0;}
+.tcg-rarity-guide-list[data-single-column]{grid-template-columns:minmax(0,1fr);justify-items:center;}
 .tcg-rarity-guide-list li{display:grid;grid-template-columns:clamp(24px,10cqi,30px) minmax(0,1fr);gap:5px;align-items:center;min-width:0;padding:0 2px;border:1px solid transparent;border-radius:5px;font-size:clamp(.5rem,3.25cqi,.74rem);line-height:1.13;white-space:nowrap;}
-/* The first five rows are the left column; gold tiers and the legacy example are on the right. */
-.tcg-rarity-guide-list li:nth-child(n+6){grid-template-columns:clamp(32px,14cqi,42px) minmax(0,1fr);}
-.tcg-rarity-guide-extra:not([hidden]) + .tcg-rarity-guide-list{grid-template-rows:repeat(5,minmax(16px,auto));}
+.tcg-rarity-guide-list li[data-key-right]{grid-template-columns:clamp(26px,12.5cqi,42px) minmax(0,1fr);}
+.tcg-rarity-guide-extra:not([hidden]) + .tcg-rarity-guide-list{--rarity-key-row-height:16px;}
 .tcg-rarity-guide-list li>.tcg-rarity-guide-symbol{justify-self:end;}
 .tcg-rarity-guide-list .tcg-rarity-guide-symbol svg{height:clamp(9px,4.25cqi,12px);width:auto;}
 .tcg-rarity-guide-list li.is-current{border-color:#a27d40;background:#3c3023;}
