@@ -20111,9 +20111,10 @@ function toggleZoomRarityGuide(activeRow,card,trigger){
     const item=document.createElement('li');
     const label=document.createElement('span');
     label.textContent=row[0];
-    if(row[3]==='mega hyper rare')item.classList.add('tcg-rarity-guide-featured');
-    if(row[3]===activeRow[3]){
-      item.classList.add('is-current');
+    const featured=row[3]==='mega hyper rare';
+    const current=row[3]===activeRow[3];
+    item.className=[featured?'tcg-rarity-guide-featured':'',current?'is-current':''].filter(Boolean).join(' ');
+    if(current){
       item.setAttribute('aria-current','true');
     }
     item.append(createZoomRarityGuideSymbol(row),label);

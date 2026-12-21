@@ -45,7 +45,7 @@ function renderRarityCase(card){
   assert.equal(meta.children[1].className,'tcg-zoom-meta-number');
   return {meta,action};
 }
-test('all eight basic guide symbols use a verified catalogue rarity',async()=>{
+test('all nine guide symbols use a verified catalogue rarity',async()=>{
   await sandbox.loadPublishedCardRarities();
   const cases=[
     ['common','●','Common'],['uncommon','◆','Uncommon'],['rare','★','Rare'],
@@ -53,6 +53,7 @@ test('all eight basic guide symbols use a verified catalogue rarity',async()=>{
     ['illustration rare','★','Illustration Rare (IR)'],
     ['special illustration rare','★★','Special Illustration Rare (SIR)'],
     ['hyper rare','★★★','Hyper Rare'],
+    ['mega hyper rare','✧','Mega Hyper Rare'],
   ];
   for(const [key,symbol,name] of cases){
     const [id,row]=Object.entries(record.cards).find(([,r])=>r.rarity.toLowerCase()===key&&/^(sv|me)\d/.test(r.setId));
@@ -78,9 +79,10 @@ test('all eight basic guide symbols use a verified catalogue rarity',async()=>{
       tcgZoomVariants:variants,zoomRarityAction:{querySelector:()=>button}})[id];
     sandbox.stopZoomAutoplay=()=>{};
     button.listeners.click();
-    assert.equal(list.children.length,8);
+    assert.equal(list.children.length,cases.length);
+    assert.ok(list.children.at(-1).className.split(' ').includes('tcg-rarity-guide-featured'));
     assert.deepEqual(list.children.map(r=>r.children[1].textContent),cases.map(row=>row[2]));
-    assert.equal(list.children.find(r=>r.className==='is-current').children[1].textContent,name);
+    assert.equal(list.children.find(r=>r.attributes['aria-current']==='true').children[1].textContent,name);
     assert.equal(guide.hidden,false);
     assert.ok(Object.hasOwn(variants.attributes,'inert'));
     assert.equal(button.attributes['aria-expanded'],'true');
