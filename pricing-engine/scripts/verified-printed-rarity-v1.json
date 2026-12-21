@@ -2243,6 +2243,375 @@
       "label": "Secret Rare",
       "symbol": "silver-star",
       "reference": "https://images.pokemontcg.io/sm10/234_hires.png"
+    },
+    "sm5-13": {
+      "setId": "sm5",
+      "name": "Leafeon GX",
+      "number": "13",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/13_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/13/"
+    },
+    "sm5-39": {
+      "setId": "sm5",
+      "name": "Glaceon GX",
+      "number": "39",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/39_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/39/"
+    },
+    "sm5-63": {
+      "setId": "sm5",
+      "name": "Dawn Wings Necrozma GX",
+      "number": "63",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/63_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/63/"
+    },
+    "sm5-100": {
+      "setId": "sm5",
+      "name": "Dialga GX",
+      "number": "100",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/100_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/100/"
+    },
+    "sm5-101": {
+      "setId": "sm5",
+      "name": "Palkia GX",
+      "number": "101",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/101_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/101/"
+    },
+    "sm5-116": {
+      "setId": "sm5",
+      "name": "Silvally GX",
+      "number": "116",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/116_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/116/"
+    },
+    "sm5-139": {
+      "setId": "sm5",
+      "name": "Leafeon GX",
+      "number": "139",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/139_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/139/"
+    },
+    "sm5-140": {
+      "setId": "sm5",
+      "name": "Pheromosa GX",
+      "number": "140",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/140_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/140/"
+    },
+    "sm5-141": {
+      "setId": "sm5",
+      "name": "Glaceon GX",
+      "number": "141",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/141_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/141/"
+    },
+    "sm5-142": {
+      "setId": "sm5",
+      "name": "Xurkitree GX",
+      "number": "142",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/142_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/142/"
+    },
+    "sm5-143": {
+      "setId": "sm5",
+      "name": "Dawn Wings Necrozma GX",
+      "number": "143",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/143_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/143/"
+    },
+    "sm5-144": {
+      "setId": "sm5",
+      "name": "Celesteela GX",
+      "number": "144",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/144_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/144/"
+    },
+    "sm5-145": {
+      "setId": "sm5",
+      "name": "Dusk Mane Necrozma GX",
+      "number": "145",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/145_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/145/"
+    },
+    "sm5-146": {
+      "setId": "sm5",
+      "name": "Dialga GX",
+      "number": "146",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/146_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/146/"
+    },
+    "sm5-147": {
+      "setId": "sm5",
+      "name": "Palkia GX",
+      "number": "147",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/147_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/147/"
+    },
+    "sm5-148": {
+      "setId": "sm5",
+      "name": "Cynthia",
+      "number": "148",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/148_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/148/"
+    },
+    "sm5-149": {
+      "setId": "sm5",
+      "name": "Gardenia",
+      "number": "149",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/149_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/149/"
+    },
+    "sm5-150": {
+      "setId": "sm5",
+      "name": "Lana",
+      "number": "150",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/150_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/150/"
+    },
+    "sm5-151": {
+      "setId": "sm5",
+      "name": "Lillie",
+      "number": "151",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/151_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/151/"
+    },
+    "sm5-152": {
+      "setId": "sm5",
+      "name": "Looker",
+      "number": "152",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/152_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/152/"
+    },
+    "sm5-153": {
+      "setId": "sm5",
+      "name": "Lusamine",
+      "number": "153",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/153_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/153/"
+    },
+    "sm5-154": {
+      "setId": "sm5",
+      "name": "Mars",
+      "number": "154",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/154_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/154/"
+    },
+    "sm5-155": {
+      "setId": "sm5",
+      "name": "Pokémon Fan Club",
+      "number": "155",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/155_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/155/"
+    },
+    "sm5-156": {
+      "setId": "sm5",
+      "name": "Volkner",
+      "number": "156",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/156_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/156/"
+    },
+    "sm5-157": {
+      "setId": "sm5",
+      "name": "Leafeon GX",
+      "number": "157",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/157_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/157/"
+    },
+    "sm5-158": {
+      "setId": "sm5",
+      "name": "Pheromosa GX",
+      "number": "158",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/158_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/158/"
+    },
+    "sm5-159": {
+      "setId": "sm5",
+      "name": "Glaceon GX",
+      "number": "159",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/159_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/159/"
+    },
+    "sm5-160": {
+      "setId": "sm5",
+      "name": "Xurkitree GX",
+      "number": "160",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/160_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/160/"
+    },
+    "sm5-161": {
+      "setId": "sm5",
+      "name": "Dawn Wings Necrozma GX",
+      "number": "161",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/161_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/161/"
+    },
+    "sm5-162": {
+      "setId": "sm5",
+      "name": "Celesteela GX",
+      "number": "162",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/162_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/162/"
+    },
+    "sm5-163": {
+      "setId": "sm5",
+      "name": "Dusk Mane Necrozma GX",
+      "number": "163",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/163_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/163/"
+    },
+    "sm5-164": {
+      "setId": "sm5",
+      "name": "Dialga GX",
+      "number": "164",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/164_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/164/"
+    },
+    "sm5-165": {
+      "setId": "sm5",
+      "name": "Palkia GX",
+      "number": "165",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/165_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/165/"
+    },
+    "sm5-166": {
+      "setId": "sm5",
+      "name": "Crushing Hammer",
+      "number": "166",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/166_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/166/"
+    },
+    "sm5-167": {
+      "setId": "sm5",
+      "name": "Escape Board",
+      "number": "167",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/167_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/167/"
+    },
+    "sm5-168": {
+      "setId": "sm5",
+      "name": "Missing Clover",
+      "number": "168",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/168_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/168/"
+    },
+    "sm5-169": {
+      "setId": "sm5",
+      "name": "Peeking Red Card",
+      "number": "169",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/169_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/169/"
+    },
+    "sm5-170": {
+      "setId": "sm5",
+      "name": "Unit Energy GrassFireWater",
+      "number": "170",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/170_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/170/"
+    },
+    "sm5-171": {
+      "setId": "sm5",
+      "name": "Unit Energy LightningPsychicMetal",
+      "number": "171",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/171_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/171/"
+    },
+    "sm5-172": {
+      "setId": "sm5",
+      "name": "Lunala GX",
+      "number": "172",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/172_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/172/"
+    },
+    "sm5-173": {
+      "setId": "sm5",
+      "name": "Solgaleo GX",
+      "number": "173",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/173_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/173/"
     }
   }
 }
