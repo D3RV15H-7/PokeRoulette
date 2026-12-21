@@ -80,7 +80,6 @@ test('all nine guide symbols use a verified catalogue rarity',async()=>{
     sandbox.stopZoomAutoplay=()=>{};
     button.listeners.click();
     assert.equal(list.children.length,cases.length);
-    assert.ok(list.children.at(-1).className.split(' ').includes('tcg-rarity-guide-featured'));
     assert.deepEqual(list.children.map(r=>r.children[1].textContent),cases.map(row=>row[2]));
     assert.equal(list.children.find(r=>r.attributes['aria-current']==='true').children[1].textContent,name);
     assert.equal(guide.hidden,false);

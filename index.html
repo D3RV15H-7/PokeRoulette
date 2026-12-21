@@ -20104,17 +20104,15 @@ function toggleZoomRarityGuide(activeRow,card,trigger){
   if(!guide||!list||!extra||!variants)return;
   if(zoomRarityKeyCard){closeZoomRarityGuide();return;}
   stopZoomAutoplay();
-  // Keep the first eight entries in columns and centre Mega Hyper Rare beneath.
+  // Fill the left column through Ultra Rare, then the right column.
   extra.hidden=ZOOM_RARITY_GUIDE_ROWS.some(row=>row[3]===activeRow[3]);
   extra.textContent=extra.hidden?'':`This card: ${activeRow[0]}${activeRow[2]==='neutral'?' (printed symbol not confirmed)':''}`;
   list.replaceChildren(...ZOOM_RARITY_GUIDE_ROWS.map(row=>{
     const item=document.createElement('li');
     const label=document.createElement('span');
     label.textContent=row[0];
-    const featured=row[3]==='mega hyper rare';
-    const current=row[3]===activeRow[3];
-    item.className=[featured?'tcg-rarity-guide-featured':'',current?'is-current':''].filter(Boolean).join(' ');
-    if(current){
+    if(row[3]===activeRow[3]){
+      item.className='is-current';
       item.setAttribute('aria-current','true');
     }
     item.append(createZoomRarityGuideSymbol(row),label);
@@ -25736,10 +25734,10 @@ async function battleStart(){
 .tcg-rarity-guide h2{font-size:.76rem;line-height:1.18;text-align:center;margin:0 0 3px;}
 .tcg-rarity-guide-extra{color:#ffda91;font-size:.64rem;margin:0 0 3px;text-align:center;}
 .tcg-rarity-guide{container-type:inline-size;}
-.tcg-rarity-guide-list{display:grid;grid-auto-flow:column;grid-template-columns:minmax(0,37fr) minmax(0,63fr);grid-template-rows:repeat(4,minmax(19px,auto)) minmax(19px,auto);gap:1px 4px;list-style:none;margin:0;padding:0;}
+.tcg-rarity-guide-list{display:grid;grid-auto-flow:column;grid-template-columns:minmax(0,37fr) minmax(0,63fr);grid-template-rows:repeat(5,minmax(19px,auto));gap:1px 4px;list-style:none;margin:0;padding:0;}
 .tcg-rarity-guide-list li{display:grid;grid-template-columns:clamp(24px,10cqi,30px) minmax(0,1fr);gap:5px;align-items:center;min-width:0;padding:0 2px;border:1px solid transparent;border-radius:5px;font-size:clamp(.5rem,3.25cqi,.74rem);line-height:1.13;white-space:nowrap;}
-.tcg-rarity-guide-list li:nth-child(n+5):not(.tcg-rarity-guide-featured){grid-template-columns:clamp(32px,14cqi,42px) minmax(0,1fr);}
-.tcg-rarity-guide-list li.tcg-rarity-guide-featured{grid-area:5 / 1 / 6 / -1;display:flex;justify-self:center;padding-inline:6px;}
+/* The first five rows are the left column; the four gold tiers go on the right. */
+.tcg-rarity-guide-list li:nth-child(n+6){grid-template-columns:clamp(32px,14cqi,42px) minmax(0,1fr);}
 .tcg-rarity-guide-extra:not([hidden]) + .tcg-rarity-guide-list{grid-template-rows:repeat(5,minmax(16px,auto));}
 .tcg-rarity-guide-list li>.tcg-rarity-guide-symbol{justify-self:end;}
 .tcg-rarity-guide-list .tcg-rarity-guide-symbol svg{height:clamp(9px,4.25cqi,12px);width:auto;}
