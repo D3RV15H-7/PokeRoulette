@@ -37,9 +37,11 @@ vm.runInContext(source.slice(metaStart,metaEnd),sandbox);
 
 function renderRarityCase(card){
   const meta=element('div');
-  sandbox.renderZoomCardMeta(meta,card);
-  assert.equal(meta.children.at(-1).className,'tcg-zoom-meta-number');
-  return meta;
+  const action=element('div');
+  sandbox.renderZoomCardMeta(meta,card,action);
+  assert.equal(meta.children.length,2);
+  assert.equal(meta.children[1].className,'tcg-zoom-meta-number');
+  return {meta,action};
 }
 test('all eight basic guide symbols use a verified catalogue rarity',async()=>{
   await sandbox.loadPublishedCardRarities();
@@ -53,8 +55,9 @@ test('all eight basic guide symbols use a verified catalogue rarity',async()=>{
   for(const [key,symbol,name] of cases){
     const [id,row]=Object.entries(record.cards).find(([,r])=>r.rarity.toLowerCase()===key&&/^(sv|me)\d/.test(r.setId));
     const card={id,name:row.name,number:row.number,setName:'Test Set'};
-    const meta=renderRarityCase(card);
-    const [label,button,number]=meta.children;
+    const {meta,action}=renderRarityCase(card);
+    const [label,number]=meta.children;
+    const [button]=action.children;
     assert.equal(label.textContent,'Test Set');
     assert.equal(number.textContent,`#${row.number}`);
     assert.equal(button.tag,'button');
@@ -68,16 +71,16 @@ test('all eight basic guide symbols use a verified catalogue rarity',async()=>{
     assert.equal(list.children.length,8);
     assert.equal(list.children.find(r=>r.className==='is-current').children[1].textContent,name);
     for(const wrong of [{id:'wrong-set-'+row.number},{name:'Other Card'},{number:'999999'},{unreleased:true}]){
-      assert.equal(renderRarityCase({...card,rarity:name,...wrong}).children.length,2);
+      assert.equal(renderRarityCase({...card,rarity:name,...wrong}).action.children.length,0);
     }
   }
 });
 test('legacy Ultra Rare never gets the modern two-silver-star symbol',async()=>{
   await sandbox.loadPublishedCardRarities();
   const [id,row]=Object.entries(record.cards).find(([,r])=>r.rarity.toLowerCase()==='ultra rare'&&/^sm\d/.test(r.setId));
-  const meta=renderRarityCase({id,name:row.name,number:row.number,setName:'Legacy Set'});
-  assert.equal(meta.children[1].children[0].textContent,'ⓘ');
-  assert.equal(meta.children[1].attributes['aria-label'],'Ultra Rare; open rarity guide');
+  const {action}=renderRarityCase({id,name:row.name,number:row.number,setName:'Legacy Set'});
+  assert.equal(action.children[0].children[0].textContent,'ⓘ');
+  assert.equal(action.children[0].attributes['aria-label'],'Ultra Rare; open rarity guide');
 });
 
 test('exact Delta Reign Energy aliases match only their verified number',async()=>{
