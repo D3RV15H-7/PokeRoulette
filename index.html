@@ -5501,9 +5501,11 @@ html body .modal.dock-page-leaving {
     <div id="zoomVariantArea">
       <div class="tcg-zoom-variants" id="tcgZoomVariants"></div>
       <section id="tcgRarityGuide" class="tcg-rarity-guide" aria-labelledby="tcgRarityGuideTitle" hidden>
-        <h2 id="tcgRarityGuideTitle">Rarity key</h2>
-        <p class="tcg-rarity-guide-extra" id="tcgRarityGuideExtra" hidden></p>
-        <ul class="tcg-rarity-guide-list" id="tcgRarityGuideList"></ul>
+        <div class="tcg-rarity-guide-content">
+          <h2 id="tcgRarityGuideTitle">Rarity key</h2>
+          <p class="tcg-rarity-guide-extra" id="tcgRarityGuideExtra" hidden></p>
+          <ul class="tcg-rarity-guide-list" id="tcgRarityGuideList"></ul>
+        </div>
       </section>
     </div>
   </div>
@@ -20056,6 +20058,9 @@ function resolveZoomRarityGuideRow(card){
   return resolveZoomRarityRecord(resolvePublishedCardRarity(card));
 }
 function resolveZoomRarityRecord(record){
+  // Southern Islands is a fixed 18-card release; the English prints have no mark.
+  // Proof: https://images.pokemontcg.io/si1/18_hires.png (and all other set scans).
+  if(record?.setId==='si1')return null;
   const key=normalizeRarityIdentity(record?.rarity).replace(/[-_]/g,' ').replace(/\s+/g,' ');
   if(!key||['none','unknown','not applicable'].includes(key))return null;
   // Prefer the symbol verified from an exact scan over a generic rarity tier.
@@ -20175,13 +20180,13 @@ function toggleZoomRarityGuide(activeRow,card,trigger){
   const activeKey=zoomRarityRowIdentity(activeRow);
   extra.hidden=activeRow[2]!=='neutral'&&rows.some(row=>zoomRarityRowIdentity(row)===activeKey);
   extra.textContent=extra.hidden?'':`This card: ${activeRow[0]}${activeRow[2]==='neutral'?' (printed symbol not confirmed)':''}`;
-  const split=Math.ceil(rows.length/2);
-  const weight=list=>Math.max(1,...list.map(row=>row[0].length*.55+5));
-  const leftWeight=weight(rows.slice(0,split)),rightWeight=weight(rows.slice(split));
-  const share=Math.max(37,Math.min(63,100*leftWeight/(leftWeight+rightWeight)));
+  const single=rows.length<=5;
+  const split=single?rows.length:Math.ceil(rows.length/2);
+  const glyphCount=entries=>String(Math.max(1,...entries.map(row=>[...row[1]].length)));
   list.style.setProperty('--rarity-key-rows',String(Math.max(split,1)));
-  list.style.setProperty('--rarity-key-left',share.toFixed(1)+'%');
-  if(rows.length===1)list.setAttribute('data-single-column','');else list.removeAttribute('data-single-column');
+  list.style.setProperty('--rarity-key-left-glyphs',glyphCount(rows.slice(0,split)));
+  list.style.setProperty('--rarity-key-right-glyphs',glyphCount(rows.slice(split)));
+  if(single)list.setAttribute('data-single-column','');else list.removeAttribute('data-single-column');
   list.replaceChildren(...rows.map((row,index)=>{
     const item=document.createElement('li');
     const label=document.createElement('span');
@@ -25812,15 +25817,16 @@ async function battleStart(){
 .tcg-rarity-guide-symbol.black-white{color:#f0f5ff;}
 #zoomVariantArea{position:relative;}
 #tcgZoomVariants[data-rarity-key-open]{visibility:hidden;}
-#zoomVariantArea > .tcg-rarity-guide{position:absolute;inset:auto 0 .05rem;margin:0 auto;box-sizing:border-box;padding:5px 5px;border:1px solid #465675;border-radius:10px;background:#121b2d;color:#f1f4fc;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;}
+#zoomVariantArea > .tcg-rarity-guide{position:absolute;inset:auto 0 .05rem;margin:0 auto;box-sizing:border-box;padding:5px 5px;border:1px solid #465675;border-radius:10px;background:#121b2d;color:#f1f4fc;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;display:flex;flex-direction:column;}
 #zoomVariantArea > .tcg-rarity-guide[hidden]{display:none;}
+.tcg-rarity-guide-content{flex:none;inline-size:100%;margin-block:auto;}
 .tcg-rarity-guide h2{font-size:.76rem;line-height:1.18;text-align:center;margin:0 0 3px;}
 .tcg-rarity-guide-extra{color:#ffda91;font-size:.64rem;margin:0 0 3px;text-align:center;}
 .tcg-rarity-guide{container-type:inline-size;}
-.tcg-rarity-guide-list{display:grid;grid-auto-flow:column;grid-template-columns:minmax(0,var(--rarity-key-left,50%)) minmax(0,1fr);grid-template-rows:repeat(var(--rarity-key-rows,1),minmax(var(--rarity-key-row-height,19px),auto));gap:1px 4px;list-style:none;margin:0;padding:0;}
-.tcg-rarity-guide-list[data-single-column]{grid-template-columns:minmax(0,1fr);justify-items:center;}
-.tcg-rarity-guide-list li{display:grid;grid-template-columns:clamp(24px,10cqi,30px) minmax(0,1fr);gap:5px;align-items:center;min-width:0;padding:0 2px;border:1px solid transparent;border-radius:5px;font-size:clamp(.5rem,3.25cqi,.74rem);line-height:1.13;white-space:nowrap;}
-.tcg-rarity-guide-list li[data-key-right]{grid-template-columns:clamp(26px,12.5cqi,42px) minmax(0,1fr);}
+.tcg-rarity-guide-list{display:grid;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,max-content));grid-template-rows:repeat(var(--rarity-key-rows,1),minmax(var(--rarity-key-row-height,19px),auto));gap:1px clamp(10px,4cqi,18px);list-style:none;margin:0 auto;padding:0;inline-size:max-content;max-inline-size:100%;}
+.tcg-rarity-guide-list[data-single-column]{grid-template-columns:minmax(0,max-content);}
+.tcg-rarity-guide-list li{--rarity-key-glyphs:var(--rarity-key-left-glyphs,1);display:grid;grid-template-columns:calc(var(--rarity-key-glyphs) * clamp(10.29px,4.86cqi,13.72px) - clamp(1.29px,.61cqi,1.72px)) max-content;gap:5px;align-items:center;min-width:0;padding:0 3px;border:1px solid transparent;border-radius:5px;font-size:clamp(.5rem,3.25cqi,.74rem);line-height:1.13;white-space:nowrap;}
+.tcg-rarity-guide-list li[data-key-right]{--rarity-key-glyphs:var(--rarity-key-right-glyphs,1);}
 .tcg-rarity-guide-extra:not([hidden]) + .tcg-rarity-guide-list{--rarity-key-row-height:16px;}
 .tcg-rarity-guide-list li>.tcg-rarity-guide-symbol{justify-self:end;}
 .tcg-rarity-guide-list .tcg-rarity-guide-symbol svg{height:clamp(9px,4.25cqi,12px);width:auto;}

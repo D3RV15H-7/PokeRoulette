@@ -81,6 +81,8 @@ test('all nine guide symbols use a verified catalogue rarity',async()=>{
     button.listeners.click();
     const expected=sandbox.getZoomSetRarityRows(card,sandbox.resolveZoomRarityGuideRow(card));
     assert.deepEqual(list.children.map(r=>r.children[1].textContent),Array.from(expected,r=>r[0]));
+    assert.equal(Object.hasOwn(list.attributes,'data-single-column'),expected.length<=5);
+    assert.equal(list.children.filter(r=>Object.hasOwn(r.attributes,'data-key-right')).length,expected.length<=5?0:Math.floor(expected.length/2));
     assert.equal(list.children.find(r=>r.attributes['aria-current']==='true').children[1].textContent,name);
     assert.equal(guide.hidden,false);
     assert.ok(Object.hasOwn(variants.attributes,'inert'));
@@ -166,6 +168,14 @@ test('the key uses the exact printed set, including verified Triumphant Prime an
   assert.equal(cosmic.filter(r=>r[0]==='Ultra Rare').length,1);
 });
 
+test('Southern Islands fixed printings do not get a fabricated Common symbol',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  const rows=Object.entries(record.cards).filter(([,r])=>r.setId==='si1');
+  assert.equal(rows.length,18);
+  for(const [id,row] of rows){
+    assert.equal(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number}),null);
+  }
+});
 test('exact Delta Reign Energy aliases match only their verified number',async()=>{
   await sandbox.loadPublishedCardRarities();
   for(const [number,name] of [['132','Bubbly W Energy'],['133','Growing G Energy'],['134','Nitro R Energy']]){
