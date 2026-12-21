@@ -20036,6 +20036,17 @@ const ZOOM_RARITY_GUIDE_ROWS=[
   ['Mega Hyper Rare','✧','gold','mega hyper rare'],
   ['Silver Star (Legacy)','★','silver','legacy silver star'],
 ];
+// The common marks span eras; specialist marks do not. Match a verified
+// rarity record in a set known to print that symbol (not finish or number).
+const ZOOM_SPECIAL_RARITY_RULES={
+  'ace spec rare':[/^sv(?:05|06(?:\.5)?|07|08(?:\.5)?)$/,'ACE SPEC Rare','★','ace-spec'],
+  'shiny rare':[/^sv04\.5$/,'Shiny Rare','☆','shiny-gold'],
+  'shiny ultra rare':[/^sv04\.5$/,'Shiny Ultra Rare','☆☆','shiny-gold'],
+  'mega attack rare':[/^me02\.5$/,'Mega Attack Rare','☆☆','mega-attack'],
+  'black white rare':[/^sv10\.5[bw]$/,'Black White Rare','★☆','black-white'],
+  'radiant rare':[/^swsh(?:10(?:\.5)?|11|12(?:\.5)?)$/,'Radiant Rare','★','silver','legacy silver star'],
+  'amazing rare':[/^swsh4(?:\.5)?$/,'Amazing Rare','A','amazing'],
+};
 function resolveZoomRarityGuideRow(card){
   // Only exact catalogue identities are trusted. Never infer a printed mark
   // from a foil, a collector-number range or the card's artwork.
@@ -20048,6 +20059,8 @@ function resolveZoomRarityGuideRow(card){
     const symbol=ZOOM_RARITY_GUIDE_ROWS.find(row=>row[3]==='legacy silver star');
     return [record.printedRarity,...symbol.slice(1)];
   }
+  const special=ZOOM_SPECIAL_RARITY_RULES[key];
+  if(special?.[0]?.test(record.setId))return [...special.slice(1,4),special[4]||key];
   const modern=/^(?:sv\d|me\d|sv-?p$|mep$|mee$)/i.test(record.setId);
   if(key==='common'||key==='uncommon'||key==='rare'||(modern&&/^(?:rare holo(?:foil)?|holo rare)$/.test(key))){
     return ZOOM_RARITY_GUIDE_ROWS.find(row=>row[3]===(key==='common'||key==='uncommon'?key:'rare'));
@@ -20082,8 +20095,16 @@ function createZoomRarityGuideSymbol(row){
     const shape=make(svg,'g',{transform:`translate(${16*index} 0)`});
     if(glyph==='●')make(shape,'circle',{cx:7,cy:7,r:5.2});
     else if(glyph==='◆')make(shape,'path',{d:'M7 1 L13 7 L7 13 L1 7 Z'});
-    else if(glyph==='★')make(shape,'path',{d:'M7 .65 L8.92 4.95 L13.6 5.43 L10.11 8.57 L11.08 13.17 L7 10.81 L2.92 13.17 L3.89 8.57 L.4 5.43 L5.08 4.95 Z'});
+    else if(glyph==='★'||glyph==='☆')make(shape,'path',{
+      d:'M7 .65 L8.92 4.95 L13.6 5.43 L10.11 8.57 L11.08 13.17 L7 10.81 L2.92 13.17 L3.89 8.57 L.4 5.43 L5.08 4.95 Z',
+      ...(glyph==='☆'?{fill:'none',stroke:'currentColor','stroke-width':1.45,'stroke-linejoin':'round'}:{})
+    });
     else if(glyph==='✧')make(shape,'path',{d:'M7 1 Q8 6 13 7 Q8 8 7 13 Q6 8 1 7 Q6 6 7 1 Z',fill:'none',stroke:'currentColor'});
+    else if(glyph==='A'){
+      ['#f14969','#ffad35','#59cf59','#36abe7','#7866eb','#ef6cac'].forEach((fill,i)=>
+        make(shape,'path',{d:'M7 7 L4.7 2 L7 .5 L9.3 2 Z',fill,transform:`rotate(${i*60} 7 7)`}));
+      make(shape,'path',{d:'M4 10.8 L7 4.1 L10 10.8 M5.1 8.6 H8.9',fill:'none',stroke:'#fff','stroke-width':1.25,'stroke-linecap':'round','stroke-linejoin':'round'});
+    }
     else {
       make(shape,'circle',{cx:7,cy:7,r:5.5,fill:'none',stroke:'currentColor'});
       make(shape,'circle',{cx:7,cy:4.4,r:.75});
@@ -25734,6 +25755,12 @@ async function battleStart(){
 .tcg-rarity-guide-symbol.ink svg g > :is(circle,path){stroke:#fff;stroke-width:1.15;stroke-linejoin:round;}
 .tcg-rarity-guide-symbol.silver{color:#f0f5ff;}
 .tcg-rarity-guide-symbol.gold{color:#ffca64;}
+.tcg-rarity-guide-symbol.ace-spec{color:#f547ac;}
+.tcg-rarity-guide-symbol.ace-spec path{stroke:#fff;stroke-width:.85;stroke-linejoin:round;}
+.tcg-rarity-guide-symbol.shiny-gold{color:#ffc94e;}
+.tcg-rarity-guide-symbol.mega-attack svg g:first-child{color:#fa71bb;}
+.tcg-rarity-guide-symbol.mega-attack svg g:last-child{color:#5fe49a;}
+.tcg-rarity-guide-symbol.black-white{color:#f0f5ff;}
 #zoomVariantArea{position:relative;}
 #tcgZoomVariants[data-rarity-key-open]{visibility:hidden;}
 #zoomVariantArea > .tcg-rarity-guide{position:absolute;inset:auto 0 .05rem;margin:0 auto;box-sizing:border-box;padding:5px 5px;border:1px solid #465675;border-radius:10px;background:#121b2d;color:#f1f4fc;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;}

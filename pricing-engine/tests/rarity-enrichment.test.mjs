@@ -117,6 +117,30 @@ test('legacy Ultra Rare never gets the modern two-silver-star symbol',async()=>{
   assert.equal(action.children[0].attributes['aria-label'],'Ultra Rare; open rarity guide');
 });
 
+test('special printed symbols follow the verified set and rarity, not foil or number',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  const cases=[
+    ['sv05-157','ACE SPEC Rare','★','ace-spec'],
+    ['sv04.5-092','Shiny Rare','☆','shiny-gold'],
+    ['sv04.5-216','Shiny Ultra Rare','☆☆','shiny-gold'],
+    ['me02.5-269','Mega Attack Rare','☆☆','mega-attack'],
+    ['sv10.5b-172','Black White Rare','★☆','black-white'],
+    ['swsh10-046','Radiant Rare','★','silver'],
+    ['swsh4-119','Amazing Rare','A','amazing'],
+  ];
+  for(const [id,label,marks,color] of cases){
+    const row=record.cards[id];
+    assert.ok(row,'requires exact catalogue record '+id);
+    const card={id,name:row.name,number:row.number};
+    assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow(card)).slice(0,3),[label,marks,color]);
+    assert.equal(sandbox.resolveZoomRarityGuideRow({...card,number:'999999',finish:'Reverse Holo'}),null);
+    assert.equal(sandbox.resolveZoomRarityGuideRow({...card,finish:'Reverse Holo'})[1],marks);
+  }
+  const [id,old]=Object.entries(record.cards).find(([,r])=>r.setId==='sma'&&r.rarity.toLowerCase()==='shiny rare');
+  assert.equal(sandbox.resolveZoomRarityGuideRow({id,name:old.name,number:old.number})[2],'neutral');
+  const [unknownId,unknown]=Object.entries(record.cards).find(([,r])=>r.rarity==='None');
+  assert.equal(sandbox.resolveZoomRarityGuideRow({id:unknownId,name:unknown.name,number:unknown.number}),null);
+});
 test('exact Delta Reign Energy aliases match only their verified number',async()=>{
   await sandbox.loadPublishedCardRarities();
   for(const [number,name] of [['132','Bubbly W Energy'],['133','Growing G Energy'],['134','Nitro R Energy']]){
