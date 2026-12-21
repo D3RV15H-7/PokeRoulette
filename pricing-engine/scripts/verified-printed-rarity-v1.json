@@ -1,0 +1,1800 @@
+{
+  "schemaVersion": 1,
+  "method": "Exact printed mark verified against matching English card artwork and catalogue identity. A single silver star is not a rarity classification by itself.",
+  "cards": {
+    "sm12-1": {
+      "setId": "sm12",
+      "name": "Venusaur & Snivy GX",
+      "number": "1",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/1_hires.png"
+    },
+    "sm12-4": {
+      "setId": "sm12",
+      "name": "Vileplume GX",
+      "number": "4",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/4_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm12/4/"
+    },
+    "sm12-22": {
+      "setId": "sm12",
+      "name": "Charizard & Braixen GX",
+      "number": "22",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/22_hires.png"
+    },
+    "sm12-35": {
+      "setId": "sm12",
+      "name": "Volcarona GX",
+      "number": "35",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/35_hires.png"
+    },
+    "sm12-38": {
+      "setId": "sm12",
+      "name": "Blastoise & Piplup GX",
+      "number": "38",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/38_hires.png"
+    },
+    "sm12-63": {
+      "setId": "sm12",
+      "name": "Wishiwashi GX",
+      "number": "63",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/63_hires.png"
+    },
+    "sm12-75": {
+      "setId": "sm12",
+      "name": "Solgaleo & Lunala GX",
+      "number": "75",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/75_hires.png"
+    },
+    "sm12-95": {
+      "setId": "sm12",
+      "name": "Oricorio GX",
+      "number": "95",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/95_hires.png"
+    },
+    "sm12-110": {
+      "setId": "sm12",
+      "name": "Flygon GX",
+      "number": "110",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/110_hires.png"
+    },
+    "sm12-129": {
+      "setId": "sm12",
+      "name": "Alolan Persian GX",
+      "number": "129",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/129_hires.png"
+    },
+    "sm12-143": {
+      "setId": "sm12",
+      "name": "Togepi & Cleffa & Igglybuff GX",
+      "number": "143",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/143_hires.png"
+    },
+    "sm12-156": {
+      "setId": "sm12",
+      "name": "Arceus & Dialga & Palkia GX",
+      "number": "156",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/156_hires.png"
+    },
+    "sm12-157": {
+      "setId": "sm12",
+      "name": "Reshiram & Zekrom GX",
+      "number": "157",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/157_hires.png"
+    },
+    "sm12-158": {
+      "setId": "sm12",
+      "name": "Naganadel & Guzzlord GX",
+      "number": "158",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/158_hires.png"
+    },
+    "sm12-165": {
+      "setId": "sm12",
+      "name": "Mega Lopunny & Jigglypuff GX",
+      "number": "165",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/165_hires.png"
+    },
+    "sm12-184": {
+      "setId": "sm12",
+      "name": "Silvally GX",
+      "number": "184",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/184_hires.png"
+    },
+    "sm12-210": {
+      "setId": "sm12",
+      "name": "Venusaur & Snivy GX",
+      "number": "210",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/210_hires.png"
+    },
+    "sm12-211": {
+      "setId": "sm12",
+      "name": "Vileplume GX",
+      "number": "211",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/211_hires.png"
+    },
+    "sm12-212": {
+      "setId": "sm12",
+      "name": "Charizard & Braixen GX",
+      "number": "212",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/212_hires.png"
+    },
+    "sm12-213": {
+      "setId": "sm12",
+      "name": "Volcarona GX",
+      "number": "213",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/213_hires.png"
+    },
+    "sm12-214": {
+      "setId": "sm12",
+      "name": "Blastoise & Piplup GX",
+      "number": "214",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/214_hires.png"
+    },
+    "sm12-215": {
+      "setId": "sm12",
+      "name": "Blastoise & Piplup GX",
+      "number": "215",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/215_hires.png"
+    },
+    "sm12-216": {
+      "setId": "sm12",
+      "name": "Solgaleo & Lunala GX",
+      "number": "216",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/216_hires.png"
+    },
+    "sm12-217": {
+      "setId": "sm12",
+      "name": "Oricorio GX",
+      "number": "217",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/217_hires.png"
+    },
+    "sm12-218": {
+      "setId": "sm12",
+      "name": "Flygon GX",
+      "number": "218",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/218_hires.png"
+    },
+    "sm12-219": {
+      "setId": "sm12",
+      "name": "Alolan Persian GX",
+      "number": "219",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/219_hires.png"
+    },
+    "sm12-220": {
+      "setId": "sm12",
+      "name": "Arceus & Dialga & Palkia GX",
+      "number": "220",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/220_hires.png"
+    },
+    "sm12-221": {
+      "setId": "sm12",
+      "name": "Arceus & Dialga & Palkia GX",
+      "number": "221",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/221_hires.png"
+    },
+    "sm12-222": {
+      "setId": "sm12",
+      "name": "Reshiram & Zekrom GX",
+      "number": "222",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/222_hires.png"
+    },
+    "sm12-223": {
+      "setId": "sm12",
+      "name": "Naganadel & Guzzlord GX",
+      "number": "223",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/223_hires.png"
+    },
+    "sm12-224": {
+      "setId": "sm12",
+      "name": "Naganadel & Guzzlord GX",
+      "number": "224",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/224_hires.png"
+    },
+    "sm12-225": {
+      "setId": "sm12",
+      "name": "Mega Lopunny & Jigglypuff GX",
+      "number": "225",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/225_hires.png"
+    },
+    "sm12-226": {
+      "setId": "sm12",
+      "name": "Mega Lopunny & Jigglypuff GX",
+      "number": "226",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/226_hires.png"
+    },
+    "sm12-227": {
+      "setId": "sm12",
+      "name": "Silvally GX",
+      "number": "227",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/227_hires.png"
+    },
+    "sm12-228": {
+      "setId": "sm12",
+      "name": "Cynthia & Caitlin",
+      "number": "228",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/228_hires.png"
+    },
+    "sm12-229": {
+      "setId": "sm12",
+      "name": "Guzma & Hala",
+      "number": "229",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/229_hires.png"
+    },
+    "sm12-230": {
+      "setId": "sm12",
+      "name": "Lillie’s Full Force",
+      "number": "230",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/230_hires.png"
+    },
+    "sm12-231": {
+      "setId": "sm12",
+      "name": "Mallow & Lana",
+      "number": "231",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/231_hires.png"
+    },
+    "sm12-233": {
+      "setId": "sm12",
+      "name": "Professor Oak’s Setup",
+      "number": "233",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/233_hires.png"
+    },
+    "sm12-234": {
+      "setId": "sm12",
+      "name": "Red & Blue",
+      "number": "234",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/234_hires.png"
+    },
+    "sm12-235": {
+      "setId": "sm12",
+      "name": "Roller Skater",
+      "number": "235",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/235_hires.png"
+    },
+    "sm12-236": {
+      "setId": "sm12",
+      "name": "Rosa",
+      "number": "236",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/236_hires.png"
+    },
+    "sm12-237": {
+      "setId": "sm12",
+      "name": "Torkoal",
+      "number": "237",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/237_hires.png"
+    },
+    "sm12-238": {
+      "setId": "sm12",
+      "name": "Weavile",
+      "number": "238",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/238_hires.png"
+    },
+    "sm12-239": {
+      "setId": "sm12",
+      "name": "Piplup",
+      "number": "239",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/239_hires.png"
+    },
+    "sm12-240": {
+      "setId": "sm12",
+      "name": "Wishiwashi",
+      "number": "240",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/240_hires.png"
+    },
+    "sm12-241": {
+      "setId": "sm12",
+      "name": "Pikachu",
+      "number": "241",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/241_hires.png"
+    },
+    "sm12-242": {
+      "setId": "sm12",
+      "name": "Magnemite",
+      "number": "242",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/242_hires.png"
+    },
+    "sm12-243": {
+      "setId": "sm12",
+      "name": "Koffing",
+      "number": "243",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/243_hires.png"
+    },
+    "sm12-244": {
+      "setId": "sm12",
+      "name": "Gallade",
+      "number": "244",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/244_hires.png"
+    },
+    "sm12-245": {
+      "setId": "sm12",
+      "name": "Mimikyu",
+      "number": "245",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/245_hires.png"
+    },
+    "sm12-246": {
+      "setId": "sm12",
+      "name": "Excadrill",
+      "number": "246",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/246_hires.png"
+    },
+    "sm12-247": {
+      "setId": "sm12",
+      "name": "Steelix",
+      "number": "247",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/247_hires.png"
+    },
+    "sm12-248": {
+      "setId": "sm12",
+      "name": "Stoutland",
+      "number": "248",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/248_hires.png"
+    },
+    "sm12-249": {
+      "setId": "sm12",
+      "name": "Venusaur & Snivy GX",
+      "number": "249",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/249_hires.png"
+    },
+    "sm12-250": {
+      "setId": "sm12",
+      "name": "Vileplume GX",
+      "number": "250",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/250_hires.png"
+    },
+    "sm12-251": {
+      "setId": "sm12",
+      "name": "Charizard & Braixen GX",
+      "number": "251",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/251_hires.png"
+    },
+    "sm12-252": {
+      "setId": "sm12",
+      "name": "Volcarona GX",
+      "number": "252",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/252_hires.png"
+    },
+    "sm12-253": {
+      "setId": "sm12",
+      "name": "Blastoise & Piplup GX",
+      "number": "253",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/253_hires.png"
+    },
+    "sm12-254": {
+      "setId": "sm12",
+      "name": "Solgaleo & Lunala GX",
+      "number": "254",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/254_hires.png"
+    },
+    "sm12-255": {
+      "setId": "sm12",
+      "name": "Oricorio GX",
+      "number": "255",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/255_hires.png"
+    },
+    "sm12-256": {
+      "setId": "sm12",
+      "name": "Flygon GX",
+      "number": "256",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/256_hires.png"
+    },
+    "sm12-257": {
+      "setId": "sm12",
+      "name": "Alolan Persian GX",
+      "number": "257",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/257_hires.png"
+    },
+    "sm12-258": {
+      "setId": "sm12",
+      "name": "Arceus & Dialga & Palkia GX",
+      "number": "258",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/258_hires.png",
+      "classificationReference": "https://www.pokemon.com/fr/jcc-pokemon/cartes-pokemon/series/sm12/258"
+    },
+    "sm12-259": {
+      "setId": "sm12",
+      "name": "Reshiram & Zekrom GX",
+      "number": "259",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/259_hires.png"
+    },
+    "sm12-260": {
+      "setId": "sm12",
+      "name": "Naganadel & Guzzlord GX",
+      "number": "260",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/260_hires.png"
+    },
+    "sm12-261": {
+      "setId": "sm12",
+      "name": "Mega Lopunny & Jigglypuff GX",
+      "number": "261",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/261_hires.png"
+    },
+    "sm12-262": {
+      "setId": "sm12",
+      "name": "Silvally GX",
+      "number": "262",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/262_hires.png"
+    },
+    "sm12-263": {
+      "setId": "sm12",
+      "name": "Giant Hearth",
+      "number": "263",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/263_hires.png"
+    },
+    "sm12-264": {
+      "setId": "sm12",
+      "name": "Great Catcher",
+      "number": "264",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/264_hires.png"
+    },
+    "sm12-265": {
+      "setId": "sm12",
+      "name": "Island Challenge Amulet",
+      "number": "265",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/265_hires.png"
+    },
+    "sm12-266": {
+      "setId": "sm12",
+      "name": "Lana’s Fishing Rod",
+      "number": "266",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/266_hires.png"
+    },
+    "sm12-267": {
+      "setId": "sm12",
+      "name": "Lillie’s Poké Doll",
+      "number": "267",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/267_hires.png"
+    },
+    "sm12-268": {
+      "setId": "sm12",
+      "name": "Martial Arts Dojo",
+      "number": "268",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/268_hires.png"
+    },
+    "sm12-269": {
+      "setId": "sm12",
+      "name": "Power Plant",
+      "number": "269",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/269_hires.png"
+    },
+    "sm12-270": {
+      "setId": "sm12",
+      "name": "Tag Call",
+      "number": "270",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/270_hires.png"
+    },
+    "sm12-271": {
+      "setId": "sm12",
+      "name": "Draw Energy",
+      "number": "271",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm12/271_hires.png"
+    },
+    "sm1-12": {
+      "setId": "sm1",
+      "name": "Decidueye GX",
+      "number": "12",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/12_hires.png"
+    },
+    "sm1-15": {
+      "setId": "sm1",
+      "name": "Lurantis GX",
+      "number": "15",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/15_hires.png"
+    },
+    "sm1-27": {
+      "setId": "sm1",
+      "name": "Incineroar GX",
+      "number": "27",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/27_hires.png"
+    },
+    "sm1-35": {
+      "setId": "sm1",
+      "name": "Lapras GX",
+      "number": "35",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/35_hires.png"
+    },
+    "sm1-42": {
+      "setId": "sm1",
+      "name": "Primarina GX",
+      "number": "42",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/42_hires.png"
+    },
+    "sm1-61": {
+      "setId": "sm1",
+      "name": "Espeon GX",
+      "number": "61",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/61_hires.png"
+    },
+    "sm1-66": {
+      "setId": "sm1",
+      "name": "Lunala GX",
+      "number": "66",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/66_hires.png"
+    },
+    "sm1-80": {
+      "setId": "sm1",
+      "name": "Umbreon GX",
+      "number": "80",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/80_hires.png"
+    },
+    "sm1-138": {
+      "setId": "sm1",
+      "name": "Lurantis GX",
+      "number": "138",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/138_hires.png"
+    },
+    "sm1-139": {
+      "setId": "sm1",
+      "name": "Lapras GX",
+      "number": "139",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/139_hires.png"
+    },
+    "sm1-140": {
+      "setId": "sm1",
+      "name": "Espeon GX",
+      "number": "140",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/140_hires.png"
+    },
+    "sm1-141": {
+      "setId": "sm1",
+      "name": "Lunala GX",
+      "number": "141",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/141_hires.png"
+    },
+    "sm1-142": {
+      "setId": "sm1",
+      "name": "Umbreon GX",
+      "number": "142",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/142_hires.png"
+    },
+    "sm1-143": {
+      "setId": "sm1",
+      "name": "Solgaleo GX",
+      "number": "143",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/143_hires.png"
+    },
+    "sm1-145": {
+      "setId": "sm1",
+      "name": "Gumshoos GX",
+      "number": "145",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/145_hires.png"
+    },
+    "sm1-146": {
+      "setId": "sm1",
+      "name": "Ilima",
+      "number": "146",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/146_hires.png"
+    },
+    "sm1-147": {
+      "setId": "sm1",
+      "name": "Lillie",
+      "number": "147",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/147_hires.png"
+    },
+    "sm1-148": {
+      "setId": "sm1",
+      "name": "Professor Kukui",
+      "number": "148",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/148_hires.png"
+    },
+    "sm1-149": {
+      "setId": "sm1",
+      "name": "Team Skull Grunt",
+      "number": "149",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/149_hires.png"
+    },
+    "sm1-150": {
+      "setId": "sm1",
+      "name": "Lurantis GX",
+      "number": "150",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/150_hires.png"
+    },
+    "sm1-151": {
+      "setId": "sm1",
+      "name": "Lapras GX",
+      "number": "151",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/151_hires.png"
+    },
+    "sm1-152": {
+      "setId": "sm1",
+      "name": "Espeon GX",
+      "number": "152",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/152_hires.png"
+    },
+    "sm1-153": {
+      "setId": "sm1",
+      "name": "Lunala GX",
+      "number": "153",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/153_hires.png"
+    },
+    "sm1-154": {
+      "setId": "sm1",
+      "name": "Umbreon GX",
+      "number": "154",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/154_hires.png"
+    },
+    "sm1-155": {
+      "setId": "sm1",
+      "name": "Solgaleo GX",
+      "number": "155",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/155_hires.png"
+    },
+    "sm1-156": {
+      "setId": "sm1",
+      "name": "Tauros GX",
+      "number": "156",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/156_hires.png"
+    },
+    "sm1-157": {
+      "setId": "sm1",
+      "name": "Gumshoos GX",
+      "number": "157",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/157_hires.png"
+    },
+    "sm1-158": {
+      "setId": "sm1",
+      "name": "Nest Ball",
+      "number": "158",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/158_hires.png"
+    },
+    "sm1-159": {
+      "setId": "sm1",
+      "name": "Rotom Dex",
+      "number": "159",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/159_hires.png"
+    },
+    "sm1-160": {
+      "setId": "sm1",
+      "name": "Switch",
+      "number": "160",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/160_hires.png"
+    },
+    "sm1-161": {
+      "setId": "sm1",
+      "name": "Ultra Ball",
+      "number": "161",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/161_hires.png"
+    },
+    "sm1-162": {
+      "setId": "sm1",
+      "name": "Psychic Energy",
+      "number": "162",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/162_hires.png"
+    },
+    "sm1-163": {
+      "setId": "sm1",
+      "name": "Metal Energy",
+      "number": "163",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm1/163_hires.png"
+    },
+    "sm115-6": {
+      "setId": "sm115",
+      "name": "Pinsir GX",
+      "number": "6",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm115/6_hires.png"
+    },
+    "sm115-9": {
+      "setId": "sm115",
+      "name": "Charizard GX",
+      "number": "9",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm115/9_hires.png"
+    },
+    "sm115-14": {
+      "setId": "sm115",
+      "name": "Starmie GX",
+      "number": "14",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm115/14_hires.png"
+    },
+    "sm115-16": {
+      "setId": "sm115",
+      "name": "Gyarados GX",
+      "number": "16",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm115/16_hires.png"
+    },
+    "sm115-20": {
+      "setId": "sm115",
+      "name": "Raichu GX",
+      "number": "20",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm115/20_hires.png"
+    },
+    "sm115-31": {
+      "setId": "sm115",
+      "name": "Mewtwo GX",
+      "number": "31",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm115/31_hires.png"
+    },
+    "sm115-36": {
+      "setId": "sm115",
+      "name": "Onix GX",
+      "number": "36",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm115/36_hires.png"
+    },
+    "sm115-42": {
+      "setId": "sm115",
+      "name": "Wigglytuff GX",
+      "number": "42",
+      "label": "Rare Holo GX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm115/42_hires.png"
+    },
+    "sm115-67": {
+      "setId": "sm115",
+      "name": "Giovanni’s Exile",
+      "number": "67",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm115/67_hires.png"
+    },
+    "sm115-68": {
+      "setId": "sm115",
+      "name": "Jessie & James",
+      "number": "68",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm115/68_hires.png"
+    },
+    "sm115-69": {
+      "setId": "sm115",
+      "name": "Moltres & Zapdos & Articuno GX",
+      "number": "69",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm115/69_hires.png"
+    },
+    "swsh1-1": {
+      "setId": "swsh1",
+      "name": "Celebi V",
+      "number": "1",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/1_hires.png"
+    },
+    "swsh1-9": {
+      "setId": "swsh1",
+      "name": "Dhelmise V",
+      "number": "9",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/9_hires.png"
+    },
+    "swsh1-24": {
+      "setId": "swsh1",
+      "name": "Torkoal V",
+      "number": "24",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/24_hires.png"
+    },
+    "swsh1-25": {
+      "setId": "swsh1",
+      "name": "Victini V",
+      "number": "25",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/25_hires.png"
+    },
+    "swsh1-49": {
+      "setId": "swsh1",
+      "name": "Lapras V",
+      "number": "49",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/49_hires.png"
+    },
+    "swsh1-50": {
+      "setId": "swsh1",
+      "name": "Lapras VMAX",
+      "number": "50",
+      "label": "Rare Holo VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/50_hires.png"
+    },
+    "swsh1-53": {
+      "setId": "swsh1",
+      "name": "Keldeo V",
+      "number": "53",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/53_hires.png"
+    },
+    "swsh1-72": {
+      "setId": "swsh1",
+      "name": "Tapu Koko V",
+      "number": "72",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/72_hires.png"
+    },
+    "swsh1-79": {
+      "setId": "swsh1",
+      "name": "Morpeko V",
+      "number": "79",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/79_hires.png"
+    },
+    "swsh1-80": {
+      "setId": "swsh1",
+      "name": "Morpeko VMAX",
+      "number": "80",
+      "label": "Rare Holo VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/80_hires.png"
+    },
+    "swsh1-86": {
+      "setId": "swsh1",
+      "name": "Wobbuffet V",
+      "number": "86",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/86_hires.png"
+    },
+    "swsh1-91": {
+      "setId": "swsh1",
+      "name": "Indeedee V",
+      "number": "91",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/91_hires.png"
+    },
+    "swsh1-104": {
+      "setId": "swsh1",
+      "name": "Regirock V",
+      "number": "104",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/104_hires.png"
+    },
+    "swsh1-115": {
+      "setId": "swsh1",
+      "name": "Stonjourner V",
+      "number": "115",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/115_hires.png"
+    },
+    "swsh1-116": {
+      "setId": "swsh1",
+      "name": "Stonjourner VMAX",
+      "number": "116",
+      "label": "Rare Holo VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/116_hires.png"
+    },
+    "swsh1-120": {
+      "setId": "swsh1",
+      "name": "Sableye V",
+      "number": "120",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/120_hires.png"
+    },
+    "swsh1-138": {
+      "setId": "swsh1",
+      "name": "Zacian V",
+      "number": "138",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/138_hires.png"
+    },
+    "swsh1-139": {
+      "setId": "swsh1",
+      "name": "Zamazenta V",
+      "number": "139",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/139_hires.png"
+    },
+    "swsh1-141": {
+      "setId": "swsh1",
+      "name": "Snorlax V",
+      "number": "141",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/141_hires.png"
+    },
+    "swsh1-142": {
+      "setId": "swsh1",
+      "name": "Snorlax VMAX",
+      "number": "142",
+      "label": "Rare Holo VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/142_hires.png"
+    },
+    "swsh1-155": {
+      "setId": "swsh1",
+      "name": "Cramorant V",
+      "number": "155",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/155_hires.png"
+    },
+    "swsh1-187": {
+      "setId": "swsh1",
+      "name": "Dhelmise V",
+      "number": "187",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/187_hires.png"
+    },
+    "swsh1-188": {
+      "setId": "swsh1",
+      "name": "Torkoal V",
+      "number": "188",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/188_hires.png"
+    },
+    "swsh1-189": {
+      "setId": "swsh1",
+      "name": "Lapras V",
+      "number": "189",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/189_hires.png"
+    },
+    "swsh1-190": {
+      "setId": "swsh1",
+      "name": "Morpeko V",
+      "number": "190",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/190_hires.png"
+    },
+    "swsh1-191": {
+      "setId": "swsh1",
+      "name": "Wobbuffet V",
+      "number": "191",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/191_hires.png"
+    },
+    "swsh1-192": {
+      "setId": "swsh1",
+      "name": "Indeedee V",
+      "number": "192",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/192_hires.png"
+    },
+    "swsh1-193": {
+      "setId": "swsh1",
+      "name": "Stonjourner V",
+      "number": "193",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/193_hires.png"
+    },
+    "swsh1-194": {
+      "setId": "swsh1",
+      "name": "Sableye V",
+      "number": "194",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/194_hires.png"
+    },
+    "swsh1-195": {
+      "setId": "swsh1",
+      "name": "Zacian V",
+      "number": "195",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/195_hires.png"
+    },
+    "swsh1-196": {
+      "setId": "swsh1",
+      "name": "Zamazenta V",
+      "number": "196",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/196_hires.png"
+    },
+    "swsh1-197": {
+      "setId": "swsh1",
+      "name": "Snorlax V",
+      "number": "197",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/197_hires.png"
+    },
+    "swsh1-198": {
+      "setId": "swsh1",
+      "name": "Cramorant V",
+      "number": "198",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/198_hires.png"
+    },
+    "swsh1-199": {
+      "setId": "swsh1",
+      "name": "Bede",
+      "number": "199",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/199_hires.png"
+    },
+    "swsh1-200": {
+      "setId": "swsh1",
+      "name": "Marnie",
+      "number": "200",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/200_hires.png"
+    },
+    "swsh1-201": {
+      "setId": "swsh1",
+      "name": "Professor's Research (Professor Magnolia)",
+      "number": "201",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/201_hires.png"
+    },
+    "swsh1-202": {
+      "setId": "swsh1",
+      "name": "Team Yell Grunt",
+      "number": "202",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/202_hires.png"
+    },
+    "swsh1-203": {
+      "setId": "swsh1",
+      "name": "Lapras VMAX",
+      "number": "203",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/203_hires.png"
+    },
+    "swsh1-204": {
+      "setId": "swsh1",
+      "name": "Morpeko VMAX",
+      "number": "204",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/204_hires.png"
+    },
+    "swsh1-205": {
+      "setId": "swsh1",
+      "name": "Stonjourner VMAX",
+      "number": "205",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/205_hires.png"
+    },
+    "swsh1-206": {
+      "setId": "swsh1",
+      "name": "Snorlax VMAX",
+      "number": "206",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/206_hires.png"
+    },
+    "swsh1-207": {
+      "setId": "swsh1",
+      "name": "Bede",
+      "number": "207",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/207_hires.png"
+    },
+    "swsh1-208": {
+      "setId": "swsh1",
+      "name": "Marnie",
+      "number": "208",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/208_hires.png"
+    },
+    "swsh1-209": {
+      "setId": "swsh1",
+      "name": "Professor's Research (Professor Magnolia)",
+      "number": "209",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/209_hires.png"
+    },
+    "swsh1-210": {
+      "setId": "swsh1",
+      "name": "Team Yell Grunt",
+      "number": "210",
+      "label": "Rainbow Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/210_hires.png"
+    },
+    "swsh1-211": {
+      "setId": "swsh1",
+      "name": "Zacian V",
+      "number": "211",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/211_hires.png"
+    },
+    "swsh1-212": {
+      "setId": "swsh1",
+      "name": "Zamazenta V",
+      "number": "212",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/212_hires.png"
+    },
+    "swsh1-213": {
+      "setId": "swsh1",
+      "name": "Air Balloon",
+      "number": "213",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/213_hires.png"
+    },
+    "swsh1-214": {
+      "setId": "swsh1",
+      "name": "Metal Saucer",
+      "number": "214",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/214_hires.png"
+    },
+    "swsh1-215": {
+      "setId": "swsh1",
+      "name": "Ordinary Rod",
+      "number": "215",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/215_hires.png"
+    },
+    "swsh1-216": {
+      "setId": "swsh1",
+      "name": "Quick Ball",
+      "number": "216",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh1/216_hires.png"
+    },
+    "swsh12tg-tg01": {
+      "setId": "swsh12tg",
+      "name": "Braixen",
+      "number": "TG01",
+      "label": "Trainer Gallery Rare Holo",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG01_hires.png"
+    },
+    "swsh12tg-tg02": {
+      "setId": "swsh12tg",
+      "name": "Milotic",
+      "number": "TG02",
+      "label": "Trainer Gallery Rare Holo",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG02_hires.png"
+    },
+    "swsh12tg-tg03": {
+      "setId": "swsh12tg",
+      "name": "Flaaffy",
+      "number": "TG03",
+      "label": "Trainer Gallery Rare Holo",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG03_hires.png"
+    },
+    "swsh12tg-tg04": {
+      "setId": "swsh12tg",
+      "name": "Jynx",
+      "number": "TG04",
+      "label": "Trainer Gallery Rare Holo",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG04_hires.png"
+    },
+    "swsh12tg-tg05": {
+      "setId": "swsh12tg",
+      "name": "Gardevoir",
+      "number": "TG05",
+      "label": "Trainer Gallery Rare Holo",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG05_hires.png"
+    },
+    "swsh12tg-tg06": {
+      "setId": "swsh12tg",
+      "name": "Malamar",
+      "number": "TG06",
+      "label": "Trainer Gallery Rare Holo",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG06_hires.png"
+    },
+    "swsh12tg-tg07": {
+      "setId": "swsh12tg",
+      "name": "Rockruff",
+      "number": "TG07",
+      "label": "Trainer Gallery Rare Holo",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG07_hires.png"
+    },
+    "swsh12tg-tg08": {
+      "setId": "swsh12tg",
+      "name": "Passimian",
+      "number": "TG08",
+      "label": "Trainer Gallery Rare Holo",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG08_hires.png"
+    },
+    "swsh12tg-tg09": {
+      "setId": "swsh12tg",
+      "name": "Druddigon",
+      "number": "TG09",
+      "label": "Trainer Gallery Rare Holo",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG09_hires.png"
+    },
+    "swsh12tg-tg11": {
+      "setId": "swsh12tg",
+      "name": "Altaria",
+      "number": "TG11",
+      "label": "Trainer Gallery Rare Holo",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG11_hires.png"
+    },
+    "swsh12tg-tg12": {
+      "setId": "swsh12tg",
+      "name": "Kricketune V",
+      "number": "TG12",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG12_hires.png"
+    },
+    "swsh12tg-tg13": {
+      "setId": "swsh12tg",
+      "name": "Serperior V",
+      "number": "TG13",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG13_hires.png"
+    },
+    "swsh12tg-tg14": {
+      "setId": "swsh12tg",
+      "name": "Blaziken V",
+      "number": "TG14",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG14_hires.png"
+    },
+    "swsh12tg-tg15": {
+      "setId": "swsh12tg",
+      "name": "Blaziken VMAX",
+      "number": "TG15",
+      "label": "Rare Holo VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG15_hires.png"
+    },
+    "swsh12tg-tg16": {
+      "setId": "swsh12tg",
+      "name": "Zeraora V",
+      "number": "TG16",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG16_hires.png"
+    },
+    "swsh12tg-tg17": {
+      "setId": "swsh12tg",
+      "name": "Mawile V",
+      "number": "TG17",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG17_hires.png"
+    },
+    "swsh12tg-tg18": {
+      "setId": "swsh12tg",
+      "name": "Corviknight V",
+      "number": "TG18",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG18_hires.png"
+    },
+    "swsh12tg-tg19": {
+      "setId": "swsh12tg",
+      "name": "Corviknight VMAX",
+      "number": "TG19",
+      "label": "Rare Holo VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG19_hires.png"
+    },
+    "swsh12tg-tg20": {
+      "setId": "swsh12tg",
+      "name": "Rayquaza VMAX",
+      "number": "TG20",
+      "label": "Rare Holo VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG20_hires.png"
+    },
+    "swsh12tg-tg21": {
+      "setId": "swsh12tg",
+      "name": "Duraludon VMAX",
+      "number": "TG21",
+      "label": "Rare Holo VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG21_hires.png"
+    },
+    "swsh12tg-tg22": {
+      "setId": "swsh12tg",
+      "name": "Blissey V",
+      "number": "TG22",
+      "label": "Rare Holo V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG22_hires.png"
+    },
+    "swsh12tg-tg23": {
+      "setId": "swsh12tg",
+      "name": "Friends in Galar",
+      "number": "TG23",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG23_hires.png"
+    },
+    "swsh12tg-tg25": {
+      "setId": "swsh12tg",
+      "name": "Judge",
+      "number": "TG25",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG25_hires.png"
+    },
+    "swsh12tg-tg26": {
+      "setId": "swsh12tg",
+      "name": "Professor Burnet",
+      "number": "TG26",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG26_hires.png"
+    },
+    "swsh12tg-tg27": {
+      "setId": "swsh12tg",
+      "name": "Raihan",
+      "number": "TG27",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG27_hires.png"
+    },
+    "swsh12tg-tg28": {
+      "setId": "swsh12tg",
+      "name": "Sordward & Shielbert",
+      "number": "TG28",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG28_hires.png"
+    },
+    "swsh12tg-tg29": {
+      "setId": "swsh12tg",
+      "name": "Rayquaza VMAX",
+      "number": "TG29",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG29_hires.png"
+    },
+    "swsh12tg-tg30": {
+      "setId": "swsh12tg",
+      "name": "Duraludon VMAX",
+      "number": "TG30",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG30_hires.png"
+    },
+    "xy7-7": {
+      "setId": "xy7",
+      "name": "Sceptile EX",
+      "number": "7",
+      "label": "Rare Holo EX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/7_hires.png"
+    },
+    "xy7-8": {
+      "setId": "xy7",
+      "name": "M Sceptile EX",
+      "number": "8",
+      "label": "Rare Holo EX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/8_hires.png"
+    },
+    "xy7-27": {
+      "setId": "xy7",
+      "name": "Ampharos EX",
+      "number": "27",
+      "label": "Rare Holo EX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/27_hires.png"
+    },
+    "xy7-28": {
+      "setId": "xy7",
+      "name": "M Ampharos EX",
+      "number": "28",
+      "label": "Rare Holo EX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/28_hires.png"
+    },
+    "xy7-42": {
+      "setId": "xy7",
+      "name": "Tyranitar EX",
+      "number": "42",
+      "label": "Rare Holo EX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/42_hires.png"
+    },
+    "xy7-43": {
+      "setId": "xy7",
+      "name": "M Tyranitar EX",
+      "number": "43",
+      "label": "Rare Holo EX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/43_hires.png"
+    },
+    "xy7-68": {
+      "setId": "xy7",
+      "name": "Lugia EX",
+      "number": "68",
+      "label": "Rare Holo EX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/68_hires.png"
+    },
+    "xy7-84": {
+      "setId": "xy7",
+      "name": "Sceptile EX",
+      "number": "84",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/84_hires.png"
+    },
+    "xy7-85": {
+      "setId": "xy7",
+      "name": "M Sceptile EX",
+      "number": "85",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/85_hires.png"
+    },
+    "xy7-86": {
+      "setId": "xy7",
+      "name": "Kyurem EX",
+      "number": "86",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/86_hires.png"
+    },
+    "xy7-87": {
+      "setId": "xy7",
+      "name": "Ampharos EX",
+      "number": "87",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/87_hires.png"
+    },
+    "xy7-88": {
+      "setId": "xy7",
+      "name": "M Ampharos EX",
+      "number": "88",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/88_hires.png"
+    },
+    "xy7-89": {
+      "setId": "xy7",
+      "name": "Hoopa EX",
+      "number": "89",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/89_hires.png"
+    },
+    "xy7-90": {
+      "setId": "xy7",
+      "name": "Machamp EX",
+      "number": "90",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/90_hires.png"
+    },
+    "xy7-91": {
+      "setId": "xy7",
+      "name": "Tyranitar EX",
+      "number": "91",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/91_hires.png"
+    },
+    "xy7-92": {
+      "setId": "xy7",
+      "name": "M Tyranitar EX",
+      "number": "92",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/92_hires.png"
+    },
+    "xy7-93": {
+      "setId": "xy7",
+      "name": "Giratina EX",
+      "number": "93",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/93_hires.png"
+    },
+    "xy7-94": {
+      "setId": "xy7",
+      "name": "Lugia EX",
+      "number": "94",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/94_hires.png"
+    },
+    "xy7-95": {
+      "setId": "xy7",
+      "name": "Steven",
+      "number": "95",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/95_hires.png"
+    },
+    "xy7-96": {
+      "setId": "xy7",
+      "name": "Primal Kyogre EX",
+      "number": "96",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/96_hires.png"
+    },
+    "xy7-97": {
+      "setId": "xy7",
+      "name": "Primal Groudon EX",
+      "number": "97",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/97_hires.png"
+    },
+    "xy7-98": {
+      "setId": "xy7",
+      "name": "M Rayquaza EX",
+      "number": "98",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy7/98_hires.png"
+    },
+    "bw1-114": {
+      "setId": "bw1",
+      "name": "Zekrom",
+      "number": "114",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/bw1/114_hires.png"
+    },
+    "bw1-115": {
+      "setId": "bw1",
+      "name": "Pikachu",
+      "number": "115",
+      "label": "Secret Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/bw1/115_hires.png"
+    }
+  }
+}

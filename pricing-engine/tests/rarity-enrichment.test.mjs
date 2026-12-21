@@ -80,7 +80,7 @@ test('all nine guide symbols use a verified catalogue rarity',async()=>{
     sandbox.stopZoomAutoplay=()=>{};
     button.listeners.click();
     assert.equal(list.children.length,cases.length+1);
-    assert.deepEqual(list.children.map(r=>r.children[1].textContent),[...cases.map(row=>row[2]),'Rainbow Rare (Legacy)']);
+    assert.deepEqual(list.children.map(r=>r.children[1].textContent),[...cases.map(row=>row[2]),'Silver Star (Legacy)']);
     assert.equal(list.children.find(r=>r.attributes['aria-current']==='true').children[1].textContent,name);
     assert.equal(guide.hidden,false);
     assert.ok(Object.hasOwn(variants.attributes,'inert'));
@@ -94,20 +94,24 @@ test('all nine guide symbols use a verified catalogue rarity',async()=>{
     }
   }
 });
-test('verified Cosmic Eclipse 258 uses one silver star, not a blanket Secret Rare mapping',async()=>{
+test('verified print marks distinguish GX, legacy Ultra and Rainbow Rare even with the same star',async()=>{
   await sandbox.loadPublishedCardRarities();
-  const row=record.cards['sm12-258'];
-  assert.ok(row,'requires the Cosmic Eclipse #258 catalogue record');
-  const sample={id:'sm12-258',name:row.name,number:row.number,setName:'Cosmic Eclipse'};
-  const result=sandbox.resolveZoomRarityGuideRow(sample);
-  assert.equal(result.join('|'),'Rainbow Rare (Legacy)|★|silver|legacy rainbow rare');
-  assert.equal(sandbox.resolveZoomRarityGuideRow({...sample,number:'257'}),null);
-  const [id,other]=Object.entries(record.cards).find(([id,r])=>id!=='sm12-258'&&r.setId==='sm12'&&r.rarity.toLowerCase()==='secret rare');
-  assert.notEqual(sandbox.resolveZoomRarityGuideRow({id,name:other.name,number:other.number})[3],'legacy rainbow rare');
+  for(const [id,label] of [['sm12-4','Rare Holo GX'],['sm12-211','Ultra Rare'],['sm12-258','Rainbow Rare'],['swsh1-138','Rare Holo V'],['xy7-87','Ultra Rare']]){
+    const row=record.cards[id];
+    assert.ok(row,'requires exact catalogue record '+id);
+    assert.equal(row.printedSymbol,'silver-star');
+    assert.match(row.printedSymbolReference,/^https:/);
+    const sample={id,name:row.name,number:row.number};
+    assert.equal(sandbox.resolveZoomRarityGuideRow(sample).join('|'),label+'|★|silver|legacy silver star');
+    assert.equal(sandbox.resolveZoomRarityGuideRow({...sample,number:'999999'}),null);
+    assert.equal(sandbox.resolveZoomRarityGuideRow({...sample,name:'Different printing'}),null);
+  }
+  const [id,unverified]=Object.entries(record.cards).find(([,r])=>r.setId==='sm12'&&r.rarity==='Ultra Rare'&&!r.printedSymbol);
+  assert.equal(sandbox.resolveZoomRarityGuideRow({id,name:unverified.name,number:unverified.number})[2],'neutral');
 });
 test('legacy Ultra Rare never gets the modern two-silver-star symbol',async()=>{
   await sandbox.loadPublishedCardRarities();
-  const [id,row]=Object.entries(record.cards).find(([,r])=>r.rarity.toLowerCase()==='ultra rare'&&/^sm\d/.test(r.setId));
+  const [id,row]=Object.entries(record.cards).find(([,r])=>r.rarity.toLowerCase()==='ultra rare'&&/^sm\d/.test(r.setId)&&!r.printedSymbol);
   const {action}=renderRarityCase({id,name:row.name,number:row.number,setName:'Legacy Set'});
   assert.equal(action.children[0].children[0].className,'tcg-rarity-guide-symbol neutral');
   assert.equal(action.children[0].attributes['aria-label'],'Ultra Rare; open rarity guide');

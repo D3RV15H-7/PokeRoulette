@@ -20034,7 +20034,7 @@ const ZOOM_RARITY_GUIDE_ROWS=[
   ['Special Illustration Rare (SIR)','★★','gold','special illustration rare'],
   ['Hyper Rare','★★★','gold','hyper rare'],
   ['Mega Hyper Rare','✧','gold','mega hyper rare'],
-  ['Rainbow Rare (Legacy)','★','silver','legacy rainbow rare'],
+  ['Silver Star (Legacy)','★','silver','legacy silver star'],
 ];
 function resolveZoomRarityGuideRow(card){
   // Only exact catalogue identities are trusted. Never infer a printed mark
@@ -20042,12 +20042,11 @@ function resolveZoomRarityGuideRow(card){
   const record=resolvePublishedCardRarity(card);
   const key=normalizeRarityIdentity(record?.rarity).replace(/[-_]/g,' ').replace(/\s+/g,' ');
   if(!key||['none','unknown','not applicable'].includes(key))return null;
-  // Pokémon lists this exact Cosmic Eclipse printing as Rainbow Rare. The
-  // silver star also occurs on other older rarities, so don't infer from it.
-  if(record.setId==='sm12'&&normalizeRarityNumber(record.number)==='258'&&
-    /^arceus & dialga & palkia[ -]gx$/.test(normalizeRarityIdentity(record.name))&&
-    /^(?:secret rare|rainbow rare)$/.test(key)){
-    return ZOOM_RARITY_GUIDE_ROWS.find(row=>row[3]==='legacy rainbow rare');
+  // Prefer the symbol verified from an exact scan over a generic rarity tier.
+  // Distinct legacy rarities can have the same printed symbol.
+  if(record.printedSymbol==='silver-star'&&record.printedRarity){
+    const symbol=ZOOM_RARITY_GUIDE_ROWS.find(row=>row[3]==='legacy silver star');
+    return [record.printedRarity,...symbol.slice(1)];
   }
   const modern=/^(?:sv\d|me\d|sv-?p$|mep$|mee$)/i.test(record.setId);
   if(key==='common'||key==='uncommon'||key==='rare'||(modern&&/^(?:rare holo(?:foil)?|holo rare)$/.test(key))){
@@ -20113,7 +20112,7 @@ function toggleZoomRarityGuide(activeRow,card,trigger){
   if(zoomRarityKeyCard){closeZoomRarityGuide();return;}
   stopZoomAutoplay();
   // Fill the left column through Ultra Rare; finish the right with the legacy example.
-  extra.hidden=ZOOM_RARITY_GUIDE_ROWS.some(row=>row[3]===activeRow[3]);
+  extra.hidden=ZOOM_RARITY_GUIDE_ROWS.some(row=>row[3]===activeRow[3]&&row[0]===activeRow[0]);
   extra.textContent=extra.hidden?'':`This card: ${activeRow[0]}${activeRow[2]==='neutral'?' (printed symbol not confirmed)':''}`;
   list.replaceChildren(...ZOOM_RARITY_GUIDE_ROWS.map(row=>{
     const item=document.createElement('li');
