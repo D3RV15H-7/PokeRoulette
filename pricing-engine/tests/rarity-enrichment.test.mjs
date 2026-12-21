@@ -32,6 +32,7 @@ Object.assign(sandbox,{
   isUnreleasedEnglishPromo:c=>c.unreleased,
 });
 sandbox.document.createElement=element;
+sandbox.document.getElementById=()=>null;
 vm.runInContext(source.slice(metaStart,metaEnd),sandbox);
 
 
@@ -63,11 +64,11 @@ test('all eight basic guide symbols use a verified catalogue rarity',async()=>{
     assert.equal(button.tag,'button');
     assert.equal(button.children[0].textContent,symbol);
     assert.equal(button.attributes['aria-label'],name+'; open rarity guide');
-    const list=element('ul'),dialog={open:false,showModal(){this.open=true;}};
-    sandbox.document.getElementById=id=>id==='tcgRarityGuide'?dialog:list;
+    assert.equal(button.attributes.popovertarget,'tcgRarityGuide');
+    const list=element('ul'),guide={matches:selector=>false};
+    sandbox.document.getElementById=id=>({tcgRarityGuide:guide,tcgRarityGuideList:list})[id];
     sandbox.stopZoomAutoplay=()=>{};
     button.listeners.click();
-    assert.ok(dialog.open);
     assert.equal(list.children.length,8);
     assert.equal(list.children.find(r=>r.className==='is-current').children[1].textContent,name);
     for(const wrong of [{id:'wrong-set-'+row.number},{name:'Other Card'},{number:'999999'},{unreleased:true}]){

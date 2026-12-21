@@ -5445,16 +5445,6 @@ html body .modal.dock-page-leaving {
   </div>
  </div>
 </div>
-<dialog class="tcg-rarity-guide" id="tcgRarityGuide" aria-labelledby="tcgRarityGuideTitle" aria-describedby="tcgRarityGuideNote" onclick="if(event.target===this)this.close()" onkeydown="event.stopPropagation()">
-  <div class="tcg-rarity-guide-panel">
-    <div class="tcg-rarity-guide-header">
-      <h2 id="tcgRarityGuideTitle">Pokémon TCG rarities</h2>
-      <form method="dialog"><button class="tcg-rarity-guide-close" type="submit" aria-label="Close rarity guide" autofocus>✕</button></form>
-    </div>
-    <p class="tcg-rarity-guide-note" id="tcgRarityGuideNote">Modern rarity symbols. Older sets can use different markings.</p>
-    <ul class="tcg-rarity-guide-list" id="tcgRarityGuideList"></ul>
-  </div>
-</dialog>
 <div class="tcg-zoom-modal" id="tcgZoomModal" onclick="closeTcgZoom()">
   <div class="tcg-zoom-content" id="zoomContainer" onclick="event.stopPropagation()">
     <div class="zoom-preview-drag-handle" aria-hidden="true"></div>
@@ -5499,6 +5489,16 @@ html body .modal.dock-page-leaving {
       <button type="button" aria-label="Jump to first card" title="Jump to first card" class="tcg-zoom-arrow left" id="zoomLeftArrow" onclick="jumpToZoomCardEnd(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6-6 6 6 6m8-12-6 6 6 6"/></svg></button>
       <div class="zoom-centre-controls">
         <div class="zoom-rarity-action" id="zoomRarityAction"></div>
+        <div id="tcgRarityGuide" class="tcg-rarity-guide" popover="auto" role="dialog" aria-labelledby="tcgRarityGuideTitle" aria-describedby="tcgRarityGuideNote">
+          <div class="tcg-rarity-guide-header">
+            <div>
+              <h2 id="tcgRarityGuideTitle">Rarity guide</h2>
+              <p class="tcg-rarity-guide-note" id="tcgRarityGuideNote">Modern symbols. Older sets can differ.</p>
+            </div>
+            <button class="tcg-rarity-guide-close" type="button" popovertarget="tcgRarityGuide" popovertargetaction="hide" aria-label="Close rarity guide">✕</button>
+          </div>
+          <ul class="tcg-rarity-guide-list" id="tcgRarityGuideList"></ul>
+        </div>
         <div class="zoom-dex-action-row" id="zoomDexActionRow">
           <button type="button" class="zoom-check-circle" id="zoomCheckCircle" onclick="toggleZoomCardOwned(event)" aria-pressed="false"><span id="zoomCheckLabel">Add to Dex</span><span class="zoom-check-box" aria-hidden="true">✓</span></button>
         </div>
@@ -20069,10 +20069,14 @@ function createZoomRarityGuideSymbol(row){
   symbol.textContent=row[1];
   return symbol;
 }
-function openZoomRarityGuide(activeRow){
-  const dialog=document.getElementById('tcgRarityGuide');
+function closeZoomRarityGuide(){
+  const guide=document.getElementById('tcgRarityGuide');
+  if(guide?.matches(':popover-open'))guide.hidePopover();
+}
+function prepareZoomRarityGuide(activeRow,trigger){
+  const guide=document.getElementById('tcgRarityGuide');
   const list=document.getElementById('tcgRarityGuideList');
-  if(!dialog||!list||dialog.open)return;
+  if(!guide||!list||guide.matches(':popover-open'))return;
   stopZoomAutoplay();
   const rows=ZOOM_RARITY_GUIDE_ROWS.some(row=>row[3]===activeRow[3]) ?
     ZOOM_RARITY_GUIDE_ROWS : [activeRow,...ZOOM_RARITY_GUIDE_ROWS];
@@ -20090,7 +20094,24 @@ function openZoomRarityGuide(activeRow){
     item.append(createZoomRarityGuideSymbol(row),label);
     return item;
   }));
-  dialog.showModal();
+  const viewer=document.getElementById('zoomContainer')?.getBoundingClientRect();
+  const variants=document.getElementById('zoomVariantArea')?.getBoundingClientRect();
+  if(!viewer||!variants)return;
+  const anchor=trigger.getBoundingClientRect();
+  const width=Math.min(310,viewer.width-16,window.innerWidth-16);
+  const left=Math.max(viewer.left+8,8);
+  const right=Math.min(viewer.right-8,window.innerWidth-8);
+  const top=Math.max(anchor.bottom+5,variants.top-6);
+  guide.style.width=width+'px';
+  guide.style.left=Math.max(left,Math.min(anchor.left+(anchor.width-width)/2,right-width))+'px';
+  guide.style.top=top+'px';
+  guide.style.maxHeight=Math.max(0,Math.min(viewer.bottom,window.innerHeight)-top-8)+'px';
+  requestAnimationFrame(()=>{
+    if(!guide.matches(':popover-open'))return;
+    list.scrollTop=0;
+    const active=list.querySelector('.is-current')?.getBoundingClientRect();
+    if(active)list.scrollTop=Math.max(0,active.bottom-list.getBoundingClientRect().bottom);
+  });
 }
 function renderZoomCardMeta(container,card,rarityAction){
   if(!container)return;
@@ -20105,6 +20126,7 @@ function renderZoomCardMeta(container,card,rarityAction){
   number.textContent=`#${getCardDisplayNumber(card)}${unreleased?' · Unreleased':''}`;
   container.replaceChildren(label,number);
   if(!rarityAction)return;
+  closeZoomRarityGuide();
   const row=unreleased?null:resolveZoomRarityGuideRow(card);
   if(!row){
     rarityAction.replaceChildren();
@@ -20116,7 +20138,8 @@ function renderZoomCardMeta(container,card,rarityAction){
   trigger.setAttribute('aria-label',row[0]+'; open rarity guide');
   trigger.setAttribute('aria-haspopup','dialog');
   trigger.setAttribute('aria-controls','tcgRarityGuide');
-  trigger.addEventListener('click',()=>openZoomRarityGuide(row));
+  trigger.setAttribute('popovertarget','tcgRarityGuide');
+  trigger.addEventListener('click',()=>prepareZoomRarityGuide(row,trigger));
   trigger.append(createZoomRarityGuideSymbol(row));
   rarityAction.replaceChildren(trigger);
 }
@@ -20130,6 +20153,8 @@ function renderZoomCardIdentity(container,card) {
   container.replaceChildren(middle);
   container.setAttribute('aria-label',displayName);
 }
+
+window.addEventListener('resize',closeZoomRarityGuide);
 
 function renderDexCardsGrid(cardsList) {
   const grid = document.getElementById('dexCardsGrid');
@@ -22438,8 +22463,7 @@ function closeTcgZoom(instant = false) {
   finishCloseTcgZoom();
 }
 function finishCloseTcgZoom() {
-  const rarityGuide=document.getElementById('tcgRarityGuide');
-  if(rarityGuide?.open)rarityGuide.close();
+  closeZoomRarityGuide();
   ++zoomOpenArtworkSession;
   closeSetCardVariantSelector();
   hideZoomCardMagnifier();
@@ -25690,18 +25714,21 @@ async function battleStart(){
 .tcg-rarity-guide-symbol.ink{justify-self:start;color:#0b1020;background:#d5deed;border-radius:4px;padding:.13em .18em;}
 .tcg-rarity-guide-symbol.silver{color:#f0f5ff;}
 .tcg-rarity-guide-symbol.gold{color:#ffca64;}
-.tcg-rarity-guide{position:fixed;inset:0;margin:auto;box-sizing:border-box;height:fit-content;width:min(calc(100% - 28px),25rem);max-height:calc(100dvh - 32px);padding:0;border:1px solid #475775;border-radius:18px;background:#151d30;color:#f1f4fc;overflow:auto;overscroll-behavior:contain;}
-.tcg-rarity-guide::backdrop{background:#050910b8;}
-.tcg-rarity-guide-panel{padding:16px;}
-.tcg-rarity-guide-header{display:flex;align-items:center;justify-content:space-between;gap:12px;}
-.tcg-rarity-guide-header h2{font-size:1.04rem;margin:0;}
-.tcg-rarity-guide-header form{margin:0;}
-.tcg-rarity-guide-close{min-width:36px;min-height:36px;border:1px solid #475775;border-radius:9px;background:#26324b;color:inherit;font:inherit;cursor:pointer;}
-.tcg-rarity-guide-note{font-size:.78rem;line-height:1.35;color:#c0ccdf;margin:.3rem 0 .8rem;}
-.tcg-rarity-guide-list{display:grid;gap:3px;list-style:none;margin:0;padding:0;}
-.tcg-rarity-guide-list li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);align-items:center;min-height:30px;padding:.28rem .4rem;border:1px solid transparent;border-radius:7px;font-size:.82rem;}
+.tcg-rarity-guide{display:none;position:fixed;inset:auto;margin:0;box-sizing:border-box;padding:8px 9px;border:1px solid #566788;border-radius:12px;background:#151d30;color:#f1f4fc;box-shadow:0 8px 24px #050910a0;overflow:hidden;}
+.tcg-rarity-guide:popover-open{display:flex;flex-direction:column;}
+@media(prefers-reduced-motion:no-preference){
+  .tcg-rarity-guide:popover-open{animation:tcg-rarity-rise .15s ease-out;}
+  @keyframes tcg-rarity-rise{from{opacity:0;transform:translateY(-5px);}to{opacity:1;transform:translateY(0);}}
+}
+.tcg-rarity-guide-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;}
+.tcg-rarity-guide-header h2{font-size:.82rem;margin:0;}
+.tcg-rarity-guide-close{width:26px;height:26px;padding:0;border:1px solid #475775;border-radius:7px;background:#26324b;color:inherit;font:inherit;cursor:pointer;}
+.tcg-rarity-guide-note{font-size:.66rem;line-height:1.25;color:#c0ccdf;margin:2px 0 0;}
+.tcg-rarity-guide-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 4px;list-style:none;margin:0;padding:0;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;}
+.tcg-rarity-guide-list li{display:grid;grid-template-columns:2.15rem minmax(0,1fr);column-gap:6px;align-items:center;min-height:23px;padding:2px 3px;border:1px solid transparent;border-radius:5px;font-size:.70rem;line-height:1.12;}
+.tcg-rarity-guide-list li>.tcg-rarity-guide-symbol{justify-self:end;}
 .tcg-rarity-guide-list li.is-current{border-color:#a27d40;background:#3c3023;}
-.tcg-rarity-guide-current{display:block;color:#ffda91;font-size:.67rem;margin-top:.1rem;}
+.tcg-rarity-guide-current{display:block;color:#ffda91;font-size:.61rem;margin-top:1px;}
 .tcg-zoom-view-area .tcg-zoom-meta-rarity{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;margin-left:.02em!important;padding:0!important;overflow:visible!important;-webkit-text-stroke:0!important;text-shadow:none!important;vertical-align:middle!important;}
 .tcg-zoom-view-area .tcg-zoom-meta-rarity.rarity-asset{height:.96em!important;width:auto!important;}
 .tcg-zoom-view-area .tcg-zoom-meta-rarity.rarity-asset[data-stars="2"]{height:1em!important;}
