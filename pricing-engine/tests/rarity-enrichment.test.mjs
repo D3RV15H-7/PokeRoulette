@@ -18,11 +18,12 @@ test('does not overwrite a different printing number',()=>{const card={id,name:v
 test('does not invent a rarity for unknown cards',()=>{const card={id:'unknown-001',name:'Unknown',number:'001',rarity:'Unknown'};assert.equal(sandbox.enrichCardPublishedRarity(card),false);assert.equal(card.rarity,'Unknown');});
 test('numeric card numbers with leading zeroes match safely',()=>{const candidate=Object.entries(record.cards).find(([,r])=>/^0+\d+$/.test(r.number));assert.ok(candidate);const [k,r]=candidate;const c={id:k,name:r.name,number:String(Number(r.number))};assert.ok(sandbox.enrichCardPublishedRarity(c));});
 
-const metaStart=source.indexOf('function renderZoomCardMeta(');
+const metaStart=source.indexOf('const ZOOM_RARITY_GUIDE_ROWS=');
 const metaEnd=source.indexOf('function renderZoomCardIdentity(',metaStart);
 assert.ok(metaStart>0 && metaEnd>metaStart);
 function element(tag){
-  return {tag,children:[],append(...children){this.children.push(...children);},
+  return {tag,children:[],attributes:{},listeners:{},setAttribute(k,v){this.attributes[k]=v;},
+    addEventListener(k,fn){this.listeners[k]=fn;},append(...children){this.children.push(...children);},
     replaceChildren(...children){this.children=children;}};
 }
 Object.assign(sandbox,{
@@ -33,7 +34,7 @@ Object.assign(sandbox,{
 sandbox.document.createElement=element;
 vm.runInContext(source.slice(metaStart,metaEnd),sandbox);
 
-test('viewer shows IR and SIR only for exact catalogue matches',async()=>{
+test('viewer shows gold-star guide buttons only for exact catalogue matches',async()=>{
   await sandbox.loadPublishedCardRarities();
   const samples=[['illustration rare','IR','Illustration Rare'],
     ['special illustration rare','SIR','Special Illustration Rare']];
@@ -45,9 +46,21 @@ test('viewer shows IR and SIR only for exact catalogue matches',async()=>{
     const card={id,name:row.name,number:row.number,setName:'Test Set'};
     sandbox.renderZoomCardMeta(meta,card);
     assert.equal(meta.children[0].textContent,'Test Set');
-    assert.equal(meta.children[1].children[0],`· #${row.number} · `);
-    assert.equal(meta.children[1].children[1].textContent,short);
-    assert.equal(meta.children[1].children[1].title,full);
+    assert.equal(meta.children[1].children[0],`· #${row.number} `);
+    const trigger=meta.children[1].children[1];
+    assert.equal(trigger.tag,'button');
+    assert.equal(trigger.attributes['aria-haspopup'],'dialog');
+    assert.equal(trigger.attributes['aria-label'],full+' ('+short+'); open rarity guide');
+    assert.equal(trigger.children[0].textContent,short==='IR'?'★':'★★');
+    assert.equal(trigger.textContent,undefined);
+    const list=element('ul'),dialog={open:false,showModal(){this.open=true;}};
+    sandbox.document.getElementById=id=>id==='tcgRarityGuide'?dialog:list;
+    sandbox.stopZoomAutoplay=()=>{};
+    trigger.listeners.click();
+    assert.ok(dialog.open);
+    assert.equal(list.children.length,8);
+    const current=list.children.find(row=>row.className==='is-current');
+    assert.equal(current.children[1].textContent,full+' ('+short+')');
     for(const wrong of [{id:'not-the-same-set-'+row.number},{name:'Other Card'},{number:'999999'},{unreleased:true}]){
       sandbox.renderZoomCardMeta(meta,{...card,rarity:full,...wrong});
       assert.equal(meta.children.length,1);
