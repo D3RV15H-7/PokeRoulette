@@ -17,3 +17,43 @@ test('does not overwrite a different name with the same id',()=>{const card={id,
 test('does not overwrite a different printing number',()=>{const card={id,name:v.name,number:'99999',rarity:'Rare'};assert.equal(sandbox.enrichCardPublishedRarity(card),false);});
 test('does not invent a rarity for unknown cards',()=>{const card={id:'unknown-001',name:'Unknown',number:'001',rarity:'Unknown'};assert.equal(sandbox.enrichCardPublishedRarity(card),false);assert.equal(card.rarity,'Unknown');});
 test('numeric card numbers with leading zeroes match safely',()=>{const candidate=Object.entries(record.cards).find(([,r])=>/^0+\d+$/.test(r.number));assert.ok(candidate);const [k,r]=candidate;const c={id:k,name:r.name,number:String(Number(r.number))};assert.ok(sandbox.enrichCardPublishedRarity(c));});
+
+const metaStart=source.indexOf('function renderZoomCardMeta(');
+const metaEnd=source.indexOf('function renderZoomCardIdentity(',metaStart);
+assert.ok(metaStart>0 && metaEnd>metaStart);
+function element(tag){
+  return {tag,children:[],append(...children){this.children.push(...children);},
+    replaceChildren(...children){this.children=children;}};
+}
+Object.assign(sandbox,{
+  collectorDisplaySetName:c=>c.setName,
+  getCardDisplayNumber:c=>c.number,
+  isUnreleasedEnglishPromo:c=>c.unreleased,
+});
+sandbox.document.createElement=element;
+vm.runInContext(source.slice(metaStart,metaEnd),sandbox);
+
+test('viewer shows IR and SIR only for exact catalogue matches',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  const samples=[['illustration rare','IR','Illustration Rare'],
+    ['special illustration rare','SIR','Special Illustration Rare']];
+  const meta=element('div');
+  for(const [rarity,short,full] of samples){
+    const sample=Object.entries(record.cards).find(([,r])=>r.rarity.toLowerCase()===rarity);
+    assert.ok(sample,'requires a real '+full+' record');
+    const [id,row]=sample;
+    const card={id,name:row.name,number:row.number,setName:'Test Set'};
+    sandbox.renderZoomCardMeta(meta,card);
+    assert.equal(meta.children[0].textContent,'Test Set');
+    assert.equal(meta.children[1].children[0],`· #${row.number} · `);
+    assert.equal(meta.children[1].children[1].textContent,short);
+    assert.equal(meta.children[1].children[1].title,full);
+    for(const wrong of [{id:'not-the-same-set-'+row.number},{name:'Other Card'},{number:'999999'},{unreleased:true}]){
+      sandbox.renderZoomCardMeta(meta,{...card,rarity:full,...wrong});
+      assert.equal(meta.children.length,1);
+    }
+  }
+  sandbox.renderZoomCardMeta(meta,{id,name:v.name,number:v.number,setName:'Test Set',rarity:'Illustration Rare'});
+  assert.equal(meta.children[0].textContent,`Test Set · #${v.number}`);
+  assert.equal(meta.children.length,1);
+});
