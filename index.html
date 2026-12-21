@@ -20034,6 +20034,7 @@ const ZOOM_RARITY_GUIDE_ROWS=[
   ['Special Illustration Rare (SIR)','★★','gold','special illustration rare'],
   ['Hyper Rare','★★★','gold','hyper rare'],
   ['Mega Hyper Rare','✧','gold','mega hyper rare'],
+  ['Rainbow Rare (Legacy)','★','silver','legacy rainbow rare'],
 ];
 function resolveZoomRarityGuideRow(card){
   // Only exact catalogue identities are trusted. Never infer a printed mark
@@ -20041,6 +20042,13 @@ function resolveZoomRarityGuideRow(card){
   const record=resolvePublishedCardRarity(card);
   const key=normalizeRarityIdentity(record?.rarity).replace(/[-_]/g,' ').replace(/\s+/g,' ');
   if(!key||['none','unknown','not applicable'].includes(key))return null;
+  // Pokémon lists this exact Cosmic Eclipse printing as Rainbow Rare. The
+  // silver star also occurs on other older rarities, so don't infer from it.
+  if(record.setId==='sm12'&&normalizeRarityNumber(record.number)==='258'&&
+    /^arceus & dialga & palkia[ -]gx$/.test(normalizeRarityIdentity(record.name))&&
+    /^(?:secret rare|rainbow rare)$/.test(key)){
+    return ZOOM_RARITY_GUIDE_ROWS.find(row=>row[3]==='legacy rainbow rare');
+  }
   const modern=/^(?:sv\d|me\d|sv-?p$|mep$|mee$)/i.test(record.setId);
   if(key==='common'||key==='uncommon'||key==='rare'||(modern&&/^(?:rare holo(?:foil)?|holo rare)$/.test(key))){
     return ZOOM_RARITY_GUIDE_ROWS.find(row=>row[3]===(key==='common'||key==='uncommon'?key:'rare'));
@@ -20104,7 +20112,7 @@ function toggleZoomRarityGuide(activeRow,card,trigger){
   if(!guide||!list||!extra||!variants)return;
   if(zoomRarityKeyCard){closeZoomRarityGuide();return;}
   stopZoomAutoplay();
-  // Fill the left column through Ultra Rare, then the right column.
+  // Fill the left column through Ultra Rare; finish the right with the legacy example.
   extra.hidden=ZOOM_RARITY_GUIDE_ROWS.some(row=>row[3]===activeRow[3]);
   extra.textContent=extra.hidden?'':`This card: ${activeRow[0]}${activeRow[2]==='neutral'?' (printed symbol not confirmed)':''}`;
   list.replaceChildren(...ZOOM_RARITY_GUIDE_ROWS.map(row=>{
@@ -25736,7 +25744,7 @@ async function battleStart(){
 .tcg-rarity-guide{container-type:inline-size;}
 .tcg-rarity-guide-list{display:grid;grid-auto-flow:column;grid-template-columns:minmax(0,37fr) minmax(0,63fr);grid-template-rows:repeat(5,minmax(19px,auto));gap:1px 4px;list-style:none;margin:0;padding:0;}
 .tcg-rarity-guide-list li{display:grid;grid-template-columns:clamp(24px,10cqi,30px) minmax(0,1fr);gap:5px;align-items:center;min-width:0;padding:0 2px;border:1px solid transparent;border-radius:5px;font-size:clamp(.5rem,3.25cqi,.74rem);line-height:1.13;white-space:nowrap;}
-/* The first five rows are the left column; the four gold tiers go on the right. */
+/* The first five rows are the left column; gold tiers and the legacy example are on the right. */
 .tcg-rarity-guide-list li:nth-child(n+6){grid-template-columns:clamp(32px,14cqi,42px) minmax(0,1fr);}
 .tcg-rarity-guide-extra:not([hidden]) + .tcg-rarity-guide-list{grid-template-rows:repeat(5,minmax(16px,auto));}
 .tcg-rarity-guide-list li>.tcg-rarity-guide-symbol{justify-self:end;}

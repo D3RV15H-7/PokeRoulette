@@ -79,8 +79,8 @@ test('all nine guide symbols use a verified catalogue rarity',async()=>{
       tcgZoomVariants:variants,zoomRarityAction:{querySelector:()=>button}})[id];
     sandbox.stopZoomAutoplay=()=>{};
     button.listeners.click();
-    assert.equal(list.children.length,cases.length);
-    assert.deepEqual(list.children.map(r=>r.children[1].textContent),cases.map(row=>row[2]));
+    assert.equal(list.children.length,cases.length+1);
+    assert.deepEqual(list.children.map(r=>r.children[1].textContent),[...cases.map(row=>row[2]),'Rainbow Rare (Legacy)']);
     assert.equal(list.children.find(r=>r.attributes['aria-current']==='true').children[1].textContent,name);
     assert.equal(guide.hidden,false);
     assert.ok(Object.hasOwn(variants.attributes,'inert'));
@@ -93,6 +93,17 @@ test('all nine guide symbols use a verified catalogue rarity',async()=>{
       assert.equal(renderRarityCase({...card,rarity:name,...wrong}).action.children.length,0);
     }
   }
+});
+test('verified Cosmic Eclipse 258 uses one silver star, not a blanket Secret Rare mapping',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  const row=record.cards['sm12-258'];
+  assert.ok(row,'requires the Cosmic Eclipse #258 catalogue record');
+  const sample={id:'sm12-258',name:row.name,number:row.number,setName:'Cosmic Eclipse'};
+  const result=sandbox.resolveZoomRarityGuideRow(sample);
+  assert.equal(result.join('|'),'Rainbow Rare (Legacy)|★|silver|legacy rainbow rare');
+  assert.equal(sandbox.resolveZoomRarityGuideRow({...sample,number:'257'}),null);
+  const [id,other]=Object.entries(record.cards).find(([id,r])=>id!=='sm12-258'&&r.setId==='sm12'&&r.rarity.toLowerCase()==='secret rare');
+  assert.notEqual(sandbox.resolveZoomRarityGuideRow({id,name:other.name,number:other.number})[3],'legacy rainbow rare');
 });
 test('legacy Ultra Rare never gets the modern two-silver-star symbol',async()=>{
   await sandbox.loadPublishedCardRarities();
