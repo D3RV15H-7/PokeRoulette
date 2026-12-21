@@ -22,7 +22,7 @@ const metaStart=source.indexOf('const ZOOM_RARITY_GUIDE_ROWS=');
 const metaEnd=source.indexOf('function renderZoomCardIdentity(',metaStart);
 assert.ok(metaStart>0 && metaEnd>metaStart);
 function element(tag){
-  return {tag,children:[],attributes:{},listeners:{},setAttribute(k,v){this.attributes[k]=v;},
+  return {tag,children:[],attributes:{},listeners:{},setAttribute(k,v){this.attributes[k]=v;},removeAttribute(k){delete this.attributes[k];},
     addEventListener(k,fn){this.listeners[k]=fn;},append(...children){this.children.push(...children);},
     replaceChildren(...children){this.children=children;}};
 }
@@ -32,6 +32,7 @@ Object.assign(sandbox,{
   isUnreleasedEnglishPromo:c=>c.unreleased,
 });
 sandbox.document.createElement=element;
+sandbox.document.createElementNS=(_ns,tag)=>element(tag);
 sandbox.document.getElementById=()=>null;
 vm.runInContext(source.slice(metaStart,metaEnd),sandbox);
 
@@ -62,15 +63,31 @@ test('all eight basic guide symbols use a verified catalogue rarity',async()=>{
     assert.equal(label.textContent,'Test Set');
     assert.equal(number.textContent,`#${row.number}`);
     assert.equal(button.tag,'button');
-    assert.equal(button.children[0].textContent,symbol);
+    const svg=button.children[0].children[0];
+    assert.equal(svg.tag,'svg');
+    assert.equal(svg.children.length,[...symbol].length);
+    if(symbol==='●'){
+      const dot=svg.children[0].children[0];
+      assert.equal(dot.tag,'circle');
+      assert.equal(dot.attributes.cx,dot.attributes.cy);
+    }
     assert.equal(button.attributes['aria-label'],name+'; open rarity guide');
-    assert.equal(button.attributes.popovertarget,'tcgRarityGuide');
-    const list=element('ul'),guide={matches:selector=>false};
-    sandbox.document.getElementById=id=>({tcgRarityGuide:guide,tcgRarityGuideList:list})[id];
+    assert.equal(button.attributes['aria-expanded'],'false');
+    const list=element('ul'),guide={hidden:true}, extra={},variants=element('div');
+    sandbox.document.getElementById=id=>({tcgRarityGuide:guide,tcgRarityGuideList:list,tcgRarityGuideExtra:extra,
+      tcgZoomVariants:variants,zoomRarityAction:{querySelector:()=>button}})[id];
     sandbox.stopZoomAutoplay=()=>{};
     button.listeners.click();
     assert.equal(list.children.length,8);
+    assert.deepEqual(list.children.map(r=>r.children[1].textContent),cases.map(row=>row[2]));
     assert.equal(list.children.find(r=>r.className==='is-current').children[1].textContent,name);
+    assert.equal(guide.hidden,false);
+    assert.ok(Object.hasOwn(variants.attributes,'inert'));
+    assert.equal(button.attributes['aria-expanded'],'true');
+    button.listeners.click();
+    assert.equal(guide.hidden,true);
+    assert.ok(!Object.hasOwn(variants.attributes,'inert'));
+    assert.equal(button.attributes['aria-expanded'],'false');
     for(const wrong of [{id:'wrong-set-'+row.number},{name:'Other Card'},{number:'999999'},{unreleased:true}]){
       assert.equal(renderRarityCase({...card,rarity:name,...wrong}).action.children.length,0);
     }
@@ -80,7 +97,7 @@ test('legacy Ultra Rare never gets the modern two-silver-star symbol',async()=>{
   await sandbox.loadPublishedCardRarities();
   const [id,row]=Object.entries(record.cards).find(([,r])=>r.rarity.toLowerCase()==='ultra rare'&&/^sm\d/.test(r.setId));
   const {action}=renderRarityCase({id,name:row.name,number:row.number,setName:'Legacy Set'});
-  assert.equal(action.children[0].children[0].textContent,'ⓘ');
+  assert.equal(action.children[0].children[0].className,'tcg-rarity-guide-symbol neutral');
   assert.equal(action.children[0].attributes['aria-label'],'Ultra Rare; open rarity guide');
 });
 
