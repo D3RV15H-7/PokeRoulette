@@ -19779,6 +19779,13 @@ function normalizeRarityIdentity(value){
   return String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
     .replace(/[’‘]/g,"'").replace(/[–—]/g,'-').replace(/\s+/g,' ').trim();
 }
+// These three exact Delta Reign numbers use type glyphs on the cards;
+// the checklist and providers transcribe the glyph as a letter or type name.
+const PUBLISHED_RARITY_NAME_ALIASES={
+  'me06-132':['bubbly water energy','bubbly w energy','bubbly {w} energy'],
+  'me06-133':['growing grass energy','growing g energy','growing {g} energy'],
+  'me06-134':['nitro fire energy','nitro r energy','nitro {r} energy'],
+};
 function resolvePublishedCardRarity(card){
   if(!card||!publishedRarityIndex?.cards)return null;
   const ids=[card._tcgDexDetailId,card.id];
@@ -19788,7 +19795,9 @@ function resolvePublishedCardRarity(card){
     const id=String(idValue||'').toLowerCase();
     const row=publishedRarityIndex.cards[id];
     if(!row||!row.rarity)continue;
-    if(normalizeRarityIdentity(row.name)!==ownName)continue;
+    const publishedName=normalizeRarityIdentity(row.name);
+    const aliases=PUBLISHED_RARITY_NAME_ALIASES[id];
+    if(publishedName!==ownName&&!(aliases?.includes(publishedName)&&aliases.includes(ownName)))continue;
     if(normalizeRarityNumber(row.number)!==normalizeRarityNumber(ownNumber))continue;
     // Identity includes the source set id, not just the card name and number.
     if(!id.startsWith(String(row.setId).toLowerCase()+'-'))continue;
@@ -20017,13 +20026,39 @@ function getCardDisplayNumber(card, set = null) {
   const newerSets = /^(?:sv-?p|sve|mep|mee|sv(?:0?[1-9]|10)(?:(?:\.|pt)5(?:[bw2])?|\.5-(?:black-bolt|white-flare))?|me0?[1-6](?:(?:\.|pt)5)?)$/;
   return anniversary || swordShield || newerSets.test(sourceId) ? fallback.padStart(3, '0') : fallback;
 }
+// Modern symbols follow the official Scarlet & Violet checklist. The Delta
+// Reign checklist separately identifies Mega Hyper Rare with a sparkle.
 const ZOOM_RARITY_GUIDE_ROWS=[
-  ['Common','●','ink'], ['Uncommon','◆','ink'], ['Rare','★','ink'],
-  ['Double Rare','★★','ink'], ['Ultra Rare','★★','silver'],
-  ['Illustration Rare (IR)','★','gold','IR'],
-  ['Special Illustration Rare (SIR)','★★','gold','SIR'],
-  ['Hyper Rare','★★★','gold'],
+  ['Common','●','ink','common'], ['Uncommon','◆','ink','uncommon'],
+  ['Rare','★','ink','rare'], ['Double Rare','★★','ink','double rare'],
+  ['Ultra Rare','★★','silver','ultra rare'],
+  ['Illustration Rare (IR)','★','gold','illustration rare'],
+  ['Special Illustration Rare (SIR)','★★','gold','special illustration rare'],
+  ['Hyper Rare','★★★','gold','hyper rare'],
 ];
+function resolveZoomRarityGuideRow(card){
+  // Only exact catalogue identities are trusted. Never infer a printed mark
+  // from a foil, a collector-number range or the card's artwork.
+  const record=resolvePublishedCardRarity(card);
+  const key=normalizeRarityIdentity(record?.rarity).replace(/[-_]/g,' ').replace(/\s+/g,' ');
+  if(!key||['none','unknown','not applicable'].includes(key))return null;
+  const modern=/^(?:sv\d|me\d|sv-?p$|mep$|mee$)/i.test(record.setId);
+  if(key==='common'||key==='uncommon'||key==='rare'||(modern&&/^(?:rare holo(?:foil)?|holo rare)$/.test(key))){
+    return ZOOM_RARITY_GUIDE_ROWS.find(row=>row[3]===(key==='common'||key==='uncommon'?key:'rare'));
+  }
+  if(!modern&&/^(?:rare holo(?:foil)?|holo rare)$/.test(key)){
+    return ['Holo Rare','★','ink','legacy holo rare'];
+  }
+  if(modern){
+    const row=ZOOM_RARITY_GUIDE_ROWS.find(row=>row[3]===key);
+    if(row)return row;
+    if(key==='mega hyper rare')return ['Mega Hyper Rare','✧','gold',key];
+  }
+  // Older Ultra Rares and rarities outside the guide aren't assigned a modern
+  // star count. Show their catalogue label behind a neutral information icon.
+  const label=key.replace(/\b[a-z]/g,char=>char.toUpperCase());
+  return [label,'ⓘ','neutral','other:'+key];
+}
 function createZoomRarityGuideSymbol(row){
   const symbol=document.createElement('span');
   symbol.className='tcg-rarity-guide-symbol '+row[2];
@@ -20031,20 +20066,22 @@ function createZoomRarityGuideSymbol(row){
   symbol.textContent=row[1];
   return symbol;
 }
-function openZoomRarityGuide(activeCode){
+function openZoomRarityGuide(activeRow){
   const dialog=document.getElementById('tcgRarityGuide');
   const list=document.getElementById('tcgRarityGuideList');
   if(!dialog||!list||dialog.open)return;
   stopZoomAutoplay();
-  list.replaceChildren(...ZOOM_RARITY_GUIDE_ROWS.map(row=>{
+  const rows=ZOOM_RARITY_GUIDE_ROWS.some(row=>row[3]===activeRow[3]) ?
+    ZOOM_RARITY_GUIDE_ROWS : [activeRow,...ZOOM_RARITY_GUIDE_ROWS];
+  list.replaceChildren(...rows.map(row=>{
     const item=document.createElement('li');
     const label=document.createElement('span');
     label.textContent=row[0];
-    if(row[3]===activeCode){
+    if(row[3]===activeRow[3]){
       item.className='is-current';
       const current=document.createElement('span');
       current.className='tcg-rarity-guide-current';
-      current.textContent='This card';
+      current.textContent=row[2]==='neutral'?'This card · printed symbol not confirmed':'This card';
       label.append(current);
     }
     item.append(createZoomRarityGuideSymbol(row),label);
@@ -20056,32 +20093,27 @@ function renderZoomCardMeta(container,card){
   if(!container)return;
   const label=document.createElement('span');
   label.className='tcg-zoom-meta-label';
-  const unreleased=isUnreleasedEnglishPromo(card);
   const setName=collectorDisplaySetName(card);
-  const number=getCardDisplayNumber(card);
-  // The catalogue must match the exact card. Foil, numbering and unverified
-  // card.rarity values are not evidence of Illustration Rare status.
-  const rarity=unreleased?'':normalizeRarityIdentity(resolvePublishedCardRarity(card)?.rarity);
-  const shortRarity=rarity==='illustration rare'?'IR':rarity==='special illustration rare'?'SIR':'';
-  if(!shortRarity){
-    label.textContent=`${setName} · #${number}${unreleased?' · Unreleased':''}`;
-    container.replaceChildren(label);
+  label.textContent=setName;
+  label.title=setName;
+  const number=document.createElement('span');
+  number.className='tcg-zoom-meta-number';
+  const unreleased=isUnreleasedEnglishPromo(card);
+  number.textContent=`#${getCardDisplayNumber(card)}${unreleased?' · Unreleased':''}`;
+  const row=unreleased?null:resolveZoomRarityGuideRow(card);
+  if(!row){
+    container.replaceChildren(label,number);
     return;
   }
-  label.textContent=setName;
-  const suffix=document.createElement('span');
-  suffix.className='tcg-zoom-meta-number-rarity';
-  const row=ZOOM_RARITY_GUIDE_ROWS.find(row=>row[3]===shortRarity);
   const trigger=document.createElement('button');
   trigger.type='button';
   trigger.className='tcg-rarity-guide-trigger';
   trigger.setAttribute('aria-label',row[0]+'; open rarity guide');
   trigger.setAttribute('aria-haspopup','dialog');
   trigger.setAttribute('aria-controls','tcgRarityGuide');
-  trigger.addEventListener('click',()=>openZoomRarityGuide(shortRarity));
+  trigger.addEventListener('click',()=>openZoomRarityGuide(row));
   trigger.append(createZoomRarityGuideSymbol(row));
-  suffix.append(`· #${number} `,trigger);
-  container.replaceChildren(label,suffix);
+  container.replaceChildren(label,trigger,number);
 }
 function renderZoomCardIdentity(container,card) {
   if(!container)return;
@@ -25634,7 +25666,14 @@ async function battleStart(){
 /* v290: revert to standalone rarity symbols and lock them to the metadata row height. */
 .tcg-zoom-view-area .tcg-zoom-meta{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:.28rem!important;overflow:visible!important;text-overflow:clip!important;white-space:nowrap!important;}
 .tcg-zoom-view-area .tcg-zoom-meta-label{line-height:1.02!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;}
-.tcg-zoom-meta-number-rarity{flex:none;white-space:nowrap;}
+.tcg-zoom-set-link-row.tcg-zoom-set-link-row{align-items:flex-start;height:auto;min-height:36px;}
+.tcg-zoom-view-area .tcg-zoom-set-link-row.tcg-zoom-set-link-row{top:calc(50% + var(--zoom-card-height, 0px) / 2 + 7px);}
+.tcg-zoom-set-link-row #tcgZoomMeta{display:grid!important;grid-template-columns:minmax(0,auto) auto;grid-template-rows:26px auto;column-gap:.30rem!important;row-gap:0!important;padding:0!important;align-items:center;min-width:0;}
+#tcgZoomMeta .tcg-zoom-meta-label{grid-area:1/1;padding:0!important;}
+#tcgZoomMeta .tcg-zoom-meta-number{grid-area:2/1;justify-self:center;font-size:.88em;line-height:1.12;white-space:nowrap;}
+#tcgZoomMeta .tcg-rarity-guide-trigger{grid-area:1/2;}
+.tcg-rarity-guide-symbol.neutral{color:#c0ccdf;}
+
 .tcg-rarity-guide-trigger{display:inline-flex;align-items:center;justify-content:center;min-inline-size:30px;min-block-size:26px;padding:0 .25rem;border:1px solid #596078;border-radius:7px;background:#252c40;font:inherit;cursor:pointer;vertical-align:middle;}
 .tcg-rarity-guide-trigger:focus-visible,.tcg-rarity-guide-close:focus-visible{outline:2px solid #ffcb65;outline-offset:2px;}
 .tcg-rarity-guide-symbol{display:inline-block;font-size:1.05em;line-height:1;letter-spacing:.04em;white-space:nowrap;}

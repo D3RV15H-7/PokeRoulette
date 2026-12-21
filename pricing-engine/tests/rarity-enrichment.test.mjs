@@ -34,39 +34,60 @@ Object.assign(sandbox,{
 sandbox.document.createElement=element;
 vm.runInContext(source.slice(metaStart,metaEnd),sandbox);
 
-test('viewer shows gold-star guide buttons only for exact catalogue matches',async()=>{
-  await sandbox.loadPublishedCardRarities();
-  const samples=[['illustration rare','IR','Illustration Rare'],
-    ['special illustration rare','SIR','Special Illustration Rare']];
+
+function renderRarityCase(card){
   const meta=element('div');
-  for(const [rarity,short,full] of samples){
-    const sample=Object.entries(record.cards).find(([,r])=>r.rarity.toLowerCase()===rarity);
-    assert.ok(sample,'requires a real '+full+' record');
-    const [id,row]=sample;
+  sandbox.renderZoomCardMeta(meta,card);
+  assert.equal(meta.children.at(-1).className,'tcg-zoom-meta-number');
+  return meta;
+}
+test('all eight basic guide symbols use a verified catalogue rarity',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  const cases=[
+    ['common','●','Common'],['uncommon','◆','Uncommon'],['rare','★','Rare'],
+    ['double rare','★★','Double Rare'],['ultra rare','★★','Ultra Rare'],
+    ['illustration rare','★','Illustration Rare (IR)'],
+    ['special illustration rare','★★','Special Illustration Rare (SIR)'],
+    ['hyper rare','★★★','Hyper Rare'],
+  ];
+  for(const [key,symbol,name] of cases){
+    const [id,row]=Object.entries(record.cards).find(([,r])=>r.rarity.toLowerCase()===key&&/^(sv|me)\d/.test(r.setId));
     const card={id,name:row.name,number:row.number,setName:'Test Set'};
-    sandbox.renderZoomCardMeta(meta,card);
-    assert.equal(meta.children[0].textContent,'Test Set');
-    assert.equal(meta.children[1].children[0],`· #${row.number} `);
-    const trigger=meta.children[1].children[1];
-    assert.equal(trigger.tag,'button');
-    assert.equal(trigger.attributes['aria-haspopup'],'dialog');
-    assert.equal(trigger.attributes['aria-label'],full+' ('+short+'); open rarity guide');
-    assert.equal(trigger.children[0].textContent,short==='IR'?'★':'★★');
-    assert.equal(trigger.textContent,undefined);
+    const meta=renderRarityCase(card);
+    const [label,button,number]=meta.children;
+    assert.equal(label.textContent,'Test Set');
+    assert.equal(number.textContent,`#${row.number}`);
+    assert.equal(button.tag,'button');
+    assert.equal(button.children[0].textContent,symbol);
+    assert.equal(button.attributes['aria-label'],name+'; open rarity guide');
     const list=element('ul'),dialog={open:false,showModal(){this.open=true;}};
     sandbox.document.getElementById=id=>id==='tcgRarityGuide'?dialog:list;
     sandbox.stopZoomAutoplay=()=>{};
-    trigger.listeners.click();
+    button.listeners.click();
     assert.ok(dialog.open);
     assert.equal(list.children.length,8);
-    const current=list.children.find(row=>row.className==='is-current');
-    assert.equal(current.children[1].textContent,full+' ('+short+')');
-    for(const wrong of [{id:'not-the-same-set-'+row.number},{name:'Other Card'},{number:'999999'},{unreleased:true}]){
-      sandbox.renderZoomCardMeta(meta,{...card,rarity:full,...wrong});
-      assert.equal(meta.children.length,1);
+    assert.equal(list.children.find(r=>r.className==='is-current').children[1].textContent,name);
+    for(const wrong of [{id:'wrong-set-'+row.number},{name:'Other Card'},{number:'999999'},{unreleased:true}]){
+      assert.equal(renderRarityCase({...card,rarity:name,...wrong}).children.length,2);
     }
   }
-  sandbox.renderZoomCardMeta(meta,{id,name:v.name,number:v.number,setName:'Test Set',rarity:'Illustration Rare'});
-  assert.equal(meta.children[0].textContent,`Test Set · #${v.number}`);
-  assert.equal(meta.children.length,1);
+});
+test('legacy Ultra Rare never gets the modern two-silver-star symbol',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  const [id,row]=Object.entries(record.cards).find(([,r])=>r.rarity.toLowerCase()==='ultra rare'&&/^sm\d/.test(r.setId));
+  const meta=renderRarityCase({id,name:row.name,number:row.number,setName:'Legacy Set'});
+  assert.equal(meta.children[1].children[0].textContent,'ⓘ');
+  assert.equal(meta.children[1].attributes['aria-label'],'Ultra Rare; open rarity guide');
+});
+
+test('exact Delta Reign Energy aliases match only their verified number',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  for(const [number,name] of [['132','Bubbly W Energy'],['133','Growing G Energy'],['134','Nitro R Energy']]){
+    const id='me06-'+number;
+    if(!record.cards[id])continue; // The bundled snapshot can predate Delta Reign.
+    const row=record.cards[id];
+    assert.equal(sandbox.resolvePublishedCardRarity({id,name,number}).rarity,row.rarity);
+    assert.equal(sandbox.resolvePublishedCardRarity({id,name,number:'001'}),null);
+    assert.equal(sandbox.resolvePublishedCardRarity({id,name:'Different Energy',number}),null);
+  }
 });

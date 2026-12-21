@@ -52,9 +52,10 @@ test('missing a released card is not hidden by stale artwork keys, even with a p
 test('flag and block artwork-only references before pricing and leave other cards alone',()=>{
  const c=ctx(99);
  for(const card of refs){
-  const out={replaceChildren:n=>out.label=n.textContent};
+  const out={replaceChildren:(...nodes)=>{out.children=nodes;}};
   c.renderZoomCardMeta(out,card);
-  assert.match(out.label,/Unreleased/);
+  assert.equal(out.children.length,2);
+  assert.match(out.children[1].textContent,/Unreleased/);
   assert.match(c.getSetVariantOptionsMarkup(card),/Artwork only/);
   assert.equal(c.getSetCollectionDotGroups(card,[],new Set()).length,0);
   assert.equal(c.getZoomEbayLinksByVariant(card,[]).size,0);
