@@ -111,6 +111,31 @@ test('verified print marks distinguish GX, legacy Ultra and Rainbow Rare even wi
   const [id,unverified]=Object.entries(record.cards).find(([,r])=>r.setId==='sm12'&&r.rarity==='Ultra Rare'&&!r.printedSymbol);
   assert.equal(sandbox.resolveZoomRarityGuideRow({id,name:unverified.name,number:unverified.number})[2],'neutral');
 });
+test('English reference refines broad legacy rarity labels without assigning printed symbols',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  const cases=[
+    ['sm5-90','Ultra Rare','Rare Holo GX'],
+    ['sm2-92','Rare','Rare Holo GX'],
+    ['sm2-157','Secret Rare','Rainbow Rare'],
+    ['xy10-79','Ultra Rare','BREAK Rare'],
+    ['sm5-136','Rare','Prism Star Rare'],
+  ];
+  for(const [id,original,label] of cases){
+    const row=record.cards[id];
+    assert.equal(row.rarity,original);
+    assert.equal(row.classifiedRarity,label);
+    assert.match(row.classificationReference,/github\.com\/PokemonTCG\/pokemon-tcg-data\/blob\/[a-f0-9]{40}\//);
+    const card={id,name:row.name,number:row.number};
+    assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow(card)).slice(0,3),[label,'ⓘ','neutral']);
+    assert.equal(sandbox.resolveZoomRarityGuideRow({...card,number:'999999'}),null);
+    assert.equal(sandbox.resolveZoomRarityGuideRow({...card,name:'Different card'}),null);
+  }
+  const gx=record.cards['sm5-13'];
+  assert.equal(gx.classifiedRarity,undefined,'scan-verified labels stay authoritative');
+  assert.equal(gx.printedRarity,'Rare Holo GX');
+  assert.ok(!Object.values(record.cards).some(r=>/^(sv|me)/i.test(r.setId)&&r.classifiedRarity));
+});
+
 test('legacy Ultra Rare never gets the modern two-silver-star symbol',async()=>{
   await sandbox.loadPublishedCardRarities();
   const [id,row]=Object.entries(record.cards).find(([,r])=>r.rarity.toLowerCase()==='ultra rare'&&/^sm\d/.test(r.setId)&&!r.printedSymbol);

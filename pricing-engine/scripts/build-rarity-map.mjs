@@ -25,6 +25,40 @@ try {printed=JSON.parse(await readFile(printedPath,'utf8'));} catch(e) {if(e.cod
 const identity=value=>String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
   .toLowerCase().replace(/[’‘]/g,"'").replace(/-(gx|ex|vmax|vstar)\b/g,' $1').replace(/\s+/g,' ').trim();
 const number=value=>String(value??'').toUpperCase().trim().replace(/^0+(?=\d)/,'');
+// More specific English set classifications can refine a broad primary label,
+// but cannot change the printed icon, override a curated correction, or add a card.
+const reference=JSON.parse(await readFile(new URL('./reference-card-classifications-v1.json',import.meta.url),'utf8'));
+if(reference.schemaVersion!==1||reference.source!=='https://github.com/PokemonTCG/pokemon-tcg-data'||
+    !/^[a-f0-9]{40}$/.test(reference.revision))throw Error('Invalid classification reference');
+const canRefine={
+  'Rare Holo GX':new Set(['rare','ultra rare','rare holo gx']),
+  'Rainbow Rare':new Set(['secret rare','rare secret','ultra rare','rainbow rare']),
+  'BREAK Rare':new Set(['rare','ultra rare','rare break','break rare']),
+  'Prism Star Rare':new Set(['rare','rare holo','holo rare','rare prism star','prism star rare']),
+};
+const classificationEra={
+  'Rare Holo GX':/^sm[0-9]+$/,
+  'Rainbow Rare':/^(?:sm[0-9]+|swsh[0-9]+|pgo)$/,
+  'BREAK Rare':/^xy[0-9]+$/,
+  'Prism Star Rare':/^sm[0-9]+$/,
+};
+let classifiedRarities=0;
+let classificationSets=new Set();
+for(const [id,[setId,collectorNumber,name,label]] of Object.entries(reference.cards)){
+  if(!validId(id)||id!==setId+'-'+collectorNumber||!name||!Object.hasOwn(canRefine,label))
+    throw Error('Invalid classification identity '+id);
+  const row=cards[id];
+  if(!row||!classificationEra[label].test(setId)||row.source==='verified-override'||row.setId!==setId||
+      number(row.number)!==number(collectorNumber)||identity(row.name)!==identity(name)||
+      !canRefine[label].has(identity(row.rarity)))continue;
+  const proof=printed.cards?.[id];
+  if(proof&&proof.label!==label)continue;
+  if(proof||row.rarity===label)continue;
+  Object.assign(row,{classifiedRarity:label,classificationReference:
+    reference.source+'/blob/'+reference.revision+'/cards/en/'+setId+'.json'});
+  classifiedRarities++;
+  classificationSets.add(setId);
+}
 let printedSymbols=0,skippedPrintedSymbols=0;
 for(const [id,proof] of Object.entries(printed.cards||{})){
   if(!validId(id)||proof?.symbol!=='silver-star'||!proof.label||!proof.name||!proof.number||
@@ -35,6 +69,6 @@ for(const [id,proof] of Object.entries(printed.cards||{})){
   Object.assign(row,{printedSymbol:proof.symbol,printedRarity:proof.label,printedSymbolReference:proof.reference});
   printedSymbols++;
 }
-const report={schemaVersion:1,generatedAt:new Date().toISOString(),sourceGeneratedAt:source.generatedAt,records:Object.keys(cards).length,skipped,overrides:Object.keys(approved.cards||{}).length,printedSymbols,skippedPrintedSymbols};
+const report={schemaVersion:1,generatedAt:new Date().toISOString(),sourceGeneratedAt:source.generatedAt,records:Object.keys(cards).length,skipped,overrides:Object.keys(approved.cards||{}).length,printedSymbols,skippedPrintedSymbols,classifiedRarities,classificationSets:classificationSets.size};
 await writeFile('data/card-rarities-v1.json',JSON.stringify({...report,cards}));
 console.log(JSON.stringify(report));

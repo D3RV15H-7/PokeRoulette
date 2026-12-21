@@ -20061,7 +20061,7 @@ function resolveZoomRarityRecord(record){
   // Southern Islands is a fixed 18-card release; the English prints have no mark.
   // Proof: https://images.pokemontcg.io/si1/18_hires.png (and all other set scans).
   if(record?.setId==='si1')return null;
-  const key=normalizeRarityIdentity(record?.rarity).replace(/[-_]/g,' ').replace(/\s+/g,' ');
+  const key=normalizeRarityIdentity(record?.classifiedRarity||record?.rarity).replace(/[-_]/g,' ').replace(/\s+/g,' ');
   if(!key||['none','unknown','not applicable'].includes(key))return null;
   // Prefer the symbol verified from an exact scan over a generic rarity tier.
   // Distinct legacy rarities can have the same printed symbol.
@@ -20084,7 +20084,7 @@ function resolveZoomRarityRecord(record){
   }
   // Older Ultra Rares and rarities outside the guide aren't assigned a modern
   // star count. Show their catalogue label behind a neutral information icon.
-  const label=key.replace(/\b[a-z]/g,char=>char.toUpperCase());
+  const label=record.classifiedRarity||key.replace(/\b[a-z]/g,char=>char.toUpperCase());
   return [label,'ⓘ','neutral','other:'+key];
 }
 function createZoomRarityGuideSymbol(row){
@@ -20125,7 +20125,7 @@ function createZoomRarityGuideSymbol(row){
 }
 const ZOOM_RARITY_ORDER=[
   'common','uncommon','rare','holo rare','double rare','ultra rare','rare holo ex',
-  'rare holo gx','rare holo v','rare holo vmax','rare holo vstar','rare prime','legend',
+  'rare holo gx','rare holo v','rare holo vmax','rare holo vstar','break rare','prism star rare','rare prime','legend',
   'illustration rare (ir)','special illustration rare (sir)','hyper rare','mega hyper rare',
   'shiny rare','shiny ultra rare','ace spec rare','mega attack rare','black white rare',
   'radiant rare','amazing rare','rainbow rare','secret rare','promo'
