@@ -3117,7 +3117,46 @@ body:not(.has-active) #wheelWrap #wheel {
   border: 1px solid rgba(255,255,255,.12);
   border-radius: 10px;
 }
-.tcg-set-layout-picker { max-width: 27rem; margin: 0 auto 2px; }
+/* Compact binder control beside the set title, no full-width selector row. */
+.tcg-set-identity {
+  display:grid; grid-template-columns:64px minmax(0,1fr) 64px;
+  align-items:center; column-gap:4px;
+}
+.tcg-set-identity-text { grid-column:2; min-width:0; overflow-wrap:anywhere; }
+.tcg-set-binder-control { grid-column:3; position:relative; min-width:0; justify-self:end; }
+.tcg-set-binder-toggle {
+  display:grid; justify-items:center; align-content:center; gap:1px;
+  min-width:58px; min-height:45px; box-sizing:border-box; padding:3px 4px;
+  background:rgba(255,255,255,.045); border:1px solid rgba(148,163,184,.35);
+  border-radius:8px; color:var(--sub); font:inherit; font-size:.54rem; font-weight:800;
+  white-space:nowrap; cursor:pointer; touch-action:manipulation;
+}
+.tcg-set-binder-toggle.is-binder, .tcg-set-binder-toggle[aria-expanded="true"] {
+  color:var(--green); background:rgba(16,185,129,.1); border-color:rgba(16,185,129,.6);
+}
+.tcg-set-binder-toggle svg { display:block; width:24px; height:24px; }
+.tcg-set-binder-icon { display:grid; place-items:center; }
+.tcg-set-layout-picker {
+  position:absolute; z-index:12; top:calc(100% + 6px); right:0;
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px;
+  width:min(250px,calc(100vw - 36px)); box-sizing:border-box; padding:5px;
+  background:#172234; border:1px solid rgba(148,163,184,.42); border-radius:10px;
+  box-shadow:0 6px 16px rgba(0,0,0,.4);
+}
+.tcg-set-layout-picker[hidden] { display:none!important; }
+.tcg-set-layout-picker > button {
+  display:grid; justify-items:center; align-content:center; gap:2px;
+  background:transparent; border:1px solid transparent; border-radius:6px;
+  color:var(--sub); font:inherit; font-size:.60rem; font-weight:800; white-space:nowrap;
+  min-width:0; min-height:49px; padding:3px 1px; cursor:pointer; touch-action:manipulation;
+}
+.tcg-set-layout-picker > button svg { width:30px; height:30px; display:block; }
+.tcg-set-layout-picker > button[aria-pressed="true"] {
+  color:var(--green); border-color:var(--green); background:rgba(16,185,129,.12);
+}
+.tcg-set-layout-picker > button:focus-visible,.tcg-set-binder-toggle:focus-visible {
+  outline:2px solid #a7f3d0; outline-offset:1px;
+}
 .collection-segmented > button {
   min-width: 0;
   min-height: 30px;
@@ -4919,8 +4958,12 @@ body.has-active #wheelWrap {
   #setsModal.viewing-set .tcg-set-detail-tools { grid-column:2; grid-row:1; margin:0; gap:5px; }
   #setsModal.viewing-set .tcg-set-detail-head > img { grid-column:1; grid-row:1 / 4;
     width:64px!important; max-height:54px!important; height:auto; margin:0!important; }
-  #setsModal.viewing-set .tcg-set-detail-title { grid-column:2; grid-row:2; text-align:left; font-size:14px; }
-  #setsModal.viewing-set .tcg-set-detail-meta { grid-column:2; grid-row:3; text-align:left; font-size:11px; margin:0; }
+  #setsModal.viewing-set .tcg-set-identity { grid-column:2; grid-row:2 / 4; grid-template-columns:minmax(0,1fr) 64px; }
+  #setsModal.viewing-set .tcg-set-identity-text { grid-column:1; text-align:left; }
+  #setsModal.viewing-set .tcg-set-binder-control { grid-column:2; }
+  #setsModal.viewing-set .tcg-set-layout-picker { left:0; right:auto; }
+  #setsModal.viewing-set .tcg-set-detail-title { text-align:left; font-size:14px; }
+  #setsModal.viewing-set .tcg-set-detail-meta { text-align:left; font-size:11px; margin:0; }
   #setsModal.viewing-set .tcg-set-progress { grid-column:3; grid-row:1; margin:0; width:100%; }
   #setsModal.viewing-set .tcg-set-progress-info { font-size:11px; }
   #setsModal.viewing-set .tcg-set-filter { grid-column:3; grid-row:2 / 4; margin:0; gap:4px; }
@@ -15483,15 +15526,13 @@ const totalCount = getDisplayedSetCardTotal(set, currentCardsList);
 
       <img class="tcg-set-detail-logo" alt="">
 
-      <div class="tcg-set-detail-title">
-        ${set.name}
+      <div class="tcg-set-identity">
+        <div class="tcg-set-identity-text">
+          <div class="tcg-set-detail-title">${set.name}</div>
+          <div class="tcg-set-detail-meta">${formatTcgSetDisplayDate(set.releaseDate, set.id)} · ${totalCount} cards</div>
+        </div>
+        ${getSetBinderControlsMarkup()}
       </div>
-
-      <div class="tcg-set-detail-meta">
-  ${formatTcgSetDisplayDate(set.releaseDate, set.id)}
-  ·
-  ${totalCount} cards
-</div>
 
 <div class="tcg-set-progress tcg-set-version-progress">
   <div class="tcg-set-progress-switch" role="group" aria-label="Set progress by version">
@@ -15534,12 +15575,6 @@ const totalCount = getDisplayedSetCardTotal(set, currentCardsList);
 </div>
 
 
-<div class="tcg-set-layout-picker collection-segmented" role="group" aria-label="Set card layout">
-  <button type="button" data-set-layout="default" aria-controls="tcgSetCards">Default</button>
-  <button type="button" data-set-layout="4" aria-controls="tcgSetCards">4 pocket</button>
-  <button type="button" data-set-layout="9" aria-controls="tcgSetCards">9 pocket</button>
-  <button type="button" data-set-layout="12" aria-controls="tcgSetCards">12 pocket</button>
-</div>
 <div class="tcg-set-cards" id="tcgSetCards"></div>
 `;
   bindSetAddAllControls(grid.querySelector('.tcg-set-add-wrap'));
@@ -15556,10 +15591,7 @@ const totalCount = getDisplayedSetCardTotal(set, currentCardsList);
     renderCurrentSetCards();
   });
   attachSetLogo(grid.querySelector('.tcg-set-detail-logo'), set, true);
-  grid.querySelector('.tcg-set-layout-picker').addEventListener('click', event => {
-    const button = event.target.closest('[data-set-layout]');
-    if (button) setCurrentSetCardLayout(button.dataset.setLayout);
-  });
+  bindSetBinderControls(grid.querySelector('.tcg-set-binder-control'));
   const searchInput = document.getElementById('tcgSetCardSearchInput');
   searchInput.value = activeTcgSetSearch;
   searchInput.addEventListener('input', () => {
@@ -16167,18 +16199,97 @@ function applyConfirmedSetCardBulkAction() {
   showToast('All cards removed from this set', 'removed');
 }
 
+function getSetBinderLayoutLabel(layout) {
+  return layout === 'default' ? 'Default' : layout + ' pocket';
+}
+
+function getSetBinderLayoutIcon(layout) {
+  const [columns,rows] = layout === '4' ? [2,2] : layout === '9' ? [3,3] : layout === '12' ? [4,3] : [3,2];
+  const gap=1.6, height=Math.min((26-(rows-1)*gap)/rows,(26-(columns-1)*gap)/columns*1.4);
+  const width=height/1.4, left=(36-(columns*width+(columns-1)*gap))/2, top=(36-(rows*height+(rows-1)*gap))/2;
+  let pockets='';
+  for (let y=0;y<rows;y++) for (let x=0;x<columns;x++) {
+    pockets += `<rect class="tcg-binder-pocket" x="${(left+x*(width+gap)).toFixed(2)}" y="${(top+y*(height+gap)).toFixed(2)}" width="${width.toFixed(2)}" height="${height.toFixed(2)}" rx="0.9" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1"/>`;
+  }
+  return `<svg viewBox="0 0 36 36" aria-hidden="true">${layout === 'default' ? '' : '<rect x="2.5" y="2.5" width="31" height="31" rx="3" fill="none" stroke="currentColor" stroke-width="1.15"/>'}${pockets}</svg>`;
+}
+
+function getSetBinderControlsMarkup() {
+  const options=['default','4','9','12'];
+  return `<div class="tcg-set-binder-control">
+    <button type="button" id="tcgSetBinderToggle" class="tcg-set-binder-toggle" aria-expanded="false" aria-controls="tcgSetBinderOptions">
+      <span class="tcg-set-binder-icon">${getSetBinderLayoutIcon(activeSetCardLayout)}</span><span>Binder view</span>
+    </button>
+    <div class="tcg-set-layout-picker" id="tcgSetBinderOptions" role="group" aria-label="Set card layout" hidden>
+      ${options.map(layout=>`<button type="button" data-set-layout="${layout}" aria-label="${getSetBinderLayoutLabel(layout)}" aria-controls="tcgSetCards">${getSetBinderLayoutIcon(layout)}<span>${layout==='default'?'Default':layout}</span></button>`).join('')}
+    </div>
+  </div>`;
+}
+
+function syncSetBinderControls() {
+  const toggle=document.getElementById('tcgSetBinderToggle');
+  const panel=document.getElementById('tcgSetBinderOptions');
+  if (!toggle || !panel) return;
+  const label='Binder view: '+getSetBinderLayoutLabel(activeSetCardLayout);
+  toggle.setAttribute('aria-label',label);
+  toggle.title=label;
+  toggle.classList.toggle('is-binder',activeSetCardLayout!=='default');
+  if (toggle.dataset.layout !== activeSetCardLayout) {
+    toggle.querySelector('.tcg-set-binder-icon').innerHTML=getSetBinderLayoutIcon(activeSetCardLayout);
+    toggle.dataset.layout=activeSetCardLayout;
+  }
+  for (const button of panel.querySelectorAll('[data-set-layout]')) {
+    button.setAttribute('aria-pressed',String(button.dataset.setLayout===activeSetCardLayout));
+  }
+}
+function closeSetBinderOptions(restoreFocus=false) {
+  const panel=document.getElementById('tcgSetBinderOptions');
+  const button=document.getElementById('tcgSetBinderToggle');
+  if (!panel || panel.hidden) return;
+  panel.hidden=true;
+  button?.setAttribute('aria-expanded','false');
+  if (restoreFocus) button?.focus({preventScroll:true});
+}
+function bindSetBinderControls(wrapper) {
+  const button=wrapper.querySelector('#tcgSetBinderToggle');
+  const panel=wrapper.querySelector('#tcgSetBinderOptions');
+  syncSetBinderControls();
+  button.addEventListener('click',()=>{
+    if (!panel.hidden) return closeSetBinderOptions(true);
+    closeSetAddAllOptions();
+    closeSetCardVariantSelector();
+    panel.hidden=false;
+    button.setAttribute('aria-expanded','true');
+    panel.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+  });
+  panel.addEventListener('click',event=>{
+    const choice=event.target.closest('button[data-set-layout]');
+    if (!choice) return;
+    setCurrentSetCardLayout(choice.dataset.setLayout);
+    closeSetBinderOptions(true);
+  });
+  wrapper.addEventListener('focusout',event=>{
+    if (event.relatedTarget && !wrapper.contains(event.relatedTarget)) closeSetBinderOptions();
+  });
+  wrapper.addEventListener('keydown',event=>{
+    if (event.key==='Escape' && !panel.hidden) {
+      event.preventDefault();
+      event.stopPropagation();
+      closeSetBinderOptions(true);
+    }
+  });
+}
+document.addEventListener('pointerdown',event=>{
+  if (!event.target.closest?.('.tcg-set-binder-control')) closeSetBinderOptions();
+});
+
 function applyCurrentSetCardLayout(cardGrid) {
   const layout = activeSetCardLayout;
   const pageSize = SET_CARD_LAYOUTS[layout];
   const cards = Array.from(cardGrid.querySelectorAll('.tcg-set-card'));
   cardGrid.dataset.layout = layout;
   cardGrid.classList.toggle('is-binder', Boolean(pageSize && cards.length));
-  const picker = cardGrid.previousElementSibling;
-  if (picker?.classList.contains('tcg-set-layout-picker')) {
-    for (const button of picker.querySelectorAll('[data-set-layout]')) {
-      button.setAttribute('aria-pressed', String(button.dataset.setLayout === layout));
-    }
-  }
+  syncSetBinderControls();
   // Keep existing image nodes, listeners, and ownership indicators on layout changes.
   if (!cards.length || (!pageSize && !cardGrid.querySelector('.tcg-binder-page'))) return;
   const content = document.createDocumentFragment();
