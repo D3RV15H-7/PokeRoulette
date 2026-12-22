@@ -1471,6 +1471,35 @@ body.has-active .hub-item-label { font-size: 0.56rem; }
   border-radius: 999px;
   overflow: hidden;
 }
+.tcg-set-version-progress { text-align: left; }
+.tcg-set-progress-switch {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:2px; gap:2px;
+  background:rgba(255,255,255,.04); border:1px solid rgba(148,163,184,.24);
+  border-radius:8px; margin-bottom:5px;
+}
+.tcg-set-progress-switch button {
+  min-width:0; min-height:29px; padding:3px 2px; border:1px solid transparent;
+  border-radius:6px; background:transparent; color:var(--sub);
+  font-family:inherit; font-size:.64rem; line-height:1.15; font-weight:800; cursor:pointer;
+  white-space:nowrap;
+}
+.tcg-set-progress-switch button[aria-pressed="true"] {
+  color:var(--text); border-color:rgba(148,163,184,.46); background:rgba(148,163,184,.13);
+}
+.tcg-set-progress-switch button[data-progress-kind="base"][aria-pressed="true"] { color:var(--green); border-color:var(--green); }
+.tcg-set-progress-switch button[data-progress-kind="reverse"][aria-pressed="true"] { color:var(--gold); border-color:var(--gold); }
+.tcg-set-progress-switch button[data-progress-kind="alternative"][aria-pressed="true"] { color:#38bdf8; border-color:#38bdf8; }
+.tcg-set-version-progress-rows { display:grid; gap:5px; }
+.tcg-set-version-progress-summary { display:flex; align-items:center; justify-content:space-between; gap:4px; font-size:.66rem; font-weight:800; color:var(--sub); }
+.tcg-set-version-progress-row { display:grid; align-items:center; gap:6px; grid-template-columns:58px minmax(0,1fr) auto; font-size:.63rem; font-weight:800; color:var(--sub); }
+.tcg-set-version-progress-row .tcg-set-progress-bar { height:6px; }
+.tcg-set-version-progress-row[data-progress-kind="base"] { --progress-colour:var(--green); }
+.tcg-set-version-progress-row[data-progress-kind="reverse"] { --progress-colour:var(--gold); }
+.tcg-set-version-progress-row[data-progress-kind="alternative"] { --progress-colour:#38bdf8; }
+.tcg-set-version-progress-row .tcg-version-progress-name { color:var(--progress-colour); }
+.tcg-set-version-progress-row .tcg-set-progress-fill { background:var(--progress-colour); }
+.tcg-version-progress-count { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.tcg-version-progress-empty { grid-column:2 / -1; text-align:right; }
 .tcg-set-progress-fill {
   height: 100%;
   width: 0%;
@@ -4864,7 +4893,7 @@ body.has-active #wheelWrap {
   .tcg-set-item { padding:.65rem!important; min-width:0; }
   #setsModal.viewing-set .tcg-set-detail-head {
     display:grid; grid-template-columns:64px minmax(135px,.8fr) minmax(225px,1.2fr);
-    grid-template-rows:34px auto auto; gap:3px 10px; align-items:center; padding:0 0 10px!important;
+    grid-template-rows:minmax(34px,auto) auto auto; gap:3px 10px; align-items:center; padding:0 0 10px!important;
   }
   #setsModal.viewing-set .tcg-set-detail-tools { grid-column:2; grid-row:1; margin:0; gap:5px; }
   #setsModal.viewing-set .tcg-set-detail-head > img { grid-column:1; grid-row:1 / 4;
@@ -12958,6 +12987,7 @@ function saveEnrichedCard(card) {
   } catch (_) {}
 }
 function paintVisibleCardDetails(card) {
+  if (activeTcgSet && currentCardsList.includes(card)) queueSetVersionProgressRefresh();
   document.querySelectorAll('[data-live-card-id]').forEach(node => {
     if (node.dataset.liveCardId !== card.id) return;
     paintSetCardOwnershipIndicator(node, card);
@@ -13668,6 +13698,7 @@ function getDisplayedSetCardTotal(set, cards = null) {
 let tcgSetsCache = null;
 let activeTcgSet = null;
   let activeTcgSetFilter = 'all';
+let activeSetProgressKind = 'all';
 const SET_CARD_LAYOUT_KEY_PREFIX = 'pokeroulette_set_card_layout_v2:';
 const SET_CARD_LAYOUTS = Object.freeze({default:0,4:4,9:9,12:12});
 function normalizeSetCardLayout(value) {
@@ -15352,6 +15383,7 @@ async function openTcgSet(set, preserveFilters = false) {
   updateSetsRefreshButton();
   if (!preserveFilters) {
     activeTcgSetFilter = 'all';
+    activeSetProgressKind = 'all';
     activeTcgSetSearch = '';
     activeTcgSetSearchExpanded = false;
   }
@@ -15395,9 +15427,7 @@ async function openTcgSet(set, preserveFilters = false) {
   currentCardsList = orderThirtiethMainRgbMews(set.id, orderMergedCollectorCards(set.id, cards));
   // Convert any ownership saved by the old Sets checkbox into Standard variants.
   migrateLegacySetCardOwnership(currentCardsList);
-  const collectedCount = currentCardsList.filter(card => isSetCardCollected(card) ).length;
 const totalCount = getDisplayedSetCardTotal(set, currentCardsList);
-const progress = getSetDetailProgress(collectedCount, totalCount);
   grid.innerHTML = `
     <div class="tcg-set-detail-head">
 
@@ -15436,19 +15466,14 @@ const progress = getSetDetailProgress(collectedCount, totalCount);
   ${totalCount} cards
 </div>
 
-<div class="tcg-set-progress">
-
-  <div class="tcg-set-progress-info">
-    ${progress.labels}
+<div class="tcg-set-progress tcg-set-version-progress">
+  <div class="tcg-set-progress-switch" role="group" aria-label="Set progress by version">
+    <button type="button" data-progress-kind="all" aria-controls="tcgSetVersionProgress">All</button>
+    <button type="button" data-progress-kind="base" aria-controls="tcgSetVersionProgress">Base</button>
+    <button type="button" data-progress-kind="reverse" aria-controls="tcgSetVersionProgress">Reverse</button>
+    <button type="button" data-progress-kind="alternative" aria-controls="tcgSetVersionProgress">Alternate</button>
   </div>
-
-  <div class="tcg-set-progress-bar">
-    <div
-      class="tcg-set-progress-fill"
-      style="width: ${progress.percentage}%"
-    ></div>
-  </div>
-
+  <div id="tcgSetVersionProgress" class="tcg-set-version-progress-rows" aria-live="polite"></div>
 </div>
 
 <div class="tcg-set-filter">
@@ -15487,6 +15512,12 @@ const progress = getSetDetailProgress(collectedCount, totalCount);
 <div class="tcg-set-cards" id="tcgSetCards"></div>
 `;
   bindSetAddAllControls(grid.querySelector('.tcg-set-add-wrap'));
+  grid.querySelector('.tcg-set-progress-switch').addEventListener('click', event => {
+    const button = event.target.closest('button[data-progress-kind]');
+    if (!button) return;
+    activeSetProgressKind = button.dataset.progressKind;
+    updateCurrentSetProgress();
+  });
   attachSetLogo(grid.querySelector('.tcg-set-detail-logo'), set, true);
   grid.querySelector('.tcg-set-layout-picker').addEventListener('click', event => {
     const button = event.target.closest('[data-set-layout]');
@@ -15520,15 +15551,52 @@ function getSetDetailProgress(collected, total) {
   };
 }
 
+// Set-detail progress counts individual available printings, not cards with any tick.
+function getSetVersionProgress(cards) {
+  const result = { base:{collected:0,total:0}, reverse:{collected:0,total:0}, alternative:{collected:0,total:0} };
+  for (const card of cards) {
+    for (const {kind, versions} of getSetCollectionDotGroups(card)) {
+      result[kind].total += versions.length;
+      result[kind].collected += versions.filter(version => version.owned).length;
+    }
+  }
+  result.all = {collected:result.base.collected + result.reverse.collected, total:result.base.total + result.reverse.total};
+  return result;
+}
+
+function getSetVersionProgressMarkup(totals, kind) {
+  const labels = {base:'Base',reverse:'Reverse',alternative:'Alternate'};
+  const row = key => {
+    const {collected,total} = totals[key];
+    const label = labels[key];
+    if (!total) return `<div class="tcg-set-version-progress-row" data-progress-kind="${key}"><span class="tcg-version-progress-name">${label}</span><span class="tcg-version-progress-empty">No versions</span></div>`;
+    const {percentage,stamp} = getSetDetailProgress(collected,total);
+    return `<div class="tcg-set-version-progress-row" data-progress-kind="${key}"><span class="tcg-version-progress-name">${label}</span><div class="tcg-set-progress-bar" role="progressbar" aria-label="${label} printing progress" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${collected}"><div class="tcg-set-progress-fill" style="width:${percentage}%"></div></div><span class="tcg-version-progress-count">${collected}/${total} · ${stamp || percentage + '%'}</span></div>`;
+  };
+  if (kind !== 'all') return row(kind);
+  const {collected,total} = totals.all;
+  const {percentage,stamp} = getSetDetailProgress(collected,total);
+  const summary = `<div class="tcg-set-version-progress-summary"><span>Base + Reverse · ${collected}/${total}</span><span>${total ? (stamp || percentage + '%') : 'N/A'}</span></div>`;
+  const keys = ['base','reverse'].filter(key => totals[key].total > 0);
+  return summary + (keys.length ? keys : ['base']).map(row).join('');
+}
 function updateCurrentSetProgress() {
   if (!activeTcgSet || !currentCardsList.length) return;
-  const collectedCount = currentCardsList.filter(card => isSetCardCollected(card)).length;
-  const totalCount = getDisplayedSetCardTotal(activeTcgSet, currentCardsList);
-  const progress = getSetDetailProgress(collectedCount, totalCount);
-  const progressInfo = document.querySelector('.tcg-set-detail-head .tcg-set-progress-info');
-  const progressFill = document.querySelector('.tcg-set-detail-head .tcg-set-progress-fill');
-  if (progressInfo) progressInfo.innerHTML = progress.labels;
-  if (progressFill) progressFill.style.width = `${progress.percentage}%`;
+  const panel = document.getElementById('tcgSetVersionProgress');
+  if (!panel) return;
+  const control = panel.previousElementSibling;
+  control.querySelectorAll('button[data-progress-kind]').forEach(button =>
+    button.setAttribute('aria-pressed', String(button.dataset.progressKind === activeSetProgressKind)));
+  const markup = getSetVersionProgressMarkup(getSetVersionProgress(currentCardsList),activeSetProgressKind);
+  if (panel._progressMarkup !== markup) {
+    panel.innerHTML = markup;
+    panel._progressMarkup = markup;
+  }
+}
+let setVersionProgressRefreshTimer = null;
+function queueSetVersionProgressRefresh() {
+  clearTimeout(setVersionProgressRefreshTimer);
+  setVersionProgressRefreshTimer = setTimeout(updateCurrentSetProgress,150);
 }
 
 let setCardsTopScrollFrame = null;
