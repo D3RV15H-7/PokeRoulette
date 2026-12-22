@@ -343,8 +343,9 @@ test('ordinary Trainer Gallery and Galarian Gallery cards use exact white-star r
 test('two-column rarity key mirrors its symbols around the divider and fits long labels',()=>{
   // Keep semantic DOM order; only CSS reverses the visual order.
   assert.match(source,/\.tcg-rarity-guide-list:not\(\[data-single-column\]\)::before\{[\s\S]*?inset-inline-start:50%/);
-  assert.match(source,/li:not\(\[data-key-right\]\) > \.tcg-rarity-guide-symbol\{grid-column:2;grid-row:1;justify-self:end/);
-  assert.match(source,/li\[data-key-right\] > \.tcg-rarity-guide-symbol\{grid-column:1;grid-row:1;justify-self:start/);
+  assert.match(source,/li:not\(\[data-key-right\]\) > \.tcg-rarity-guide-symbol\{grid-column:2;grid-row:1;justify-self:center/);
+  assert.match(source,/li\[data-key-right\] > \.tcg-rarity-guide-symbol\{grid-column:1;grid-row:1;justify-self:center/);
+  assert.match(source,/const columnGlyphs=glyphCount\(rows\);[\s\S]*?--rarity-key-left-glyphs',columnGlyphs[\s\S]*?--rarity-key-right-glyphs',columnGlyphs/);
   const label=(natural,width)=>({
     clientWidth:width,style:{fontSize:''},
     get scrollWidth(){return Math.max(width,Math.ceil(natural*(parseFloat(this.style.fontSize)||12)/12));}
