@@ -212,3 +212,25 @@ test('exact Delta Reign Energy aliases match only their verified number',async()
     assert.equal(sandbox.resolvePublishedCardRarity({id,name:'Different Energy',number}),null);
   }
 });
+
+test('Unseen Forces Unown ? resolves the verified Rare star for both ID spellings',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  const card={id:'exu-%3F',name:'Unown',number:'%3F',setId:'exu'};
+  for(const sample of [card,{...card,id:'exu-?',name:'Unown [?]',number:'?/28'}]){
+    assert.equal(sandbox.resolvePublishedCardRarity(sample).rarity,'Rare');
+    assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow(sample)),['Rare','★','ink','rare']);
+  }
+  for(const mismatch of [{number:'!'},{setId:'ex10'},{language:'ja'},{name:'Unown O'}]){
+    assert.equal(sandbox.resolvePublishedCardRarity({...card,...mismatch}),null);
+  }
+});
+
+test('the four Detective Pikachu Ultra Rares have one white star without changing regular Rares',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  for(const n of [5,9,12,17]){
+    const id='det1-'+n,row=record.cards[id];
+    assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})),['Ultra Rare','★','silver','legacy silver star']);
+  }
+  const id='det1-6',row=record.cards[id];
+  assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})),['Rare','★','ink','rare']);
+});

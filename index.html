@@ -19792,7 +19792,18 @@ function resolvePublishedCardRarity(card){
   const ownName=normalizeRarityIdentity(card.name);
   const ownNumber=normalizeRarityIdentity(card.number||card.localId);
   for(const idValue of ids){
-    const id=String(idValue||'').toLowerCase();
+    let id=String(idValue||'').toLowerCase();
+    // The question-mark printing appears as both ? and its URL-encoded ID.
+    if(id==='exu-%3f'||id==='exu-?'){
+      const setId=String(card.originalSetId||card.setId||card.set?.id||'exu').toLowerCase();
+      const number=String(card.printedNumber||card.number||card.localId||'').trim();
+      if(setId!=='exu'||(card.language&&!/^en(?:glish|[-_]|$)/i.test(card.language))||
+        !/^(?:\?|%3f)(?:\/28)?$/i.test(number)||
+        !/^(?:unown|unown (?:\?|\[\?\]))$/.test(ownName))continue;
+      const unown=publishedRarityIndex.cards['exu-?'];
+      if(unown?.rarity)return unown;
+      continue;
+    }
     const row=publishedRarityIndex.cards[id];
     if(!row||!row.rarity)continue;
     const publishedName=normalizeRarityIdentity(row.name);

@@ -2612,6 +2612,42 @@
       "symbol": "silver-star",
       "reference": "https://images.pokemontcg.io/sm5/173_hires.png",
       "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/sm5/173/"
+    },
+    "det1-5": {
+      "setId": "det1",
+      "name": "Charizard",
+      "number": "5",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/det1/5_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2-en-uk/pdf/trading-card-game/checklist/det_web_cardlist_en.pdf"
+    },
+    "det1-9": {
+      "setId": "det1",
+      "name": "Greninja",
+      "number": "9",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/det1/9_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2-en-uk/pdf/trading-card-game/checklist/det_web_cardlist_en.pdf"
+    },
+    "det1-12": {
+      "setId": "det1",
+      "name": "Mewtwo",
+      "number": "12",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/det1/12_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2-en-uk/pdf/trading-card-game/checklist/det_web_cardlist_en.pdf"
+    },
+    "det1-17": {
+      "setId": "det1",
+      "name": "Ditto",
+      "number": "17",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/det1/17_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2-en-uk/pdf/trading-card-game/checklist/det_web_cardlist_en.pdf"
     }
   }
 }

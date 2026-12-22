@@ -18,6 +18,9 @@ for(const [key,row] of Object.entries(approved.cards||{})){
   if(!validId(key)||!validRow(row)||typeof row.url!=='string'||!/^https:\/\//.test(row.url))throw Error('Invalid approved rarity override '+key);
   cards[key.toLowerCase()]={name:row.name,number:String(row.localId),setId:String(row.set.id).toLowerCase(),rarity:row.rarity.trim(),source:'verified-override',reference:row.url};
 }
+// The English EX Unseen Forces checklist confirms the black Rare star for ?/28.
+cards['exu-?']={name:'Unown',number:'?',setId:'exu',rarity:'Rare',
+  source:'verified-override',reference:'https://www.pokemon.com/static-assets/content-assets/cms/pdf/tcg/checklists/unseenforces_checklist.pdf'};
 // Exact reviewed print marks supplement catalogue rarity, not replace it.
 const printedPath=new URL('./verified-printed-rarity-v1.json',import.meta.url);
 let printed={cards:{}};
@@ -69,6 +72,6 @@ for(const [id,proof] of Object.entries(printed.cards||{})){
   Object.assign(row,{printedSymbol:proof.symbol,printedRarity:proof.label,printedSymbolReference:proof.reference});
   printedSymbols++;
 }
-const report={schemaVersion:1,generatedAt:new Date().toISOString(),sourceGeneratedAt:source.generatedAt,records:Object.keys(cards).length,skipped,overrides:Object.keys(approved.cards||{}).length,printedSymbols,skippedPrintedSymbols,classifiedRarities,classificationSets:classificationSets.size};
+const report={schemaVersion:1,generatedAt:new Date().toISOString(),sourceGeneratedAt:source.generatedAt,records:Object.keys(cards).length,skipped,overrides:Object.values(cards).filter(row=>row.source==='verified-override').length,printedSymbols,skippedPrintedSymbols,classifiedRarities,classificationSets:classificationSets.size};
 await writeFile('data/card-rarities-v1.json',JSON.stringify({...report,cards}));
 console.log(JSON.stringify(report));
