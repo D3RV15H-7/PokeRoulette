@@ -3140,6 +3140,18 @@ body:not(.has-active) #wheelWrap #wheel {
   color: #e6fff2;
 }
 .collection-segmented > button:focus-visible { outline: 2px solid #a7f3d0; outline-offset: -2px; }
+.tcg-set-owned-version-filter { margin-top:5px; }
+.tcg-set-owned-version-filter[hidden] { display:none!important; }
+.tcg-set-owned-version-filter > button { min-height:25px; font-size:.63rem; padding:2px; }
+.tcg-set-owned-version-filter > button[data-owned-version="base"][aria-pressed="true"] {
+  color:var(--green); border-color:var(--green); background:rgba(16,185,129,.12);
+}
+.tcg-set-owned-version-filter > button[data-owned-version="reverse"][aria-pressed="true"] {
+  color:var(--gold); border-color:var(--gold); background:rgba(250,204,21,.10);
+}
+.tcg-set-owned-version-filter > button[data-owned-version="alternative"][aria-pressed="true"] {
+  color:#38bdf8; border-color:#38bdf8; background:rgba(56,189,248,.10);
+}
 #setsModal.viewing-set .tcg-set-cards.is-binder {
   grid-template-columns: minmax(0,1fr) !important;
   gap: .95rem;
@@ -4912,6 +4924,7 @@ body.has-active #wheelWrap {
   #setsModal.viewing-set .tcg-set-progress { grid-column:3; grid-row:1; margin:0; width:100%; }
   #setsModal.viewing-set .tcg-set-progress-info { font-size:11px; }
   #setsModal.viewing-set .tcg-set-filter { grid-column:3; grid-row:2 / 4; margin:0; gap:4px; }
+  #setsModal.viewing-set .tcg-set-owned-version-filter { grid-column:3; grid-row:4; margin:0; }
   #setsModal.viewing-set .tcg-set-bulk-btn { min-height:34px; }
   .tcg-set-back-top { left:auto!important; right:18px!important; bottom:max(18px,env(safe-area-inset-bottom))!important; }
   #setCardsBackTop, #dexBackTop { right:70px!important; }
@@ -13707,6 +13720,7 @@ function getDisplayedSetCardTotal(set, cards = null) {
 let tcgSetsCache = null;
 let activeTcgSet = null;
   let activeTcgSetFilter = 'all';
+let activeSetOwnedVersion = 'all';
 let activeSetProgressKind = 'base';
 const SET_CARD_LAYOUT_KEY_PREFIX = 'pokeroulette_set_card_layout_v2:';
 const SET_CARD_LAYOUTS = Object.freeze({default:0,4:4,9:9,12:12});
@@ -15392,6 +15406,7 @@ async function openTcgSet(set, preserveFilters = false) {
   updateSetsRefreshButton();
   if (!preserveFilters) {
     activeTcgSetFilter = 'all';
+    activeSetOwnedVersion = 'all';
     activeSetProgressKind = 'base';
     activeTcgSetSearch = '';
     activeTcgSetSearchExpanded = false;
@@ -15506,6 +15521,12 @@ const totalCount = getDisplayedSetCardTotal(set, currentCardsList);
     <span class="tcg-set-bulk-label">Remove All</span>
   </button>
 </div>
+<div class="tcg-set-owned-version-filter collection-segmented" role="group" aria-label="Ownership by version" hidden>
+  <button type="button" data-owned-version="all" aria-controls="tcgSetCards">All versions</button>
+  <button type="button" data-owned-version="base" aria-controls="tcgSetCards">Base</button>
+  <button type="button" data-owned-version="reverse" aria-controls="tcgSetCards">Reverse</button>
+  <button type="button" data-owned-version="alternative" aria-controls="tcgSetCards">Alternate</button>
+</div>
 
 </div>
 
@@ -15524,6 +15545,12 @@ const totalCount = getDisplayedSetCardTotal(set, currentCardsList);
     if (!button) return;
     activeSetProgressKind = button.dataset.progressKind;
     updateCurrentSetProgress();
+  });
+  grid.querySelector('.tcg-set-owned-version-filter').addEventListener('click', event => {
+    const button = event.target.closest('button[data-owned-version]');
+    if (!button || activeSetOwnedVersion === button.dataset.ownedVersion) return;
+    activeSetOwnedVersion = button.dataset.ownedVersion;
+    renderCurrentSetCards();
   });
   attachSetLogo(grid.querySelector('.tcg-set-detail-logo'), set, true);
   grid.querySelector('.tcg-set-layout-picker').addEventListener('click', event => {
@@ -15607,7 +15634,15 @@ function updateCurrentSetProgress() {
 let setVersionProgressRefreshTimer = null;
 function queueSetVersionProgressRefresh() {
   clearTimeout(setVersionProgressRefreshTimer);
-  setVersionProgressRefreshTimer = setTimeout(updateCurrentSetProgress,150);
+  setVersionProgressRefreshTimer = setTimeout(() => {
+    updateCurrentSetProgress();
+    // Late variant enrichment can move a partially owned card into or out of a filter.
+    const grid = document.getElementById('tcgSetCards');
+    if (!grid || !activeTcgSet || activeTcgSetFilter === 'all') return;
+    const displayed = [...grid.querySelectorAll('.tcg-set-card[data-live-card-id]')].map(node => node.dataset.liveCardId);
+    const matching = getVisibleCurrentSetCards().map(({card}) => String(card.id));
+    if (displayed.length !== matching.length || displayed.some((id,i) => id !== matching[i])) renderCurrentSetCards();
+  },150);
 }
 
 let setCardsTopScrollFrame = null;
@@ -15923,15 +15958,21 @@ function normalizeSetCardSearch(value) {
     .replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
+// A numbered card can be both owned and missing when different printings are collected.
+function matchesSetVersionOwnership(card, filter, versionKind = 'all') {
+  if (filter === 'all') return true;
+  return getSetCollectionDotGroups(card).some(({kind,versions}) =>
+    (versionKind === 'all' || versionKind === kind) &&
+      versions.some(version => filter === 'owned' ? version.owned : !version.owned));
+}
+
 function getVisibleCurrentSetCards() {
   const words = normalizeSetCardSearch(activeTcgSetSearch).split(/\s+/).filter(Boolean);
   return currentCardsList.map((card, originalIndex) => ({ card, originalIndex }))
     .filter(({ card }) => {
       const searchText = words.length ? normalizeSetCardSearch(`${getCardDisplayTitle(card)} ${card.name || ''} ${card.number || card.localId || ''}`) : '';
       if (!words.every(word => searchText.includes(word))) return false;
-      const owned = isSetCardCollected(card);
-      return activeTcgSetFilter === 'owned' ? owned
-        : activeTcgSetFilter === 'not-owned' ? !owned : true;
+      return matchesSetVersionOwnership(card, activeTcgSetFilter, activeSetOwnedVersion);
     });
 }
 
@@ -16188,6 +16229,12 @@ function renderCurrentSetCards() {
       renderCurrentSetCards();
     };
   });
+  const versionFilter = document.querySelector('#setsGrid .tcg-set-owned-version-filter');
+  if (versionFilter) {
+    versionFilter.hidden = activeTcgSetFilter === 'all';
+    versionFilter.querySelectorAll('button[data-owned-version]').forEach(button =>
+      button.setAttribute('aria-pressed', String(button.dataset.ownedVersion === activeSetOwnedVersion)));
+  }
   // Work out which cards should currently be shown
   const visibleCards = getVisibleCurrentSetCards();
   if (!visibleCards.length) {
