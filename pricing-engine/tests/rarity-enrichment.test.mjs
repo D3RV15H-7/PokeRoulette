@@ -124,7 +124,7 @@ test('English reference refines broad legacy rarity labels; GX uses the legacy r
     assert.equal(row.classifiedRarity,label);
     assert.match(row.classificationReference,/github\.com\/PokemonTCG\/pokemon-tcg-data\/blob\/[a-f0-9]{40}\//);
     const card={id,name:row.name,number:row.number};
-    assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow(card)).slice(0,3),label==='Rare Holo GX'?[label,'★','silver']:[label,'ⓘ','neutral']);
+    assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow(card)).slice(0,3),[label,'★','silver']);
     assert.equal(sandbox.resolveZoomRarityGuideRow({...card,number:'999999'}),null);
     assert.equal(sandbox.resolveZoomRarityGuideRow({...card,name:'Different card'}),null);
   }
@@ -266,7 +266,26 @@ test('era-specific Ultra Rare rules use single silver stars, preserve exact prin
   }
   assert.deepEqual(Array.from(sandbox.resolveZoomRarityRecord({setId:'sv01',rarity:'Ultra Rare'})).slice(0,3),['Ultra Rare','★★','silver']);
   assert.equal(sandbox.resolveZoomRarityRecord({setId:'swshp',rarity:'Ultra Rare'})[2],'neutral');
-  assert.equal(sandbox.resolveZoomRarityRecord({setId:'sm9',rarity:'Secret Rare'})[2],'neutral');
+  assert.deepEqual(Array.from(sandbox.resolveZoomRarityRecord({setId:'sm9',rarity:'Secret Rare'})).slice(0,3),['Secret Rare','★','silver']);
   assert.equal(sandbox.resolveZoomRarityRecord({setId:'sm9',rarity:'None'}),null);
   assert.deepEqual(Array.from(sandbox.resolveZoomRarityRecord({setId:'sm9',rarity:'Ultra Rare',printedSymbol:'black-star',printedRarity:'Ultra Rare'})).slice(0,3),['Ultra Rare','★','ink']);
+});
+
+test('legacy Secret and Rainbow Rares use era-appropriate stars without changing the category',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  for(const [id,label] of [
+    ['bw8-136','Secret Rare'],['xy10-125','Secret Rare'],['sm2-169','Secret Rare'],
+    ['sm3.5-75','Rainbow Rare'],['sm7.5-71','Rainbow Rare'],['swsh3.5-74','Rainbow Rare'],
+    ['swsh10.5-079','Rainbow Rare'],['swsh9-186','Secret Rare'],['sma-sv91','Secret Rare'],
+    ['cel25-25','Secret Rare'],['swsh12.5gg-gg67','Secret Rare']
+  ]){
+    const row=record.cards[id];assert.ok(row,id);
+    assert.equal(row.printedSymbol,'silver-star',id);
+    assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})).slice(0,3),[label,'★','silver'],id);
+  }
+  assert.deepEqual(Array.from(sandbox.resolveZoomRarityRecord({setId:'xy12',rarity:'Secret Rare'})).slice(0,3),['Secret Rare','★','ink']);
+  assert.deepEqual(Array.from(sandbox.resolveZoomRarityRecord({setId:'swsh7',rarity:'Secret Rare',classifiedRarity:'Rainbow Rare'})).slice(0,3),['Rainbow Rare','★','silver']);
+  assert.deepEqual(Array.from(sandbox.resolveZoomRarityRecord({setId:'sv01',rarity:'Hyper Rare'})).slice(0,3),['Hyper Rare','★★★','gold']);
+  assert.equal(sandbox.resolveZoomRarityRecord({setId:'swshp',rarity:'Secret Rare'})[2],'neutral');
+  assert.equal(sandbox.resolveZoomRarityRecord({setId:'sm7',rarity:'None'}),null);
 });

@@ -20381,6 +20381,18 @@ function resolveZoomRarityRecord(record){
   if(key==='rare holo gx'&&/^sm\d/i.test(record.setId)){
     return ['Rare Holo GX','★','silver','legacy silver star'];
   }
+  // Legacy Gold/Shiny/Secret and Rainbow cards share the single white star
+  // on their English prints (BW, XY, SM and SWSH). The label still comes from
+  // exact catalogue classification; modern Hyper Rare etc. retain their own
+  // symbols. Evolutions' five novelty Secret Rares instead use black stars.
+  if(key==='secret rare'&&/^(?:(?:bw|xy|sm|swsh)\d|sma$|cel25$|pgo$)/i.test(record.setId)){
+    return record.setId==='xy12'
+      ? ['Secret Rare','★','ink','verified black star']
+      : ['Secret Rare','★','silver','legacy silver star'];
+  }
+  if(key==='rainbow rare'&&/^(?:(?:sm|swsh)\d|pgo$)/i.test(record.setId)){
+    return ['Rainbow Rare','★','silver','legacy silver star'];
+  }
   // Unconfirmed special rarities remain identifiable without inventing a mark.
   const label=record.classifiedRarity||key.replace(/\b[a-z]/g,char=>char.toUpperCase());
   return [label,'ⓘ','neutral','other:'+key];
