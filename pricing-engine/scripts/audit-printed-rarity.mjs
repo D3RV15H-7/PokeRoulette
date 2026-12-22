@@ -12,7 +12,7 @@ if(start<0||end<0)throw Error('Viewer rarity resolver not found');
 const context=vm.createContext({index});
 vm.runInContext(html.slice(start,end)+'\npublishedRarityIndex=index;',context);
 const audit=(cards)=>{
-  const totals={checked:0,exactScan:0,catalogueRule:0,noVerifiedSymbol:0,noRarityMatch:0};
+  const totals={checked:0,exactScan:0,catalogueRule:0,promoEmblem:0,noVerifiedSymbol:0,noRarityMatch:0};
   const gaps=[];
   for(const [card,setId] of cards){
     totals.checked++;
@@ -20,7 +20,8 @@ const audit=(cards)=>{
     const row=context.resolveZoomRarityGuideRow(card);
     if(!row){totals.noRarityMatch++;gaps.push({id:card.id,setId,name:card.name,number:card.number,reason:resolved?'no rarity listed':'no exact rarity record'});}
     else if(row[2]==='neutral'){totals.noVerifiedSymbol++;gaps.push({id:card.id,setId,name:card.name,number:card.number,rarity:resolved.rarity,reason:'printed mark not verified'});}
-    else totals[resolved.printedSymbol?'exactScan':'catalogueRule']++;
+    else if(row[2]==='promo')totals.promoEmblem++;
+    else totals[resolved?.printedSymbol?'exactScan':'catalogueRule']++;
   }
   return {totals,gaps};
 };

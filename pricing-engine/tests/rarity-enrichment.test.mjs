@@ -251,7 +251,7 @@ test('printed XY and Prism stars follow exact artwork even when the rarity label
   }
 });
 
-test('era-specific Ultra Rare rules use single silver stars, preserve exact printed exceptions and leave promos alone',async()=>{
+test('era-specific Ultra Rare rules use single silver stars, preserve exact printed exceptions and use the promo emblem',async()=>{
   await sandbox.loadPublishedCardRarities();
   for(const id of ['bw2-97','xy10-20','g1-1','dc1-6','sm7.5-11','swsh3.5-69','swsh12.5gg-gg35']){
     const row=record.cards[id];if(!row)continue;
@@ -265,7 +265,7 @@ test('era-specific Ultra Rare rules use single silver stars, preserve exact prin
     assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})).slice(0,3),['Ultra Rare','★',color]);
   }
   assert.deepEqual(Array.from(sandbox.resolveZoomRarityRecord({setId:'sv01',rarity:'Ultra Rare'})).slice(0,3),['Ultra Rare','★★','silver']);
-  assert.equal(sandbox.resolveZoomRarityRecord({setId:'swshp',rarity:'Ultra Rare'})[2],'neutral');
+  assert.equal(sandbox.resolveZoomRarityRecord({setId:'swshp',rarity:'Ultra Rare'})[2],'promo');
   assert.deepEqual(Array.from(sandbox.resolveZoomRarityRecord({setId:'sm9',rarity:'Secret Rare'})).slice(0,3),['Secret Rare','★','silver']);
   assert.equal(sandbox.resolveZoomRarityRecord({setId:'sm9',rarity:'None'}),null);
   assert.deepEqual(Array.from(sandbox.resolveZoomRarityRecord({setId:'sm9',rarity:'Ultra Rare',printedSymbol:'black-star',printedRarity:'Ultra Rare'})).slice(0,3),['Ultra Rare','★','ink']);
@@ -286,7 +286,7 @@ test('legacy Secret and Rainbow Rares use era-appropriate stars without changing
   assert.deepEqual(Array.from(sandbox.resolveZoomRarityRecord({setId:'xy12',rarity:'Secret Rare'})).slice(0,3),['Secret Rare','★','ink']);
   assert.deepEqual(Array.from(sandbox.resolveZoomRarityRecord({setId:'swsh7',rarity:'Secret Rare',classifiedRarity:'Rainbow Rare'})).slice(0,3),['Rainbow Rare','★','silver']);
   assert.deepEqual(Array.from(sandbox.resolveZoomRarityRecord({setId:'sv01',rarity:'Hyper Rare'})).slice(0,3),['Hyper Rare','★★★','gold']);
-  assert.equal(sandbox.resolveZoomRarityRecord({setId:'swshp',rarity:'Secret Rare'})[2],'neutral');
+  assert.equal(sandbox.resolveZoomRarityRecord({setId:'swshp',rarity:'Secret Rare'})[2],'promo');
   assert.equal(sandbox.resolveZoomRarityRecord({setId:'sm7',rarity:'None'}),null);
 });
 
@@ -361,4 +361,38 @@ test('two-column rarity key mirrors its symbols around the divider and fits long
   sandbox.fitZoomRarityKeyLabels(list);
   assert.equal(long.style.fontSize,'','single-column legends preserve their original font');
   delete sandbox.getComputedStyle;
+});
+
+test('promo emblem replaces the neutral mark for promo cards and retains exact rarity proofs',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  const sets=['basep','np','dpp','hgssp','bwp','xyp','smp','swshp','svp','mep','miscp'];
+  for(const setId of sets){
+    for(const [id,row] of Object.entries(record.cards).filter(([,r])=>r.setId===setId)){
+      const card={id,name:row.name,number:row.number};
+      const active=sandbox.resolveZoomRarityGuideRow(card);
+      assert.equal(active[2],'promo',id);
+      assert.deepEqual(Array.from(sandbox.getZoomSetRarityRows(card,active),r=>r[0]),['Promo']);
+    }
+  }
+  const row=record.cards['smp-sm01'];
+  const card={id:'smp-sm01',name:row.name,number:row.number};
+  const {action}=renderRarityCase(card);
+  const button=action.children[0];
+  assert.equal(button.attributes['aria-label'],'Promo; open rarity guide');
+  assert.equal(button.children[0].children[0].src,'assets/set-symbols/sm-black-star-promos.png');
+  const list=element('ul'),guide={hidden:true},extra={},variants=element('div');
+  sandbox.document.getElementById=id=>({tcgRarityGuide:guide,tcgRarityGuideList:list,tcgRarityGuideExtra:extra,
+    tcgZoomVariants:variants,zoomRarityAction:{querySelector:()=>button}})[id];
+  sandbox.stopZoomAutoplay=()=>{};
+  button.listeners.click();
+  assert.equal(extra.hidden,true);
+  assert.equal(list.children.length,1);
+  assert.equal(list.children[0].children[0].children[0].tag,'img');
+  assert.equal(list.children[0].children[1].textContent,'Promo');
+  button.listeners.click();
+  assert.equal(renderRarityCase({...card,unreleased:true}).action.children.length,0);
+  assert.equal(sandbox.resolveZoomRarityGuideRow({...card,number:'wrong'}),null);
+  assert.equal(sandbox.resolveZoomRarityGuideRow({id:'mep-new',setId:'mep',name:'New Promo',number:'NEW'})[2],'promo');
+  assert.equal(sandbox.resolveZoomRarityGuideRow({id:'ordinary-new',setId:'sv01',name:'Energy',number:'NEW'}),null);
+  assert.equal(sandbox.resolveZoomRarityRecord({setId:'swshp',rarity:'Rare',printedSymbol:'black-star',printedRarity:'Rare'})[2],'ink');
 });

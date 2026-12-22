@@ -20333,17 +20333,28 @@ const ZOOM_SPECIAL_RARITY_RULES={
   'rare prime':[/^hgss4$/,'Rare Prime','★','silver'],
   'legend':[/^hgss4$/,'LEGEND','★','gold'],
 };
+const ZOOM_PROMO_RARITY_ROW=Object.freeze(['Promo','★','promo','promo']);
+function isZoomPromoSet(setId){
+  return /^(?:mep|sv-?p|swshp|smp|xyp|bwp|dpp|hgssp|np|basep|miscp)$/i.test(String(setId||''));
+}
 function resolveZoomRarityGuideRow(card){
-  // Only exact catalogue identities are trusted. Never infer a printed mark
-  // from a foil, a collector-number range or the card's artwork.
-  return resolveZoomRarityRecord(resolvePublishedCardRarity(card));
+  // Only exact catalogue identities are trusted for printed rarity marks.
+  const record=resolvePublishedCardRarity(card);
+  if(record)return resolveZoomRarityRecord(record);
+  // Some promo checklists are not in the rarity catalogue. The logo denotes
+  // the promo category, not an inferred pull rarity. Never override a
+  // mismatched catalogue identity or assign it to ordinary unmarked cards.
+  if([card?._tcgDexDetailId,card?.id].some(id=>publishedRarityIndex?.cards?.[String(id||'').toLowerCase()]))return null;
+  const sourceSet=card?.originalSetId||card?.set?.id||card?.setId||String(card?.id||'').split('-')[0];
+  return isZoomPromoSet(sourceSet)||/^(?:promo|black star promo)$/i.test(String(card?.rarity||'').trim())
+    ? ZOOM_PROMO_RARITY_ROW : null;
 }
 function resolveZoomRarityRecord(record){
+  if(!record)return null;
   // Southern Islands is a fixed 18-card release; the English prints have no mark.
   // Proof: https://images.pokemontcg.io/si1/18_hires.png (and all other set scans).
   if(record?.setId==='si1')return null;
   const key=normalizeRarityIdentity(record?.classifiedRarity||record?.rarity).replace(/[-_]/g,' ').replace(/\s+/g,' ');
-  if(!key||['none','unknown','not applicable'].includes(key))return null;
   // Prefer the symbol verified from an exact scan over a generic rarity tier.
   // Distinct legacy rarities can have the same printed symbol.
   if(record.printedSymbol==='black-star'&&record.printedRarity){
@@ -20353,6 +20364,11 @@ function resolveZoomRarityRecord(record){
     const symbol=ZOOM_RARITY_GUIDE_ROWS.find(row=>row[3]==='legacy silver star');
     return [record.printedRarity,...symbol.slice(1)];
   }
+  // Dedicated promo sets frequently carry generic provider rarity labels
+  // (including Common or Ultra Rare), even though the card has a promo mark.
+  // Keep exact scanned rarity proofs above, rather than inventing a rarity.
+  if(isZoomPromoSet(record?.setId)||/^(?:promo|black star promo)$/.test(key))return ZOOM_PROMO_RARITY_ROW;
+  if(!key||['none','unknown','not applicable'].includes(key))return null;
   const special=ZOOM_SPECIAL_RARITY_RULES[key];
   if(special?.[0]?.test(record.setId))return [...special.slice(1,4),special[4]||key];
   const modern=/^(?:sv\d|me\d|sv-?p$|mep$|mee$)/i.test(record.setId);
@@ -20401,6 +20417,15 @@ function createZoomRarityGuideSymbol(row){
   const symbol=document.createElement('span');
   symbol.className='tcg-rarity-guide-symbol '+row[2];
   symbol.setAttribute('aria-hidden','true');
+  if(row[2]==='promo'){
+    // Reuse the existing Black Star Promo set emblem, never an info icon.
+    const logo=document.createElement('img');
+    logo.src='assets/set-symbols/sm-black-star-promos.png';
+    logo.alt='';
+    logo.className='tcg-rarity-promo-logo';
+    symbol.append(logo);
+    return symbol;
+  }
   const ns='http://www.w3.org/2000/svg';
   const glyphs=[...row[1]];
   const width=14*glyphs.length+2*(glyphs.length-1);
@@ -26143,6 +26168,8 @@ async function battleStart(){
 .tcg-rarity-guide-trigger[aria-expanded="true"]{border-color:#bb9b59;background:#352e26;}
 .tcg-rarity-guide-symbol{display:inline-flex;flex:none;align-items:center;justify-content:center;line-height:1;}
 .tcg-rarity-guide-symbol svg{display:block;flex:none;overflow:visible;}
+.tcg-rarity-promo-logo{display:block;width:18px;height:18px;object-fit:contain;border-radius:2px;background:#fff;padding:1px;box-sizing:border-box;}
+.tcg-rarity-guide-list .tcg-rarity-promo-logo{width:clamp(10px,4.25cqi,12px);height:clamp(10px,4.25cqi,12px);}
 .tcg-rarity-guide-symbol.ink{color:#0b1020;}
 .tcg-rarity-guide-symbol.ink svg g > :is(circle,path){stroke:#fff;stroke-width:1.15;stroke-linejoin:round;}
 .tcg-rarity-guide-symbol.silver{color:#f0f5ff;}
