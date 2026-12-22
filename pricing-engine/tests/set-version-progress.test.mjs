@@ -8,7 +8,7 @@ function extract(name) {
   assert.ok(start>=0,name);
   return html.slice(start,html.indexOf('\n}',start)+2);
 }
-const api=runInNewContext(['getSetVariantCategory','getSetCollectionDotGroups','getSetVersionProgress','getSetVersionProgressMarkup','getSetDetailProgress'].map(extract).join('\n')+'\n;({getSetVersionProgress,getSetVersionProgressMarkup})',{
+const api=runInNewContext(['getSetVariantCategory','getSetCollectionDotGroups','getSetVersionProgress','getSetVersionProgressMarkup','getSetDetailProgress','getSetBulkAddVariants','matchesSetVersionOwnership'].map(extract).join('\n')+'\n;({getSetVersionProgress,getSetVersionProgressMarkup,getSetBulkAddVariants,matchesSetVersionOwnership})',{
   getAvailableSetCardVariants:card=>card.variants,
   getOwnedSetCardVariants:card=>card.owned,
   isUnreleasedEnglishPromo:card=>card.unreleased,
@@ -30,7 +30,7 @@ const cards=[
 const plain=x=>JSON.parse(JSON.stringify(x));
 test('progress counts exact printings in each coloured category; Master includes all three',()=>{
   assert.deepEqual(plain(api.getSetVersionProgress(cards)),{
-    base:{collected:2,total:3},reverse:{collected:2,total:3},alternative:{collected:1,total:2},master:{collected:5,total:8}
+    base:{collected:2,total:3},reverse:{collected:2,total:2},alternative:{collected:1,total:3},master:{collected:5,total:8}
   });
   const totals=api.getSetVersionProgress(cards);
   const master=api.getSetVersionProgressMarkup(totals,'master');
@@ -71,4 +71,20 @@ test('rounded almost-complete percentages and ticks cannot claim 100% before all
   assert.match(row,/999\/1000 · 99%/);
   assert.match(row,/aria-label="Base: Incomplete"/);
   assert.doesNotMatch(row,/is-complete/);
+});
+
+test('stamped deck copies are blue and excluded from Add All Reverse, with saved ownership intact',()=>{
+  const chiYu={name:'Chi-Yu',number:'059',setId:'me05',variants:[base,reverse,secondReverse],owned:['standard','reverseHolo']};
+  const totals=api.getSetVersionProgress([chiYu]);
+  assert.deepEqual(plain(totals),{base:{collected:1,total:1},reverse:{collected:1,total:1},alternative:{collected:0,total:1},master:{collected:2,total:3}});
+  assert.equal(api.matchesSetVersionOwnership(chiYu,'not-owned','reverse'),false);
+  assert.equal(api.matchesSetVersionOwnership(chiYu,'not-owned','alternative'),true);
+  assert.deepEqual(Array.from(api.getSetBulkAddVariants(chiYu,'reverse'),v=>v.key),['reverseHolo']);
+  chiYu.owned.push(secondReverse.key);
+  assert.equal(api.matchesSetVersionOwnership(chiYu,'not-owned','alternative'),false);
+  assert.equal(api.getSetVersionProgress([chiYu]).master.collected,3);
+  const booster={key:'reverseHolo',label:'Stamped Reverse',printing:{type:'reverse',stamp:['set-logo']}};
+  const ex={variants:[base,booster],owned:['standard',booster.key]};
+  assert.equal(api.getSetVersionProgress([ex]).reverse.collected,1);
+  assert.deepEqual(Array.from(api.getSetBulkAddVariants(ex,'reverse'),v=>v.key),['reverseHolo']);
 });

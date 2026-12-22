@@ -6398,8 +6398,11 @@ function sortSetCardVariantDefinitions(card, definitions) {
     const finish = foil === 'cosmos' ? 1 : foil === 'galaxy' ? 2 : foil ? 3 : 0;
     const reverse = /reverse/.test(label) || option.key === 'reverseHolo' || p?.type === 'reverse' ||
       (typeof isRegularExpansionReverse === 'function' && isRegularExpansionReverse(card,p));
-    const stamped = Boolean(stamps.some(stamp=>!reverse || stamp!=='set-logo') ||
-      stampName && (!reverse || !/^expansion card$/.test(stampName)) || /\b(?:prerelease|pre-release)\b/.test(label));
+    const ordinaryStampedReverse = (typeof isRegularExpansionReverse === 'function' && isRegularExpansionReverse(card,p)) ||
+      (option.key==='reverseHolo' && label==='stamped reverse' &&
+        (!p || (p.type==='reverse' && p.stamp?.length===1 && p.stamp[0]==='set-logo')));
+    const stamped = !ordinaryStampedReverse && Boolean(stamps.length || /\bstamp(?:ed)?\b/.test(label) ||
+      /\b(?:prerelease|pre-release)\b/.test(label));
     if (stamped) {
       const first = stamps.includes('1st-edition') || /^1st edition$/.test(stampName);
       return [60, first ? '0-first-edition' : movie ? '1-first-movie' :
@@ -9449,12 +9452,17 @@ function getSetVariantCategory(card, key, label, options = getAvailableSetCardVa
   if (printing?.foil === 'league' || printing?.subtype === 'league' ||
       printing?.stamp?.some(stamp => /^(?:pokemon-)?league(?:-promo)?$/.test(stamp)) ||
       /\bpok[eé]mon league\b/i.test(text)) return 'alternative';
-  // Reverse takes priority even on deck-exclusive 30th Anniversary stamped prints.
-  // The base printing is already handled above and remains green.
-  if (/reverse/i.test(text) || key === 'reverseHolo' || printing?.type === 'reverse' ||
-      isRegularExpansionReverse(card, printing)) return 'reverse';
-  // Non-reverse stamps remain blue.
+  // EX-era logo-stamped booster reverses ARE the set's ordinary reverse
+  // parallel, not a special stamped alternative (including the canonical
+  // reverseHolo key used by the reviewed EX checklists).
+  if (isRegularExpansionReverse(card, printing) ||
+      (key === 'reverseHolo' && /^Stamped Reverse$/i.test(text) &&
+        (!printing || (printing.type === 'reverse' && printing.stamp?.length === 1 &&
+          printing.stamp[0] === 'set-logo')))) return 'reverse';
+  // All other stamped printings are alternative, even when reverse foil.
+  // This is a display/progress category only; never rewrite ownership keys.
   if (printing?.stamp?.length || /\bstamp(?:ed)?\b/i.test(text)) return 'alternative';
+  if (/reverse/i.test(text) || key === 'reverseHolo' || printing?.type === 'reverse') return 'reverse';
   // All non-base printings (including secondary Holo) are alternatives.
   return 'alternative';
 }
@@ -9537,7 +9545,7 @@ function getSetVariantOptionsMarkup(card, zoom = false, options = getAvailableSe
     const badge = source ? ` <abbr class="tcg-version-price-source" title="${escapeSetVariantHtml(source.full)}" aria-label="${escapeSetVariantHtml(source.full)}">${escapeSetVariantHtml(source.label)}</abbr>` : '';
     const price = value ? `<span class="tcg-version-price" style="font-size:.78em;opacity:.85;margin-left:.4em;white-space:nowrap">${escapeSetVariantHtml(value)}${badge}</span>` : '';
     const keyHtml = escapeSetVariantHtml(key);
-    const kind = getSetVariantCategory(card,key,label);
+    const kind = getSetVariantCategory(card,key,label,options);
     const labelMarkup = '<span class="tcg-variant-label">' + getSetVariantLabelMarkup(label,price,zoom) + '</span>';
     const button = zoom && readOnly
       ? `<div class="${optionClass} is-read-only" data-variant-kind="${kind}">${labelMarkup}</div>`
@@ -22209,7 +22217,7 @@ function getZoomEbayLinksByVariant(card, options) {
   return new Map([base, ...printings.filter(option => option !== base)].map(option => {
     const terms = option === base ? [...baseTerms, ...exclusions] : termsByOption.get(option);
     return [option.key,getZoomVariantEbayMarkup(card, option, terms, option === base ? 'base' :
-      getSetVariantCategory(card, option.key, option.label))];
+      getSetVariantCategory(card, option.key, option.label, options))];
   }));
 }
 function renderZoomVariantLinks(card) {

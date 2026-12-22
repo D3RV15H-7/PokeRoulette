@@ -112,7 +112,7 @@ test('blue stamped labels lead with the documented finish without renaming keys'
   assert.equal(format('Stamp (1st Edition) · Stamp (Prerelease) · Galaxy Holo · Deck Copy'),
     'Galaxy Holo · Stamp (1st Edition) · Stamp (Prerelease) · Deck Copy');
   assert.equal(format('Stamp (Pokémon Center NY)'), 'Stamp (Pokémon Center NY)');
-  assert.equal(format('Stamp (Expansion Card) · Reverse Holo', 'reverseHolo'), 'Stamp (Expansion Card) · Reverse Holo');
+  assert.equal(format('Stamp (Expansion Card) · Reverse Holo', 'reverseHolo'), 'Reverse Holo · Stamp (Expansion Card)');
   assert.equal(format('Stamp (Prerelease) · Holo', 'standard'), 'Stamp (Prerelease) · Holo');
   for (const zoom of [false,true]) {
     const markup = formatter.getSetVariantOptionsMarkup(card, zoom);
@@ -124,7 +124,7 @@ test('blue stamped labels lead with the documented finish without renaming keys'
   assert.equal(alt.label, 'Stamp (National Championships) · Non Holo');
 });
 
-test('Pokémon League variants are blue even with a reverse finish, unless they are the base', () => {
+test('stamped alternatives including League and anniversary reverse finishes are blue unless base', () => {
   const card = {id:'dp6-19', name:'Azelf'};
   const base = {key:'standard',label:'Standard'};
   const reverse = {key:'reverseHolo',label:'Reverse Holo',printing:{type:'reverse'}};
@@ -136,13 +136,21 @@ test('Pokémon League variants are blue even with a reverse finish, unless they 
     '\n;({getSetVariantCategory,getSetCollectionDotGroups})',
     {decodeNamedVariantKey:()=>null, isRegularExpansionReverse:()=>false});
   assert.equal(options.map(row=>api.getSetVariantCategory(card,row.key,row.label,options)).join('|'),
-    'base|reverse|alternative|reverse');
+    'base|reverse|alternative|alternative');
   const groups = api.getSetCollectionDotGroups(card,options,new Set([league.key]));
   assert.equal(groups.map(group=>[group.kind,group.checked,group.versions.length].join(':')).join('|'),
-    'base:false:1|reverse:false:2|alternative:true:1');
+    'base:false:1|reverse:false:1|alternative:true:2');
   assert.equal(api.getSetVariantCategory(card,league.key,league.label,[league]),'base');
   const labelled = {key:'legacy',label:'Reverse Holo (Pokemon League)',printing:{type:'reverse'}};
   assert.equal(api.getSetVariantCategory(card,labelled.key,labelled.label,[base,labelled]),'alternative');
   const stamped = {key:'another-league',label:'Reverse Holo',printing:{type:'reverse',stamp:['pokemon-league']}};
   assert.equal(api.getSetVariantCategory(card,stamped.key,stamped.label,[base,stamped]),'alternative');
+  for(const stamp of ['30th-anniversary','player-rewards-program','set-logo','pre-release','pokemon-center','w-promo']){
+    const row={key:'named-'+stamp,label:'Reverse',printing:{type:'reverse',stamp:[stamp]}};
+    assert.equal(api.getSetVariantCategory(card,row.key,row.label,[base,row]),'alternative');
+  }
+  const exBooster={key:'reverseHolo',label:'Stamped Reverse',printing:{type:'reverse',stamp:['set-logo']}};
+  assert.equal(api.getSetVariantCategory(card,exBooster.key,exBooster.label,[base,exBooster]),'reverse');
+  const exEvidence=runInNewContext(extract('getSetVariantCategory')+';getSetVariantCategory',{isRegularExpansionReverse:()=>true});
+  assert.equal(exEvidence(card,'special','Reverse · Stamp (Expansion Card)',[base,{key:'special',printing:{type:'reverse',stamp:['set-logo']}}]),'reverse');
 });

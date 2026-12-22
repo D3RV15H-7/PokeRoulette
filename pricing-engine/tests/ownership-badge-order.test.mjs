@@ -35,15 +35,15 @@ test('available Set versions show one dot per colour, filled if any printing in 
     [[], false, false, false],
     [['alt2','reverseHolo','standard'], true, true, true],
     [['alt1','alt2'], false, false, true],
-    [['stampedReverse'], false, true, false],
-    [['reverseHolo','stampedReverse'], false, true, false],
+    [['stampedReverse'], false, false, true],
+    [['reverseHolo','stampedReverse'], false, true, true],
     [['standard','stale'], true, false, false]
   ];
   for (const [owned,base,reverse,alternative] of cases) {
     ctx.paintSetCollectionDots(button,{owned});
     assert.deepEqual(getDots(button), [['base',base],['reverse',reverse],['alternative',alternative]]);
     assert.equal(attributes.get('aria-expanded'),'false');
-    assert.deepEqual([...button.innerHTML.matchAll(/data-variant-kind="([^"]+)">[^<]*<span class="tcg-collection-dot-more"/g)].map(m=>m[1]), ['reverse','alternative']);
+    assert.deepEqual([...button.innerHTML.matchAll(/data-variant-kind="([^"]+)">[^<]*<span class="tcg-collection-dot-more"/g)].map(m=>m[1]), ['alternative']);
     assert.equal(attributes.has('aria-pressed'),false);
   }
   ctx.paintSetCollectionDots(button,{owned:['alt1','alt2']});
