@@ -2648,6 +2648,666 @@
       "symbol": "silver-star",
       "reference": "https://images.pokemontcg.io/det1/17_hires.png",
       "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2-en-uk/pdf/trading-card-game/checklist/det_web_cardlist_en.pdf"
+    },
+    "sm5-58": {
+      "setId": "sm5",
+      "name": "Giratina ◇",
+      "number": "58",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm5/58_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/sm5_web_cardlist_en.pdf"
+    },
+    "sm5-62": {
+      "setId": "sm5",
+      "name": "Lunala ◇",
+      "number": "62",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm5/62_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/sm5_web_cardlist_en.pdf"
+    },
+    "sm5-77": {
+      "setId": "sm5",
+      "name": "Darkrai ◇",
+      "number": "77",
+      "label": "Prism Star Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/sm5/77_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/sm5_web_cardlist_en.pdf"
+    },
+    "sm5-89": {
+      "setId": "sm5",
+      "name": "Solgaleo ◇",
+      "number": "89",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm5/89_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/sm5_web_cardlist_en.pdf"
+    },
+    "sm5-120": {
+      "setId": "sm5",
+      "name": "Cyrus ◇",
+      "number": "120",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm5/120_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/sm5_web_cardlist_en.pdf"
+    },
+    "sm5-136": {
+      "setId": "sm5",
+      "name": "Super Boost Energy ◇",
+      "number": "136",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm5/136_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/sm5_web_cardlist_en.pdf"
+    },
+    "sm6-31": {
+      "setId": "sm6",
+      "name": "Volcanion ◇",
+      "number": "31",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm6/31_hires.png"
+    },
+    "sm6-74": {
+      "setId": "sm6",
+      "name": "Diancie ◇",
+      "number": "74",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm6/74_hires.png"
+    },
+    "sm6-96": {
+      "setId": "sm6",
+      "name": "Arceus ◇",
+      "number": "96",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm6/96_hires.png"
+    },
+    "sm6-110": {
+      "setId": "sm6",
+      "name": "Lysandre ◇",
+      "number": "110",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm6/110_hires.png"
+    },
+    "sm6-117": {
+      "setId": "sm6",
+      "name": "Beast Energy ◇",
+      "number": "117",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm6/117_hires.png"
+    },
+    "sm7-97": {
+      "setId": "sm7",
+      "name": "Jirachi ◇",
+      "number": "97",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm7/97_hires.png"
+    },
+    "sm7-107": {
+      "setId": "sm7",
+      "name": "Latias ◇",
+      "number": "107",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm7/107_hires.png"
+    },
+    "sm7-108": {
+      "setId": "sm7",
+      "name": "Latios ◇",
+      "number": "108",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm7/108_hires.png"
+    },
+    "sm8-19": {
+      "setId": "sm8",
+      "name": "Celebi ◇",
+      "number": "19",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm8/19_hires.png"
+    },
+    "sm8-144": {
+      "setId": "sm8",
+      "name": "Xerneas ◇",
+      "number": "144",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm8/144_hires.png"
+    },
+    "sm8-154": {
+      "setId": "sm8",
+      "name": "Ditto ◇",
+      "number": "154",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm8/154_hires.png"
+    },
+    "sm8-178": {
+      "setId": "sm8",
+      "name": "Heat Factory ◇",
+      "number": "178",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm8/178_hires.png"
+    },
+    "sm8-180": {
+      "setId": "sm8",
+      "name": "Life Forest ◇",
+      "number": "180",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm8/180_hires.png"
+    },
+    "sm8-182": {
+      "setId": "sm8",
+      "name": "Lusamine ◇",
+      "number": "182",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm8/182_hires.png"
+    },
+    "sm8-191": {
+      "setId": "sm8",
+      "name": "Thunder Mountain ◇",
+      "number": "191",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm8/191_hires.png"
+    },
+    "sm9-10": {
+      "setId": "sm9",
+      "name": "Shaymin ◇",
+      "number": "10",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm9/10_hires.png"
+    },
+    "sm9-51": {
+      "setId": "sm9",
+      "name": "Tapu Koko ◇",
+      "number": "51",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm9/51_hires.png"
+    },
+    "sm9-134": {
+      "setId": "sm9",
+      "name": "Black Market ◇",
+      "number": "134",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm9/134_hires.png"
+    },
+    "sm9-158": {
+      "setId": "sm9",
+      "name": "Wondrous Labyrinth ◇",
+      "number": "158",
+      "label": "Prism Star Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/sm9/158_hires.png"
+    },
+    "xy10-14": {
+      "setId": "xy10",
+      "name": "Delphox BREAK",
+      "number": "14",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy10/14_hires.png"
+    },
+    "xy10-19": {
+      "setId": "xy10",
+      "name": "Omastar BREAK",
+      "number": "19",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy10/19_hires.png"
+    },
+    "xy10-51": {
+      "setId": "xy10",
+      "name": "Carbink BREAK",
+      "number": "51",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy10/51_hires.png"
+    },
+    "xy10-62": {
+      "setId": "xy10",
+      "name": "Bronzong BREAK",
+      "number": "62",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy10/62_hires.png"
+    },
+    "xy10-79": {
+      "setId": "xy10",
+      "name": "Lugia BREAK",
+      "number": "79",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy10/79_hires.png"
+    },
+    "xy11-8": {
+      "setId": "xy11",
+      "name": "Yanmega BREAK",
+      "number": "8",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy11/8_hires.png"
+    },
+    "xy11-21": {
+      "setId": "xy11",
+      "name": "Talonflame BREAK",
+      "number": "21",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy11/21_hires.png"
+    },
+    "xy11-24": {
+      "setId": "xy11",
+      "name": "Pyroar BREAK",
+      "number": "24",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy11/24_hires.png"
+    },
+    "xy11-35": {
+      "setId": "xy11",
+      "name": "Clawitzer BREAK",
+      "number": "35",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy11/35_hires.png"
+    },
+    "xy11-66": {
+      "setId": "xy11",
+      "name": "Yveltal BREAK",
+      "number": "66",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy11/66_hires.png"
+    },
+    "xy11-82": {
+      "setId": "xy11",
+      "name": "Xerneas BREAK",
+      "number": "82",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy11/82_hires.png"
+    },
+    "xy11-87": {
+      "setId": "xy11",
+      "name": "Hydreigon BREAK",
+      "number": "87",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy11/87_hires.png"
+    },
+    "xy12-16": {
+      "setId": "xy12",
+      "name": "Ninetales BREAK",
+      "number": "16",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/16_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-32": {
+      "setId": "xy12",
+      "name": "Starmie BREAK",
+      "number": "32",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/32_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-46": {
+      "setId": "xy12",
+      "name": "Nidoking BREAK",
+      "number": "46",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/46_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-60": {
+      "setId": "xy12",
+      "name": "Machamp BREAK",
+      "number": "60",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/60_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy8-12": {
+      "setId": "xy8",
+      "name": "Chesnaught BREAK",
+      "number": "12",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy8/12_hires.png"
+    },
+    "xy8-50": {
+      "setId": "xy8",
+      "name": "Raichu BREAK",
+      "number": "50",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy8/50_hires.png"
+    },
+    "xy8-79": {
+      "setId": "xy8",
+      "name": "Marowak BREAK",
+      "number": "79",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy8/79_hires.png"
+    },
+    "xy8-92": {
+      "setId": "xy8",
+      "name": "Zoroark BREAK",
+      "number": "92",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy8/92_hires.png"
+    },
+    "xy8-104": {
+      "setId": "xy8",
+      "name": "Florges BREAK",
+      "number": "104",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy8/104_hires.png"
+    },
+    "xy8-113": {
+      "setId": "xy8",
+      "name": "Noivern BREAK",
+      "number": "113",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy8/113_hires.png"
+    },
+    "xy9-18": {
+      "setId": "xy9",
+      "name": "Golduck BREAK",
+      "number": "18",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy9/18_hires.png"
+    },
+    "xy9-41": {
+      "setId": "xy9",
+      "name": "Greninja BREAK",
+      "number": "41",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy9/41_hires.png"
+    },
+    "xy9-47": {
+      "setId": "xy9",
+      "name": "Luxray BREAK",
+      "number": "47",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy9/47_hires.png"
+    },
+    "xy9-66": {
+      "setId": "xy9",
+      "name": "Trevenant BREAK",
+      "number": "66",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy9/66_hires.png"
+    },
+    "xy9-89": {
+      "setId": "xy9",
+      "name": "Raticate BREAK",
+      "number": "89",
+      "label": "BREAK Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy9/89_hires.png"
+    },
+    "xy12-1": {
+      "setId": "xy12",
+      "name": "Venusaur EX",
+      "number": "1",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/1_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-2": {
+      "setId": "xy12",
+      "name": "M Venusaur EX",
+      "number": "2",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/2_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-12": {
+      "setId": "xy12",
+      "name": "Charizard EX",
+      "number": "12",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/12_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-13": {
+      "setId": "xy12",
+      "name": "M Charizard EX",
+      "number": "13",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/13_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-21": {
+      "setId": "xy12",
+      "name": "Blastoise EX",
+      "number": "21",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/21_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-22": {
+      "setId": "xy12",
+      "name": "M Blastoise EX",
+      "number": "22",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/22_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-26": {
+      "setId": "xy12",
+      "name": "Slowbro EX",
+      "number": "26",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/26_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-27": {
+      "setId": "xy12",
+      "name": "M Slowbro EX",
+      "number": "27",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/27_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-52": {
+      "setId": "xy12",
+      "name": "Mewtwo EX",
+      "number": "52",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/52_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-64": {
+      "setId": "xy12",
+      "name": "Pidgeot EX",
+      "number": "64",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/64_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-65": {
+      "setId": "xy12",
+      "name": "M Pidgeot EX",
+      "number": "65",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/65_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-72": {
+      "setId": "xy12",
+      "name": "Dragonite EX",
+      "number": "72",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/72_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-100": {
+      "setId": "xy12",
+      "name": "M Venusaur EX",
+      "number": "100",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/100_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-101": {
+      "setId": "xy12",
+      "name": "M Charizard EX",
+      "number": "101",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/101_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-102": {
+      "setId": "xy12",
+      "name": "M Blastoise EX",
+      "number": "102",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/102_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-103": {
+      "setId": "xy12",
+      "name": "Mewtwo EX",
+      "number": "103",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/103_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-104": {
+      "setId": "xy12",
+      "name": "Pidgeot EX",
+      "number": "104",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/104_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-105": {
+      "setId": "xy12",
+      "name": "M Pidgeot EX",
+      "number": "105",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/105_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-106": {
+      "setId": "xy12",
+      "name": "Dragonite EX",
+      "number": "106",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/106_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-107": {
+      "setId": "xy12",
+      "name": "Brock's Grit",
+      "number": "107",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/107_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-108": {
+      "setId": "xy12",
+      "name": "Misty's Determination",
+      "number": "108",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/xy12/108_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-109": {
+      "setId": "xy12",
+      "name": "ナッシー[Exeggutor]",
+      "number": "109",
+      "label": "Secret Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/xy12/109_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-110": {
+      "setId": "xy12",
+      "name": "Flying Pikachu",
+      "number": "110",
+      "label": "Secret Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/xy12/110_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-111": {
+      "setId": "xy12",
+      "name": "Surfing Pikachu",
+      "number": "111",
+      "label": "Secret Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/xy12/111_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-112": {
+      "setId": "xy12",
+      "name": "Imakuni?'s Doduo",
+      "number": "112",
+      "label": "Secret Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/xy12/112_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "xy12-113": {
+      "setId": "xy12",
+      "name": "Here Comes Team Rocket!",
+      "number": "113",
+      "label": "Secret Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/xy12/113_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
     }
   }
 }

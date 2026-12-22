@@ -20076,6 +20076,9 @@ function resolveZoomRarityRecord(record){
   if(!key||['none','unknown','not applicable'].includes(key))return null;
   // Prefer the symbol verified from an exact scan over a generic rarity tier.
   // Distinct legacy rarities can have the same printed symbol.
+  if(record.printedSymbol==='black-star'&&record.printedRarity){
+    return [record.printedRarity,'★','ink','verified black star'];
+  }
   if(record.printedSymbol==='silver-star'&&record.printedRarity){
     const symbol=ZOOM_RARITY_GUIDE_ROWS.find(row=>row[3]==='legacy silver star');
     return [record.printedRarity,...symbol.slice(1)];

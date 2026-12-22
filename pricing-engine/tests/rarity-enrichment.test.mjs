@@ -117,8 +117,6 @@ test('English reference refines broad legacy rarity labels without assigning pri
     ['sm5-90','Ultra Rare','Rare Holo GX'],
     ['sm2-92','Rare','Rare Holo GX'],
     ['sm2-157','Secret Rare','Rainbow Rare'],
-    ['xy10-79','Ultra Rare','BREAK Rare'],
-    ['sm5-136','Rare','Prism Star Rare'],
   ];
   for(const [id,original,label] of cases){
     const row=record.cards[id];
@@ -233,4 +231,21 @@ test('the four Detective Pikachu Ultra Rares have one white star without changin
   }
   const id='det1-6',row=record.cards[id];
   assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})),['Rare','★','ink','rare']);
+});
+
+test('printed XY and Prism stars follow exact artwork even when the rarity label is shared',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  for(const [id,label,symbol,color] of [
+    ['xy12-1','Ultra Rare','silver-star','silver'],
+    ['xy12-16','BREAK Rare','silver-star','silver'],
+    ['xy10-79','BREAK Rare','silver-star','silver'],
+    ['xy12-112','Secret Rare','black-star','ink'],
+    ['sm5-136','Prism Star Rare','black-star','ink'],
+    ['sm5-77','Prism Star Rare','silver-star','silver'],
+    ['sm5-173','Secret Rare','silver-star','silver'],
+  ]){
+    const row=record.cards[id];
+    assert.equal(row.printedSymbol,symbol);
+    assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})).slice(0,3),[label,'★',color]);
+  }
 });

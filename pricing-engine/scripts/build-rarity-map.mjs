@@ -64,7 +64,7 @@ for(const [id,[setId,collectorNumber,name,label]] of Object.entries(reference.ca
 }
 let printedSymbols=0,skippedPrintedSymbols=0;
 for(const [id,proof] of Object.entries(printed.cards||{})){
-  if(!validId(id)||proof?.symbol!=='silver-star'||!proof.label||!proof.name||!proof.number||
+  if(!validId(id)||!['silver-star','black-star'].includes(proof?.symbol)||!proof.label||!proof.name||!proof.number||
       !proof.setId||!/^https:\/\//.test(proof.reference))throw Error('Invalid printed rarity proof '+id);
   const row=cards[id];
   if(!row||row.setId!==proof.setId||number(row.number)!==number(proof.number)||
