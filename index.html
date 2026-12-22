@@ -9433,10 +9433,11 @@ function getSetVariantOptionsMarkup(card, zoom = false, options = getAvailableSe
     const label = getSetVariantDisplayLabel(card, option, options);
     const checked = !readOnly && isSetCardVariantOwned(card,key);
     const legacyPrice = card.priceGBP;
-    // Keep the existing estimate visible for sole printings without per-version data.
-    const value = printingPriceLabel(card,key) || (zoom && count === 1 &&
+    // The grid picker is for collection ticks only; prices belong in the enlarged viewer.
+    // Retain the existing estimate for sole printings without per-version data.
+    const value = zoom ? (printingPriceLabel(card,key) || (count === 1 &&
       legacyPrice != null && legacyPrice !== '' && Number.isFinite(Number(legacyPrice)) &&
-      Number(legacyPrice) >= 0 ? '£' + Number(legacyPrice).toFixed(2) : zoom ? 'N/A' : '');
+      Number(legacyPrice) >= 0 ? '£' + Number(legacyPrice).toFixed(2) : 'N/A')) : '';
     const source = zoom && value && value !== 'N/A' && typeof getPrintingPriceSource === 'function'
       ? getPrintingPriceSource(card,key) : null;
     const badge = source ? ` <abbr class="tcg-version-price-source" title="${escapeSetVariantHtml(source.full)}" aria-label="${escapeSetVariantHtml(source.full)}">${escapeSetVariantHtml(source.label)}</abbr>` : '';

@@ -532,7 +532,13 @@ test('printing rows show independent prices including verified Additionals',asyn
  assert.match(strip,/data-variant-kind="alternative"/);
  assert.match(strip,/aria-label="Search eBay for Miraidon \(Non Holo, opens in a new tab\)"/);
  assert.doesNotMatch(strip,/>Holo:|zoom-ebay-version-label/);
- assert.equal(c.getSetVariantOptionsMarkup(card).includes('zoom-variant-ebay'),false);
+ const picker=c.getSetVariantOptionsMarkup(card);
+ assert.doesNotMatch(picker,/£|tcg-version-price|zoom-variant-ebay/);
+ for (const option of options) {
+  assert.ok(picker.includes('data-variant="'+option.key+'"'));
+  assert.ok(picker.includes(option.label));
+ }
+ assert.equal((picker.match(/aria-pressed="true"/g)||[]).length,3);
  const cosmos=c.getZoomEbayLinksByVariant(card,[{key:'standard',label:'Cosmos Holo',printing:{type:'holo',foil:'cosmos'}}]).get('standard');
  assert.match(cosmos,/data-variant-kind="base"/);
  assert.equal(new URL(cosmos.match(/href="([^"]+)"/)[1]).searchParams.get('_nkw'),'Miraidon Pitch Black #028');

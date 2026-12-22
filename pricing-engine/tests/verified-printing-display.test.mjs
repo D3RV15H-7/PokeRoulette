@@ -36,7 +36,8 @@ test('exact 2024 Cosmos checklist displays one green option using the existing o
       const markup=api.getSetVariantOptionsMarkup(card,zoom);
       assert.equal((markup.match(/<button /g)||[]).length,1);
       assert.match(markup,/data-variant="standard" data-variant-kind="base" aria-pressed="true" title="Cosmos Holo"/);
-      assert.match(markup,/Cosmos Holo.*£0\.30/);
+      if (zoom) assert.match(markup,/Cosmos Holo.*£0\.30/);
+      else assert.doesNotMatch(markup,/£|tcg-version-price/);
     }
     const quote={amount:1,currency:'EUR'};
     const printing={type:'holo',foil:'cosmos',subtype:'',size:'standard',stamp:['trick-or-trade']};
@@ -116,7 +117,9 @@ test('blue stamped labels lead with the documented finish without renaming keys'
   for (const zoom of [false,true]) {
     const markup = formatter.getSetVariantOptionsMarkup(card, zoom);
     assert.match(markup, /data-variant="national" data-variant-kind="alternative" aria-pressed="true" title="Non Holo · Stamp \(National Championships\)"/);
-    assert.match(markup, /Non Holo<\/span><span[^>]*>Stamp \(National Championships\).*£252\.06/);
+    assert.match(markup, /Non Holo<\/span><span[^>]*>Stamp \(National Championships\)/);
+    if (zoom) assert.match(markup, /£252\.06/);
+    else assert.doesNotMatch(markup,/£|tcg-version-price/);
   }
   assert.equal(alt.label, 'Stamp (National Championships) · Non Holo');
 });
