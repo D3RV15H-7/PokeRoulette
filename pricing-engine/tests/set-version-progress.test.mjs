@@ -28,13 +28,13 @@ const cards=[
   {variants:[base],owned:['standard'],unreleased:true},
 ];
 const plain=x=>JSON.parse(JSON.stringify(x));
-test('progress counts exact printings in each coloured category; Master includes all three',()=>{
+test('progress counts exact printings; Master target is base and reverse, alternates are bonus copies',()=>{
   assert.deepEqual(plain(api.getSetVersionProgress(cards)),{
     base:{collected:2,total:3},reverse:{collected:2,total:2},alternative:{collected:1,total:3},master:{collected:5,total:8}
   });
   const totals=api.getSetVersionProgress(cards);
   const master=api.getSetVersionProgressMarkup(totals,'master');
-  assert.match(master,/Master<\/span><span class="tcg-version-progress-count">5\/8 · 63%/);
+  assert.match(master,/Master<\/span><span class="tcg-version-progress-count"[^>]*>5\/5 · 80%/);
   assert.match(master,/data-progress-kind="base"/);
   assert.match(master,/data-progress-kind="reverse"/);
   assert.match(master,/data-progress-kind="alternative"/);
@@ -105,4 +105,17 @@ test('completion levels require actual ownership; empty categories cannot confer
  card.owned.pop();check(2,'Master Set');
  card.variants=[base];card.owned=['standard'];check(1,'Complete Set');
  card.variants=[base,secondReverse];card.owned=['standard',secondReverse.key];check(3,'Master Set Plus');
+});
+
+test('Pitch Black Master count can exceed 194 only as extras, and Plus requires all eleven alternates',()=>{
+ const make=(b,r,a)=>({base:{collected:b,total:120},reverse:{collected:r,total:74},alternative:{collected:a,total:11},master:{collected:b+r+a,total:205}});
+ const summary=(b,r,a)=>api.getSetVersionProgressMarkup(make(b,r,a),'master').split('data-progress-kind="base"')[0];
+ assert.match(summary(120,74,0),/Master Set<\/span>.*194\/194 · 100%.*data-completion-ticks="2"/);
+ assert.match(summary(120,74,1),/Master Set<\/span>.*195\/194 · 101%.*data-completion-ticks="2"/);
+ assert.match(summary(120,74,10),/Master Set<\/span>.*204\/194 · 105%.*data-completion-ticks="2"/);
+ assert.match(summary(120,74,11),/Master Set Plus<\/span>.*205\/194 · 106%.*data-completion-ticks="3"/);
+ assert.match(summary(119,74,11),/Master<\/span>.*204\/194 · 99%/);
+ assert.doesNotMatch(summary(119,74,11),/data-completion-ticks=|Master Set Plus/);
+ assert.match(summary(120,73,11),/Complete Set<\/span>.*204\/194 · 99%.*data-completion-ticks="1"/);
+ assert.doesNotMatch(summary(120,73,11),/Master Set Plus/);
 });

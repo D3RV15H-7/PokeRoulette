@@ -15688,13 +15688,16 @@ function getSetVersionProgressMarkup(totals, kind) {
     return `<div class="tcg-set-version-progress-row" data-progress-kind="${key}"><span class="tcg-version-progress-name">${label}</span><div class="tcg-set-progress-bar" ${progressAttrs}><div class="tcg-set-progress-fill" style="width:${percentage}%"></div></div><span class="tcg-version-progress-count">${total ? collected+'/'+total+' · '+percentage+'%' : 'No versions'}</span>${completionBox(label,collected,total,ticks,award)}</div>`;
   };
   if (kind !== 'master') return row('base');
-  const {collected,total} = totals.master;
-  const {percentage} = getSetDetailProgress(collected,total);
-  // The summary percentage still describes every printing. Its gold ticks
-  // describe the highest cumulative completion award, including a Master
-  // Set that has not yet acquired every alternate.
+  // The Master target is the Base + Reverse checklist only. Alternate
+  // printings count as extra copies above that target, but can never make
+  // an unfinished Base/Reverse checklist display 100% or earn a Master tick.
+  const total=totals.base.total+totals.reverse.total;
+  const requiredCollected=totals.base.collected+totals.reverse.collected;
+  const collected=requiredCollected+totals.alternative.collected;
+  const masterComplete=total>0&&requiredCollected===total;
+  const percentage=masterComplete?Math.round(collected*100/total):getSetDetailProgress(requiredCollected,total).percentage;
   const award=getSetCompletionLabel(level);
-  const summary = `<div class="tcg-set-version-progress-summary"><span>${award||'Master'}</span><span class="tcg-version-progress-count">${total ? collected+'/'+total+' · '+percentage+'%' : 'No versions'}</span>${completionBox('Master',collected,total,level,award)}</div>`;
+  const summary = `<div class="tcg-set-version-progress-summary"><span>${award||'Master'}</span><span class="tcg-version-progress-count" title="Master target: Base + Reverse. Alternate versions count as bonus cards; they cannot replace a missing Base or Reverse.">${total ? collected+'/'+total+' · '+percentage+'%' : 'No versions'}</span>${completionBox('Master',requiredCollected,total,level,award)}</div>`;
   return summary + ['base','reverse','alternative'].map(row).join('');
 }
 function updateCurrentSetProgress() {
