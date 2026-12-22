@@ -28,32 +28,47 @@ const cards=[
   {variants:[base],owned:['standard'],unreleased:true},
 ];
 const plain=x=>JSON.parse(JSON.stringify(x));
-test('progress counts exact printings in each coloured category; All excludes blue',()=>{
+test('progress counts exact printings in each coloured category; Master includes all three',()=>{
   assert.deepEqual(plain(api.getSetVersionProgress(cards)),{
-    base:{collected:2,total:3},reverse:{collected:2,total:3},alternative:{collected:1,total:2},all:{collected:4,total:6}
+    base:{collected:2,total:3},reverse:{collected:2,total:3},alternative:{collected:1,total:2},master:{collected:5,total:8}
   });
   const totals=api.getSetVersionProgress(cards);
-  const all=api.getSetVersionProgressMarkup(totals,'all');
-  assert.match(all,/Base \+ Reverse · 4\/6/);
-  assert.match(all,/67%/);
-  assert.match(all,/data-progress-kind="base"/);
-  assert.match(all,/data-progress-kind="reverse"/);
-  assert.doesNotMatch(all,/data-progress-kind="alternative"/);
-  const alternate=api.getSetVersionProgressMarkup(totals,'alternative');
-  assert.match(alternate,/1\/2 · 50%/);
-  assert.doesNotMatch(alternate,/data-progress-kind="(?:base|reverse)"/);
+  const master=api.getSetVersionProgressMarkup(totals,'master');
+  assert.match(master,/Master<\/span><span class="tcg-version-progress-count">5\/8 · 63%/);
+  assert.match(master,/data-progress-kind="base"/);
+  assert.match(master,/data-progress-kind="reverse"/);
+  assert.match(master,/data-progress-kind="alternative"/);
+  assert.equal((master.match(/tcg-version-completion-box/g)||[]).length,4);
+  const baseOnly=api.getSetVersionProgressMarkup(totals,'base');
+  assert.match(baseOnly,/2\/3 · 67%/);
+  assert.doesNotMatch(baseOnly,/data-progress-kind="(?:alternative|reverse)"/);
+  assert.equal((baseOnly.match(/tcg-version-completion-box/g)||[]).length,1);
 });
-test('progress changes with a specific tick; zero-version categories never appear complete',()=>{
+test('completion indicators update by exact tick; zero-version categories never appear complete',()=>{
   const fixture={variants:[base,reverse,league],owned:['standard','reverseHolo']};
   const a=api.getSetVersionProgress([fixture]);
-  assert.match(api.getSetVersionProgressMarkup(a,'all'),/Complete/);
-  assert.match(api.getSetVersionProgressMarkup(a,'alternative'),/0\/1 · 0%/);
+  const master=api.getSetVersionProgressMarkup(a,'master');
+  assert.match(master,/aria-label="Base: Complete"/);
+  assert.match(master,/aria-label="Reverse: Complete"/);
+  assert.match(master,/aria-label="Alternate: Incomplete"/);
+  assert.match(master,/aria-label="Master: Incomplete"/);
   fixture.owned=['standard','league'];
   const b=api.getSetVersionProgress([fixture]);
-  assert.match(api.getSetVersionProgressMarkup(b,'all'),/Base \+ Reverse · 1\/2/);
-  assert.match(api.getSetVersionProgressMarkup(b,'reverse'),/0\/1 · 0%/);
+  assert.match(api.getSetVersionProgressMarkup(b,'master'),/aria-label="Reverse: Incomplete"/);
+  assert.match(api.getSetVersionProgressMarkup(b,'master'),/aria-label="Alternate: Complete"/);
+  fixture.owned=['standard','reverseHolo','league'];
+  assert.match(api.getSetVersionProgressMarkup(api.getSetVersionProgress([fixture]),'master'),/aria-label="Master: Complete"/);
   const sole=api.getSetVersionProgress([{variants:[base],owned:['standard']}]);
-  assert.match(api.getSetVersionProgressMarkup(sole,'reverse'),/No versions/);
-  assert.doesNotMatch(api.getSetVersionProgressMarkup(sole,'reverse'),/Complete/);
-  assert.doesNotMatch(api.getSetVersionProgressMarkup(sole,'all'),/data-progress-kind="reverse"/);
+  const m=api.getSetVersionProgressMarkup(sole,'master');
+  assert.match(m,/aria-label="Reverse: No versions"/);
+  assert.match(m,/aria-label="Alternate: No versions"/);
+  assert.match(m,/aria-label="Master: Complete"/);
+  assert.equal((m.match(/is-complete/g)||[]).length,2);
+});
+test('rounded almost-complete percentages and ticks cannot claim 100% before all owned',()=>{
+  const t={base:{collected:999,total:1000}};
+  const row=api.getSetVersionProgressMarkup(t,'base');
+  assert.match(row,/999\/1000 · 99%/);
+  assert.match(row,/aria-label="Base: Incomplete"/);
+  assert.doesNotMatch(row,/is-complete/);
 });
