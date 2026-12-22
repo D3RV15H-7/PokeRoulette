@@ -8,7 +8,7 @@ function extract(name) {
   assert.ok(start>=0,name);
   return html.slice(start,html.indexOf('\n}',start)+2);
 }
-const api=runInNewContext(['getSetVariantCategory','getSetCollectionDotGroups','getSetVersionProgress','getSetVersionProgressMarkup','getSetDetailProgress','getSetBulkAddVariants','matchesSetVersionOwnership'].map(extract).join('\n')+'\n;({getSetVersionProgress,getSetVersionProgressMarkup,getSetBulkAddVariants,matchesSetVersionOwnership})',{
+const api=runInNewContext(['getSetVariantCategory','getSetCollectionDotGroups','getSetVersionProgress','getSetVersionProgressMarkup','getSetCompletionLevel','getSetCompletionLabel','getSetCompletionTicks','getSetDetailProgress','getSetBulkAddVariants','matchesSetVersionOwnership'].map(extract).join('\n')+'\n;({getSetVersionProgress,getSetVersionProgressMarkup,getSetBulkAddVariants,matchesSetVersionOwnership,getSetCompletionLevel})',{
   getAvailableSetCardVariants:card=>card.variants,
   getOwnedSetCardVariants:card=>card.owned,
   isUnreleasedEnglishPromo:card=>card.unreleased,
@@ -51,18 +51,18 @@ test('completion indicators update by exact tick; zero-version categories never 
   assert.match(master,/aria-label="Base: Complete"/);
   assert.match(master,/aria-label="Reverse: Complete"/);
   assert.match(master,/aria-label="Alternate: Incomplete"/);
-  assert.match(master,/aria-label="Master: Incomplete"/);
+  assert.match(master,/aria-label="Master Set"/);
   fixture.owned=['standard','league'];
   const b=api.getSetVersionProgress([fixture]);
   assert.match(api.getSetVersionProgressMarkup(b,'master'),/aria-label="Reverse: Incomplete"/);
   assert.match(api.getSetVersionProgressMarkup(b,'master'),/aria-label="Alternate: Complete"/);
   fixture.owned=['standard','reverseHolo','league'];
-  assert.match(api.getSetVersionProgressMarkup(api.getSetVersionProgress([fixture]),'master'),/aria-label="Master: Complete"/);
+  assert.match(api.getSetVersionProgressMarkup(api.getSetVersionProgress([fixture]),'master'),/aria-label="Master Set Plus"/);
   const sole=api.getSetVersionProgress([{variants:[base],owned:['standard']}]);
   const m=api.getSetVersionProgressMarkup(sole,'master');
   assert.match(m,/aria-label="Reverse: No versions"/);
   assert.match(m,/aria-label="Alternate: No versions"/);
-  assert.match(m,/aria-label="Master: Complete"/);
+  assert.match(m,/aria-label="Complete Set"/);
   assert.equal((m.match(/is-complete/g)||[]).length,2);
 });
 test('rounded almost-complete percentages and ticks cannot claim 100% before all owned',()=>{
@@ -87,4 +87,22 @@ test('stamped deck copies are blue and excluded from Add All Reverse, with saved
   const ex={variants:[base,booster],owned:['standard',booster.key]};
   assert.equal(api.getSetVersionProgress([ex]).reverse.collected,1);
   assert.deepEqual(Array.from(api.getSetBulkAddVariants(ex,'reverse'),v=>v.key),['reverseHolo']);
+});
+
+test('completion levels require actual ownership; empty categories cannot confer a higher award',()=>{
+ const card={variants:[base,reverse,secondReverse],owned:[]};
+ const check=(expected,label)=>{
+   const totals=api.getSetVersionProgress([card]);
+   assert.equal(api.getSetCompletionLevel(totals),expected);
+   const markup=api.getSetVersionProgressMarkup(totals,'master');
+   if(label)assert.match(markup,new RegExp(label+'</span>'));
+   if(expected)assert.match(markup,new RegExp('data-completion-ticks="'+expected+'"'));
+ };
+ card.owned=['reverseHolo',secondReverse.key];check(0);
+ card.owned=['standard'];check(1,'Complete Set');
+ card.owned.push('reverseHolo');check(2,'Master Set');
+ card.owned.push(secondReverse.key);check(3,'Master Set Plus');
+ card.owned.pop();check(2,'Master Set');
+ card.variants=[base];card.owned=['standard'];check(1,'Complete Set');
+ card.variants=[base,secondReverse];card.owned=['standard',secondReverse.key];check(3,'Master Set Plus');
 });

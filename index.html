@@ -1491,13 +1491,13 @@ body.has-active .hub-item-label { font-size: 0.56rem; }
 .tcg-set-version-progress-rows { display:grid; gap:5px; }
 .tcg-set-version-progress-summary,
 .tcg-set-version-progress-row {
-  display:grid; align-items:center; gap:6px; grid-template-columns:58px minmax(0,1fr) 15ch 15px;
+  display:grid; align-items:center; gap:6px; grid-template-columns:58px minmax(0,1fr) 15ch 20px;
   font-size:.63rem; font-weight:800; color:var(--sub);
 }
 .tcg-set-version-progress-summary { font-size:.63rem; }
 .tcg-set-version-progress-summary > :first-child { grid-column:1 / 3; }
 .tcg-version-completion-box {
-  box-sizing:border-box; width:15px; height:15px; display:grid; place-items:center;
+  box-sizing:border-box; width:20px; height:15px; display:grid; place-items:center;
   border:1px solid #e9bd62; border-radius:4px; color:#f9d88c; background:transparent;
 }
 .tcg-version-completion-box.is-complete { background:rgba(233,189,98,.18); }
@@ -1986,6 +1986,10 @@ body.has-active .hub-item-label { font-size: 0.56rem; }
   height: 10px;
   flex: none;
 }
+.tcg-set-complete-stamp svg[data-completion-ticks="2"]{width:16px}
+.tcg-set-complete-stamp svg[data-completion-ticks="3"]{width:21px}
+.tcg-version-completion-box svg[data-completion-ticks="2"],
+.tcg-version-completion-box svg[data-completion-ticks="3"]{width:18px;height:12px}
 #setsModal.viewing-set .tcg-set-filter { margin-top: 0.48rem; }
 /*Reserve three centred variant rows so browsing cards keeps the preview steady.*/
 .tcg-zoom-variants {
@@ -15617,13 +15621,36 @@ const totalCount = getDisplayedSetCardTotal(set, currentCardsList);
   renderCurrentSetCards();
 }
 
-function getSetDetailProgress(collected, total) {
+// Completion awards are cumulative, but empty categories don't manufacture
+// a higher award. A set with no reverse prints can still earn Plus if it
+// has real alternate printings and every available printing is collected.
+function getSetCompletionLevel(totals) {
+  const base=totals?.base, reverse=totals?.reverse, alternate=totals?.alternative;
+  if (!base?.total || base.collected !== base.total) return 0;
+  const reverseComplete=reverse && reverse.collected===reverse.total;
+  if (reverseComplete && alternate?.total>0 && alternate.collected===alternate.total) return 3;
+  if (reverseComplete && reverse.total>0) return 2;
+  return 1;
+}
+function getSetCompletionLabel(level) {
+  return ['', 'Complete Set', 'Master Set', 'Master Set Plus'][level] || '';
+}
+function getSetCompletionTicks(level) {
+  if (!level) return '';
+  const paths=Array.from({length:level},(_,i)=>'<path d="m'+(3.5+i*6)+' 8 3 3 6-6"/>').join('');
+  return '<svg data-completion-ticks="'+level+'" viewBox="0 0 '+(16+6*(level-1))+' 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths+'</svg>';
+}
+function getSetDetailProgress(collected, total, completionLevel=1) {
   const complete = total > 0 && collected >= total;
   const percentage = complete ? 100 : total > 0 ? Math.min(99, Math.round(collected * 100 / total)) : 0;
-  const stamp = complete ? `<span class="tcg-set-complete-stamp"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>Complete</span>` : '';
+  const level=complete ? Math.max(1,Math.min(3,completionLevel||1)) : 0;
+  const label=getSetCompletionLabel(level);
+  const stamp = level ? `<span class="tcg-set-complete-stamp" data-completion-level="${level}">${getSetCompletionTicks(level)}<span>${label}</span></span>` : '';
   return {
     percentage,
     stamp,
+    completionLevel:level,
+    completionLabel:label,
     labels: `<span>${collected} / ${total} collected</span><span class="tcg-set-progress-result">${stamp || `<span>${percentage}%</span>`}</span>`
   };
 }
@@ -15643,22 +15670,31 @@ function getSetVersionProgress(cards) {
 
 function getSetVersionProgressMarkup(totals, kind) {
   const labels = {base:'Base',reverse:'Reverse',alternative:'Alternate'};
-  const completionBox = (label,collected,total) => {
+  const level=getSetCompletionLevel(totals);
+  const completionBox = (label,collected,total,ticks,award='') => {
     const completed = total > 0 && collected === total;
     const state = total === 0 ? 'No versions' : completed ? 'Complete' : 'Incomplete';
-    return `<span class="tcg-version-completion-box${completed ? ' is-complete' : ''}" role="img" aria-label="${label}: ${state}">${completed ? '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 8 3 3 6-6"/></svg>' : ''}</span>`;
+    const description=award || label+': '+state;
+    return `<span class="tcg-version-completion-box${ticks ? ' is-complete' : ''}" role="img" aria-label="${description}" title="${description}">${getSetCompletionTicks(ticks)}</span>`;
   };
   const row = key => {
     const {collected,total} = totals[key];
     const label = labels[key];
     const {percentage} = getSetDetailProgress(collected,total);
     const progressAttrs = total ? `role="progressbar" aria-label="${label} printing progress" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${collected}"` : 'aria-hidden="true"';
-    return `<div class="tcg-set-version-progress-row" data-progress-kind="${key}"><span class="tcg-version-progress-name">${label}</span><div class="tcg-set-progress-bar" ${progressAttrs}><div class="tcg-set-progress-fill" style="width:${percentage}%"></div></div><span class="tcg-version-progress-count">${total ? collected+'/'+total+' · '+percentage+'%' : 'No versions'}</span>${completionBox(label,collected,total)}</div>`;
+    const complete=total>0&&collected===total;
+    const ticks=complete?(key==='base'&&kind!=='master'?level:key==='reverse'&&level>=2?2:key==='alternative'&&level===3?3:1):0;
+    const award=key==='base'&&kind!=='master'&&level>1?getSetCompletionLabel(level):'';
+    return `<div class="tcg-set-version-progress-row" data-progress-kind="${key}"><span class="tcg-version-progress-name">${label}</span><div class="tcg-set-progress-bar" ${progressAttrs}><div class="tcg-set-progress-fill" style="width:${percentage}%"></div></div><span class="tcg-version-progress-count">${total ? collected+'/'+total+' · '+percentage+'%' : 'No versions'}</span>${completionBox(label,collected,total,ticks,award)}</div>`;
   };
   if (kind !== 'master') return row('base');
   const {collected,total} = totals.master;
   const {percentage} = getSetDetailProgress(collected,total);
-  const summary = `<div class="tcg-set-version-progress-summary"><span>Master</span><span class="tcg-version-progress-count">${total ? collected+'/'+total+' · '+percentage+'%' : 'No versions'}</span>${completionBox('Master',collected,total)}</div>`;
+  // The summary percentage still describes every printing. Its gold ticks
+  // describe the highest cumulative completion award, including a Master
+  // Set that has not yet acquired every alternate.
+  const award=getSetCompletionLabel(level);
+  const summary = `<div class="tcg-set-version-progress-summary"><span>${award||'Master'}</span><span class="tcg-version-progress-count">${total ? collected+'/'+total+' · '+percentage+'%' : 'No versions'}</span>${completionBox('Master',collected,total,level,award)}</div>`;
   return summary + ['base','reverse','alternative'].map(row).join('');
 }
 function updateCurrentSetProgress() {
@@ -16782,13 +16818,15 @@ function calculateOverviewSetProgressOriginal(set, index, cachedCards = undefine
       try { cards = JSON.parse(localStorage.getItem(getSetCardsCacheKey(set.id)) || 'null')?.data; } catch (error) { cards = null; }
     }
   }
-  let total, collected;
+  let total, collected, versionTotals=null;
   if (Array.isArray(cards) && cards.length) {
+    const checklistCount=cards.length;
     cards = filterCollectorCards(cards);
     if (typeof applyCachedVariantSupplements === 'function') cards = applyCachedVariantSupplements(cards);
     // Match the detail view's Green category, including a named base printing.
     // Never maximise this with saved counts from excluded or alternate printings.
-    ({total,collected} = getSetVersionProgress(cards).base);
+    versionTotals=getSetVersionProgress(cards);
+    ({total,collected} = versionTotals.base);
     // Respect unmigrated legacy ticks as Standard only where Standard is green.
     for (const card of cards) {
       if (isUnreleasedEnglishPromo(card) || getOwnedSetCardVariants(card).length || !isSetCardCollected(card)) continue;
@@ -16797,12 +16835,19 @@ function calculateOverviewSetProgressOriginal(set, index, cachedCards = undefine
       if (standard && getSetVariantCategory(card,standard.key,standard.label,options) === 'base') collected++;
     }
     if (typeof isBwPromoSetId === 'function' && isBwPromoSetId(set.id)) total = Math.max(total,BW_RELEASED_PROMO_TOTAL);
+    // A partial fetched checklist must not promote a base award. Respect the
+    // existing filtered base count; require full published membership for
+    // higher tiers unless the raw checklist accounted for excluded cards.
+    const expected=getDisplayedSetCardTotal(set);
+    if(expected>0&&checklistCount<expected)versionTotals=null;
   } else {
     total = getDisplayedSetCardTotal(set);
     collected = savedSetCardCount(set,index);
   }
   collected = total > 0 ? Math.min(total,collected) : 0;
-  return { total, collected, percentage: getSetDetailProgress(collected,total).percentage };
+  if(versionTotals) versionTotals.base={total,collected};
+  return { total, collected, percentage: getSetDetailProgress(collected,total).percentage,
+    completionLevel:versionTotals?getSetCompletionLevel(versionTotals):(total>0&&collected===total?1:0),versionTotals };
 }
 
 function getSetCompletionBadgeCode(set) {
@@ -17061,12 +17106,53 @@ function attachSetSymbol(slot, set) {
 
 // Repaint the existing tiles when Firebase ownership arrives; don't re-fetch
 // catalogues or invoke the expensive complete-profile calculation.
-function getSetOverviewProgress(collected, total) {
-  const progress = getSetDetailProgress(collected, total);
+function getSetOverviewProgress(collected, total, completionLevel=1) {
+  const progress = getSetDetailProgress(collected, total, completionLevel);
   if (!total) progress.labels = '<span>Awaiting published card records</span><span></span>';
   return progress;
 }
 
+// Cold devices know base ownership from saved keys, but not the reverse or
+// alternate roster. Resolve only base-complete candidates after the list is
+// painted; don't delay opening the catalogue or fetch every set.
+const overviewCompletionQueue=new Map();
+const overviewCompletionAttempts=new Map();
+let overviewCompletionRunning=false;
+function queueOverviewCompletionCheck(set) {
+  const id=String(set?.id||'');
+  if(!id||(overviewCompletionAttempts.has(id)&&Date.now()-overviewCompletionAttempts.get(id)<60000))return;
+  overviewCompletionQueue.set(id,set);
+  if(!overviewCompletionRunning) {
+    overviewCompletionRunning=true;
+    setTimeout(pumpOverviewCompletionChecks,250);
+  }
+}
+async function pumpOverviewCompletionChecks() {
+  try {
+    for(const [id,set] of overviewCompletionQueue){
+      overviewCompletionQueue.delete(id);
+      if(activeTcgSet||document.getElementById('setsModal')?.style.display!=='flex')break;
+      overviewCompletionAttempts.set(id,Date.now());
+      try{
+        const opened=setOverviewDetailCards.get(id);
+        const cards=opened?.length?opened:await fetchCardsForSet(set.id);
+        if(!Array.isArray(cards)||!cards.length)continue;
+        // Reuse the app's priced/verified printing evidence for the whole
+        // completed set, rather than only the cards that happen to be visible.
+        if(typeof loadSharedPrices==='function')await loadSharedPrices().catch(()=>null);
+        if(typeof applySharedCardPrice==='function')cards.forEach(card=>applySharedCardPrice(card));
+        // Don't replace a newer detail view opened while this was loading.
+        if(!setOverviewDetailCards.has(id))setOverviewDetailCards.set(id,orderThirtiethMainRgbMews(set.id,orderMergedCollectorCards(set.id,cards)));
+        if(cards.length>=getDisplayedSetCardTotal(set))overviewCompletionAttempts.set(id,Infinity);
+        if(!activeTcgSet)refreshVisibleSetOverviewProgress();
+        else if(String(activeTcgSet.id)===id)queueSetVersionProgressRefresh();
+      }catch(_){/* Keep the proven Base award if the checklist cannot load. */}
+    }
+  }finally{
+    overviewCompletionQueue.clear();
+    overviewCompletionRunning=false;
+  }
+}
 function refreshVisibleSetOverviewProgress() {
   if (activeTcgSet) return;
   const grid = document.getElementById('setsGrid');
@@ -17075,8 +17161,9 @@ function refreshVisibleSetOverviewProgress() {
   for (const item of grid.querySelectorAll('.tcg-set-item')) {
     const set = item._progressSet;
     if (!set) continue;
-    const { total, collected } = calculateOverviewSetProgress(set, index);
-    const progress = getSetOverviewProgress(collected, total);
+    const { total, collected, completionLevel, versionTotals } = calculateOverviewSetProgress(set, index);
+    const progress = getSetOverviewProgress(collected, total, completionLevel);
+    if(completionLevel>0) queueOverviewCompletionCheck(set);
     const labels = item.querySelector('.tcg-set-progress-info');
     if (labels) labels.innerHTML = progress.labels;
     const fill = item.querySelector('.tcg-set-progress-fill');
@@ -17315,15 +17402,21 @@ function calculateOverviewSetProgress(set,index,cachedCards=undefined) {
   const main=Array.isArray(cachedCards)?cachedCards:readCached(set.id);
   const base=calculateOverviewSetProgressOriginal(baseSet,index,main.length?main:undefined);
   let total=base.total,collected=base.collected;
+  const variants=[base.versionTotals];
   for(const child of children){
     const childSet={id:child.id,name:child.id,total:child.count,printedTotal:child.count};
     const cached=readCached(child.id);
     const progress=calculateOverviewSetProgressOriginal(childSet,index,cached.length?cached:undefined);
     total+=progress.total;
     collected+=progress.collected;
+    variants.push(progress.versionTotals);
   }
   collected=Math.min(total,collected);
-  return {total,collected,percentage:getSetDetailProgress(collected,total).percentage};
+  const versionTotals=variants.every(Boolean)?Object.fromEntries(['base','reverse','alternative'].map(kind=>[kind,{
+    total:variants.reduce((n,v)=>n+v[kind].total,0),collected:variants.reduce((n,v)=>n+v[kind].collected,0)
+  }])):null;
+  return {total,collected,percentage:getSetDetailProgress(collected,total).percentage,
+    completionLevel:versionTotals?getSetCompletionLevel(versionTotals):(total>0&&collected===total?1:0),versionTotals};
 }
 
 async function renderTcgSets(forceRefresh = false, fromDock = false) {
@@ -17394,9 +17487,9 @@ async function renderTcgSets(forceRefresh = false, fromDock = false) {
   if (['mcd22','2022swsh','mcd23','2023sv'].includes(String(set.id).toLowerCase())) item.dataset.mcdLogoYear = /23/.test(String(set.id)) ? '2023' : '2022';
   item.dataset.searchText = `${set.name} ${set.id} ${group.name} Series`.toLowerCase();
   // Ownership is known even before card records are loaded on this device.
-  const { total: totalCount, collected: collectedCount } =
+  const { total: totalCount, collected: collectedCount, completionLevel } =
     calculateOverviewSetProgress(set, savedProgressIndex);
-  const progress = getSetOverviewProgress(collectedCount, totalCount);
+  const progress = getSetOverviewProgress(collectedCount, totalCount, completionLevel);
   item._progressSet = set;
   if (set.id === 'mep') { set.total = totalCount; set.printedTotal = totalCount; }
 
@@ -26621,8 +26714,9 @@ rarityLogoAssetKey = function(rarity){
 .tcg-compact-fallback{font-size:10px;font-weight:700;color:#fff}.tcg-compact-square .tcg-set-symbol-slot:not([hidden]) + .tcg-compact-fallback{display:none}
 #setsGrid .tcg-set-item .tcg-set-progress-info {align-items:flex-end}
 .tcg-compact-completion:empty{display:none}
-.tcg-compact-completion .tcg-set-complete-stamp{font-size:.43rem;letter-spacing:0;padding:2px;white-space:nowrap}
-.tcg-compact-completion .tcg-set-complete-stamp svg{display:none}
+.tcg-compact-completion{max-width:100%;min-width:0}
+.tcg-compact-completion .tcg-set-complete-stamp{display:flex;flex-direction:column;gap:1px;max-width:100%;box-sizing:border-box;font-size:.43rem;letter-spacing:0;padding:2px;white-space:normal;text-align:center;overflow-wrap:normal}
+.tcg-compact-completion .tcg-set-complete-stamp svg{display:block;height:9px}
 .tcg-compact-percent{font-size:11px;color:var(--sub);font-weight:600}.set-complete .tcg-compact-percent{display:none}
 @media(min-width:650px){#setsGrid.catalogue-compact .tcg-series-sets:not([hidden]){grid-template-columns:repeat(auto-fill,minmax(62px,1fr))!important}}
 
@@ -26651,10 +26745,10 @@ function updateCatalogueGridProgress(item,total,collected,progress){
  const exact=total>0?Math.max(0,Math.min(100,collected/total*100)):0;
  ring.style.strokeDasharray=exact+' 100'; ring.style.visibility=exact>0?'visible':'hidden';
  const completion=item.querySelector('.tcg-compact-completion');
- if (completion && Boolean(completion.firstElementChild)!==Boolean(stamp)) completion.innerHTML=stamp;
+ if (completion && completion.dataset.completionLevel!==String(progress.completionLevel||0)) { completion.innerHTML=stamp; completion.dataset.completionLevel=String(progress.completionLevel||0); }
  item.querySelector('.tcg-compact-percent').textContent=total?percentage+'%':'—';
  const name=item._progressSet?.name||'Set';
- item.setAttribute('aria-label',name+', '+(total?collected+' of '+total+' collected, '+percentage+' percent'+(stamp?', complete':''):'checklist pending'));
+ item.setAttribute('aria-label',name+', '+(total?collected+' of '+total+' collected, '+percentage+' percent'+(stamp?', '+progress.completionLabel:''):'checklist pending'));
  item.title=name;
 }
 (function(){

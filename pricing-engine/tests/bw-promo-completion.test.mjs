@@ -28,7 +28,7 @@ function ctx(count){
   getCardDisplayNumber:card=>card.number,document:{createElement:()=>({})}};
  vm.createContext(sandbox);
  vm.runInContext(eligibility+'\n'+['getSetCardVariantKey','isSetCardCollected','getDisplayedSetCardTotal','isSavedOverviewBaseKey','buildSavedSetProgressIndex','savedSetCardCount','getSetVersionProgress',
-  'calculateOverviewSetProgressOriginal','getSetDetailProgress','getSetBulkAddVariants','getSetCollectionDotGroups','renderZoomCardMeta','getSetVariantOptionsMarkup','getZoomEbayLinksByVariant'].map(f).join('\n'),sandbox);
+  'calculateOverviewSetProgressOriginal','getSetCompletionLevel','getSetCompletionLabel','getSetCompletionTicks','getSetDetailProgress','getSetBulkAddVariants','getSetCollectionDotGroups','renderZoomCardMeta','getSetVariantOptionsMarkup','getZoomEbayLinksByVariant'].map(f).join('\n'),sandbox);
  return sandbox;
 }
 test('all 99 released promos earn gold in cached and cold Sets progress',()=>{

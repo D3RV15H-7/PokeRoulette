@@ -64,7 +64,7 @@ test('Mega Evolution Energy #001–008 use the printed Basic names only in displ
 });
 test('set stamp requires actual completion, not rounded 100 percent',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
- const a=html.indexOf('function getSetDetailProgress('), b=html.indexOf('function updateCurrentSetProgress(',a);
+ const a=html.indexOf('function getSetCompletionLevel('), b=html.indexOf('function updateCurrentSetProgress(',a);
  const ctx=vm.createContext({});
  vm.runInContext(html.slice(a,b),ctx);
  for(const [owned,total,pct,complete] of [[0,0,0,false],[0,5,0,false],[299,300,99,false],[300,300,100,true]]){

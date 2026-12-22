@@ -11,6 +11,7 @@ function extract(name){
 const std={key:'standard',label:'Standard'},rev={key:'reverseHolo',label:'Reverse Holo'},alt={key:'cosmos',label:'Cosmos Holo'},zap={key:'error-key',label:'Holo (Evolution Box Error)',primary:true};
 const fp=card=>'fp_'+card.setName.toLowerCase().replace(/[^a-z0-9]/g,'')+'_'+card.number.toLowerCase();
 const plain=x=>JSON.parse(JSON.stringify(x));
+const baseProgress=({total,collected,percentage})=>({total,collected,percentage});
 function context(cards,owned){
  const ctx={
   memSetCardVariants:new Set(owned),memSetCardCol:new Set(),window:{tcgSetCardsCache:{}},
@@ -31,7 +32,7 @@ function context(cards,owned){
   normalizedCollectorSetId:id=>id,COLLECTOR_SUBSET_MERGES:{merge:[{id:'sub',count:1}]}
  };
  vm.createContext(ctx);
- vm.runInContext(['getSetVariantCategory','getSetCollectionDotGroups','getSetVersionProgress','getSetDetailProgress','isSavedOverviewBaseKey','buildSavedSetProgressIndex','savedSetCardCount','calculateOverviewSetProgressOriginal','calculateOverviewSetProgress'].map(extract).join('\n'),ctx);
+ vm.runInContext(['getSetVariantCategory','getSetCollectionDotGroups','getSetVersionProgress','getSetCompletionLevel','getSetCompletionLabel','getSetCompletionTicks','getSetDetailProgress','isSavedOverviewBaseKey','buildSavedSetProgressIndex','savedSetCardCount','calculateOverviewSetProgressOriginal','calculateOverviewSetProgress'].map(extract).join('\n'),ctx);
  return ctx;
 }
 const set={id:'me06',name:'Delta Reign',total:141,printedTotal:103};
@@ -39,7 +40,7 @@ const cards=Array.from({length:141},(_,i)=>({id:'me06-'+(i+1),setName:set.name,n
 test('cached or cold overview matches 105/141 green, not 107 cards with any owned version',()=>{
  const c=context(cards,[...cards.slice(0,105).map(card=>fp(card)+'__standard'),fp(cards[105])+'__reverseHolo',fp(cards[106])+'__cosmos']);
  const index=c.buildSavedSetProgressIndex();
- for(const cached of [undefined,cards])assert.deepEqual(plain(c.calculateOverviewSetProgress(set,index,cached)),{total:141,collected:105,percentage:74});
+ for(const cached of [undefined,cards])assert.deepEqual(baseProgress(c.calculateOverviewSetProgress(set,index,cached)),{total:141,collected:105,percentage:74});
  assert.deepEqual(plain(c.getSetVersionProgress(cards).base),{total:141,collected:105});
  for(const card of cards.slice(105))c.memSetCardVariants.add(fp(card)+'__standard');
  assert.equal(c.calculateOverviewSetProgress(set,c.buildSavedSetProgressIndex(),cards).percentage,100);
@@ -53,16 +54,16 @@ test('loaded checklists override stale saved keys and exclude artwork-only cards
  c.memSetCardCol.add(fp(cards[1])); // Explicit Reverse wins over old tick.
  c.memSetCardCol.add(fp(cards[2])); // Legacy maps to Base.
  let result=c.calculateOverviewSetProgress(set,c.buildSavedSetProgressIndex(),cards);
- assert.deepEqual(plain(result),{total:3,collected:2,percentage:67});
+ assert.deepEqual(baseProgress(result),{total:3,collected:2,percentage:67});
  assert.equal(c.memSetCardCol.size,2);
 });
 test('Fossil named primary is green even when corrected foil uses the standard storage key',()=>{
  const set={id:'base3',name:'Fossil',total:1};
  const card={id:'base3-15',setName:set.name,number:'15',variants:[zap,std,alt]};
  const c=context([card],[fp(card)+'__standard']);
- for(const cached of [undefined,[card]])assert.deepEqual(plain(c.calculateOverviewSetProgress(set,c.buildSavedSetProgressIndex(),cached)),{total:1,collected:0,percentage:0});
+ for(const cached of [undefined,[card]])assert.deepEqual(baseProgress(c.calculateOverviewSetProgress(set,c.buildSavedSetProgressIndex(),cached)),{total:1,collected:0,percentage:0});
  c.memSetCardVariants.add(fp(card)+'__error-key');
- for(const cached of [undefined,[card]])assert.deepEqual(plain(c.calculateOverviewSetProgress(set,c.buildSavedSetProgressIndex(),cached)),{total:1,collected:1,percentage:100});
+ for(const cached of [undefined,[card]])assert.deepEqual(baseProgress(c.calculateOverviewSetProgress(set,c.buildSavedSetProgressIndex(),cached)),{total:1,collected:1,percentage:100});
 });
 test('merged overview uses each subset base; opened merged checklist is authoritative',()=>{
  const set={id:'merge',name:'Merged',total:2,printedTotal:2};
@@ -70,8 +71,48 @@ test('merged overview uses each subset base; opened merged checklist is authorit
  const sub={id:'sub-1',setName:'Sub',number:'1',variants:[std,rev]};
  const c=context([main,sub],[fp(main)+'__standard',fp(sub)+'__reverseHolo']);
  c.window.tcgSetCardsCache={merge:[main],sub:[sub]};
- assert.deepEqual(plain(c.calculateOverviewSetProgress(set,c.buildSavedSetProgressIndex())),{total:2,collected:1,percentage:50});
+ assert.deepEqual(baseProgress(c.calculateOverviewSetProgress(set,c.buildSavedSetProgressIndex())),{total:2,collected:1,percentage:50});
  c.setOverviewDetailCards.set('merge',[main,sub]);
  c.memSetCardVariants.add(fp(sub)+'__standard');
- assert.deepEqual(plain(c.calculateOverviewSetProgress(set,c.buildSavedSetProgressIndex())),{total:2,collected:2,percentage:100});
+ assert.deepEqual(baseProgress(c.calculateOverviewSetProgress(set,c.buildSavedSetProgressIndex())),{total:2,collected:2,percentage:100});
+});
+
+test('overview awards highest actual tier, cold counts cannot invent missing alternate roster',()=>{
+ const set={id:'t',name:'Test Set',total:2};
+ const cards=[1,2].map(n=>({id:'t-'+n,setName:set.name,number:String(n),variants:[std,rev,alt]}));
+ const c=context(cards,cards.map(card=>fp(card)+'__standard'));
+ const check=(expected,cached=cards)=>{
+  const p=c.calculateOverviewSetProgress(set,c.buildSavedSetProgressIndex(),cached);
+  assert.equal(p.completionLevel,expected);
+  assert.match(c.getSetDetailProgress(p.collected,p.total,p.completionLevel).stamp,new RegExp('data-completion-level="'+expected+'"'));
+ };
+ check(1);
+ cards.forEach(card=>c.memSetCardVariants.add(fp(card)+'__reverseHolo'));
+ check(2);
+ cards.forEach(card=>c.memSetCardVariants.add(fp(card)+'__cosmos'));
+ check(3);
+ assert.equal(c.calculateOverviewSetProgress(set,c.buildSavedSetProgressIndex()).completionLevel,1);
+ c.memSetCardVariants.delete(fp(cards[0])+'__cosmos');check(2);
+ c.memSetCardVariants.delete(fp(cards[0])+'__reverseHolo');check(1);
+});
+
+test('merged higher awards require every subset and actual alternate ownership',()=>{
+ const set={id:'merge',name:'Merged',total:2,printedTotal:2};
+ const main={id:'merge-1',setName:'Merged',number:'1',variants:[std,rev]};
+ const sub={id:'sub-1',setName:'Sub',number:'1',variants:[std,alt]};
+ const c=context([main,sub],[fp(main)+'__standard',fp(sub)+'__standard',fp(main)+'__reverseHolo']);
+ c.window.tcgSetCardsCache={merge:[main],sub:[sub]};
+ const progress=()=>c.calculateOverviewSetProgress(set,c.buildSavedSetProgressIndex());
+ assert.equal(progress().completionLevel,2);
+ c.memSetCardVariants.add(fp(sub)+'__cosmos');assert.equal(progress().completionLevel,3);
+ delete c.window.tcgSetCardsCache.sub;
+ c.memSetCardCol.add('sub-1');assert.equal(progress().completionLevel,1);
+});
+test('a partial cached checklist does not invent a higher award',()=>{
+ const set={id:'t',name:'Test Set',total:2};
+ const card={id:'t-1',setName:set.name,number:'1',variants:[std,rev,alt]};
+ const c=context([card],[fp(card)+'__standard',fp(card)+'__reverseHolo',fp(card)+'__cosmos']);
+ const p=c.calculateOverviewSetProgress(set,c.buildSavedSetProgressIndex(),[card]);
+ assert.equal(p.completionLevel,1);
+ assert.equal(p.versionTotals,null);
 });
