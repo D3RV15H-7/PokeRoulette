@@ -339,3 +339,25 @@ test('ordinary Trainer Gallery and Galarian Gallery cards use exact white-star r
   const [id,r]=Object.entries(record.cards).find(([k,v])=>k.startsWith('sv')&&v.rarity.toLowerCase()==='illustration rare'&&sandbox.resolveZoomRarityGuideRow({id:k,name:v.name,number:v.number})?.[2]==='gold');
   assert.equal(sandbox.resolveZoomRarityGuideRow({id,name:r.name,number:r.number})[2],'gold');
 });
+
+test('two-column rarity key mirrors its symbols around the divider and fits long labels',()=>{
+  // Keep semantic DOM order; only CSS reverses the visual order.
+  assert.match(source,/\.tcg-rarity-guide-list:not\(\[data-single-column\]\)::before\{[\s\S]*?inset-inline-start:50%/);
+  assert.match(source,/li:not\(\[data-key-right\]\) > \.tcg-rarity-guide-symbol\{grid-column:2;grid-row:1;justify-self:end/);
+  assert.match(source,/li\[data-key-right\] > \.tcg-rarity-guide-symbol\{grid-column:1;grid-row:1;justify-self:start/);
+  const label=(natural,width)=>({
+    clientWidth:width,style:{fontSize:''},
+    get scrollWidth(){return Math.max(width,Math.ceil(natural*(parseFloat(this.style.fontSize)||12)/12));}
+  });
+  const short=label(48,100),long=label(156,100);
+  const list={clientWidth:250,hasAttribute:()=>false,querySelectorAll:()=>[short,long]};
+  sandbox.getComputedStyle=()=>({fontSize:'12px'});
+  sandbox.fitZoomRarityKeyLabels(list);
+  assert.equal(short.style.fontSize,'');
+  assert.ok(parseFloat(long.style.fontSize)<12);
+  assert.ok(long.scrollWidth<=long.clientWidth);
+  list.hasAttribute=()=>true;
+  sandbox.fitZoomRarityKeyLabels(list);
+  assert.equal(long.style.fontSize,'','single-column legends preserve their original font');
+  delete sandbox.getComputedStyle;
+});
