@@ -976,169 +976,190 @@
       "setId": "swsh1",
       "name": "Celebi V",
       "number": "1",
-      "label": "Rare Holo V",
+      "label": "Holo Rare V",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/1_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/1_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-9": {
       "setId": "swsh1",
       "name": "Dhelmise V",
       "number": "9",
-      "label": "Rare Holo V",
+      "label": "Holo Rare V",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/9_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/9_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-24": {
       "setId": "swsh1",
       "name": "Torkoal V",
       "number": "24",
-      "label": "Rare Holo V",
+      "label": "Holo Rare V",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/24_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/24_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-25": {
       "setId": "swsh1",
       "name": "Victini V",
       "number": "25",
-      "label": "Rare Holo V",
+      "label": "Holo Rare V",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/25_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/25_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-49": {
       "setId": "swsh1",
       "name": "Lapras V",
       "number": "49",
-      "label": "Rare Holo V",
+      "label": "Holo Rare V",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/49_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/49_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-50": {
       "setId": "swsh1",
       "name": "Lapras VMAX",
       "number": "50",
-      "label": "Rare Holo VMAX",
+      "label": "Holo Rare VMAX",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/50_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/50_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-53": {
       "setId": "swsh1",
       "name": "Keldeo V",
       "number": "53",
-      "label": "Rare Holo V",
+      "label": "Holo Rare V",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/53_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/53_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-72": {
       "setId": "swsh1",
       "name": "Tapu Koko V",
       "number": "72",
-      "label": "Rare Holo V",
+      "label": "Holo Rare V",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/72_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/72_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-79": {
       "setId": "swsh1",
       "name": "Morpeko V",
       "number": "79",
-      "label": "Rare Holo V",
+      "label": "Holo Rare V",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/79_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/79_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-80": {
       "setId": "swsh1",
       "name": "Morpeko VMAX",
       "number": "80",
-      "label": "Rare Holo VMAX",
+      "label": "Holo Rare VMAX",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/80_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/80_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-86": {
       "setId": "swsh1",
       "name": "Wobbuffet V",
       "number": "86",
-      "label": "Rare Holo V",
+      "label": "Holo Rare V",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/86_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/86_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-91": {
       "setId": "swsh1",
       "name": "Indeedee V",
       "number": "91",
-      "label": "Rare Holo V",
+      "label": "Holo Rare V",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/91_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/91_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-104": {
       "setId": "swsh1",
       "name": "Regirock V",
       "number": "104",
-      "label": "Rare Holo V",
+      "label": "Holo Rare V",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/104_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/104_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-115": {
       "setId": "swsh1",
       "name": "Stonjourner V",
       "number": "115",
-      "label": "Rare Holo V",
+      "label": "Holo Rare V",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/115_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/115_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-116": {
       "setId": "swsh1",
       "name": "Stonjourner VMAX",
       "number": "116",
-      "label": "Rare Holo VMAX",
+      "label": "Holo Rare VMAX",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/116_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/116_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-120": {
       "setId": "swsh1",
       "name": "Sableye V",
       "number": "120",
-      "label": "Rare Holo V",
+      "label": "Holo Rare V",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/120_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/120_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-138": {
       "setId": "swsh1",
       "name": "Zacian V",
       "number": "138",
-      "label": "Rare Holo V",
+      "label": "Holo Rare V",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/138_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/138_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-139": {
       "setId": "swsh1",
       "name": "Zamazenta V",
       "number": "139",
-      "label": "Rare Holo V",
+      "label": "Holo Rare V",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/139_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/139_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-141": {
       "setId": "swsh1",
       "name": "Snorlax V",
       "number": "141",
-      "label": "Rare Holo V",
+      "label": "Holo Rare V",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/141_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/141_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-142": {
       "setId": "swsh1",
       "name": "Snorlax VMAX",
       "number": "142",
-      "label": "Rare Holo VMAX",
+      "label": "Holo Rare VMAX",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/142_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/142_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-155": {
       "setId": "swsh1",
       "name": "Cramorant V",
       "number": "155",
-      "label": "Rare Holo V",
+      "label": "Holo Rare V",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh1/155_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh1/155_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
     },
     "swsh1-187": {
       "setId": "swsh1",
@@ -1464,89 +1485,108 @@
       "setId": "swsh12tg",
       "name": "Kricketune V",
       "number": "TG12",
-      "label": "Rare Holo V",
+      "label": "Ultra Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG12_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG12_hires.png",
+      "classificationReference": "https://www.pokemon.com/it/gcc/archivio-carte/series/swsh12tg/TG12/"
     },
     "swsh12tg-tg13": {
       "setId": "swsh12tg",
       "name": "Serperior V",
       "number": "TG13",
-      "label": "Rare Holo V",
+      "label": "Ultra Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG13_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG13_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh12tg/TG20/",
+      "classificationNote": "Full-art Silver Tempest Trainer Gallery V/VMAX slot; Ultra Rare classification inferred from the publisher-confirmed TG12, TG14 and TG20, and the equivalent slots of the previous three Trainer Galleries. Exact printed mark separately verified."
     },
     "swsh12tg-tg14": {
       "setId": "swsh12tg",
       "name": "Blaziken V",
       "number": "TG14",
-      "label": "Rare Holo V",
+      "label": "Ultra Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG14_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG14_hires.png",
+      "classificationReference": "https://www.pokemon.com/it/gcc/archivio-carte/series/swsh12tg/TG14/"
     },
     "swsh12tg-tg15": {
       "setId": "swsh12tg",
       "name": "Blaziken VMAX",
       "number": "TG15",
-      "label": "Rare Holo VMAX",
+      "label": "Ultra Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG15_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG15_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh12tg/TG20/",
+      "classificationNote": "Full-art Silver Tempest Trainer Gallery V/VMAX slot; Ultra Rare classification inferred from the publisher-confirmed TG12, TG14 and TG20, and the equivalent slots of the previous three Trainer Galleries. Exact printed mark separately verified."
     },
     "swsh12tg-tg16": {
       "setId": "swsh12tg",
       "name": "Zeraora V",
       "number": "TG16",
-      "label": "Rare Holo V",
+      "label": "Ultra Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG16_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG16_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh12tg/TG20/",
+      "classificationNote": "Full-art Silver Tempest Trainer Gallery V/VMAX slot; Ultra Rare classification inferred from the publisher-confirmed TG12, TG14 and TG20, and the equivalent slots of the previous three Trainer Galleries. Exact printed mark separately verified."
     },
     "swsh12tg-tg17": {
       "setId": "swsh12tg",
       "name": "Mawile V",
       "number": "TG17",
-      "label": "Rare Holo V",
+      "label": "Ultra Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG17_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG17_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh12tg/TG20/",
+      "classificationNote": "Full-art Silver Tempest Trainer Gallery V/VMAX slot; Ultra Rare classification inferred from the publisher-confirmed TG12, TG14 and TG20, and the equivalent slots of the previous three Trainer Galleries. Exact printed mark separately verified."
     },
     "swsh12tg-tg18": {
       "setId": "swsh12tg",
       "name": "Corviknight V",
       "number": "TG18",
-      "label": "Rare Holo V",
+      "label": "Ultra Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG18_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG18_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh12tg/TG20/",
+      "classificationNote": "Full-art Silver Tempest Trainer Gallery V/VMAX slot; Ultra Rare classification inferred from the publisher-confirmed TG12, TG14 and TG20, and the equivalent slots of the previous three Trainer Galleries. Exact printed mark separately verified."
     },
     "swsh12tg-tg19": {
       "setId": "swsh12tg",
       "name": "Corviknight VMAX",
       "number": "TG19",
-      "label": "Rare Holo VMAX",
+      "label": "Ultra Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG19_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG19_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh12tg/TG20/",
+      "classificationNote": "Full-art Silver Tempest Trainer Gallery V/VMAX slot; Ultra Rare classification inferred from the publisher-confirmed TG12, TG14 and TG20, and the equivalent slots of the previous three Trainer Galleries. Exact printed mark separately verified."
     },
     "swsh12tg-tg20": {
       "setId": "swsh12tg",
       "name": "Rayquaza VMAX",
       "number": "TG20",
-      "label": "Rare Holo VMAX",
+      "label": "Ultra Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG20_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG20_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh12tg/TG20/"
     },
     "swsh12tg-tg21": {
       "setId": "swsh12tg",
       "name": "Duraludon VMAX",
       "number": "TG21",
-      "label": "Rare Holo VMAX",
+      "label": "Ultra Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG21_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG21_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh12tg/TG20/",
+      "classificationNote": "Full-art Silver Tempest Trainer Gallery V/VMAX slot; Ultra Rare classification inferred from the publisher-confirmed TG12, TG14 and TG20, and the equivalent slots of the previous three Trainer Galleries. Exact printed mark separately verified."
     },
     "swsh12tg-tg22": {
       "setId": "swsh12tg",
       "name": "Blissey V",
       "number": "TG22",
-      "label": "Rare Holo V",
+      "label": "Ultra Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG22_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG22_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh12tg/TG20/",
+      "classificationNote": "Full-art Silver Tempest Trainer Gallery V/VMAX slot; Ultra Rare classification inferred from the publisher-confirmed TG12, TG14 and TG20, and the equivalent slots of the previous three Trainer Galleries. Exact printed mark separately verified."
     },
     "swsh12tg-tg23": {
       "setId": "swsh12tg",
@@ -4815,6 +4855,2967 @@
       "symbol": "silver-star",
       "reference": "https://images.pokemontcg.io/swsh35/78_hires.png",
       "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh35.json"
+    },
+    "swsh1-34": {
+      "setId": "swsh1",
+      "name": "Cinderace",
+      "number": "34",
+      "label": "Holo Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/swsh1/34_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
+    },
+    "swsh1-35": {
+      "setId": "swsh1",
+      "name": "Cinderace",
+      "number": "35",
+      "label": "Holo Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/swsh1/35_hires.png",
+      "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/swsh1_web_cardlist_en.pdf"
+    },
+    "swsh3.5-1": {
+      "setId": "swsh3.5",
+      "name": "Venusaur V",
+      "number": "1",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh35/1_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh35.json"
+    },
+    "swsh3.5-5": {
+      "setId": "swsh3.5",
+      "name": "Eldegoss V",
+      "number": "5",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh35/5_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh35.json"
+    },
+    "swsh3.5-8": {
+      "setId": "swsh3.5",
+      "name": "Incineroar V",
+      "number": "8",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh35/8_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh35.json"
+    },
+    "swsh3.5-13": {
+      "setId": "swsh3.5",
+      "name": "Wailord V",
+      "number": "13",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh35/13_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh35.json"
+    },
+    "swsh3.5-14": {
+      "setId": "swsh3.5",
+      "name": "Drednaw V",
+      "number": "14",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh35/14_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh35.json"
+    },
+    "swsh3.5-15": {
+      "setId": "swsh3.5",
+      "name": "Drednaw VMAX",
+      "number": "15",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh35/15_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh35.json"
+    },
+    "swsh3.5-16": {
+      "setId": "swsh3.5",
+      "name": "Gardevoir V",
+      "number": "16",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh35/16_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh35.json"
+    },
+    "swsh3.5-17": {
+      "setId": "swsh3.5",
+      "name": "Gardevoir VMAX",
+      "number": "17",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh35/17_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh35.json"
+    },
+    "swsh3.5-21": {
+      "setId": "swsh3.5",
+      "name": "Galarian Cursola V",
+      "number": "21",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh35/21_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh35.json"
+    },
+    "swsh3.5-22": {
+      "setId": "swsh3.5",
+      "name": "Alcremie V",
+      "number": "22",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh35/22_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh35.json"
+    },
+    "swsh3.5-23": {
+      "setId": "swsh3.5",
+      "name": "Alcremie VMAX",
+      "number": "23",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh35/23_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh35.json"
+    },
+    "swsh3.5-27": {
+      "setId": "swsh3.5",
+      "name": "Lucario V",
+      "number": "27",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh35/27_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh35.json"
+    },
+    "swsh3.5-32": {
+      "setId": "swsh3.5",
+      "name": "Grapploct V",
+      "number": "32",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh35/32_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh35.json"
+    },
+    "swsh3.5-47": {
+      "setId": "swsh3.5",
+      "name": "Duraludon V",
+      "number": "47",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh35/47_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh35.json"
+    },
+    "swsh10.5-005": {
+      "setId": "swsh10.5",
+      "name": "Alolan Exeggutor V",
+      "number": "005",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/pgo/5_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/pgo.json"
+    },
+    "swsh10.5-030": {
+      "setId": "swsh10.5",
+      "name": "Mewtwo V",
+      "number": "030",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/pgo/30_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/pgo.json"
+    },
+    "swsh10.5-031": {
+      "setId": "swsh10.5",
+      "name": "Mewtwo VSTAR",
+      "number": "031",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/pgo/31_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/pgo.json"
+    },
+    "swsh10.5-040": {
+      "setId": "swsh10.5",
+      "name": "Conkeldurr V",
+      "number": "040",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/pgo/40_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/pgo.json"
+    },
+    "swsh10.5-047": {
+      "setId": "swsh10.5",
+      "name": "Melmetal V",
+      "number": "047",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/pgo/47_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/pgo.json"
+    },
+    "swsh10.5-048": {
+      "setId": "swsh10.5",
+      "name": "Melmetal VMAX",
+      "number": "048",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/pgo/48_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/pgo.json"
+    },
+    "swsh10.5-049": {
+      "setId": "swsh10.5",
+      "name": "Dragonite V",
+      "number": "049",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/pgo/49_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/pgo.json"
+    },
+    "swsh10.5-050": {
+      "setId": "swsh10.5",
+      "name": "Dragonite VSTAR",
+      "number": "050",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/pgo/50_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/pgo.json"
+    },
+    "swsh10.5-058": {
+      "setId": "swsh10.5",
+      "name": "Slaking V",
+      "number": "058",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/pgo/58_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/pgo.json"
+    },
+    "swsh8-6": {
+      "setId": "swsh8",
+      "name": "Breloom V",
+      "number": "6",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/6_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-21": {
+      "setId": "swsh8",
+      "name": "Tsareena V",
+      "number": "21",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/21_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-22": {
+      "setId": "swsh8",
+      "name": "Rillaboom V",
+      "number": "22",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/22_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-23": {
+      "setId": "swsh8",
+      "name": "Rillaboom VMAX",
+      "number": "23",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/23_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-26": {
+      "setId": "swsh8",
+      "name": "Appletun V",
+      "number": "26",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/26_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-39": {
+      "setId": "swsh8",
+      "name": "Chandelure V",
+      "number": "39",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/39_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-40": {
+      "setId": "swsh8",
+      "name": "Chandelure VMAX",
+      "number": "40",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/40_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-43": {
+      "setId": "swsh8",
+      "name": "Cinderace V",
+      "number": "43",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/43_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-44": {
+      "setId": "swsh8",
+      "name": "Cinderace V",
+      "number": "44",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/44_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-45": {
+      "setId": "swsh8",
+      "name": "Cinderace VMAX",
+      "number": "45",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/45_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-73": {
+      "setId": "swsh8",
+      "name": "Greninja V",
+      "number": "73",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/73_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-76": {
+      "setId": "swsh8",
+      "name": "Crabominable V",
+      "number": "76",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/76_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-78": {
+      "setId": "swsh8",
+      "name": "Inteleon V",
+      "number": "78",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/78_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-79": {
+      "setId": "swsh8",
+      "name": "Inteleon VMAX",
+      "number": "79",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/79_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-86": {
+      "setId": "swsh8",
+      "name": "Pikachu V",
+      "number": "86",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/86_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-103": {
+      "setId": "swsh8",
+      "name": "Boltund V",
+      "number": "103",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/103_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-104": {
+      "setId": "swsh8",
+      "name": "Boltund VMAX",
+      "number": "104",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/104_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-113": {
+      "setId": "swsh8",
+      "name": "Mew V",
+      "number": "113",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/113_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-114": {
+      "setId": "swsh8",
+      "name": "Mew VMAX",
+      "number": "114",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/114_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-146": {
+      "setId": "swsh8",
+      "name": "Lucario V",
+      "number": "146",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/146_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-156": {
+      "setId": "swsh8",
+      "name": "Gengar V",
+      "number": "156",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/156_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-157": {
+      "setId": "swsh8",
+      "name": "Gengar VMAX",
+      "number": "157",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/157_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-158": {
+      "setId": "swsh8",
+      "name": "Tyranitar V",
+      "number": "158",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/158_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-185": {
+      "setId": "swsh8",
+      "name": "Genesect V",
+      "number": "185",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/185_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-201": {
+      "setId": "swsh8",
+      "name": "Dodrio V",
+      "number": "201",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/201_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-217": {
+      "setId": "swsh8",
+      "name": "Greedent V",
+      "number": "217",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/217_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh8-218": {
+      "setId": "swsh8",
+      "name": "Greedent VMAX",
+      "number": "218",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh8/218_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh8.json"
+    },
+    "swsh3-1": {
+      "setId": "swsh3",
+      "name": "Butterfree V",
+      "number": "1",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/1_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-2": {
+      "setId": "swsh3",
+      "name": "Butterfree VMAX",
+      "number": "2",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/2_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-19": {
+      "setId": "swsh3",
+      "name": "Charizard V",
+      "number": "19",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/19_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-20": {
+      "setId": "swsh3",
+      "name": "Charizard VMAX",
+      "number": "20",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/20_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-21": {
+      "setId": "swsh3",
+      "name": "Houndoom V",
+      "number": "21",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/21_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-33": {
+      "setId": "swsh3",
+      "name": "Centiskorch V",
+      "number": "33",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/33_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-34": {
+      "setId": "swsh3",
+      "name": "Centiskorch VMAX",
+      "number": "34",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/34_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-60": {
+      "setId": "swsh3",
+      "name": "Vikavolt V",
+      "number": "60",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/60_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-69": {
+      "setId": "swsh3",
+      "name": "Mew V",
+      "number": "69",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/69_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-95": {
+      "setId": "swsh3",
+      "name": "Rhyperior V",
+      "number": "95",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/95_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-99": {
+      "setId": "swsh3",
+      "name": "Galarian Slowbro V",
+      "number": "99",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/99_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-104": {
+      "setId": "swsh3",
+      "name": "Crobat V",
+      "number": "104",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/104_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-114": {
+      "setId": "swsh3",
+      "name": "Grimmsnarl V",
+      "number": "114",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/114_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-115": {
+      "setId": "swsh3",
+      "name": "Grimmsnarl VMAX",
+      "number": "115",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/115_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-116": {
+      "setId": "swsh3",
+      "name": "Eternatus V",
+      "number": "116",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/116_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-117": {
+      "setId": "swsh3",
+      "name": "Eternatus VMAX",
+      "number": "117",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/117_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-118": {
+      "setId": "swsh3",
+      "name": "Scizor V",
+      "number": "118",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/118_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-119": {
+      "setId": "swsh3",
+      "name": "Scizor VMAX",
+      "number": "119",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/119_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-128": {
+      "setId": "swsh3",
+      "name": "Galarian Stunfisk V",
+      "number": "128",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/128_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-143": {
+      "setId": "swsh3",
+      "name": "Salamence V",
+      "number": "143",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/143_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh3-144": {
+      "setId": "swsh3",
+      "name": "Salamence VMAX",
+      "number": "144",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh3/144_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh3.json"
+    },
+    "swsh2-17": {
+      "setId": "swsh2",
+      "name": "Rillaboom V",
+      "number": "17",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/17_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-18": {
+      "setId": "swsh2",
+      "name": "Rillaboom VMAX",
+      "number": "18",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/18_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-19": {
+      "setId": "swsh2",
+      "name": "Eldegoss V",
+      "number": "19",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/19_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-26": {
+      "setId": "swsh2",
+      "name": "Ninetales V",
+      "number": "26",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/26_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-35": {
+      "setId": "swsh2",
+      "name": "Cinderace V",
+      "number": "35",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/35_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-36": {
+      "setId": "swsh2",
+      "name": "Cinderace VMAX",
+      "number": "36",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/36_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-43": {
+      "setId": "swsh2",
+      "name": "Milotic V",
+      "number": "43",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/43_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-49": {
+      "setId": "swsh2",
+      "name": "Inteleon V",
+      "number": "49",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/49_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-50": {
+      "setId": "swsh2",
+      "name": "Inteleon VMAX",
+      "number": "50",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/50_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-55": {
+      "setId": "swsh2",
+      "name": "Eiscue V",
+      "number": "55",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/55_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-67": {
+      "setId": "swsh2",
+      "name": "Boltund V",
+      "number": "67",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/67_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-70": {
+      "setId": "swsh2",
+      "name": "Toxtricity V",
+      "number": "70",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/70_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-71": {
+      "setId": "swsh2",
+      "name": "Toxtricity VMAX",
+      "number": "71",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/71_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-72": {
+      "setId": "swsh2",
+      "name": "Pincurchin V",
+      "number": "72",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/72_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-92": {
+      "setId": "swsh2",
+      "name": "Dragapult V",
+      "number": "92",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/92_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-93": {
+      "setId": "swsh2",
+      "name": "Dragapult VMAX",
+      "number": "93",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/93_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-108": {
+      "setId": "swsh2",
+      "name": "Sandaconda V",
+      "number": "108",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/108_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-110": {
+      "setId": "swsh2",
+      "name": "Falinks V",
+      "number": "110",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/110_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-121": {
+      "setId": "swsh2",
+      "name": "Malamar V",
+      "number": "121",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/121_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-122": {
+      "setId": "swsh2",
+      "name": "Malamar VMAX",
+      "number": "122",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/122_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-136": {
+      "setId": "swsh2",
+      "name": "Copperajah V",
+      "number": "136",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/136_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-137": {
+      "setId": "swsh2",
+      "name": "Copperajah VMAX",
+      "number": "137",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/137_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh2-153": {
+      "setId": "swsh2",
+      "name": "Dubwool V",
+      "number": "153",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh2/153_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh2.json"
+    },
+    "swsh6-7": {
+      "setId": "swsh6",
+      "name": "Celebi V",
+      "number": "7",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/7_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-8": {
+      "setId": "swsh6",
+      "name": "Celebi VMAX",
+      "number": "8",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/8_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-20": {
+      "setId": "swsh6",
+      "name": "Blaziken V",
+      "number": "20",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/20_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-21": {
+      "setId": "swsh6",
+      "name": "Blaziken VMAX",
+      "number": "21",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/21_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-25": {
+      "setId": "swsh6",
+      "name": "Volcanion V",
+      "number": "25",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/25_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-45": {
+      "setId": "swsh6",
+      "name": "Ice Rider Calyrex V",
+      "number": "45",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/45_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-46": {
+      "setId": "swsh6",
+      "name": "Ice Rider Calyrex VMAX",
+      "number": "46",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/46_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-53": {
+      "setId": "swsh6",
+      "name": "Zeraora V",
+      "number": "53",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/53_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-58": {
+      "setId": "swsh6",
+      "name": "Galarian Articuno V",
+      "number": "58",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/58_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-74": {
+      "setId": "swsh6",
+      "name": "Shadow Rider Calyrex V",
+      "number": "74",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/74_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-75": {
+      "setId": "swsh6",
+      "name": "Shadow Rider Calyrex VMAX",
+      "number": "75",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/75_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-80": {
+      "setId": "swsh6",
+      "name": "Galarian Zapdos V",
+      "number": "80",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/80_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-89": {
+      "setId": "swsh6",
+      "name": "Sandaconda V",
+      "number": "89",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/89_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-90": {
+      "setId": "swsh6",
+      "name": "Sandaconda VMAX",
+      "number": "90",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/90_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-97": {
+      "setId": "swsh6",
+      "name": "Galarian Moltres V",
+      "number": "97",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/97_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-99": {
+      "setId": "swsh6",
+      "name": "Galarian Slowking V",
+      "number": "99",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/99_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-100": {
+      "setId": "swsh6",
+      "name": "Galarian Slowking VMAX",
+      "number": "100",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/100_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-104": {
+      "setId": "swsh6",
+      "name": "Liepard V",
+      "number": "104",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/104_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-112": {
+      "setId": "swsh6",
+      "name": "Metagross V",
+      "number": "112",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/112_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-113": {
+      "setId": "swsh6",
+      "name": "Metagross VMAX",
+      "number": "113",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/113_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-119": {
+      "setId": "swsh6",
+      "name": "Blissey V",
+      "number": "119",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/119_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-124": {
+      "setId": "swsh6",
+      "name": "Tornadus V",
+      "number": "124",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/124_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh6-125": {
+      "setId": "swsh6",
+      "name": "Tornadus VMAX",
+      "number": "125",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh6/125_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh6.json"
+    },
+    "swsh4.5-18": {
+      "setId": "swsh4.5",
+      "name": "Cinderace V",
+      "number": "18",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh45/18_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh45.json"
+    },
+    "swsh4.5-19": {
+      "setId": "swsh4.5",
+      "name": "Cinderace VMAX",
+      "number": "19",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh45/19_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh45.json"
+    },
+    "swsh4.5-37": {
+      "setId": "swsh4.5",
+      "name": "Morpeko V",
+      "number": "37",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh45/37_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh45.json"
+    },
+    "swsh4.5-38": {
+      "setId": "swsh4.5",
+      "name": "Morpeko VMAX",
+      "number": "38",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh45/38_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh45.json"
+    },
+    "swsh4.5-39": {
+      "setId": "swsh4.5",
+      "name": "Indeedee V",
+      "number": "39",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh45/39_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh45.json"
+    },
+    "swsh4.5-44": {
+      "setId": "swsh4.5",
+      "name": "Crobat V",
+      "number": "44",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh45/44_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh45.json"
+    },
+    "swsh4.5-45": {
+      "setId": "swsh4.5",
+      "name": "Crobat VMAX",
+      "number": "45",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh45/45_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh45.json"
+    },
+    "swsh4.5-50": {
+      "setId": "swsh4.5",
+      "name": "Ditto V",
+      "number": "50",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh45/50_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh45.json"
+    },
+    "swsh4.5-51": {
+      "setId": "swsh4.5",
+      "name": "Ditto VMAX",
+      "number": "51",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh45/51_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh45.json"
+    },
+    "swsh4.5-53": {
+      "setId": "swsh4.5",
+      "name": "Greedent V",
+      "number": "53",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh45/53_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh45.json"
+    },
+    "swsh4.5-54": {
+      "setId": "swsh4.5",
+      "name": "Cramorant V",
+      "number": "54",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh45/54_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh45.json"
+    },
+    "swsh4.5-55": {
+      "setId": "swsh4.5",
+      "name": "Cramorant VMAX",
+      "number": "55",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh45/55_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh45.json"
+    },
+    "swsh11-027": {
+      "setId": "swsh11",
+      "name": "Delphox V",
+      "number": "027",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/27_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-048": {
+      "setId": "swsh11",
+      "name": "Kyurem V",
+      "number": "048",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/48_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-049": {
+      "setId": "swsh11",
+      "name": "Kyurem VMAX",
+      "number": "049",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/49_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-056": {
+      "setId": "swsh11",
+      "name": "Magnezone V",
+      "number": "056",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/56_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-057": {
+      "setId": "swsh11",
+      "name": "Magnezone VSTAR",
+      "number": "057",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/57_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-058": {
+      "setId": "swsh11",
+      "name": "Rotom V",
+      "number": "058",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/58_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-082": {
+      "setId": "swsh11",
+      "name": "Enamorus V",
+      "number": "082",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/82_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-092": {
+      "setId": "swsh11",
+      "name": "Aerodactyl V",
+      "number": "092",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/92_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-093": {
+      "setId": "swsh11",
+      "name": "Aerodactyl VSTAR",
+      "number": "093",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/93_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-118": {
+      "setId": "swsh11",
+      "name": "Drapion V",
+      "number": "118",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/118_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-119": {
+      "setId": "swsh11",
+      "name": "Drapion VSTAR",
+      "number": "119",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/119_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-129": {
+      "setId": "swsh11",
+      "name": "Galarian Perrserker V",
+      "number": "129",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/129_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-130": {
+      "setId": "swsh11",
+      "name": "Giratina V",
+      "number": "130",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/130_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-131": {
+      "setId": "swsh11",
+      "name": "Giratina VSTAR",
+      "number": "131",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/131_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-135": {
+      "setId": "swsh11",
+      "name": "Hisuian Goodra V",
+      "number": "135",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/135_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-136": {
+      "setId": "swsh11",
+      "name": "Hisuian Goodra VSTAR",
+      "number": "136",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/136_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-137": {
+      "setId": "swsh11",
+      "name": "Pidgeot V",
+      "number": "137",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/137_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-146": {
+      "setId": "swsh11",
+      "name": "Hisuian Zoroark V",
+      "number": "146",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/146_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh11-147": {
+      "setId": "swsh11",
+      "name": "Hisuian Zoroark VSTAR",
+      "number": "147",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11/147_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh11.json"
+    },
+    "swsh12.5-013": {
+      "setId": "swsh12.5",
+      "name": "Leafeon V",
+      "number": "013",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/13_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-014": {
+      "setId": "swsh12.5",
+      "name": "Leafeon VSTAR",
+      "number": "014",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/14_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-018": {
+      "setId": "swsh12.5",
+      "name": "Charizard V",
+      "number": "018",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/18_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-019": {
+      "setId": "swsh12.5",
+      "name": "Charizard VSTAR",
+      "number": "019",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/19_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-022": {
+      "setId": "swsh12.5",
+      "name": "Simisear V",
+      "number": "022",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/22_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-023": {
+      "setId": "swsh12.5",
+      "name": "Simisear VSTAR",
+      "number": "023",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/23_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-037": {
+      "setId": "swsh12.5",
+      "name": "Kyogre V",
+      "number": "037",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/37_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-038": {
+      "setId": "swsh12.5",
+      "name": "Glaceon V",
+      "number": "038",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/38_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-045": {
+      "setId": "swsh12.5",
+      "name": "Rotom V",
+      "number": "045",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/45_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-046": {
+      "setId": "swsh12.5",
+      "name": "Rotom VSTAR",
+      "number": "046",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/46_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-053": {
+      "setId": "swsh12.5",
+      "name": "Zeraora V",
+      "number": "053",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/53_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-054": {
+      "setId": "swsh12.5",
+      "name": "Zeraora VMAX",
+      "number": "054",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/54_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-055": {
+      "setId": "swsh12.5",
+      "name": "Zeraora VSTAR",
+      "number": "055",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/55_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-060": {
+      "setId": "swsh12.5",
+      "name": "Mew V",
+      "number": "060",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/60_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-065": {
+      "setId": "swsh12.5",
+      "name": "Hatterene V",
+      "number": "065",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/65_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-066": {
+      "setId": "swsh12.5",
+      "name": "Hatterene VMAX",
+      "number": "066",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/66_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-095": {
+      "setId": "swsh12.5",
+      "name": "Zacian V",
+      "number": "095",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/95_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-096": {
+      "setId": "swsh12.5",
+      "name": "Zacian VSTAR",
+      "number": "096",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/96_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-098": {
+      "setId": "swsh12.5",
+      "name": "Zamazenta V",
+      "number": "098",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/98_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-099": {
+      "setId": "swsh12.5",
+      "name": "Zamazenta VSTAR",
+      "number": "099",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/99_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-100": {
+      "setId": "swsh12.5",
+      "name": "Rayquaza V",
+      "number": "100",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/100_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-101": {
+      "setId": "swsh12.5",
+      "name": "Rayquaza VMAX",
+      "number": "101",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/101_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-103": {
+      "setId": "swsh12.5",
+      "name": "Duraludon V",
+      "number": "103",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/103_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-104": {
+      "setId": "swsh12.5",
+      "name": "Duraludon VMAX",
+      "number": "104",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/104_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-108": {
+      "setId": "swsh12.5",
+      "name": "Eevee V",
+      "number": "108",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/108_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-113": {
+      "setId": "swsh12.5",
+      "name": "Regigigas V",
+      "number": "113",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/113_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-114": {
+      "setId": "swsh12.5",
+      "name": "Regigigas VSTAR",
+      "number": "114",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/114_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-116": {
+      "setId": "swsh12.5",
+      "name": "Stoutland V",
+      "number": "116",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/116_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh12.5-120": {
+      "setId": "swsh12.5",
+      "name": "Greedent V",
+      "number": "120",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5/120_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12pt5.json"
+    },
+    "swsh10-001": {
+      "setId": "swsh10",
+      "name": "Beedrill V",
+      "number": "001",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/1_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-017": {
+      "setId": "swsh10",
+      "name": "Hisuian Lilligant V",
+      "number": "017",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/17_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-018": {
+      "setId": "swsh10",
+      "name": "Hisuian Lilligant VSTAR",
+      "number": "018",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/18_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-025": {
+      "setId": "swsh10",
+      "name": "Heatran V",
+      "number": "025",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/25_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-026": {
+      "setId": "swsh10",
+      "name": "Heatran VMAX",
+      "number": "026",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/26_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-039": {
+      "setId": "swsh10",
+      "name": "Origin Forme Palkia V",
+      "number": "039",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/39_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-040": {
+      "setId": "swsh10",
+      "name": "Origin Forme Palkia VSTAR",
+      "number": "040",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/40_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-049": {
+      "setId": "swsh10",
+      "name": "Galarian Mr. Rime V",
+      "number": "049",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/49_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-050": {
+      "setId": "swsh10",
+      "name": "Luxray V",
+      "number": "050",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/50_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-053": {
+      "setId": "swsh10",
+      "name": "Hisuian Typhlosion V",
+      "number": "053",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/53_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-054": {
+      "setId": "swsh10",
+      "name": "Hisuian Typhlosion VSTAR",
+      "number": "054",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/54_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-072": {
+      "setId": "swsh10",
+      "name": "Machamp V",
+      "number": "072",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/72_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-073": {
+      "setId": "swsh10",
+      "name": "Machamp VMAX",
+      "number": "073",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/73_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-078": {
+      "setId": "swsh10",
+      "name": "Lucario V",
+      "number": "078",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/78_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-083": {
+      "setId": "swsh10",
+      "name": "Hisuian Decidueye V",
+      "number": "083",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/83_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-084": {
+      "setId": "swsh10",
+      "name": "Hisuian Decidueye VSTAR",
+      "number": "084",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/84_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-087": {
+      "setId": "swsh10",
+      "name": "Kleavor V",
+      "number": "087",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/87_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-094": {
+      "setId": "swsh10",
+      "name": "Hisuian Sneasler V",
+      "number": "094",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/94_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-098": {
+      "setId": "swsh10",
+      "name": "Darkrai V",
+      "number": "098",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/98_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-099": {
+      "setId": "swsh10",
+      "name": "Darkrai VSTAR",
+      "number": "099",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/99_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-101": {
+      "setId": "swsh10",
+      "name": "Hisuian Samurott V",
+      "number": "101",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/101_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-102": {
+      "setId": "swsh10",
+      "name": "Hisuian Samurott VSTAR",
+      "number": "102",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/102_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-113": {
+      "setId": "swsh10",
+      "name": "Origin Forme Dialga V",
+      "number": "113",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/113_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-114": {
+      "setId": "swsh10",
+      "name": "Origin Forme Dialga VSTAR",
+      "number": "114",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/114_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-117": {
+      "setId": "swsh10",
+      "name": "Garchomp V",
+      "number": "117",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/117_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-133": {
+      "setId": "swsh10",
+      "name": "Oranguru V",
+      "number": "133",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/133_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh10-134": {
+      "setId": "swsh10",
+      "name": "Wyrdeer V",
+      "number": "134",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10/134_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh10.json"
+    },
+    "swsh4-20": {
+      "setId": "swsh4",
+      "name": "Orbeetle V",
+      "number": "20",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh4/20_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh4.json"
+    },
+    "swsh4-21": {
+      "setId": "swsh4",
+      "name": "Orbeetle VMAX",
+      "number": "21",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh4/21_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh4.json"
+    },
+    "swsh4-22": {
+      "setId": "swsh4",
+      "name": "Zarude V",
+      "number": "22",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh4/22_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh4.json"
+    },
+    "swsh4-29": {
+      "setId": "swsh4",
+      "name": "Talonflame V",
+      "number": "29",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh4/29_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh4.json"
+    },
+    "swsh4-36": {
+      "setId": "swsh4",
+      "name": "Galarian Darmanitan V",
+      "number": "36",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh4/36_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh4.json"
+    },
+    "swsh4-37": {
+      "setId": "swsh4",
+      "name": "Galarian Darmanitan VMAX",
+      "number": "37",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh4/37_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh4.json"
+    },
+    "swsh4-43": {
+      "setId": "swsh4",
+      "name": "Pikachu V",
+      "number": "43",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh4/43_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh4.json"
+    },
+    "swsh4-44": {
+      "setId": "swsh4",
+      "name": "Pikachu VMAX",
+      "number": "44",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh4/44_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh4.json"
+    },
+    "swsh4-49": {
+      "setId": "swsh4",
+      "name": "Ampharos V",
+      "number": "49",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh4/49_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh4.json"
+    },
+    "swsh4-98": {
+      "setId": "swsh4",
+      "name": "Coalossal V",
+      "number": "98",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh4/98_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh4.json"
+    },
+    "swsh4-99": {
+      "setId": "swsh4",
+      "name": "Coalossal VMAX",
+      "number": "99",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh4/99_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh4.json"
+    },
+    "swsh4-106": {
+      "setId": "swsh4",
+      "name": "Drapion V",
+      "number": "106",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh4/106_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh4.json"
+    },
+    "swsh4-115": {
+      "setId": "swsh4",
+      "name": "Steelix V",
+      "number": "115",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh4/115_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh4.json"
+    },
+    "swsh4-126": {
+      "setId": "swsh4",
+      "name": "Aegislash V",
+      "number": "126",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh4/126_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh4.json"
+    },
+    "swsh4-127": {
+      "setId": "swsh4",
+      "name": "Aegislash VMAX",
+      "number": "127",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh4/127_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh4.json"
+    },
+    "swsh4-140": {
+      "setId": "swsh4",
+      "name": "Togekiss V",
+      "number": "140",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh4/140_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh4.json"
+    },
+    "swsh4-141": {
+      "setId": "swsh4",
+      "name": "Togekiss VMAX",
+      "number": "141",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh4/141_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh4.json"
+    },
+    "swsh5-6": {
+      "setId": "swsh5",
+      "name": "Kricketune V",
+      "number": "6",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/6_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh5-18": {
+      "setId": "swsh5",
+      "name": "Flapple V",
+      "number": "18",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/18_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh5-19": {
+      "setId": "swsh5",
+      "name": "Flapple VMAX",
+      "number": "19",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/19_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh5-21": {
+      "setId": "swsh5",
+      "name": "Victini V",
+      "number": "21",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/21_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh5-22": {
+      "setId": "swsh5",
+      "name": "Victini VMAX",
+      "number": "22",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/22_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh5-40": {
+      "setId": "swsh5",
+      "name": "Empoleon V",
+      "number": "40",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/40_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh5-50": {
+      "setId": "swsh5",
+      "name": "Tapu Koko V",
+      "number": "50",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/50_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh5-51": {
+      "setId": "swsh5",
+      "name": "Tapu Koko VMAX",
+      "number": "51",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/51_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh5-62": {
+      "setId": "swsh5",
+      "name": "Mimikyu V",
+      "number": "62",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/62_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh5-63": {
+      "setId": "swsh5",
+      "name": "Necrozma V",
+      "number": "63",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/63_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh5-85": {
+      "setId": "swsh5",
+      "name": "Single Strike Urshifu V",
+      "number": "85",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/85_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh5-86": {
+      "setId": "swsh5",
+      "name": "Single Strike Urshifu VMAX",
+      "number": "86",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/86_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh5-87": {
+      "setId": "swsh5",
+      "name": "Rapid Strike Urshifu V",
+      "number": "87",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/87_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh5-88": {
+      "setId": "swsh5",
+      "name": "Rapid Strike Urshifu VMAX",
+      "number": "88",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/88_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh5-97": {
+      "setId": "swsh5",
+      "name": "Tyranitar V",
+      "number": "97",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/97_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh5-109": {
+      "setId": "swsh5",
+      "name": "Corviknight V",
+      "number": "109",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/109_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh5-110": {
+      "setId": "swsh5",
+      "name": "Corviknight VMAX",
+      "number": "110",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/110_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh5-117": {
+      "setId": "swsh5",
+      "name": "Stoutland V",
+      "number": "117",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh5/117_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh5.json"
+    },
+    "swsh12-007": {
+      "setId": "swsh12",
+      "name": "Serperior V",
+      "number": "007",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/7_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-008": {
+      "setId": "swsh12",
+      "name": "Serperior VSTAR",
+      "number": "008",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/8_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-015": {
+      "setId": "swsh12",
+      "name": "Chesnaught V",
+      "number": "015",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/15_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-024": {
+      "setId": "swsh12",
+      "name": "Reshiram V",
+      "number": "024",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/24_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-033": {
+      "setId": "swsh12",
+      "name": "Alolan Vulpix V",
+      "number": "033",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/33_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-034": {
+      "setId": "swsh12",
+      "name": "Alolan Vulpix VSTAR",
+      "number": "034",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/34_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-035": {
+      "setId": "swsh12",
+      "name": "Omastar V",
+      "number": "035",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/35_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-057": {
+      "setId": "swsh12",
+      "name": "Regieleki V",
+      "number": "057",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/57_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-058": {
+      "setId": "swsh12",
+      "name": "Regieleki VMAX",
+      "number": "058",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/58_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-065": {
+      "setId": "swsh12",
+      "name": "Unown V",
+      "number": "065",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/65_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-066": {
+      "setId": "swsh12",
+      "name": "Unown VSTAR",
+      "number": "066",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/66_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-070": {
+      "setId": "swsh12",
+      "name": "Mawile V",
+      "number": "070",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/70_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-071": {
+      "setId": "swsh12",
+      "name": "Mawile VSTAR",
+      "number": "071",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/71_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-090": {
+      "setId": "swsh12",
+      "name": "Hisuian Arcanine V",
+      "number": "090",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/90_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-102": {
+      "setId": "swsh12",
+      "name": "Ursaluna V",
+      "number": "102",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/102_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-108": {
+      "setId": "swsh12",
+      "name": "Skuntank V",
+      "number": "108",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/108_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-128": {
+      "setId": "swsh12",
+      "name": "Magearna V",
+      "number": "128",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/128_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-135": {
+      "setId": "swsh12",
+      "name": "Regidrago V",
+      "number": "135",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/135_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-136": {
+      "setId": "swsh12",
+      "name": "Regidrago VSTAR",
+      "number": "136",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/136_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-138": {
+      "setId": "swsh12",
+      "name": "Lugia V",
+      "number": "138",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/138_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-139": {
+      "setId": "swsh12",
+      "name": "Lugia VSTAR",
+      "number": "139",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/139_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh12-140": {
+      "setId": "swsh12",
+      "name": "Ho-Oh V",
+      "number": "140",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12/140_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh12.json"
+    },
+    "swsh7-7": {
+      "setId": "swsh7",
+      "name": "Leafeon V",
+      "number": "7",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/7_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-8": {
+      "setId": "swsh7",
+      "name": "Leafeon VMAX",
+      "number": "8",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/8_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-13": {
+      "setId": "swsh7",
+      "name": "Trevenant V",
+      "number": "13",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/13_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-14": {
+      "setId": "swsh7",
+      "name": "Trevenant VMAX",
+      "number": "14",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/14_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-18": {
+      "setId": "swsh7",
+      "name": "Flareon VMAX",
+      "number": "18",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/18_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-21": {
+      "setId": "swsh7",
+      "name": "Volcarona V",
+      "number": "21",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/21_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-28": {
+      "setId": "swsh7",
+      "name": "Gyarados V",
+      "number": "28",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/28_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-29": {
+      "setId": "swsh7",
+      "name": "Gyarados VMAX",
+      "number": "29",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/29_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-30": {
+      "setId": "swsh7",
+      "name": "Vaporeon VMAX",
+      "number": "30",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/30_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-31": {
+      "setId": "swsh7",
+      "name": "Suicune V",
+      "number": "31",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/31_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-40": {
+      "setId": "swsh7",
+      "name": "Glaceon V",
+      "number": "40",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/40_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-41": {
+      "setId": "swsh7",
+      "name": "Glaceon VMAX",
+      "number": "41",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/41_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-48": {
+      "setId": "swsh7",
+      "name": "Arctovish V",
+      "number": "48",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/48_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-51": {
+      "setId": "swsh7",
+      "name": "Jolteon VMAX",
+      "number": "51",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/51_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-58": {
+      "setId": "swsh7",
+      "name": "Dracozolt V",
+      "number": "58",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/58_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-59": {
+      "setId": "swsh7",
+      "name": "Dracozolt VMAX",
+      "number": "59",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/59_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-64": {
+      "setId": "swsh7",
+      "name": "Espeon V",
+      "number": "64",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/64_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-65": {
+      "setId": "swsh7",
+      "name": "Espeon VMAX",
+      "number": "65",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/65_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-70": {
+      "setId": "swsh7",
+      "name": "Golurk V",
+      "number": "70",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/70_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-74": {
+      "setId": "swsh7",
+      "name": "Sylveon V",
+      "number": "74",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/74_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-75": {
+      "setId": "swsh7",
+      "name": "Sylveon VMAX",
+      "number": "75",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/75_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-83": {
+      "setId": "swsh7",
+      "name": "Medicham V",
+      "number": "83",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/83_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-91": {
+      "setId": "swsh7",
+      "name": "Lycanroc V",
+      "number": "91",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/91_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-92": {
+      "setId": "swsh7",
+      "name": "Lycanroc VMAX",
+      "number": "92",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/92_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-94": {
+      "setId": "swsh7",
+      "name": "Umbreon V",
+      "number": "94",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/94_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-95": {
+      "setId": "swsh7",
+      "name": "Umbreon VMAX",
+      "number": "95",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/95_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-100": {
+      "setId": "swsh7",
+      "name": "Garbodor V",
+      "number": "100",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/100_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-101": {
+      "setId": "swsh7",
+      "name": "Garbodor VMAX",
+      "number": "101",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/101_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-110": {
+      "setId": "swsh7",
+      "name": "Rayquaza V",
+      "number": "110",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/110_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-111": {
+      "setId": "swsh7",
+      "name": "Rayquaza VMAX",
+      "number": "111",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/111_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-117": {
+      "setId": "swsh7",
+      "name": "Noivern V",
+      "number": "117",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/117_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-122": {
+      "setId": "swsh7",
+      "name": "Duraludon V",
+      "number": "122",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/122_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh7-123": {
+      "setId": "swsh7",
+      "name": "Duraludon VMAX",
+      "number": "123",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh7/123_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh7.json"
+    },
+    "swsh9-013": {
+      "setId": "swsh9",
+      "name": "Shaymin V",
+      "number": "013",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/13_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-014": {
+      "setId": "swsh9",
+      "name": "Shaymin VSTAR",
+      "number": "014",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/14_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-016": {
+      "setId": "swsh9",
+      "name": "Zarude V",
+      "number": "016",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/16_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-017": {
+      "setId": "swsh9",
+      "name": "Charizard V",
+      "number": "017",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/17_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-018": {
+      "setId": "swsh9",
+      "name": "Charizard VSTAR",
+      "number": "018",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/18_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-022": {
+      "setId": "swsh9",
+      "name": "Entei V",
+      "number": "022",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/22_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-027": {
+      "setId": "swsh9",
+      "name": "Simisear V",
+      "number": "027",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/27_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-028": {
+      "setId": "swsh9",
+      "name": "Kingler V",
+      "number": "028",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/28_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-029": {
+      "setId": "swsh9",
+      "name": "Kingler VMAX",
+      "number": "029",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/29_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-040": {
+      "setId": "swsh9",
+      "name": "Lumineon V",
+      "number": "040",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/40_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-045": {
+      "setId": "swsh9",
+      "name": "Raichu V",
+      "number": "045",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/45_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-048": {
+      "setId": "swsh9",
+      "name": "Raikou V",
+      "number": "048",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/48_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-057": {
+      "setId": "swsh9",
+      "name": "Granbull V",
+      "number": "057",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/57_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-064": {
+      "setId": "swsh9",
+      "name": "Whimsicott V",
+      "number": "064",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/64_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-065": {
+      "setId": "swsh9",
+      "name": "Whimsicott VSTAR",
+      "number": "065",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/65_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-068": {
+      "setId": "swsh9",
+      "name": "Mimikyu V",
+      "number": "068",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/68_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-069": {
+      "setId": "swsh9",
+      "name": "Mimikyu VMAX",
+      "number": "069",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/69_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-088": {
+      "setId": "swsh9",
+      "name": "Honchkrow V",
+      "number": "088",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/88_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-095": {
+      "setId": "swsh9",
+      "name": "Morpeko V",
+      "number": "095",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/95_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-096": {
+      "setId": "swsh9",
+      "name": "Aggron V",
+      "number": "096",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/96_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-097": {
+      "setId": "swsh9",
+      "name": "Aggron VMAX",
+      "number": "097",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/97_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-105": {
+      "setId": "swsh9",
+      "name": "Zamazenta V",
+      "number": "105",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/105_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-106": {
+      "setId": "swsh9",
+      "name": "Flygon V",
+      "number": "106",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/106_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-114": {
+      "setId": "swsh9",
+      "name": "Dracovish V",
+      "number": "114",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/114_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-122": {
+      "setId": "swsh9",
+      "name": "Arceus V",
+      "number": "122",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/122_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-123": {
+      "setId": "swsh9",
+      "name": "Arceus VSTAR",
+      "number": "123",
+      "label": "Holo Rare VSTAR",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/123_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "swsh9-128": {
+      "setId": "swsh9",
+      "name": "Drampa V",
+      "number": "128",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9/128_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/swsh9.json"
+    },
+    "cel25-6": {
+      "setId": "cel25",
+      "name": "Flying Pikachu V",
+      "number": "6",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/cel25/6_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/cel25.json"
+    },
+    "cel25-7": {
+      "setId": "cel25",
+      "name": "Flying Pikachu VMAX",
+      "number": "7",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/cel25/7_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/cel25.json"
+    },
+    "cel25-8": {
+      "setId": "cel25",
+      "name": "Surfing Pikachu V",
+      "number": "8",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/cel25/8_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/cel25.json"
+    },
+    "cel25-9": {
+      "setId": "cel25",
+      "name": "Surfing Pikachu VMAX",
+      "number": "9",
+      "label": "Holo Rare VMAX",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/cel25/9_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/cel25.json"
+    },
+    "cel25-16": {
+      "setId": "cel25",
+      "name": "Zacian V",
+      "number": "16",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/cel25/16_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/cel25.json"
+    },
+    "cel25-18": {
+      "setId": "cel25",
+      "name": "Zamazenta V",
+      "number": "18",
+      "label": "Holo Rare V",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/cel25/18_hires.png",
+      "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/cel25.json"
     }
   }
 }

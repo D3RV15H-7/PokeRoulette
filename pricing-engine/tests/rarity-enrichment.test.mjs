@@ -98,7 +98,7 @@ test('all nine guide symbols use a verified catalogue rarity',async()=>{
 });
 test('verified print marks distinguish GX, legacy Ultra and Rainbow Rare even with the same star',async()=>{
   await sandbox.loadPublishedCardRarities();
-  for(const [id,label] of [['sm12-4','Rare Holo GX'],['sm12-211','Ultra Rare'],['sm12-258','Rainbow Rare'],['swsh1-138','Rare Holo V'],['xy7-87','Ultra Rare'],['sm10-1','Rare Holo GX'],['sm10-234','Secret Rare'],['sm5-13','Rare Holo GX'],['sm5-139','Ultra Rare'],['sm5-157','Rainbow Rare'],['sm5-173','Secret Rare']]){
+  for(const [id,label] of [['sm12-4','Rare Holo GX'],['sm12-211','Ultra Rare'],['sm12-258','Rainbow Rare'],['swsh1-138','Holo Rare V'],['xy7-87','Ultra Rare'],['sm10-1','Rare Holo GX'],['sm10-234','Secret Rare'],['sm5-13','Rare Holo GX'],['sm5-139','Ultra Rare'],['sm5-157','Rainbow Rare'],['sm5-173','Secret Rare']]){
     const row=record.cards[id];
     assert.ok(row,'requires exact catalogue record '+id);
     assert.equal(row.printedSymbol,'silver-star');
@@ -288,4 +288,28 @@ test('legacy Secret and Rainbow Rares use era-appropriate stars without changing
   assert.deepEqual(Array.from(sandbox.resolveZoomRarityRecord({setId:'sv01',rarity:'Hyper Rare'})).slice(0,3),['Hyper Rare','★★★','gold']);
   assert.equal(sandbox.resolveZoomRarityRecord({setId:'swshp',rarity:'Secret Rare'})[2],'neutral');
   assert.equal(sandbox.resolveZoomRarityRecord({setId:'sm7',rarity:'None'}),null);
+});
+
+test('Sword & Shield rarity classification is tied to the exact print, not the V mechanic',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  const samples=[
+    ['swsh1-34','Holo Rare','ink'],['swsh1-35','Holo Rare','ink'],
+    ['swsh1-138','Holo Rare V','silver'],['swsh2-36','Holo Rare VMAX','silver'],
+    ['swsh9-123','Holo Rare VSTAR','silver'],['swsh7-95','Holo Rare VMAX','silver'],
+    ['swsh12.5-014','Holo Rare VSTAR','silver'],['cel25-7','Holo Rare VMAX','silver'],
+    ['swsh12tg-tg12','Ultra Rare','silver'],['swsh12tg-tg20','Ultra Rare','silver'],
+    ['swsh10.5-079','Rainbow Rare','silver']
+  ];
+  for(const [id,label,color] of samples){
+    const row=record.cards[id];assert.ok(row,id);
+    const card={id,name:row.name,number:row.number};
+    assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow(card)).slice(0,3),[label,'★',color],id);
+    assert.equal(sandbox.resolveZoomRarityGuideRow({...card,name:'Different printing'}),null);
+    const {action}=renderRarityCase(card);
+    assert.equal(action.children[0].attributes['aria-label'],label+'; open rarity guide');
+    assert.equal(action.children[0].children[0].children[0].children.length,1);
+  }
+  for(const row of Object.values(record.cards).filter(r=>/^(?:swsh[0-9]|cel25$)/.test(r.setId)&&/^Holo Rare V(?:MAX|STAR)?$/.test(r.rarity))){
+    assert.ok(row.printedSymbol,'unresolved title '+row.setId+' '+row.number+' '+row.name);
+  }
 });
