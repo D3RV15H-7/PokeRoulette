@@ -24,10 +24,10 @@ function ctx(count){
  const sandbox={getCardFingerprint:fp,filterCollectorCards:cards=>cards,hasAnySetCardVariant:card=>sandbox.memSetCardVariants.has(fp(card)+'__standard'),
   memSetCardCol:new Set(['bwp-BW77','bwp-BW78',fp(refs[0]),fp(refs[1])]),memSetCardVariants:new Set([...real,...oldRef]),isStoredSetVariantName:k=>k==='standard',is30thClassicCollectionSet:()=>false,resolveSetName:s=>s.name,getMcDonaldsSetInfo:()=>null,
   localStorage:{getItem:()=>null},window:{},getSetCardsCacheKey:()=>'',getAvailableSetCardVariants:()=>[std,rev],
-  getSetVariantCategory:(_card,key)=>key===rev.key?'reverse':'base',collectorDisplaySetName:card=>card.setName,
+  getSetVariantCategory:(_card,key)=>key===rev.key?'reverse':'base',getOwnedSetCardVariants:card=>sandbox.memSetCardVariants.has(fp(card)+'__standard')?['standard']:[],getSetVariantDisplayLabel:(_card,option)=>option.key,collectorDisplaySetName:card=>card.setName,
   getCardDisplayNumber:card=>card.number,document:{createElement:()=>({})}};
  vm.createContext(sandbox);
- vm.runInContext(eligibility+'\n'+['getSetCardVariantKey','isSetCardCollected','getDisplayedSetCardTotal','buildSavedSetProgressIndex','savedSetCardCount',
+ vm.runInContext(eligibility+'\n'+['getSetCardVariantKey','isSetCardCollected','getDisplayedSetCardTotal','isSavedOverviewBaseKey','buildSavedSetProgressIndex','savedSetCardCount','getSetVersionProgress',
   'calculateOverviewSetProgressOriginal','getSetDetailProgress','getSetBulkAddVariants','getSetCollectionDotGroups','renderZoomCardMeta','getSetVariantOptionsMarkup','getZoomEbayLinksByVariant'].map(f).join('\n'),sandbox);
  return sandbox;
 }

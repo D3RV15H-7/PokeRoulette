@@ -13719,6 +13719,8 @@ function getDisplayedSetCardTotal(set, cards = null) {
 
 let tcgSetsCache = null;
 let activeTcgSet = null;
+// Retain the exact opened checklist, including merged or supplemental records.
+const setOverviewDetailCards = new Map();
   let activeTcgSetFilter = 'all';
 let activeSetOwnedVersion = 'all';
 let activeSetProgressKind = 'base';
@@ -15449,6 +15451,7 @@ async function openTcgSet(set, preserveFilters = false) {
     return;
   }
   currentCardsList = orderThirtiethMainRgbMews(set.id, orderMergedCollectorCards(set.id, cards));
+  setOverviewDetailCards.set(String(set.id), currentCardsList);
   // Convert any ownership saved by the old Sets checkbox into Standard variants.
   migrateLegacySetCardOwnership(currentCardsList);
 const totalCount = getDisplayedSetCardTotal(set, currentCardsList);
@@ -16573,24 +16576,21 @@ function updateTcgSeriesOwnedCounts() {
   if (modal?.style.display !== 'flex' || modal.classList.contains('viewing-set')) return;
   const sections = [...modal.querySelectorAll('.tcg-series-group')];
   if (!sections.length) return;
-  // Reuse the Account ownership mapping, including legacy selections, aliases
-  // and standalone promos. No card/set downloads are needed for these badges.
-  const sets = sections.flatMap(section => section._tcgSeriesSets || []);
-  const { collectedSetIds } = calculateProfileStats(sets);
-  for (const section of sections) {
-    const badge = section.querySelector('.tcg-series-owned-count');
-    if (!badge) continue;
-    const count = (section._tcgSeriesSets || []).filter(set => collectedSetIds.has(set.id)).length;
-    badge.textContent = String(count);
-    const description = `${count} ${count === 1 ? 'set' : 'sets'} in this series with at least one collected card`;
-    badge.title = description;
-    badge.setAttribute('aria-label', description);
-  }
+  refreshVisibleSetOverviewProgress();
 }
 
-// Lightweight overview progress: read saved card fingerprints without fetching every set.
-// The full card records are still authoritative when available, but a cold cache
-// must never make an owned set look empty.
+// The cold-cache index counts only the green base identity. Standard is the
+// stored base key even for exclusive foil/stamp printings, except the reviewed
+// Fossil Zapdos (the corrected foil retains its historical standard key).
+function isSavedOverviewBaseKey(fp, key) {
+  if (/^fp_fossil_0*15$/i.test(fp)) {
+    return key === namedVariantKey(normaliseNamedPrinting({type:'holo',subtype:'evolution-box-error'}));
+  }
+  return key === 'standard';
+}
+
+// Lightweight overview progress: read saved base fingerprints without fetching every set.
+// The exact currently loaded card records always take precedence over this cold-cache index.
 function buildSavedSetProgressIndex() {
   const byName = new Map(), byId = new Map();
   const add = (map, key, number) => {
@@ -16598,9 +16598,17 @@ function buildSavedSetProgressIndex() {
     if (!map.has(key)) map.set(key, new Set());
     map.get(key).add(number);
   };
+  const explicit = new Set();
   const addFingerprint = fp => {
-    if (typeof fp !== 'string' || !fp.startsWith('fp_')) return;
-    const tail = fp.slice(3), split = tail.lastIndexOf('_');
+    if (typeof fp !== 'string' || !fp.startsWith('fp_') ||
+        (typeof isAmbiguousLegacyOwnershipKey === 'function' && isAmbiguousLegacyOwnershipKey(fp)) ||
+        /^fp_detectivepikachu_0*25$/i.test(fp)) return;
+    if (fp.startsWith('fp_standalone_')) {
+      const entry = typeof SUPPLEMENTAL_PROMO_BY_CARD !== 'undefined' && SUPPLEMENTAL_PROMO_BY_CARD.get(fp.slice('fp_standalone_'.length));
+      if (entry) add(byId, entry.setId.toLowerCase(), entry.id.slice(entry.setId.length+1).toLowerCase());
+      return;
+    }
+    const tail = fp.slice(3), split = tail.indexOf('_');
     if (split < 1 || split === tail.length - 1) return;
     add(byName, tail.slice(0, split), tail.slice(split + 1));
   };
@@ -16608,11 +16616,18 @@ function buildSavedSetProgressIndex() {
     if (typeof raw !== 'string') continue;
     const split = raw.lastIndexOf('__');
     if (split < 0 || !isStoredSetVariantName(raw.slice(split + 2))) continue;
-    addFingerprint(raw.slice(0, split));
+    const fp = raw.slice(0, split), key = raw.slice(split + 2);
+    explicit.add(fp);
+    if (isSavedOverviewBaseKey(fp,key)) addFingerprint(fp);
   }
   for (const raw of memSetCardCol) {
     if (typeof raw !== 'string') continue;
-    if (raw.startsWith('fp_')) { addFingerprint(raw); continue; }
+    if (raw.startsWith('fp_')) {
+      // A legacy tick maps to Standard only when no explicit version exists.
+      if (!explicit.has(raw) && isSavedOverviewBaseKey(raw,'standard')) addFingerprint(raw);
+      continue;
+    }
+    if (/^(?:base3-0*15|det1-0*25)$/i.test(raw)) continue;
     const split = raw.lastIndexOf('-');
     if (split > 0) add(byId, raw.slice(0, split).toLowerCase(), raw.slice(split + 1).toLowerCase());
   }
@@ -16626,7 +16641,7 @@ function savedSetCardCount(set, index) {
   const owned = new Set();
   const bw = typeof isBwPromoSetId === 'function' && isBwPromoSetId(set.id);
   const remember = number => {
-    if (!bw) { owned.add(number); return; }
+    if (!bw) { owned.add(String(number).replace(/^0+(?=\d)/,'')); return; }
     if (bwPromoReferenceNumber(number)) return;
     const match = /^(?:bw)?0*(\d+)$/i.exec(String(number));
     if (match) owned.add(String(Number(match[1])));
@@ -16641,7 +16656,6 @@ function savedSetCardCount(set, index) {
 }
 
 function calculateOverviewSetProgressOriginal(set, index, cachedCards = undefined) {
-  let total = getDisplayedSetCardTotal(set), countedFromCards = 0;
   let cards = cachedCards;
   if (cards === undefined) {
     cards = window.tcgSetCardsCache?.[set.id];
@@ -16649,14 +16663,27 @@ function calculateOverviewSetProgressOriginal(set, index, cachedCards = undefine
       try { cards = JSON.parse(localStorage.getItem(getSetCardsCacheKey(set.id)) || 'null')?.data; } catch (error) { cards = null; }
     }
   }
+  let total, collected;
   if (Array.isArray(cards) && cards.length) {
     cards = filterCollectorCards(cards);
-    total = getDisplayedSetCardTotal(set, cards);
-    countedFromCards = cards.filter(card => isSetCardCollected(card)).length;
+    if (typeof applyCachedVariantSupplements === 'function') cards = applyCachedVariantSupplements(cards);
+    // Match the detail view's Green category, including a named base printing.
+    // Never maximise this with saved counts from excluded or alternate printings.
+    ({total,collected} = getSetVersionProgress(cards).base);
+    // Respect unmigrated legacy ticks as Standard only where Standard is green.
+    for (const card of cards) {
+      if (isUnreleasedEnglishPromo(card) || getOwnedSetCardVariants(card).length || !isSetCardCollected(card)) continue;
+      const options = getAvailableSetCardVariants(card);
+      const standard = options.find(option => option.key === 'standard');
+      if (standard && getSetVariantCategory(card,standard.key,standard.label,options) === 'base') collected++;
+    }
+    if (typeof isBwPromoSetId === 'function' && isBwPromoSetId(set.id)) total = Math.max(total,BW_RELEASED_PROMO_TOTAL);
+  } else {
+    total = getDisplayedSetCardTotal(set);
+    collected = savedSetCardCount(set,index);
   }
-  const fromSaved = savedSetCardCount(set, index);
-  const collected = total > 0 ? Math.min(total, Math.max(countedFromCards, fromSaved)) : 0;
-  return { total, collected, percentage: total ? Math.round(collected * 100 / total) : 0 };
+  collected = total > 0 ? Math.min(total,collected) : 0;
+  return { total, collected, percentage: getSetDetailProgress(collected,total).percentage };
 }
 
 function getSetCompletionBadgeCode(set) {
@@ -16951,6 +16978,9 @@ function refreshVisibleSetOverviewProgress() {
       return /^([1-9]\d*)\s*\//.test(owned);
     }).length;
     badge.textContent = String(count);
+    const description = `${count} ${count === 1 ? 'set' : 'sets'} in this series with at least one Base card collected`;
+    badge.title = description;
+    badge.setAttribute('aria-label', description);
   }
 }
 
@@ -17148,6 +17178,8 @@ async function fetchCardsForSet(setId,forceRefresh=false) {
   });
 }
 function calculateOverviewSetProgress(set,index,cachedCards=undefined) {
+  const opened = cachedCards === undefined ? setOverviewDetailCards.get(String(set?.id)) : undefined;
+  if (opened?.length) return calculateOverviewSetProgressOriginal(set,index,opened);
   const children=COLLECTOR_SUBSET_MERGES[normalizedCollectorSetId(set?.id)];
   if(!children) return calculateOverviewSetProgressOriginal(set,index,cachedCards);
   const readCached=id=>{
@@ -17168,11 +17200,11 @@ function calculateOverviewSetProgress(set,index,cachedCards=undefined) {
     const childSet={id:child.id,name:child.id,total:child.count,printedTotal:child.count};
     const cached=readCached(child.id);
     const progress=calculateOverviewSetProgressOriginal(childSet,index,cached.length?cached:undefined);
-    total+=child.count;
+    total+=progress.total;
     collected+=progress.collected;
   }
   collected=Math.min(total,collected);
-  return {total,collected,percentage:total?Math.round(collected*100/total):0};
+  return {total,collected,percentage:getSetDetailProgress(collected,total).percentage};
 }
 
 async function renderTcgSets(forceRefresh = false, fromDock = false) {
