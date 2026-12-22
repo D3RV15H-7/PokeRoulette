@@ -313,3 +313,29 @@ test('Sword & Shield rarity classification is tied to the exact print, not the V
     assert.ok(row.printedSymbol,'unresolved title '+row.setId+' '+row.number+' '+row.name);
   }
 });
+
+test('ordinary Trainer Gallery and Galarian Gallery cards use exact white-star rarities',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  const groups=[['swsh9tg',12],['swsh10tg',12],['swsh11tg',11],['swsh12tg',11],['swsh12.5gg',34]];
+  for(const [setId,count] of groups){
+    const isGG=setId==='swsh12.5gg',label=isGG?'Illustration Rare (IR)':'Trainer Gallery Holo Rare';
+    const prefix=isGG?'gg':'tg';
+    const rows=[];
+    for(let i=1;i<=count;i++){
+      const id=setId+'-'+prefix+String(i).padStart(2,'0'),row=record.cards[id];
+      assert.ok(row,id);
+      const card={id,name:row.name,number:row.number,setName:isGG?'Crown Zenith':'Trainer Gallery'};
+      assert.equal(row.printedRarity,label,id);assert.equal(row.printedSymbol,'silver-star',id);
+      const rr=sandbox.resolveZoomRarityGuideRow(card);
+      assert.deepEqual(Array.from(rr).slice(0,3),[label,'★','silver'],id);
+      const guide=Array.from(sandbox.getZoomSetRarityRows(card,rr),r=>r[0]);
+      assert.equal(guide.filter(v=>v===label).length,1);
+      assert.ok(guide.includes('Ultra Rare'));assert.ok(guide.includes('Secret Rare'));
+      rows.push(card);
+    }
+    const {action}=renderRarityCase(rows[0]);assert.equal(action.children[0].attributes['aria-label'],label+'; open rarity guide');
+    assert.equal(action.children[0].children[0].children[0].children.length,1);
+  }
+  const [id,r]=Object.entries(record.cards).find(([k,v])=>k.startsWith('sv')&&v.rarity.toLowerCase()==='illustration rare'&&sandbox.resolveZoomRarityGuideRow({id:k,name:v.name,number:v.number})?.[2]==='gold');
+  assert.equal(sandbox.resolveZoomRarityGuideRow({id,name:r.name,number:r.number})[2],'gold');
+});

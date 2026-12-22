@@ -1405,81 +1405,101 @@
       "setId": "swsh12tg",
       "name": "Braixen",
       "number": "TG01",
-      "label": "Trainer Gallery Rare Holo",
+      "label": "Trainer Gallery Holo Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG01_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG01_hires.png",
+      "classificationReference": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/swsh12tg/TG02",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
     },
     "swsh12tg-tg02": {
       "setId": "swsh12tg",
       "name": "Milotic",
       "number": "TG02",
-      "label": "Trainer Gallery Rare Holo",
+      "label": "Trainer Gallery Holo Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG02_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG02_hires.png",
+      "classificationReference": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/swsh12tg/TG02",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
     },
     "swsh12tg-tg03": {
       "setId": "swsh12tg",
       "name": "Flaaffy",
       "number": "TG03",
-      "label": "Trainer Gallery Rare Holo",
+      "label": "Trainer Gallery Holo Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG03_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG03_hires.png",
+      "classificationReference": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/swsh12tg/TG02",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
     },
     "swsh12tg-tg04": {
       "setId": "swsh12tg",
       "name": "Jynx",
       "number": "TG04",
-      "label": "Trainer Gallery Rare Holo",
+      "label": "Trainer Gallery Holo Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG04_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG04_hires.png",
+      "classificationReference": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/swsh12tg/TG02",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
     },
     "swsh12tg-tg05": {
       "setId": "swsh12tg",
       "name": "Gardevoir",
       "number": "TG05",
-      "label": "Trainer Gallery Rare Holo",
+      "label": "Trainer Gallery Holo Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG05_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG05_hires.png",
+      "classificationReference": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/swsh12tg/TG02",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
     },
     "swsh12tg-tg06": {
       "setId": "swsh12tg",
       "name": "Malamar",
       "number": "TG06",
-      "label": "Trainer Gallery Rare Holo",
+      "label": "Trainer Gallery Holo Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG06_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG06_hires.png",
+      "classificationReference": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/swsh12tg/TG02",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
     },
     "swsh12tg-tg07": {
       "setId": "swsh12tg",
       "name": "Rockruff",
       "number": "TG07",
-      "label": "Trainer Gallery Rare Holo",
+      "label": "Trainer Gallery Holo Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG07_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG07_hires.png",
+      "classificationReference": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/swsh12tg/TG02",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
     },
     "swsh12tg-tg08": {
       "setId": "swsh12tg",
       "name": "Passimian",
       "number": "TG08",
-      "label": "Trainer Gallery Rare Holo",
+      "label": "Trainer Gallery Holo Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG08_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG08_hires.png",
+      "classificationReference": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/swsh12tg/TG02",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
     },
     "swsh12tg-tg09": {
       "setId": "swsh12tg",
       "name": "Druddigon",
       "number": "TG09",
-      "label": "Trainer Gallery Rare Holo",
+      "label": "Trainer Gallery Holo Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG09_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG09_hires.png",
+      "classificationReference": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/swsh12tg/TG02",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
     },
     "swsh12tg-tg11": {
       "setId": "swsh12tg",
       "name": "Altaria",
       "number": "TG11",
-      "label": "Trainer Gallery Rare Holo",
+      "label": "Trainer Gallery Holo Rare",
       "symbol": "silver-star",
-      "reference": "https://images.pokemontcg.io/swsh12tg/TG11_hires.png"
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG11_hires.png",
+      "classificationReference": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/swsh12tg/TG02",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
     },
     "swsh12tg-tg12": {
       "setId": "swsh12tg",
@@ -7816,6 +7836,706 @@
       "symbol": "silver-star",
       "reference": "https://images.pokemontcg.io/cel25/18_hires.png",
       "classificationReference": "https://github.com/PokemonTCG/pokemon-tcg-data/blob/90f27d0e14cefe48ccb2b8922a7a356b2fcf0072/cards/en/cel25.json"
+    },
+    "swsh10tg-tg01": {
+      "setId": "swsh10tg",
+      "name": "Abomasnow",
+      "number": "TG01",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10tg/TG01_hires.png",
+      "classificationReference": "https://www.pokemon.com/it/gcc/archivio-carte/series/swsh10tg/TG05/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh10tg-tg02": {
+      "setId": "swsh10tg",
+      "name": "Flapple",
+      "number": "TG02",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10tg/TG02_hires.png",
+      "classificationReference": "https://www.pokemon.com/it/gcc/archivio-carte/series/swsh10tg/TG05/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh10tg-tg03": {
+      "setId": "swsh10tg",
+      "name": "Kingdra",
+      "number": "TG03",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10tg/TG03_hires.png",
+      "classificationReference": "https://www.pokemon.com/it/gcc/archivio-carte/series/swsh10tg/TG05/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh10tg-tg04": {
+      "setId": "swsh10tg",
+      "name": "Frosmoth",
+      "number": "TG04",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10tg/TG04_hires.png",
+      "classificationReference": "https://www.pokemon.com/it/gcc/archivio-carte/series/swsh10tg/TG05/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh10tg-tg05": {
+      "setId": "swsh10tg",
+      "name": "Gardevoir",
+      "number": "TG05",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10tg/TG05_hires.png",
+      "classificationReference": "https://www.pokemon.com/it/gcc/archivio-carte/series/swsh10tg/TG05/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh10tg-tg06": {
+      "setId": "swsh10tg",
+      "name": "Wyrdeer",
+      "number": "TG06",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10tg/TG06_hires.png",
+      "classificationReference": "https://www.pokemon.com/it/gcc/archivio-carte/series/swsh10tg/TG05/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh10tg-tg07": {
+      "setId": "swsh10tg",
+      "name": "Falinks",
+      "number": "TG07",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10tg/TG07_hires.png",
+      "classificationReference": "https://www.pokemon.com/it/gcc/archivio-carte/series/swsh10tg/TG05/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh10tg-tg08": {
+      "setId": "swsh10tg",
+      "name": "Kleavor",
+      "number": "TG08",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10tg/TG08_hires.png",
+      "classificationReference": "https://www.pokemon.com/it/gcc/archivio-carte/series/swsh10tg/TG05/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh10tg-tg09": {
+      "setId": "swsh10tg",
+      "name": "Mightyena",
+      "number": "TG09",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10tg/TG09_hires.png",
+      "classificationReference": "https://www.pokemon.com/it/gcc/archivio-carte/series/swsh10tg/TG05/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh10tg-tg10": {
+      "setId": "swsh10tg",
+      "name": "Galarian Obstagoon",
+      "number": "TG10",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10tg/TG10_hires.png",
+      "classificationReference": "https://www.pokemon.com/it/gcc/archivio-carte/series/swsh10tg/TG05/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh10tg-tg11": {
+      "setId": "swsh10tg",
+      "name": "Bronzong",
+      "number": "TG11",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10tg/TG11_hires.png",
+      "classificationReference": "https://www.pokemon.com/it/gcc/archivio-carte/series/swsh10tg/TG05/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh10tg-tg12": {
+      "setId": "swsh10tg",
+      "name": "Hoothoot",
+      "number": "TG12",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh10tg/TG12_hires.png",
+      "classificationReference": "https://www.pokemon.com/it/gcc/archivio-carte/series/swsh10tg/TG05/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh9tg-tg01": {
+      "setId": "swsh9tg",
+      "name": "Flareon",
+      "number": "TG01",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9tg/TG01_hires.png",
+      "classificationReference": "https://www.pokemon.com/de/pokemon-sammelkartenspiel/pokemon-karten/series/swsh9tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh9tg-tg02": {
+      "setId": "swsh9tg",
+      "name": "Vaporeon",
+      "number": "TG02",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9tg/TG02_hires.png",
+      "classificationReference": "https://www.pokemon.com/de/pokemon-sammelkartenspiel/pokemon-karten/series/swsh9tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh9tg-tg03": {
+      "setId": "swsh9tg",
+      "name": "Octillery",
+      "number": "TG03",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9tg/TG03_hires.png",
+      "classificationReference": "https://www.pokemon.com/de/pokemon-sammelkartenspiel/pokemon-karten/series/swsh9tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh9tg-tg04": {
+      "setId": "swsh9tg",
+      "name": "Jolteon",
+      "number": "TG04",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9tg/TG04_hires.png",
+      "classificationReference": "https://www.pokemon.com/de/pokemon-sammelkartenspiel/pokemon-karten/series/swsh9tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh9tg-tg05": {
+      "setId": "swsh9tg",
+      "name": "Zekrom",
+      "number": "TG05",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9tg/TG05_hires.png",
+      "classificationReference": "https://www.pokemon.com/de/pokemon-sammelkartenspiel/pokemon-karten/series/swsh9tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh9tg-tg06": {
+      "setId": "swsh9tg",
+      "name": "Dusknoir",
+      "number": "TG06",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9tg/TG06_hires.png",
+      "classificationReference": "https://www.pokemon.com/de/pokemon-sammelkartenspiel/pokemon-karten/series/swsh9tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh9tg-tg07": {
+      "setId": "swsh9tg",
+      "name": "Dedenne",
+      "number": "TG07",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9tg/TG07_hires.png",
+      "classificationReference": "https://www.pokemon.com/de/pokemon-sammelkartenspiel/pokemon-karten/series/swsh9tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh9tg-tg08": {
+      "setId": "swsh9tg",
+      "name": "Alcremie",
+      "number": "TG08",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9tg/TG08_hires.png",
+      "classificationReference": "https://www.pokemon.com/de/pokemon-sammelkartenspiel/pokemon-karten/series/swsh9tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh9tg-tg09": {
+      "setId": "swsh9tg",
+      "name": "Ariados",
+      "number": "TG09",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9tg/TG09_hires.png",
+      "classificationReference": "https://www.pokemon.com/de/pokemon-sammelkartenspiel/pokemon-karten/series/swsh9tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh9tg-tg10": {
+      "setId": "swsh9tg",
+      "name": "Houndoom",
+      "number": "TG10",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9tg/TG10_hires.png",
+      "classificationReference": "https://www.pokemon.com/de/pokemon-sammelkartenspiel/pokemon-karten/series/swsh9tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh9tg-tg11": {
+      "setId": "swsh9tg",
+      "name": "Eevee",
+      "number": "TG11",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9tg/TG11_hires.png",
+      "classificationReference": "https://www.pokemon.com/de/pokemon-sammelkartenspiel/pokemon-karten/series/swsh9tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh9tg-tg12": {
+      "setId": "swsh9tg",
+      "name": "Oranguru",
+      "number": "TG12",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh9tg/TG12_hires.png",
+      "classificationReference": "https://www.pokemon.com/de/pokemon-sammelkartenspiel/pokemon-karten/series/swsh9tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg01": {
+      "setId": "swsh12.5gg",
+      "name": "Hisuian Voltorb",
+      "number": "GG01",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG01_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg02": {
+      "setId": "swsh12.5gg",
+      "name": "Kricketune",
+      "number": "GG02",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG02_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg03": {
+      "setId": "swsh12.5gg",
+      "name": "Magmortar",
+      "number": "GG03",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG03_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg04": {
+      "setId": "swsh12.5gg",
+      "name": "Oricorio",
+      "number": "GG04",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG04_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg05": {
+      "setId": "swsh12.5gg",
+      "name": "Lapras",
+      "number": "GG05",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG05_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg06": {
+      "setId": "swsh12.5gg",
+      "name": "Manaphy",
+      "number": "GG06",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG06_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg07": {
+      "setId": "swsh12.5gg",
+      "name": "Keldeo",
+      "number": "GG07",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG07_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg08": {
+      "setId": "swsh12.5gg",
+      "name": "Electivire",
+      "number": "GG08",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG08_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg09": {
+      "setId": "swsh12.5gg",
+      "name": "Toxtricity",
+      "number": "GG09",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG09_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg10": {
+      "setId": "swsh12.5gg",
+      "name": "Mew",
+      "number": "GG10",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG10_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg11": {
+      "setId": "swsh12.5gg",
+      "name": "Lunatone",
+      "number": "GG11",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG11_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg12": {
+      "setId": "swsh12.5gg",
+      "name": "Deoxys",
+      "number": "GG12",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG12_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg13": {
+      "setId": "swsh12.5gg",
+      "name": "Diancie",
+      "number": "GG13",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG13_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg14": {
+      "setId": "swsh12.5gg",
+      "name": "Comfey",
+      "number": "GG14",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG14_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg15": {
+      "setId": "swsh12.5gg",
+      "name": "Solrock",
+      "number": "GG15",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG15_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg16": {
+      "setId": "swsh12.5gg",
+      "name": "Absol",
+      "number": "GG16",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG16_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg17": {
+      "setId": "swsh12.5gg",
+      "name": "Thievul",
+      "number": "GG17",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG17_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg18": {
+      "setId": "swsh12.5gg",
+      "name": "Magnezone",
+      "number": "GG18",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG18_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg19": {
+      "setId": "swsh12.5gg",
+      "name": "Altaria",
+      "number": "GG19",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG19_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg20": {
+      "setId": "swsh12.5gg",
+      "name": "Latias",
+      "number": "GG20",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG20_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg21": {
+      "setId": "swsh12.5gg",
+      "name": "Hisuian Goodra",
+      "number": "GG21",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG21_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg22": {
+      "setId": "swsh12.5gg",
+      "name": "Ditto",
+      "number": "GG22",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG22_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg23": {
+      "setId": "swsh12.5gg",
+      "name": "Dunsparce",
+      "number": "GG23",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG23_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg24": {
+      "setId": "swsh12.5gg",
+      "name": "Miltank",
+      "number": "GG24",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG24_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg25": {
+      "setId": "swsh12.5gg",
+      "name": "Bibarel",
+      "number": "GG25",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG25_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg26": {
+      "setId": "swsh12.5gg",
+      "name": "Riolu",
+      "number": "GG26",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG26_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg27": {
+      "setId": "swsh12.5gg",
+      "name": "Swablu",
+      "number": "GG27",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG27_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg28": {
+      "setId": "swsh12.5gg",
+      "name": "Duskull",
+      "number": "GG28",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG28_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg29": {
+      "setId": "swsh12.5gg",
+      "name": "Bidoof",
+      "number": "GG29",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG29_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg30": {
+      "setId": "swsh12.5gg",
+      "name": "Pikachu",
+      "number": "GG30",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG30_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg31": {
+      "setId": "swsh12.5gg",
+      "name": "Turtwig",
+      "number": "GG31",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG31_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg32": {
+      "setId": "swsh12.5gg",
+      "name": "Paras",
+      "number": "GG32",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG32_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg33": {
+      "setId": "swsh12.5gg",
+      "name": "Poochyena",
+      "number": "GG33",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG33_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12.5gg-gg34": {
+      "setId": "swsh12.5gg",
+      "name": "Mareep",
+      "number": "GG34",
+      "label": "Illustration Rare (IR)",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12pt5gg/GG34_hires.png",
+      "classificationReference": "https://www.pokemon.com/uk/pokemon-tcg/pokemon-cards/series/swsh12pt5gg/GG01",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh11tg-tg01": {
+      "setId": "swsh11tg",
+      "name": "Parasect",
+      "number": "TG01",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11tg/TG01_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh11tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh11tg-tg02": {
+      "setId": "swsh11tg",
+      "name": "Roserade",
+      "number": "TG02",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11tg/TG02_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh11tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh11tg-tg03": {
+      "setId": "swsh11tg",
+      "name": "Charizard",
+      "number": "TG03",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11tg/TG03_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh11tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh11tg-tg04": {
+      "setId": "swsh11tg",
+      "name": "Chandelure",
+      "number": "TG04",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11tg/TG04_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh11tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh11tg-tg05": {
+      "setId": "swsh11tg",
+      "name": "Pikachu",
+      "number": "TG05",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11tg/TG05_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh11tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh11tg-tg06": {
+      "setId": "swsh11tg",
+      "name": "Gengar",
+      "number": "TG06",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11tg/TG06_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh11tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh11tg-tg07": {
+      "setId": "swsh11tg",
+      "name": "Banette",
+      "number": "TG07",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11tg/TG07_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh11tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh11tg-tg08": {
+      "setId": "swsh11tg",
+      "name": "Hisuian Arcanine",
+      "number": "TG08",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11tg/TG08_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh11tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh11tg-tg09": {
+      "setId": "swsh11tg",
+      "name": "Spiritomb",
+      "number": "TG09",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11tg/TG09_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh11tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh11tg-tg10": {
+      "setId": "swsh11tg",
+      "name": "Snorlax",
+      "number": "TG10",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11tg/TG10_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh11tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh11tg-tg11": {
+      "setId": "swsh11tg",
+      "name": "Castform",
+      "number": "TG11",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh11tg/TG11_hires.png",
+      "classificationReference": "https://www.pokemon.com/br/pokemon-estampas-ilustradas/cartas-de-pokemon/series/swsh11tg/TG01/",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
+    },
+    "swsh12tg-tg10": {
+      "setId": "swsh12tg",
+      "name": "Smeargle",
+      "number": "TG10",
+      "label": "Trainer Gallery Holo Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/swsh12tg/TG10_hires.png",
+      "classificationReference": "https://www.pokemon.com/us/pokemon-tcg/pokemon-cards/series/swsh12tg/TG02",
+      "classificationNote": "Exact English scan verified. Label follows the publisher-confirmed ordinary Gallery rarity group (representative official card entry); the legacy single white star is retained."
     }
   }
 }
