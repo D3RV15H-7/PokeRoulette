@@ -3308,6 +3308,38 @@
       "symbol": "black-star",
       "reference": "https://images.pokemontcg.io/xy12/113_hires.png",
       "classificationReference": "https://www.pokemon.com/static-assets/content-assets/cms2/pdf/trading-card-game/checklist/xy12_web_cardlist_en.pdf"
+    },
+    "hgss1-one": {
+      "setId": "hgss1",
+      "name": "Alph Lithograph",
+      "number": "ONE",
+      "label": "Ultra Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/hgss1/ONE_hires.png"
+    },
+    "hgss2-two": {
+      "setId": "hgss2",
+      "name": "Alph Lithograph",
+      "number": "TWO",
+      "label": "Ultra Rare",
+      "symbol": "black-star",
+      "reference": "https://images.pokemontcg.io/hgss2/TWO_hires.png"
+    },
+    "hgss3-three": {
+      "setId": "hgss3",
+      "name": "Alph Lithograph",
+      "number": "THREE",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/hgss3/THREE_hires.png"
+    },
+    "cel25-24": {
+      "setId": "cel25",
+      "name": "Professor's Research (Professor Oak)",
+      "number": "24",
+      "label": "Ultra Rare",
+      "symbol": "silver-star",
+      "reference": "https://images.pokemontcg.io/cel25/24_hires.png"
     }
   }
 }

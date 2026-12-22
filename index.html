@@ -20366,8 +20366,22 @@ function resolveZoomRarityRecord(record){
     const row=ZOOM_RARITY_GUIDE_ROWS.find(row=>row[3]===key);
     if(row)return row;
   }
-  // Older Ultra Rares and rarities outside the guide aren't assigned a modern
-  // star count. Show their catalogue label behind a neutral information icon.
+  // A catalogue-confirmed Ultra Rare from the EX/GX/V eras uses the era's
+  // representative single white/silver star, rather than the modern pair.
+  // Representative English scans: bw2-97, xy10-20, g1-1, dc1-6, sm7.5-11,
+  // sm9-176, swsh3.5-69, swsh11tg-TG23 and swsh12.5gg-GG61.
+  // Exact scanned black/white exceptions above remain authoritative; promo
+  // products and unrelated rarities are not covered by this rule.
+  if(key==='ultra rare'&&/^(?:(?:bw|xy|sm|swsh)\d|g1$|dc1$)/i.test(record.setId)){
+    return ['Ultra Rare','★','silver','legacy silver star'];
+  }
+  // Some source records labelled Ultra Rare were more precisely classified as
+  // Rare Holo GX by the English checklist reference. Keep that classification;
+  // the verified Sun & Moon GX scans use the same representative single star.
+  if(key==='rare holo gx'&&/^sm\d/i.test(record.setId)){
+    return ['Rare Holo GX','★','silver','legacy silver star'];
+  }
+  // Unconfirmed special rarities remain identifiable without inventing a mark.
   const label=record.classifiedRarity||key.replace(/\b[a-z]/g,char=>char.toUpperCase());
   return [label,'ⓘ','neutral','other:'+key];
 }

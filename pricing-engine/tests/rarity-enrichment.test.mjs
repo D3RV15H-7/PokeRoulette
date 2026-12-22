@@ -109,9 +109,9 @@ test('verified print marks distinguish GX, legacy Ultra and Rainbow Rare even wi
     assert.equal(sandbox.resolveZoomRarityGuideRow({...sample,name:'Different printing'}),null);
   }
   const [id,unverified]=Object.entries(record.cards).find(([,r])=>r.setId==='sm12'&&r.rarity==='Ultra Rare'&&!r.printedSymbol);
-  assert.equal(sandbox.resolveZoomRarityGuideRow({id,name:unverified.name,number:unverified.number})[2],'neutral');
+  assert.equal(sandbox.resolveZoomRarityGuideRow({id,name:unverified.name,number:unverified.number})[2],'silver');
 });
-test('English reference refines broad legacy rarity labels without assigning printed symbols',async()=>{
+test('English reference refines broad legacy rarity labels; GX uses the legacy representative mark',async()=>{
   await sandbox.loadPublishedCardRarities();
   const cases=[
     ['sm5-90','Ultra Rare','Rare Holo GX'],
@@ -124,7 +124,7 @@ test('English reference refines broad legacy rarity labels without assigning pri
     assert.equal(row.classifiedRarity,label);
     assert.match(row.classificationReference,/github\.com\/PokemonTCG\/pokemon-tcg-data\/blob\/[a-f0-9]{40}\//);
     const card={id,name:row.name,number:row.number};
-    assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow(card)).slice(0,3),[label,'ⓘ','neutral']);
+    assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow(card)).slice(0,3),label==='Rare Holo GX'?[label,'★','silver']:[label,'ⓘ','neutral']);
     assert.equal(sandbox.resolveZoomRarityGuideRow({...card,number:'999999'}),null);
     assert.equal(sandbox.resolveZoomRarityGuideRow({...card,name:'Different card'}),null);
   }
@@ -136,9 +136,10 @@ test('English reference refines broad legacy rarity labels without assigning pri
 
 test('legacy Ultra Rare never gets the modern two-silver-star symbol',async()=>{
   await sandbox.loadPublishedCardRarities();
-  const [id,row]=Object.entries(record.cards).find(([,r])=>r.rarity.toLowerCase()==='ultra rare'&&/^sm\d/.test(r.setId)&&!r.printedSymbol);
+  const [id,row]=Object.entries(record.cards).find(([,r])=>r.rarity.toLowerCase()==='ultra rare'&&/^sm\d/.test(r.setId)&&!r.printedSymbol&&!r.classifiedRarity);
   const {action}=renderRarityCase({id,name:row.name,number:row.number,setName:'Legacy Set'});
-  assert.equal(action.children[0].children[0].className,'tcg-rarity-guide-symbol neutral');
+  assert.equal(action.children[0].children[0].className,'tcg-rarity-guide-symbol silver');
+  assert.equal(action.children[0].children[0].children[0].children.length,1);
   assert.equal(action.children[0].attributes['aria-label'],'Ultra Rare; open rarity guide');
 });
 
@@ -248,4 +249,24 @@ test('printed XY and Prism stars follow exact artwork even when the rarity label
     assert.equal(row.printedSymbol,symbol);
     assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})).slice(0,3),[label,'★',color]);
   }
+});
+
+test('era-specific Ultra Rare rules use single silver stars, preserve exact printed exceptions and leave promos alone',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  for(const id of ['bw2-97','xy10-20','g1-1','dc1-6','sm7.5-11','swsh3.5-69','swsh12.5gg-gg35']){
+    const row=record.cards[id];if(!row)continue;
+    assert.equal(row.rarity,'Ultra Rare',id);
+    assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})),['Ultra Rare','★','silver','legacy silver star']);
+    assert.equal(sandbox.resolveZoomRarityGuideRow({id,name:'Wrong card',number:row.number}),null);
+  }
+  for(const [id,color] of [['hgss1-one','ink'],['hgss2-two','ink'],['hgss3-three','silver'],['cel25-24','silver']]){
+    const row=record.cards[id];assert.ok(row,id);
+    assert.ok(row.printedSymbol,id);
+    assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})).slice(0,3),['Ultra Rare','★',color]);
+  }
+  assert.deepEqual(Array.from(sandbox.resolveZoomRarityRecord({setId:'sv01',rarity:'Ultra Rare'})).slice(0,3),['Ultra Rare','★★','silver']);
+  assert.equal(sandbox.resolveZoomRarityRecord({setId:'swshp',rarity:'Ultra Rare'})[2],'neutral');
+  assert.equal(sandbox.resolveZoomRarityRecord({setId:'sm9',rarity:'Secret Rare'})[2],'neutral');
+  assert.equal(sandbox.resolveZoomRarityRecord({setId:'sm9',rarity:'None'}),null);
+  assert.deepEqual(Array.from(sandbox.resolveZoomRarityRecord({setId:'sm9',rarity:'Ultra Rare',printedSymbol:'black-star',printedRarity:'Ultra Rare'})).slice(0,3),['Ultra Rare','★','ink']);
 });
