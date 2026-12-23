@@ -447,11 +447,13 @@ test('30th Celebration resolves all 161 main and RGB cards to eight real rarity 
   assert.equal(sandbox.resolveZoomRarityRecord({setId:'bw1',rarity:'Pikachu Rare'})[2],'neutral');
 });
 
-test('Dex preview overlays a compact collection button at the lower-right card corner without changing Sets',()=>{
+test('Dex preview button stays inside the moving carousel card and follows recycled centre slots',()=>{
   assert.match(source,/zoomContainer\?\.toggleAttribute\('data-dex-view', !activeTcgSet\)/);
-  assert.match(source,/<div class="tcg-zoom-view-area" id="zoomViewArea">[\s\S]*?id="zoomDexActionRow"[\s\S]*?data-offset="-2"/);
-  assert.match(source,/#zoomDexActionRow\{[\s\S]*?bottom:max\(0px,calc\(50% - var\(--zoom-card-height,0px\) \/ 2 \+ 5px\)\);[\s\S]*?right:max\(0px,calc\(50% - var\(--zoom-card-width,0px\) \/ 2 \+ 5px\)\)/);
+  assert.match(source,/<div class="flat-card-container tcg-carousel-card" data-offset="0">\s*<img[^>]*id="tcgZoomImg"[^>]*>\s*<div class="zoom-dex-action-row" id="zoomDexActionRow"/);
+  assert.match(source,/#zoomDexActionRow\{[^}]*bottom:5px;right:5px;/);
   assert.match(source,/#zoomDexActionRow \.zoom-check-circle\{\s*min-height:24px/);
+  assert.match(source,/function renderZoomCarousel\(\) \{[\s\S]*?centreSlot\.appendChild\(dexActionRow\)/);
+  assert.match(source,/function commitZoomCarousel\(direction\)[\s\S]*?slot.dataset.offset = String\(offset\);[\s\S]*?updateZoomModalContent\(\)/);
   assert.match(source,/height - \(landscape \? 12 : 80\)/);
   assert.match(source,/event.target.closest\?\.\('#zoomDexActionRow'\)/);
 });

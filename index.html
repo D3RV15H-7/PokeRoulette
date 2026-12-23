@@ -5567,9 +5567,6 @@ html body .modal.dock-page-leaving {
         </button>
         <div class="tcg-zoom-meta" id="tcgZoomMeta">Set · Number</div>
       </div>
-      <div class="zoom-dex-action-row" id="zoomDexActionRow" style="display:none">
-        <button type="button" class="zoom-check-circle" id="zoomCheckCircle" onclick="toggleZoomCardOwned(event)" aria-pressed="false"><span id="zoomCheckLabel">Add to Dex</span><span class="zoom-check-box" aria-hidden="true">✓</span></button>
-      </div>
       <div class="flat-card-container tcg-carousel-card" data-offset="-2" aria-hidden="true" hidden>
         <img class="tcg-zoom-img" alt="Earlier card" />
       </div>
@@ -5578,6 +5575,9 @@ html body .modal.dock-page-leaving {
       </div>
       <div class="flat-card-container tcg-carousel-card" data-offset="0">
         <img class="tcg-zoom-img" id="tcgZoomImg" alt="Card HD" onerror="handleTcgImageError(this)" />
+        <div class="zoom-dex-action-row" id="zoomDexActionRow" style="display:none">
+          <button type="button" class="zoom-check-circle" id="zoomCheckCircle" onclick="toggleZoomCardOwned(event)" aria-pressed="false"><span id="zoomCheckLabel">Add to Dex</span><span class="zoom-check-box" aria-hidden="true">✓</span></button>
+        </div>
       </div>
       <div class="flat-card-container tcg-carousel-card" data-offset="1" role="button" tabindex="0" aria-label="Next card" onclick="navigateZoomCard(1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigateZoomCard(1);}" hidden>
         <img class="tcg-zoom-img" alt="Next card" />
@@ -22681,6 +22681,12 @@ function paintZoomCarousel(drag = 0) {
 function renderZoomCarousel() {
   cancelZoomCarousel();
   if (!zoomViewArea) return;
+  // The carousel recycles actual slots. Reparent the same control to the
+  // promoted centre slot only after the swipe settles, keeping it attached
+  // to the outgoing card for every animation frame.
+  const dexActionRow = document.getElementById('zoomDexActionRow');
+  const centreSlot = zoomViewArea.querySelector('.tcg-carousel-card[data-offset="0"]');
+  if (dexActionRow && centreSlot && dexActionRow.parentElement !== centreSlot) centreSlot.appendChild(dexActionRow);
   zoomViewArea.querySelectorAll('.tcg-carousel-card').forEach(slot => {
     const offset = Number(slot.dataset.offset);
     const card = currentCardsList[currentZoomIndex + offset];
@@ -22847,6 +22853,7 @@ if (zoomViewArea) {
       else toggleZoomCardMagnifier();
     };
     slot.onkeydown = event => {
+      if (event.target.closest?.('#zoomDexActionRow')) return;
       const direction = Number(slot.dataset.offset);
       if (['Enter', ' '].includes(event.key)) {
         event.preventDefault();
@@ -26296,13 +26303,12 @@ async function battleStart(){
 #tcgZoomMeta .tcg-zoom-meta-number::before{content:"·";margin-inline-end:.28rem;}
 .tcg-zoom-jump-row:has(.zoom-rarity-action:not(:empty)){grid-template-columns:minmax(40px,1fr) minmax(0,auto) minmax(85px,1fr);}
 .zoom-centre-controls{grid-area:1/2;display:flex;align-items:center;justify-content:center;gap:.32rem;min-width:0;}
-/* Compact Dex-only toggle over the lower-right corner of the centre card.
-   Position against the same measured card dimensions as the carousel. */
+/* The Dex toggle is a child of the active carousel slot, so it moves,
+   scales and clips with the card throughout the swipe. */
 #zoomContainer:not([data-dex-view]) #zoomDexActionRow{display:none!important;}
 #zoomDexActionRow{
   position:absolute;z-index:6;width:auto;min-height:0;
-  bottom:max(0px,calc(50% - var(--zoom-card-height,0px) / 2 + 5px));
-  right:max(0px,calc(50% - var(--zoom-card-width,0px) / 2 + 5px));
+  bottom:5px;right:5px;
 }
 #zoomDexActionRow .zoom-check-circle{
   min-height:24px;padding:2px 5px;gap:4px;font-size:10px;border-width:1.5px;
