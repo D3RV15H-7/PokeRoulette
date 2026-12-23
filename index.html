@@ -20212,7 +20212,8 @@ const PUBLISHED_RARITY_NAME_ALIASES={
 function resolvePublishedCardRarity(card){
   if(!card||!publishedRarityIndex?.cards)return null;
   const ids=[card._tcgDexDetailId,card.id];
-  const ownName=normalizeRarityIdentity(card.name);
+  const rarityName=value=>normalizeRarityIdentity(value).replace(/-(ex|gx)\b/g,' $1').replace(/\s*([♀♂δ])\s*/g,'$1');
+  const ownName=rarityName(card.name);
   const ownNumber=normalizeRarityIdentity(card.number||card.localId);
   for(const idValue of ids){
     let id=String(idValue||'').toLowerCase();
@@ -20229,7 +20230,7 @@ function resolvePublishedCardRarity(card){
     }
     const row=publishedRarityIndex.cards[id];
     if(!row||!row.rarity)continue;
-    const publishedName=normalizeRarityIdentity(row.name);
+    const publishedName=rarityName(row.name);
     const aliases=PUBLISHED_RARITY_NAME_ALIASES[id];
     if(publishedName!==ownName&&!(aliases?.includes(publishedName)&&aliases.includes(ownName)))continue;
     if(normalizeRarityNumber(row.number)!==normalizeRarityNumber(ownNumber))continue;
@@ -20488,8 +20489,8 @@ const ZOOM_SPECIAL_RARITY_RULES={
   'radiant rare':[/^swsh(?:10(?:\.5)?|11|12(?:\.5)?)$/,'Radiant Rare','★','silver','legacy silver star'],
   'amazing rare':[/^swsh4(?:\.5)?$/,'Amazing Rare','A','amazing'],
   // HS—Triumphant checklist and the English Prime and LEGEND card scans.
-  'rare prime':[/^hgss4$/,'Rare Prime','★','silver'],
-  'legend':[/^hgss4$/,'LEGEND','★','gold'],
+  'rare prime':[/^hgss[1-4]$/,'Rare Prime','★','silver'],
+  'legend':[/^hgss[1-4]$/,'LEGEND','★','gold'],
 };
 const ZOOM_PROMO_RARITY_ROW=Object.freeze(['Promo','★','promo','promo']);
 // Collector-defined badge for the two anniversary reprint subsets. The
@@ -20916,6 +20917,28 @@ function resolveZoomRarityRecord(record){
   if(key==='rare holo gx'&&/^sm\d/i.test(record.setId)){
     return ['Rare Holo GX','★','silver','legacy silver star'];
   }
+  // Exact numbered English checklist classifications refine generic Rare and
+  // Ultra Rare labels; scan-confirmed marks above always take precedence.
+  if(key==='rare holo ex'&&/^(?:ex\d+|bw\d+|xy\d+|g1$|dc1$)/i.test(record.setId)){
+    return [/^ex\d/.test(record.setId)?'Rare Holo ex':'Rare Holo EX','★','silver','legacy silver star'];
+  }
+  if(key==='rare holo lv.x'&&/^(?:dp|pl)\d$/i.test(record.setId)){
+    // SH-numbered shiny parallels are not LV.X despite some provider labels.
+    if(/^SH\d+$/i.test(record.number))return ['Rare','★','ink','rare'];
+    return ['Rare Holo Lv.X','★','silver','legacy silver star'];
+  }
+  if(key==='gold star rare'&&/^ex\d+$/i.test(record.setId))return ['Gold Star Rare','★','gold','gold star rare'];
+  if(key==='shining rare'&&/^neo[34]$/i.test(record.setId))return ['Shining Rare',record.setId==='neo4'?'★★★':'★','ink','shining rare'];
+  if(key==='ace spec rare'&&/^bw\d+$/i.test(record.setId))return ['ACE SPEC Rare','★','silver','legacy ace spec'];
+  if(key==='shiny rare gx'&&record.setId==='sma')return ['Shiny Rare GX','★','silver','legacy shiny gx'];
+  if(key==='shiny rare'&&record.setId==='sma')return ['Shiny Rare','★','ink','legacy shiny rare'];
+  if(key==='shiny rare'&&record.setId==='swsh4.5sv')return ['Shiny Rare','★','silver','legacy shiny rare'];
+  if(key==='shiny rare'&&/^(?:dp|pl)\d$/.test(record.setId))return ['Rare','★','ink','rare'];
+  if(/^shiny rare v(?:max)?$/.test(key)&&record.setId==='swsh4.5sv'){
+    return [key.endsWith('vmax')?'Shiny Rare VMAX':'Shiny Rare V','★','silver','legacy shiny rare'];
+  }
+  if(key==='ultra rare'&&record.setId==='sma')return ['Ultra Rare','★','silver','legacy silver star'];
+  if(key==='secret rare'&&/^(?:base|gym|neo|ecard|ex|dp|pl|hgss|lc)/i.test(record.setId))return ['Secret Rare','★','ink','legacy secret rare'];
   // Legacy Gold/Shiny/Secret and Rainbow cards share the single white star
   // on their English prints (BW, XY, SM and SWSH). The label still comes from
   // exact catalogue classification; modern Hyper Rare etc. retain their own
@@ -21000,13 +21023,20 @@ function createZoomRarityGuideSymbol(row){
   return symbol;
 }
 const ZOOM_RARITY_ORDER=[
-  'common','uncommon','rare','holo rare','trainer gallery holo rare','double rare','rare holo ex',
-  'rare holo gx','holo rare v','holo rare vmax','holo rare vstar','rare holo v','rare holo vmax','rare holo vstar','ultra rare','break rare','prism star rare','rare prime','legend',
-  'illustration rare (ir)','special illustration rare (sir)','hyper rare','mega hyper rare',
-  'shiny rare','shiny ultra rare','ace spec rare','mega attack rare','black white rare',
-  'pikachu rare','futuristic rare','rgb rare',
-  'radiant rare','amazing rare','rainbow rare','secret rare','promo'
+  'common','uncommon','rare','holo rare','trainer gallery holo rare',
+  'break rare','prism star rare','radiant rare','amazing rare','double rare','ace spec rare',
+  'rare holo ex','rare holo lv.x','rare prime','legend','rare holo gx',
+  'holo rare v','holo rare vmax','holo rare vstar','rare holo v','rare holo vmax','rare holo vstar',
+  'ultra rare','illustration rare (ir)','special illustration rare (sir)',
+  'shiny rare','shiny rare gx','shiny rare v','shiny rare vmax','shiny ultra rare',
+  'shining rare','gold star rare','mega attack rare','hyper rare','mega hyper rare','black white rare',
+  'pikachu rare','futuristic rare','rgb rare','rainbow rare','secret rare','classic collection','promo'
 ];
+function zoomRarityOrder(row){
+  const label=String(row?.[0]||'').toLowerCase().trim();
+  const i=ZOOM_RARITY_ORDER.indexOf(label);
+  return i<0?ZOOM_RARITY_ORDER.length:i;
+}
 let zoomRaritySetCache={index:null,rows:new Map()};
 const zoomRarityRowIdentity=row=>row[3]==='futuristic rare'?'Futuristic Rare|★':row.slice(0,3).join('|');
 function getZoomSetRarityRows(card,activeRow){
@@ -21019,7 +21049,7 @@ function getZoomSetRarityRows(card,activeRow){
       const row=[proof[2],proof[3],proof[4],activeRow[3]];
       unique.set(zoomRarityRowIdentity(row),row);
     }
-    return [...unique.values()].sort((a,b)=>ZOOM_RARITY_ORDER.indexOf(a[0].toLowerCase())-ZOOM_RARITY_ORDER.indexOf(b[0].toLowerCase()));
+    return [...unique.values()].sort((a,b)=>zoomRarityOrder(a)-zoomRarityOrder(b)||a[0].localeCompare(b[0]));
   }
   const setId=resolvePublishedCardRarity(card)?.setId;
   if(!setId)return activeRow?[activeRow]:[];
@@ -21036,12 +21066,8 @@ function getZoomSetRarityRows(card,activeRow){
         ? [row[0],'★/★','future-pair',row[3]] : row);
     }
     const known=new Set([...unique.values()].filter(row=>row[2]!=='neutral').map(row=>row[0].toLowerCase()));
-    const order=row=>{
-      const i=ZOOM_RARITY_ORDER.indexOf(row[0].toLowerCase());
-      return i<0?ZOOM_RARITY_ORDER.length:i;
-    };
     rows=[...unique.values()].filter(row=>row[2]!=='neutral'||!known.has(row[0].toLowerCase()))
-      .sort((a,b)=>order(a)-order(b)||a[0].localeCompare(b[0]));
+      .sort((a,b)=>zoomRarityOrder(a)-zoomRarityOrder(b)||a[0].localeCompare(b[0]));
     zoomRaritySetCache.rows.set(setId,rows);
   }
   return rows;

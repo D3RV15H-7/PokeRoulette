@@ -10,6 +10,14 @@ const revision=execFileSync('git',['-C',checkout,'rev-parse','HEAD'],{encoding:'
 const directory=join(checkout,'cards','en');
 const labels={
   'Rare Holo GX':'Rare Holo GX',
+  'Rare Holo':'Holo Rare',
+  'Rare Holo EX':'Rare Holo EX',
+  'Rare Secret':'Secret Rare',
+  'Rare Holo Star':'Gold Star Rare',
+  'Rare Shining':'Shining Rare',
+  'Rare ACE':'ACE SPEC Rare',
+  'Rare Shiny GX':'Shiny Rare GX',
+  'Rare Ultra':'Ultra Rare',
   'Rare Rainbow':'Rainbow Rare',
   'Rare BREAK':'BREAK Rare',
   'Rare Prism Star':'Prism Star Rare',
@@ -19,8 +27,15 @@ for(const file of (await readdir(directory)).sort()){
   if(!/^[a-z0-9]+\.json$/.test(file))continue;
   const setId=file.slice(0,-5);
   for(const row of JSON.parse(await readFile(join(directory,file),'utf8'))){
-    const label=labels[row.rarity];
-    if(!label||!/^\d+$/.test(row.number)||row.id!==setId+'-'+row.number||!row.name)continue;
+    let label=labels[row.rarity];
+    // Scan-confirmed diamond marks; do not apply broad Common/Uncommon swaps.
+    // https://images.pokemontcg.io/dp4/58_hires.png, /dp4/59_hires.png,
+    // /sm2/124_hires.png, /sm2/130_hires.png, /sm3/116_hires.png.
+    if(row.rarity==='Uncommon'&&['dp4-58','dp4-59','sm2-124','sm2-130','sm3-116'].includes(row.id))label='Uncommon';
+    if(row.rarity==='Rare'&&/^SH\d+$/i.test(row.number)&&/^(?:dp|pl)\d$/.test(setId))label='Shiny Rare';
+    if(row.rarity==='Rare Holo EX'&&/^ex\d+$/.test(setId))label='Rare Holo ex';
+    if(row.rarity==='Rare Ultra'&&!['sma','swsh12tg'].includes(setId))continue;
+    if(!label||!/^([A-Z]+)?\d+$/i.test(row.number)||row.id!==setId+'-'+row.number||!row.name)continue;
     if(cards[row.id])throw Error('Duplicate rarity identity '+row.id);
     cards[row.id]=[setId,row.number,row.name,label];
   }

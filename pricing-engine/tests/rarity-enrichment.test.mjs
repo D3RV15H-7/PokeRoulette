@@ -163,7 +163,7 @@ test('special printed symbols follow the verified set and rarity, not foil or nu
     assert.equal(sandbox.resolveZoomRarityGuideRow({...card,finish:'Reverse Holo'})[1],marks);
   }
   const [id,old]=Object.entries(record.cards).find(([,r])=>r.setId==='sma'&&r.rarity.toLowerCase()==='shiny rare');
-  assert.equal(sandbox.resolveZoomRarityGuideRow({id,name:old.name,number:old.number})[2],'neutral');
+  assert.equal(sandbox.resolveZoomRarityGuideRow({id,name:old.name,number:old.number})[2],'ink');
   const [unknownId,unknown]=Object.entries(record.cards).find(([,r])=>r.rarity==='None');
   assert.equal(sandbox.resolveZoomRarityGuideRow({id:unknownId,name:unknown.name,number:unknown.number}),null);
 });
@@ -228,7 +228,7 @@ test('the four Detective Pikachu Ultra Rares have one white star without changin
   await sandbox.loadPublishedCardRarities();
   for(const n of [5,9,12,17]){
     const id='det1-'+n,row=record.cards[id];
-    assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})),['Ultra Rare','★','silver','legacy silver star']);
+    assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})),[id==='xy10-20'?'Rare Holo EX':id==='sm7.5-11'?'Rare Holo GX':'Ultra Rare','★','silver','legacy silver star']);
   }
   const id='det1-6',row=record.cards[id];
   assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})),['Rare','★','ink','rare']);
@@ -256,7 +256,7 @@ test('era-specific Ultra Rare rules use single silver stars, preserve exact prin
   for(const id of ['bw2-97','xy10-20','dc1-6','sm7.5-11','swsh3.5-69','swsh12.5gg-gg35']){
     const row=record.cards[id];if(!row)continue;
     assert.equal(row.rarity,'Ultra Rare',id);
-    assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})),['Ultra Rare','★','silver','legacy silver star']);
+    assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})),[id==='xy10-20'?'Rare Holo EX':id==='sm7.5-11'?'Rare Holo GX':'Ultra Rare','★','silver','legacy silver star']);
     assert.equal(sandbox.resolveZoomRarityGuideRow({id,name:'Wrong card',number:row.number}),null);
   }
   for(const [id,color] of [['hgss1-one','ink'],['hgss2-two','ink'],['hgss3-three','silver'],['cel25-24','silver']]){
@@ -553,4 +553,42 @@ test('rarity key places ordinary EX, GX and V Holo Rare categories before Ultra 
  }
  assert.ok(order.indexOf('double rare')<order.indexOf('ultra rare'));
  assert.ok(order.indexOf('ultra rare')<order.indexOf('illustration rare (ir)'));
+});
+
+test('cross-era rarity refinements use precise English identities and preserve the known scan exceptions',async()=>{
+ await sandbox.loadPublishedCardRarities();
+ for(const [id,label,mark,colour] of [
+  ['base1-4','Holo Rare','★','ink'],['ex12-83','Rare Holo ex','★','silver'],
+  ['xy1-1','Rare Holo EX','★','silver'],['bw4-5','Rare Holo EX','★','silver'],
+  ['ex12-90','Gold Star Rare','★','gold'],['neo4-107','Shining Rare','★★★','ink'],
+  ['dp1-121','Rare Holo Lv.X','★','silver'],['dp7-sh1','Rare','★','ink'],
+  ['hgss1-105','Rare Prime','★','silver'],['hgss1-111','LEGEND','★','gold'],
+  ['sma-sv1','Shiny Rare','★','ink'],['sma-sv47','Shiny Rare GX','★','silver'],
+  ['sma-sv81','Ultra Rare','★','silver'],['swsh4.5sv-sv001','Shiny Rare','★','silver'],
+  ['swsh4.5sv-sv107','Shiny Rare VMAX','★','silver'],['swsh12tg-tg24','Ultra Rare','★','silver'],
+  ['sm7.5-7','Prism Star Rare','★','ink'],['sm7.5-61','Prism Star Rare','★','ink'],
+  ['dp4-58','Uncommon','◆','ink'],['dp4-59','Uncommon','◆','ink'],
+  ['pl4-89','Uncommon','◆','ink'],['dp4-40','Uncommon','◆','ink'],
+  ['sm2-124','Uncommon','◆','ink'],['sm2-130','Uncommon','◆','ink'],['sm3-116','Uncommon','◆','ink'],
+ ]){
+   const row=record.cards[id]; assert.ok(row,id);
+   const card={id,name:row.name,number:row.number};
+   assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow(card)).slice(0,3),[label,mark,colour],id);
+   assert.equal(sandbox.resolveZoomRarityGuideRow({...card,name:'Different card'}),null,id);
+ }
+ assert.equal(sandbox.resolveZoomRarityGuideRow({id:'ex15-56',name:'Nidoran♀ δ',number:'56'})[0],'Common');
+});
+test('every published rarity key uses a stable ascending category order',async()=>{
+ await sandbox.loadPublishedCardRarities();
+ const samples=new Map();
+ for(const [id,row] of Object.entries(record.cards)){
+   if(!samples.has(row.setId))samples.set(row.setId,{id,name:row.name,number:row.number});
+ }
+ assert.ok(samples.size>=200);
+ for(const [setId,card] of samples){
+   const row=sandbox.resolveZoomRarityGuideRow(card);
+   const rows=sandbox.getZoomSetRarityRows(card,row);
+   const order=Array.from(rows,sandbox.zoomRarityOrder);
+   assert.deepEqual(order,[...order].sort((a,b)=>a-b),setId);
+ }
 });

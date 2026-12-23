@@ -2,6 +2,22 @@
   "schemaVersion": 1,
   "method": "Exact printed mark verified against matching English card artwork and catalogue identity. A single silver star is not a rarity classification by itself.",
   "cards": {
+"sm7.5-7": {
+  "setId": "sm7.5",
+  "name": "Victini ◇",
+  "number": "7",
+  "label": "Prism Star Rare",
+  "symbol": "black-star",
+  "reference": "https://images.pokemontcg.io/sm75/7_hires.png"
+},
+"sm7.5-61": {
+  "setId": "sm7.5",
+  "name": "Lance ◇",
+  "number": "61",
+  "label": "Prism Star Rare",
+  "symbol": "black-star",
+  "reference": "https://images.pokemontcg.io/sm75/61_hires.png"
+},
     "sm12-1": {
       "setId": "sm12",
       "name": "Venusaur & Snivy GX",

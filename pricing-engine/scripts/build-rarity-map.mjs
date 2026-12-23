@@ -34,12 +34,34 @@ const reference=JSON.parse(await readFile(new URL('./reference-card-classificati
 if(reference.schemaVersion!==1||reference.source!=='https://github.com/PokemonTCG/pokemon-tcg-data'||
     !/^[a-f0-9]{40}$/.test(reference.revision))throw Error('Invalid classification reference');
 const canRefine={
+  'Uncommon':new Set(['common','rare']),
+  'Holo Rare':new Set(['rare','rare holo','holo rare']),
+  'Rare Holo EX':new Set(['rare','ultra rare','rare holo ex']),
+  'Rare Holo ex':new Set(['rare','ultra rare','rare holo ex']),
+  'Secret Rare':new Set(['rare','rare secret','secret rare']),
+  'Gold Star Rare':new Set(['rare','ultra rare','rare holo star']),
+  'Shining Rare':new Set(['rare','rare shining']),
+  'ACE SPEC Rare':new Set(['rare','rare ace']),
+  'Shiny Rare GX':new Set(['shiny rare','rare shiny gx']),
+  'Shiny Rare':new Set(['rare holo lv.x','rare','shiny rare']),
+  'Ultra Rare':new Set(['shiny rare','full art trainer']),
   'Rare Holo GX':new Set(['rare','ultra rare','rare holo gx']),
   'Rainbow Rare':new Set(['secret rare','rare secret','ultra rare','rainbow rare']),
   'BREAK Rare':new Set(['rare','ultra rare','rare break','break rare']),
   'Prism Star Rare':new Set(['rare','rare holo','holo rare','rare prism star','prism star rare']),
 };
 const classificationEra={
+  'Uncommon':/^(?:dp4|sm[23])$/,
+  'Holo Rare':/^(?:base[1-6]|gym[12]|neo[1-4]|ecard[123]|ex\d+|dp\d|pl\d|hgss\d|bw\d+|xy\d+|sm\d+|swsh\d+|col1|dc1|dv1|pgo)$/,
+  'Rare Holo EX':/^(?:bw\d+|xy\d+|dc1|g1)$/,
+  'Rare Holo ex':/^ex\d+$/,
+  'Secret Rare':/^(?:base[1-6]|gym[12]|neo[1-4]|ecard[123]|ex\d+|dp\d|pl\d|hgss\d|bw\d+|xy\d+|sm\d+|swsh\d+)$/,
+  'Gold Star Rare':/^ex\d+$/,
+  'Shining Rare':/^neo[34]$/,
+  'ACE SPEC Rare':/^bw\d+$/,
+  'Shiny Rare GX':/^sma$/,
+  'Shiny Rare':/^(?:dp|pl)\d$/,
+  'Ultra Rare':/^(?:sma|swsh12tg)$/,
   'Rare Holo GX':/^sm[0-9]+$/,
   'Rainbow Rare':/^(?:sm[0-9]+|swsh[0-9]+|pgo)$/,
   'BREAK Rare':/^xy[0-9]+$/,
@@ -47,12 +69,26 @@ const classificationEra={
 };
 let classifiedRarities=0;
 let classificationSets=new Set();
-for(const [id,[setId,collectorNumber,name,label]] of Object.entries(reference.cards)){
-  if(!validId(id)||id!==setId+'-'+collectorNumber||!name||!Object.hasOwn(canRefine,label))
-    throw Error('Invalid classification identity '+id);
-  const row=cards[id];
-  if(!row||!classificationEra[label].test(setId)||row.source==='verified-override'||row.setId!==setId||
-      number(row.number)!==number(collectorNumber)||identity(row.name)!==identity(name)||
+// Known catalogue aliases map the English reference set IDs to the app's source IDs.
+const referenceSetAliases={base6:'lc',sm35:'sm3.5',sm75:'sm7.5',swsh35:'swsh3.5',swsh45:'swsh4.5',
+  swsh45sv:'swsh4.5sv',swsh12pt5:'swsh12.5',swsh12pt5gg:'swsh12.5gg'};
+const byNumber=new Map();
+for(const [id,row] of Object.entries(cards)){
+  const key=row.setId+'|'+number(row.number);
+  if(!byNumber.has(key))byNumber.set(key,[]);
+  byNumber.get(key).push([id,row]);
+}
+const exactReferenceIdentity=(value,label)=>identity(value).replace(/\s*([♀♂δ])\s*/g,'$1')
+  .replace(/☆/g,'★').replace(/\s*★\s*/g,'★');
+for(const [referenceId,[setId,collectorNumber,name,label]] of Object.entries(reference.cards)){
+  if(!validId(referenceId)||referenceId!==setId+'-'+collectorNumber||!name||!Object.hasOwn(canRefine,label))
+    throw Error('Invalid classification identity '+referenceId);
+  const mappedSet=referenceSetAliases[setId]||setId;
+  const candidates=(byNumber.get(mappedSet+'|'+number(collectorNumber))||[])
+    .filter(([,row])=>exactReferenceIdentity(row.name,label)===exactReferenceIdentity(name,label));
+  if(candidates.length!==1)continue;
+  const [id,row]=candidates[0];
+  if(!classificationEra[label].test(setId)||row.source==='verified-override'||
       !canRefine[label].has(identity(row.rarity)))continue;
   const proof=printed.cards?.[id];
   if(proof&&proof.label!==label)continue;
