@@ -6381,7 +6381,7 @@ function variantDisplayName(value) {
     'masterball': 'Master Ball', 'greatball': 'Great Ball', 'ultraball': 'Ultra Ball',
     'battle-academy-2022-pikachu-60': 'Pikachu Deck 60',
     'em-uk-city':'City Championships', 'em-uk-regional':'Regional Championships', 'em-uk-national':'National Championships',
-    'gamestop': 'GameStop', 'eb-games': 'EB Games', '30th-anniversary': '30th Anniversary',
+    'gamestop': 'GameStop', 'eb-games': 'EB Games', '20th-anniversary':'20th Anniversary', '30th-anniversary': '30th Anniversary',
     '30th-pokeday': '30th PokéDay', 'wotc': 'W Stamp', 'non-holo': 'Non Holo' };
   return names[value] || String(value || '').split('-').map(word => word ? word[0].toUpperCase() + word.slice(1) : '').join(' ');
 }
@@ -8747,7 +8747,30 @@ function canonicalJungleScratchPrinting(number,printing) {
     return normaliseNamedPrinting({type:'holo',stamp:['scratch-error']});
   return printing;
 }
+// Generations: exact numbered booster, Radiant Collection and UK GAME stamp roster.
+// Preserve the standard/reverseHolo keys. Never fabricate parallel RC cards.
+const GENERATIONS_REVIEWED_PRINTINGS = new Map([["1","Venusaur EX",true,false,false],["2","M Venusaur EX",true,false,false],["3","Caterpie",false,true,false],["4","Metapod",false,true,false],["5","Butterfree",true,true,false],["6","Paras",false,true,false],["7","Parasect",false,true,false],["8","Tangela",false,true,true],["9","Pinsir",false,true,false],["10","Leafeon EX",true,false,false],["11","Charizard EX",true,false,false],["12","M Charizard EX",true,false,false],["13","Ninetales EX",true,false,false],["14","Ponyta",false,true,true],["15","Rapidash",false,true,false],["16","Magmar",false,true,false],["17","Blastoise EX",true,false,false],["18","M Blastoise EX",true,false,false],["19","Shellder",false,true,false],["20","Cloyster",false,true,false],["21","Krabby",false,true,false],["22","Magikarp",false,true,true],["23","Gyarados",false,true,false],["24","Vaporeon EX",true,false,false],["25","Articuno",true,false,false],["26","Pikachu",false,true,true],["27","Raichu",true,true,false],["28","Jolteon EX",true,false,false],["29","Zapdos",true,false,false],["30","Zubat",false,true,false],["31","Golbat",false,true,false],["32","Slowpoke",false,true,true],["33","Gastly",false,true,false],["34","Haunter",false,true,false],["35","Gengar",true,true,false],["36","Jynx",false,true,false],["37","Meowstic EX",true,false,false],["38","Diglett",false,true,false],["39","Dugtrio",false,true,false],["40","Machop",false,true,false],["41","Machoke",false,true,false],["42","Machamp",true,true,false],["43","Geodude",false,true,true],["44","Graveler",false,true,false],["45","Golem",true,true,false],["46","Golem EX",true,false,false],["47","Hitmonlee",false,true,false],["48","Hitmonchan",false,true,false],["49","Rhyhorn",false,true,false],["50","Clefairy",false,true,true],["51","Clefable",false,true,false],["52","Mr. Mime",false,true,false],["53","Meowth",false,true,true],["54","Persian",false,true,false],["55","Doduo",false,true,false],["56","Dodrio",false,true,false],["57","Tauros",false,true,false],["58","Snorlax",false,true,false],["59","Clemont",false,true,false],["60","Crushing Hammer",false,true,false],["61","Energy Switch",false,true,false],["62","Evosoda",false,true,false],["63","Imakuni?",false,true,false],["64","Maintenance",false,true,false],["65","Max Revive",false,true,false],["66","Olympia",false,true,false],["67","Poké Ball",false,true,false],["68","Pokémon Center Lady",false,true,false],["69","Pokémon Fan Club",false,true,false],["70","Revitalizer",false,true,false],["71","Red Card",false,true,false],["72","Shauna",false,true,false],["73","Team Flare Grunt",false,true,false],["74","Double Colorless Energy",false,true,false],["75","Grass Energy",false,true,false],["76","Fire Energy",false,true,false],["77","Water Energy",false,true,false],["78","Lightning Energy",false,true,false],["79","Psychic Energy",false,true,false],["80","Fighting Energy",false,true,false],["81","Darkness Energy",false,true,false],["82","Metal Energy",false,true,false],["83","Fairy Energy",false,true,false],["RC1","Chikorita",false,false,false],["RC2","Shroomish",false,false,false],["RC3","Charmander",false,false,false],["RC4","Charmeleon",false,false,false],["RC5","Charizard",true,false,false],["RC6","Flareon EX",true,false,false],["RC7","Snorunt",false,false,false],["RC8","Froslass",true,false,false],["RC9","Raichu",false,false,false],["RC10","Dedenne",true,false,false],["RC11","Wobbuffet",false,false,false],["RC12","Gulpin",false,false,false],["RC13","Jirachi",true,false,false],["RC14","Espurr",false,false,false],["RC15","Meowstic",true,false,false],["RC16","Yveltal",true,false,false],["RC17","Flabébé",false,false,false],["RC18","Floette",true,false,false],["RC19","Swirlix",true,false,false],["RC20","Slurpuff",true,false,false],["RC21","Sylveon EX",true,false,false],["RC22","Diancie",true,false,false],["RC23","Swablu",false,false,false],["RC24","Altaria",true,false,false],["RC25","Fletchling",false,false,false],["RC26","Floral Crown",false,false,false],["RC27","Wally",true,false,false],["RC28","Flareon EX",true,false,false],["RC29","Pikachu",true,false,false],["RC30","Gardevoir EX",true,false,false],["RC31","M Gardevoir EX",true,false,false],["RC32","Sylveon EX",true,false,false]].map(([n,...details])=>[n,details]));
+function reviewedGenerationsOptions(card){
+ const i=String(card?._tcgDexDetailId||card?.id||'');
+ const m=/^g1-(RC\d+|\d+)$/i.exec(i);
+ const sid=String(card?.set?.id||card?.setId||'').toLowerCase();
+ if(!m||(sid&&sid!=='g1')||(card.language&&!/^en(?:-|$)/i.test(card.language)))return null;
+ const n=m[1].toUpperCase(),row=GENERATIONS_REVIEWED_PRINTINGS.get(n);
+ const parts=String(card.number||card.localId||'').toUpperCase().split('/');
+ const number=parts[0].replace(/^0+(?=\d)/,'');
+ if(parts.length>2||(parts.length===2&&!(n.startsWith('RC')?/^(?:RC)?0*32$/:/^0*83$/).test(parts[1])))return null;
+ if(!row||number!==n||!reviewedRuleNameMatchesV322(card.name,{name:row[0]}))return null;
+ const options=[{key:'standard',label:row[1]?'Holo':'Standard',printing:normaliseNamedPrinting({type:row[1]?'holo':'normal'})}];
+ if(row[2])options.push({key:'reverseHolo',label:'Reverse',printing:normaliseNamedPrinting({type:'reverse'})});
+ if(row[3]){
+   const p=normaliseNamedPrinting({type:'holo',stamp:['20th-anniversary']});
+   options.push({key:namedVariantKey(p),label:'Holo · Stamp (20th Anniversary)',printing:p});
+ }
+ return options;
+}
+
 function getNamedCardVariantDefinitions(card) {
+  const generations=typeof reviewedGenerationsOptions==='function' && reviewedGenerationsOptions(card); if(generations)return generations;
   if (!card) return [];
   const reviewedOptions = getReviewedWizardsPrintingOptions(card) || getReviewedFossilAerodactylOptions(card) || getReviewedFossilZapdosOptions(card);
   if (reviewedOptions) return reviewedOptions;
@@ -9111,6 +9134,7 @@ function getAvailableSetCardVariants(card) {
   let definitions = getNamedCardVariantDefinitions(card).filter(option =>
     !isExcludedJumboVariantOption(option) && !isMissingSymbolSetVariant(option) &&
     !isExcludedReviewedVariantPrinting(card, option.printing || decodeNamedVariantKey(option.key)));
+  if (typeof reviewedGenerationsOptions==='function' && reviewedGenerationsOptions(card)) return definitions;
   if (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) return definitions;
   if (typeof reviewedRocketReturnsNumber==='function' && reviewedRocketReturnsNumber(card)) return definitions;
   if (typeof reviewedGreatEncountersNumber==='function' && reviewedGreatEncountersNumber(card)) return definitions;
@@ -18046,7 +18070,8 @@ function selectedSetPriceKeys(card,aliases=[]){
       key=namedVariantKey(normaliseNamedPrinting({type:'reverse',foil:'energy'}));
     if(!isMissingSymbolSetVariant({key}) && (['standard','holo','reverseHolo','other'].includes(key)||key.startsWith('v141:')))result.add(key);
   }
-  const reviewed=(typeof getReviewedRocketReturnsOptions==='function' && getReviewedRocketReturnsOptions(card)) ||
+  const reviewed=(typeof reviewedGenerationsOptions==='function' && reviewedGenerationsOptions(card)) ||
+    (typeof getReviewedRocketReturnsOptions==='function' && getReviewedRocketReturnsOptions(card)) ||
     (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) ||
     (typeof getReviewedFireRedLeafGreenOptions==='function' && getReviewedFireRedLeafGreenOptions(card)) ||
     (typeof getReviewedGreatEncountersOptions==='function' && getReviewedGreatEncountersOptions(card)) ||
@@ -27361,9 +27386,9 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 </style>
 
 
-<script src="assets/variant-artwork/cardcorpus-artwork.js?v=12"></script>
+<script src="assets/variant-artwork/cardcorpus-artwork.js?v=13"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=54"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=55"></script>
 </body>
 </html>
 

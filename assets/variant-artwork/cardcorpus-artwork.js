@@ -34,7 +34,7 @@
     pokemon_center_stamp:'pokemon-center', build_a_bear_workshop_stamp:'build-a-bear',
     gamestop_stamp:'gamestop', ebgames_stamp:'eb-games', toys_r_us_stamp:'toys-r-us',
     whats_your_favorite_stamp:'whats-your-favourite',  '30th_anniversary_stamp':'30th-anniversary',
-    '25th_anniversary_stamp':'25th-anniversary', detective_pikachu_stamp:'detective-pikachu',
+    '20th_anniversary_stamp':'20th-anniversary', '25th_anniversary_stamp':'25th-anniversary', detective_pikachu_stamp:'detective-pikachu',
     snowflake_stamp:'snowflake', pikachu_jack_o_lantern_stamp:'pumpkin',
     regional_championships_stamp:'regional-championships', professor_program_stamp:'professor-program',
     pokemon_together_stamp:'pokemon-together', pokemon_day_stamp:'pokemon-day',

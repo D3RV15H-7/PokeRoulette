@@ -11315,6 +11315,734 @@
     "xy5-164:standard": {
       "image": "https://img.cardcorpus.com/s1/480/775f263a0bcbf283249b4bbbfc88a63d.avif",
       "reference": "https://pennysleeve.app/sets/english/primal-clash/164?copy=holo"
+    },
+    "g1-1:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/36b29e2582dd5985bdb8cd0241d5e6cc.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/1?copy=holo"
+    },
+    "g1-2:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/835ccab78dfcd293a301a47e12bdd798.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/2?copy=holo"
+    },
+    "g1-3:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6f1356ddfcc60a283dfdd266ef9a550e.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/3?copy=non-holo"
+    },
+    "g1-3:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/5e999d43b7e9b193607a2369b2a48af6.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/3?copy=reverse-holo"
+    },
+    "g1-4:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/561670727ce0595995c893ac7769cbfe.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/4?copy=non-holo"
+    },
+    "g1-4:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/63079ac8f3f3c7339cf64d5eb9b56097.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/4?copy=reverse-holo"
+    },
+    "g1-5:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c65a81756f0542ece5394bc635e41be9.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/5?copy=holo"
+    },
+    "g1-5:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/4e3754bbc7e19caabbde8b69dd613d3e.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/5?copy=reverse-holo"
+    },
+    "g1-6:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4990ef42411d5b9e86d3224ba0f6093b.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/6?copy=non-holo"
+    },
+    "g1-6:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/711bb9ff73b22e210e6a45ca7e255ed8.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/6?copy=reverse-holo"
+    },
+    "g1-7:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e0d79d996f457e95bc434aa40f62ae1a.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/7?copy=non-holo"
+    },
+    "g1-7:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/b20a7c9beb2754dabf944f0327d724a2.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/7?copy=reverse-holo"
+    },
+    "g1-8:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/76587c3628f2d761946544313b8a12e6.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/8?copy=non-holo"
+    },
+    "g1-8:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/23aca3a19242045dc2a190d1e39942b2.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/8?copy=reverse-holo"
+    },
+    "g1-8:v141:%5B%22holo%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%2220th-anniversary%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/75114a50a6eddcc452a0c756b5337959.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/8?copy=holo-20th-anniversary-stamp"
+    },
+    "g1-9:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/990d8042e64bedf9d3709654a64ce3a5.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/9?copy=non-holo"
+    },
+    "g1-9:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/02dd6fa3ca5da01ab2554800cb2380af.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/9?copy=reverse-holo"
+    },
+    "g1-10:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/23ec53ebded941b3516dac67b271e659.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/10?copy=holo"
+    },
+    "g1-11:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f1159bb45dbfcb19a42fc3811d5f70cc.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/11?copy=holo"
+    },
+    "g1-12:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c67e89173cf3b47eabcec8f3fafaf16f.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/12?copy=holo"
+    },
+    "g1-13:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/6f52c68901bd1d7ea07c7d863199082b.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/13?copy=holo"
+    },
+    "g1-14:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4f00c1629a50f9a3dd2c5333d3f1e70e.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/14?copy=non-holo"
+    },
+    "g1-14:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/bc0ceeb0f3c622731e3a3f6a383762f4.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/14?copy=reverse-holo"
+    },
+    "g1-14:v141:%5B%22holo%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%2220th-anniversary%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/cef5e68757a732ba804368ae4f100449.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/14?copy=holo-20th-anniversary-stamp"
+    },
+    "g1-15:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bc712c88dde38f85dcc26f44639abee1.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/15?copy=non-holo"
+    },
+    "g1-15:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/e004340aa1a86455bfbae6a94df32f0f.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/15?copy=reverse-holo"
+    },
+    "g1-16:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ac5367eee0506e8b0e2d982fa0919830.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/16?copy=non-holo"
+    },
+    "g1-16:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/c973ee5a2acebd39fcede7be2e4a0db0.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/16?copy=reverse-holo"
+    },
+    "g1-17:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7b94018f7f4611e918da947f7c62c266.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/17?copy=holo"
+    },
+    "g1-18:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1993f6d16ab7fb7be93617126f437f94.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/18?copy=holo"
+    },
+    "g1-19:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cd60cd4abd4f413952e75222651d1d2b.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/19?copy=non-holo"
+    },
+    "g1-19:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/da1e16295a5be587682d80edfc87a40d.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/19?copy=reverse-holo"
+    },
+    "g1-20:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e86cd60b47ecb591601d21490e9cd186.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/20?copy=non-holo"
+    },
+    "g1-20:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/53de198369d8b2da4f47e0b885567611.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/20?copy=reverse-holo"
+    },
+    "g1-21:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3468733f90885b79f2cdf7ab9cd90da8.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/21?copy=non-holo"
+    },
+    "g1-21:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/7ac105ab64617f7c0692ffe65acacbb7.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/21?copy=reverse-holo"
+    },
+    "g1-22:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/800b59ed64baa82b54d4bd9d60125a7d.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/22?copy=non-holo"
+    },
+    "g1-22:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/171e088baf29eb337edfbd29d4aa1d85.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/22?copy=reverse-holo"
+    },
+    "g1-22:v141:%5B%22holo%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%2220th-anniversary%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/c2641c1357f305cbbe7d1404bbbfca89.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/22?copy=holo-20th-anniversary-stamp"
+    },
+    "g1-23:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/30e211d1e26dff23e76fad970beee7e5.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/23?copy=non-holo"
+    },
+    "g1-23:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/fda4ce4dd89b8de7430370133f4b6617.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/23?copy=reverse-holo"
+    },
+    "g1-24:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a58a0595a4bf1c0c1b16711cdc6cdb5a.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/24?copy=holo"
+    },
+    "g1-25:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/10c4588f3ae735c03285667775e1c058.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/25?copy=holo"
+    },
+    "g1-26:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/44d921c82813d2c58d5a35dfa61ae013.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/26?copy=non-holo"
+    },
+    "g1-26:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/2e093048eba27afcc42a03a3afaf28c6.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/26?copy=reverse-holo"
+    },
+    "g1-26:v141:%5B%22holo%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%2220th-anniversary%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/921577f566b18ddd47127a4493c32136.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/26?copy=holo-20th-anniversary-stamp"
+    },
+    "g1-27:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dc314f97d92239e66dcc637d1c3dd71e.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/27?copy=holo"
+    },
+    "g1-27:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/3de41a92e7b1d006090173978179e292.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/27?copy=reverse-holo"
+    },
+    "g1-28:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/427e436b644011fa87be12fcdd0e9966.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/28?copy=holo"
+    },
+    "g1-29:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e28a3ad23d74ca67f153eb5e4f8b2e1e.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/29?copy=holo"
+    },
+    "g1-30:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cbedeacd01380a3c1469bad1e3a06ab3.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/30?copy=non-holo"
+    },
+    "g1-30:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/34f406ee241743525f54a0470ba48d63.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/30?copy=reverse-holo"
+    },
+    "g1-31:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f9a7aea99dfbf480faaec1d19558e006.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/31?copy=non-holo"
+    },
+    "g1-31:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/1e2c670589cc301d6a1903990b16a167.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/31?copy=reverse-holo"
+    },
+    "g1-32:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9d8c72f3a55f883e770f8fe9a5cd1e75.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/32?copy=non-holo"
+    },
+    "g1-32:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/5fc251cd9025425f9899adad2cf2bc40.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/32?copy=reverse-holo"
+    },
+    "g1-32:v141:%5B%22holo%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%2220th-anniversary%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/89236882c7b8266789eab476bb100461.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/32?copy=holo-20th-anniversary-stamp"
+    },
+    "g1-33:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8610c21fa7ccc1b67762b0c88b660b90.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/33?copy=non-holo"
+    },
+    "g1-33:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/1350e98dfc03e075d35c51e07a0f42d5.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/33?copy=reverse-holo"
+    },
+    "g1-34:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/bc517a5179efe81239147ab2799302d8.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/34?copy=non-holo"
+    },
+    "g1-34:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/36cba50e2f24682fe17fff069d562510.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/34?copy=reverse-holo"
+    },
+    "g1-35:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5cc45d263d293b0a894d9920ccabecf9.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/35?copy=holo"
+    },
+    "g1-36:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3099e9e21caf4c5d0827b86b53e4fbec.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/36?copy=non-holo"
+    },
+    "g1-36:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/e20f8dc75dcfad580809894f962cb8c9.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/36?copy=reverse-holo"
+    },
+    "g1-37:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8fb545172b819eecc82c6051d84204f3.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/37?copy=holo"
+    },
+    "g1-38:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1e999acc008254814b9399dd710b6242.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/38?copy=non-holo"
+    },
+    "g1-38:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/8ba3ef90d268dd77f616550781188af7.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/38?copy=reverse-holo"
+    },
+    "g1-39:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8af622c4f6026356ca81fb347c712ddb.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/39?copy=non-holo"
+    },
+    "g1-39:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/6518d1623c574c9e7050cca1b4d001ee.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/39?copy=reverse-holo"
+    },
+    "g1-40:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b33889e3f0725f3dddc6416f31890603.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/40?copy=non-holo"
+    },
+    "g1-40:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/28c15aa72f46bed6c2852ff4115edb38.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/40?copy=reverse-holo"
+    },
+    "g1-41:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c80b9626c4dcebf84cb879e7fe7ce026.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/41?copy=non-holo"
+    },
+    "g1-41:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/9822ee578a68d367d48b7311f5aad8a5.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/41?copy=reverse-holo"
+    },
+    "g1-42:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/54d90734608fcc758afe96384c914751.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/42?copy=holo"
+    },
+    "g1-42:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/6607759798669f177d94d771ac666f94.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/42?copy=reverse-holo"
+    },
+    "g1-43:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a0c7565c8aa3f6e4aef4668afcc92e05.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/43?copy=non-holo"
+    },
+    "g1-43:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/303d706c974c423dd7d8ce2c2d70d498.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/43?copy=reverse-holo"
+    },
+    "g1-43:v141:%5B%22holo%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%2220th-anniversary%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/12ded75705f1acfba0c7e2652af727f1.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/43?copy=holo-20th-anniversary-stamp"
+    },
+    "g1-44:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/221b7014102985e2f4b29783137ed80b.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/44?copy=non-holo"
+    },
+    "g1-44:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/2a6c5db89c398f40261a942316e47d1f.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/44?copy=reverse-holo"
+    },
+    "g1-45:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/95c0e7737d3614651c441f706e779d98.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/45?copy=holo"
+    },
+    "g1-45:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/c7c3fdb5b14b060d82302e67098bdbc2.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/45?copy=reverse-holo"
+    },
+    "g1-46:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7adc152c03efea4b0b8394509bcdbb76.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/46?copy=holo"
+    },
+    "g1-47:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fe52f361c5a1c11d33c2ef6f48a164ea.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/47?copy=non-holo"
+    },
+    "g1-47:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/4a7c1d72089b4e0e2b05de5b19032661.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/47?copy=reverse-holo"
+    },
+    "g1-48:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0a69889c7aed2a88dd8ef51d773f4372.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/48?copy=non-holo"
+    },
+    "g1-48:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/535c422c1e2e0cc1375b22d5da2f8ecc.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/48?copy=reverse-holo"
+    },
+    "g1-49:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0ee9f7dd3fbdcb55c3439ca25c74de3d.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/49?copy=non-holo"
+    },
+    "g1-49:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/7ec9ab7ead6a1aa9acce3cb96403187b.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/49?copy=reverse-holo"
+    },
+    "g1-50:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3d2a3049ac2dfc8b865b6962c3ed3ab7.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/50?copy=non-holo"
+    },
+    "g1-50:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/3f850f0fb4ca4e9f340a00395ba64348.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/50?copy=reverse-holo"
+    },
+    "g1-50:v141:%5B%22holo%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%2220th-anniversary%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/134057d3175d40ed325f9d3a652b9382.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/50?copy=holo-20th-anniversary-stamp"
+    },
+    "g1-51:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4a58631725d1939c332cbd81ebaaeaae.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/51?copy=non-holo"
+    },
+    "g1-51:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/84b0695126d4e03113f158ae1d99d7bb.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/51?copy=reverse-holo"
+    },
+    "g1-52:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/d849360518921bc73b1227c1bb147835.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/52?copy=non-holo"
+    },
+    "g1-52:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/46eec12448ee33533140af81c45efe58.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/52?copy=reverse-holo"
+    },
+    "g1-53:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/50c9a4b98ce30b528943275fde232979.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/53?copy=non-holo"
+    },
+    "g1-53:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/b2a9e0f0773c0845f21c641b39632d50.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/53?copy=reverse-holo"
+    },
+    "g1-53:v141:%5B%22holo%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%2220th-anniversary%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/95b82d124369a1f133c0b980c9159931.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/53?copy=holo-20th-anniversary-stamp"
+    },
+    "g1-54:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1392dad773f59181ef1a4461f4c51121.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/54?copy=non-holo"
+    },
+    "g1-54:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/e55b8dbb6a57ad10aa492c81b5d38665.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/54?copy=reverse-holo"
+    },
+    "g1-55:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/99c8b4e366a8093b7c3eb5792e1e1866.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/55?copy=non-holo"
+    },
+    "g1-55:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/82c33a07cdad009fffaf9996f4e9b27e.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/55?copy=reverse-holo"
+    },
+    "g1-56:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/dcd658e0c8ae0ff6ff79601955e36503.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/56?copy=non-holo"
+    },
+    "g1-56:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/24305d32e52303e5b6c7a1a90479f83c.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/56?copy=reverse-holo"
+    },
+    "g1-57:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a3a2673f4156257626c65ca6edc73417.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/57?copy=non-holo"
+    },
+    "g1-57:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/d3f7d736de7222c020b2e9d0b0e20615.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/57?copy=reverse-holo"
+    },
+    "g1-58:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5611bcf2c109e36bd8f3a3532b86268b.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/58?copy=non-holo"
+    },
+    "g1-58:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/80c86148bf2b8a90a6c91fdc842d673d.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/58?copy=reverse-holo"
+    },
+    "g1-59:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cc3b40d0f12b7d99b866fc534f058d97.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/59?copy=non-holo"
+    },
+    "g1-59:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/ee7b5053a381b75d1e8eab739400b28a.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/59?copy=reverse-holo"
+    },
+    "g1-60:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4781d015f6f3f4784e97fee0343dd06f.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/60?copy=non-holo"
+    },
+    "g1-60:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/cc0541956ab6b7a6bf49560aa1ed7d17.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/60?copy=reverse-holo"
+    },
+    "g1-61:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c51b8c539d922ae68fff66eb6fa7cae2.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/61?copy=non-holo"
+    },
+    "g1-61:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/6fdef3381f8ca1543047cc9c86269c55.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/61?copy=reverse-holo"
+    },
+    "g1-62:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8c6cc671c08d16aa46d0dfa752ea123f.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/62?copy=non-holo"
+    },
+    "g1-62:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/2c9182a97676a888e415512ce6db6f1d.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/62?copy=reverse-holo"
+    },
+    "g1-63:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a3096f04a6e003ffc661d9ec5255fe5f.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/63?copy=non-holo"
+    },
+    "g1-63:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/de4f9d1cd5adf86b0b9a4254add2b2d4.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/63?copy=reverse-holo"
+    },
+    "g1-64:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0e633125d493449475bb88c5930f2c9b.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/64?copy=non-holo"
+    },
+    "g1-64:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/8d6f45777949186dc89136070696c245.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/64?copy=reverse-holo"
+    },
+    "g1-65:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/679d737850d271ea490b9b52a37c7bb9.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/65?copy=non-holo"
+    },
+    "g1-65:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/0e7bae459b406a27e17afe26e3cd13cf.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/65?copy=reverse-holo"
+    },
+    "g1-66:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/14b6b8255acb7ff313d926a0936c67fb.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/66?copy=non-holo"
+    },
+    "g1-66:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/d62364f55285fd6ab052a1fedccf10c4.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/66?copy=reverse-holo"
+    },
+    "g1-67:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a205668af9f8e5810a12edb5fb6e8f6f.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/67?copy=non-holo"
+    },
+    "g1-67:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/6eebad2b7916227d174d5375214adb5f.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/67?copy=reverse-holo"
+    },
+    "g1-68:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9d8875382ef4093fbd098a214e274d2e.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/68?copy=non-holo"
+    },
+    "g1-68:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/907501fa59a6c189103d2c9a4704da3c.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/68?copy=reverse-holo"
+    },
+    "g1-69:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/39c69f00dac248edb893ecba7f7bc3d5.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/69?copy=non-holo"
+    },
+    "g1-69:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/5a8b906ada1c84d27f6066c0032442a3.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/69?copy=reverse-holo"
+    },
+    "g1-70:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ecae2c0dfd8167e0e065042842bafb81.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/70?copy=non-holo"
+    },
+    "g1-70:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/97540eaa6a54fc653d0d036ed3bac72c.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/70?copy=reverse-holo"
+    },
+    "g1-71:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f09d98f8624ceea1b5261bb7359fe91a.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/71?copy=non-holo"
+    },
+    "g1-71:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/6f7451fb196ed3670f3d7fb2cac676c6.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/71?copy=reverse-holo"
+    },
+    "g1-72:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/fdf1afd58dbc62e9d11ef1cb0748aafc.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/72?copy=non-holo"
+    },
+    "g1-72:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/c5f73438dbbb123f4db2704f70e850bc.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/72?copy=reverse-holo"
+    },
+    "g1-73:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f0331965f8ff41259f5e33ed8a74a61b.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/73?copy=non-holo"
+    },
+    "g1-73:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/e1d9ed669821a34b4bacb43a88e6e176.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/73?copy=reverse-holo"
+    },
+    "g1-74:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/8c76485cde0b02aa816bfa0a146fe387.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/74?copy=non-holo"
+    },
+    "g1-74:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/74907b9e622b6588c0fd4f3ad975e064.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/74?copy=reverse-holo"
+    },
+    "g1-75:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/12eeeea5ebd5b9266789c8216e0c929e.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/75?copy=non-holo"
+    },
+    "g1-76:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9b9a6259bd5cb6c3f36809d4fc476349.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/76?copy=non-holo"
+    },
+    "g1-77:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7c06201f9082ac76c7b0d5c278b36dee.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/77?copy=non-holo"
+    },
+    "g1-78:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/492edf4952bd6a4c0137d421b1cac74a.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/78?copy=non-holo"
+    },
+    "g1-79:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e9c82023c7aff23f4dc17aaab2d22e6d.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/79?copy=non-holo"
+    },
+    "g1-80:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7e29b39cb8969924ec34072b0c0133cd.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/80?copy=non-holo"
+    },
+    "g1-81:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/96459d1a1fb2ccd4127a50fc09b8b3f4.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/81?copy=non-holo"
+    },
+    "g1-82:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/e04ce826b3a878874ab94d32732cf76e.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/82?copy=non-holo"
+    },
+    "g1-83:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7ce34c46a9474d55e78779b917fed286.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/83?copy=non-holo"
+    },
+    "g1-RC1:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/54d8991ce6c7abdde1111a8b0aacd04c.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc1?copy=non-holo"
+    },
+    "g1-RC10:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/a959db8cf872cce7f8f8dd1fd032e737.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc10?copy=holo"
+    },
+    "g1-RC11:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/edce1092ceb7dfac1a7dd03815180b70.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc11?copy=non-holo"
+    },
+    "g1-RC12:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/08e28e13282a89d77ea3a57b593d58af.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc12?copy=non-holo"
+    },
+    "g1-RC13:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/71d7a192943cf0c3f27fdba0329187a2.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc13?copy=holo"
+    },
+    "g1-RC14:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/92ea5b3c063f57aecc03daa2fcc1df5d.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc14?copy=non-holo"
+    },
+    "g1-RC15:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/c81925d89bce930cd4572e67aaebe863.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc15?copy=holo"
+    },
+    "g1-RC16:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0ba298e49186b4330829703a5250941a.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc16?copy=holo"
+    },
+    "g1-RC17:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9be8552157bc120a1b8ad0730e4eedfa.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc17?copy=non-holo"
+    },
+    "g1-RC18:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/41f97ad1307c523cc17f8fe5860cfaf8.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc18?copy=holo"
+    },
+    "g1-RC19:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/85ebfedd33cff9c5571331adc1e43eca.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc19?copy=holo"
+    },
+    "g1-RC2:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/4c8d3d7409e737ff9c78bda5cf609ca7.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc2?copy=non-holo"
+    },
+    "g1-RC20:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/11d4f33e271b0ff9a42ccfebfcf5cc80.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc20?copy=holo"
+    },
+    "g1-RC21:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/0fcdf897e881b12072838c8c849a3547.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc21?copy=holo"
+    },
+    "g1-RC22:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/b27b45c359f4e70539936f20e8baf9d0.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc22?copy=holo"
+    },
+    "g1-RC23:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/213fe4f4f375075fbfcd468aa74aa501.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc23?copy=non-holo"
+    },
+    "g1-RC24:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/5aa11a96283a022d5c3041d3e16847a0.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc24?copy=holo"
+    },
+    "g1-RC25:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f79387f30c2b035dc49376da6afa25c5.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc25?copy=non-holo"
+    },
+    "g1-RC26:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/cec669bc86a37f4c31cf390289efd10c.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc26?copy=non-holo"
+    },
+    "g1-RC27:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/96f8b5a071a8269f2333dad300f24aa0.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc27?copy=holo"
+    },
+    "g1-RC28:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/9258848f01c3b632f33e3c6c96d157aa.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc28?copy=holo"
+    },
+    "g1-RC29:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/eb7a8dad9ccb3129dc3bb857fecc1d88.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc29?copy=holo"
+    },
+    "g1-RC3:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/90d0f53709730e1c35c05f0a42b1c9bd.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc3?copy=non-holo"
+    },
+    "g1-RC30:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3b6da7ad85cd6d6a3c0447028843dc28.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc30?copy=holo"
+    },
+    "g1-RC31:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/1a9bf43ce02129c16bde62229255381b.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc31?copy=holo"
+    },
+    "g1-RC32:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/ebb9172149a5e6fb7b6b1e8dad254cbd.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc32?copy=holo"
+    },
+    "g1-RC4:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/f4ab93d515a86915f27055a3f72257d4.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc4?copy=non-holo"
+    },
+    "g1-RC5:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/3c895f8d1dd1dfe49fcf32f9435c0e07.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc5?copy=holo"
+    },
+    "g1-RC6:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/477a9cd4d1f16f72e3ad8a6dd80a7d08.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc6?copy=holo"
+    },
+    "g1-RC7:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/7e8fdaf4358c2f57b87a07fa2349bcd7.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc7?copy=non-holo"
+    },
+    "g1-RC8:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/2e9249172d5d2e84f35ff303fdab1201.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc8?copy=holo"
+    },
+    "g1-RC9:standard": {
+      "image": "https://img.cardcorpus.com/s1/480/806ec74d060d0a17a0aef813ef2b2dda.avif",
+      "reference": "https://pennysleeve.app/sets/english/generations/rc9?copy=non-holo"
     }
   }
 }

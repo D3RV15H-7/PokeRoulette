@@ -1,3 +1,4 @@
+import {applyGenerationsPrices} from './generations-prices.mjs';
 import {applyPrimalClashPrices} from './primal-clash-prices.mjs';
 import {applyKalosStarterSetPrices} from './kalos-starter-set-prices.mjs';
 import {applyXyBasePrices} from './xy-base-prices.mjs';
@@ -516,6 +517,7 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  Object.assign(summary,applyDeoxysPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyRemainingBasePrices(snapshot,previous,numberedBaseRepairs,directData,now));
  Object.assign(summary,applyPrimalClashPrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyGenerationsPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  for(const [cardId,record] of Object.entries(cards)){if(!record.quote)snapshot.diagnostics.unpriced.push({cardId,name:record.name,setId:record.setId,checkedAt:record.checkedAt,reason:record.marketMatchReason||record.noPriceReason||'source_has_no_supported_market_quote'});if(record.quote)summary.priced++;else summary.unpriced++;if(record.retained)summary.retained++;}
  if(!Object.keys(cards).length||(!summary.succeeded&&!summary.reused)){const error=new Error('No successful price checks; previous published snapshot is untouched.');error.diagnostics=snapshot.diagnostics;throw error;}
  summary.publishedIdentityApplied=Object.values(cards).filter(r=>r.identitySourceApplied).length;
