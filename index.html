@@ -20959,6 +20959,20 @@ function createZoomRarityGuideSymbol(row){
   const symbol=document.createElement('span');
   symbol.className='tcg-rarity-guide-symbol '+row[2];
   symbol.setAttribute('aria-hidden','true');
+  // Multiple printed colourways of one rarity belong on a single legend row.
+  // Keep the individual card trigger's exact mark; this branch is key-only.
+  if(row[2]==='combined'&&Array.isArray(row[4])){
+    row[4].forEach((part,index)=>{
+      if(index){
+        const slash=document.createElement('span');
+        slash.className='tcg-rarity-key-slash';
+        slash.textContent='/';
+        symbol.append(slash);
+      }
+      symbol.append(createZoomRarityGuideSymbol(part));
+    });
+    return symbol;
+  }
   if(row[2]==='promo'){
     // Reuse the existing Black Star Promo set emblem, never an info icon.
     const logo=document.createElement('img');
@@ -21039,6 +21053,24 @@ function zoomRarityOrder(row){
 }
 let zoomRaritySetCache={index:null,rows:new Map()};
 const zoomRarityRowIdentity=row=>row[3]==='futuristic rare'?'Futuristic Rare|★':row.slice(0,3).join('|');
+const zoomRarityKeyIdentity=row=>String(row?.[0]||'').trim().toLowerCase();
+function combineZoomRarityRows(entries){
+  const groups=new Map();
+  for(const row of entries){
+    const label=zoomRarityKeyIdentity(row);
+    if(!groups.has(label))groups.set(label,new Map());
+    groups.get(label).set(zoomRarityRowIdentity(row),row);
+  }
+  const colourOrder=['ink','silver','gold','ace-spec','shiny-gold','future-purple','future-teal'];
+  const order=row=>{const n=colourOrder.indexOf(row[2]);return n<0?colourOrder.length:n;};
+  return [...groups.values()].map(group=>{
+    let rows=[...group.values()];
+    if(rows.some(r=>r[2]!=='neutral'))rows=rows.filter(r=>r[2]!=='neutral');
+    if(rows.length===1)return rows[0];
+    rows.sort((a,b)=>order(a)-order(b)||a[1].length-b[1].length||a[2].localeCompare(b[2]));
+    return [rows[0][0],rows.map(r=>r[1]).join('/'),'combined','combined rarity',rows];
+  }).sort((a,b)=>zoomRarityOrder(a)-zoomRarityOrder(b)||a[0].localeCompare(b[0]));
+}
 function getZoomSetRarityRows(card,activeRow){
   if(activeRow?.[3]==='classic collection')return [ZOOM_CLASSIC_COLLECTION_ROW];
   if(activeRow?.[3]?.startsWith('reviewed-collection:')){
@@ -21049,7 +21081,7 @@ function getZoomSetRarityRows(card,activeRow){
       const row=[proof[2],proof[3],proof[4],activeRow[3]];
       unique.set(zoomRarityRowIdentity(row),row);
     }
-    return [...unique.values()].sort((a,b)=>zoomRarityOrder(a)-zoomRarityOrder(b)||a[0].localeCompare(b[0]));
+    return combineZoomRarityRows(unique.values());
   }
   const setId=resolvePublishedCardRarity(card)?.setId;
   if(!setId)return activeRow?[activeRow]:[];
@@ -21065,9 +21097,7 @@ function getZoomSetRarityRows(card,activeRow){
       if(row)unique.set(zoomRarityRowIdentity(row),row[3]==='futuristic rare'
         ? [row[0],'★/★','future-pair',row[3]] : row);
     }
-    const known=new Set([...unique.values()].filter(row=>row[2]!=='neutral').map(row=>row[0].toLowerCase()));
-    rows=[...unique.values()].filter(row=>row[2]!=='neutral'||!known.has(row[0].toLowerCase()))
-      .sort((a,b)=>zoomRarityOrder(a)-zoomRarityOrder(b)||a[0].localeCompare(b[0]));
+    rows=combineZoomRarityRows(unique.values());
     zoomRaritySetCache.rows.set(setId,rows);
   }
   return rows;
@@ -21112,8 +21142,8 @@ function toggleZoomRarityGuide(activeRow,card,trigger){
   if(zoomRarityKeyCard){closeZoomRarityGuide();return;}
   stopZoomAutoplay();
   const rows=getZoomSetRarityRows(card,activeRow);
-  const activeKey=zoomRarityRowIdentity(activeRow);
-  extra.hidden=activeRow[2]!=='neutral'&&rows.some(row=>zoomRarityRowIdentity(row)===activeKey);
+  const activeKey=zoomRarityKeyIdentity(activeRow);
+  extra.hidden=activeRow[2]!=='neutral'&&rows.some(row=>zoomRarityKeyIdentity(row)===activeKey);
   extra.textContent=extra.hidden?'':`This card: ${activeRow[0]}${activeRow[2]==='neutral'?' (printed symbol not confirmed)':''}`;
   const single=rows.length<=5;
   const split=single?rows.length:Math.ceil(rows.length/2);
@@ -21131,7 +21161,7 @@ function toggleZoomRarityGuide(activeRow,card,trigger){
     label.textContent=row[0];
     if(index>=split)item.setAttribute('data-key-right','');
     if(row[2]==='neutral')item.setAttribute('title','Printed symbol not confirmed');
-    if(zoomRarityRowIdentity(row)===activeKey){
+    if(zoomRarityKeyIdentity(row)===activeKey){
       item.className='is-current';
       item.setAttribute('aria-current','true');
     }
@@ -26773,6 +26803,8 @@ async function battleStart(){
 .tcg-rarity-guide-trigger[aria-expanded="true"]{border-color:#bb9b59;background:#352e26;}
 .tcg-rarity-guide-symbol{display:inline-flex;flex:none;align-items:center;justify-content:center;line-height:1;}
 .tcg-rarity-guide-symbol svg{display:block;flex:none;overflow:visible;}
+.tcg-rarity-guide-symbol.combined{gap:2px;white-space:nowrap;}
+.tcg-rarity-key-slash{color:#e3e9f4;font-size:.86em;line-height:1;flex:none;}
 .tcg-rarity-promo-logo{display:block;width:18px;height:18px;object-fit:contain;border-radius:2px;background:#fff;padding:1px;box-sizing:border-box;}
 .tcg-rarity-guide-list .tcg-rarity-promo-logo{width:clamp(10px,4.25cqi,12px);height:clamp(10px,4.25cqi,12px);}
 .tcg-rarity-guide-symbol.ink{color:#0b1020;}

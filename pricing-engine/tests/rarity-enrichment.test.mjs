@@ -505,8 +505,8 @@ test('reviewed Yellow A, Generations and seasonal cards use the exact printing r
    assert.equal(sandbox.resolveZoomRarityGuideRow({...card,name:'Wrong printing'}),null,id);
    assert.equal(sandbox.resolveZoomRarityGuideRow({...card,number:'9999'}),null,id);
    const guide=sandbox.getZoomSetRarityRows(card,row);
-   assert.equal(guide.filter(r=>r[0]===p[2]&&r[1]===p[3]&&r[2]===p[4]).length,1,id);
-   const labels=new Set(Object.values(proofs).filter(v=>v[5]===p[5]).map(v=>v.slice(2,5).join('|')));
+   assert.equal(guide.filter(r=>r[0]===p[2]&&(r[2]==='combined'?r[4].some(x=>x[1]===p[3]&&x[2]===p[4]):r[1]===p[3]&&r[2]===p[4])).length,1,id);
+   const labels=new Set(Object.values(proofs).filter(v=>v[5]===p[5]).map(v=>v[2]));
    assert.equal(guide.length,labels.size,id);
    assert.ok(guide.every(r=>r[2]!=='neutral'),id);
  }
@@ -549,7 +549,7 @@ test('rarity key places ordinary EX, GX and V Holo Rare categories before Ultra 
  for(const card of [{id:'g1-rc32',name:'Sylveon EX',number:'RC32'},{id:'g1-11',name:'Charizard EX',number:'11'}]){
    const active=sandbox.resolveZoomRarityGuideRow(card);
    const labels=Array.from(sandbox.getZoomSetRarityRows(card,active),r=>r[0]);
-   assert.deepEqual(labels,['Common','Uncommon','Uncommon','Rare','Holo Rare','Rare Holo EX','Ultra Rare']);
+   assert.deepEqual(labels,['Common','Uncommon','Rare','Holo Rare','Rare Holo EX','Ultra Rare']);
  }
  assert.ok(order.indexOf('double rare')<order.indexOf('ultra rare'));
  assert.ok(order.indexOf('ultra rare')<order.indexOf('illustration rare (ir)'));
@@ -590,5 +590,46 @@ test('every published rarity key uses a stable ascending category order',async()
    const rows=sandbox.getZoomSetRarityRows(card,row);
    const order=Array.from(rows,sandbox.zoomRarityOrder);
    assert.deepEqual(order,[...order].sort((a,b)=>a-b),setId);
+ }
+});
+
+
+test('same rarity label uses one slash-separated row and keeps the exact card trigger',()=>{
+ const cards=[
+   {id:'g1-rc16',name:'Yveltal',number:'RC16',color:'silver'},
+   {id:'g1-rc15',name:'Meowstic',number:'RC15',color:'ink'},
+   {id:'sm5-77',name:record.cards['sm5-77'].name,number:'77',color:'silver'}
+ ];
+ for(const card of cards){
+   const active=sandbox.resolveZoomRarityGuideRow(card);
+   assert.equal(active[2],card.color);
+   const {action}=renderRarityCase(card),btn=action.children[0];
+   assert.equal(btn.children[0].className,'tcg-rarity-guide-symbol '+card.color);
+   const list=element('ul'),guide={hidden:true},extra={},variants=element('div');
+   sandbox.document.getElementById=id=>({tcgRarityGuide:guide,tcgRarityGuideList:list,tcgRarityGuideExtra:extra,
+     tcgZoomVariants:variants,zoomRarityAction:{querySelector:()=>btn}})[id];
+   sandbox.stopZoomAutoplay=()=>{};
+   btn.listeners.click();
+   assert.equal(extra.hidden,true);
+   const matches=list.children.filter(r=>r.children[1].textContent===active[0]);
+   assert.equal(matches.length,1);
+   assert.equal(matches[0].attributes['aria-current'],'true');
+   const combined=matches[0].children[0];
+   assert.equal(combined.className,'tcg-rarity-guide-symbol combined');
+   assert.deepEqual(combined.children.map(c=>c.className),['tcg-rarity-guide-symbol ink','tcg-rarity-key-slash','tcg-rarity-guide-symbol silver']);
+   assert.equal(combined.children[1].textContent,'/');
+   btn.listeners.click();
+ }
+});
+test('all rarity keys have unique case-insensitive labels',async()=>{
+ await sandbox.loadPublishedCardRarities();
+ const samples=new Map();
+ for(const [id,row] of Object.entries(record.cards)){
+   if(!samples.has(row.setId))samples.set(row.setId,{id,name:row.name,number:row.number});
+ }
+ for(const card of samples.values()){
+   const rows=sandbox.getZoomSetRarityRows(card,sandbox.resolveZoomRarityGuideRow(card));
+   const labels=Array.from(rows,r=>r[0].toLowerCase());
+   assert.equal(labels.length,new Set(labels).size,card.id);
  }
 });
