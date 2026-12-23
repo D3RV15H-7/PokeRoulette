@@ -8,7 +8,7 @@ function extract(name) {
   assert.ok(start>=0,name);
   return html.slice(start,html.indexOf('\n}',start)+2);
 }
-const api=runInNewContext(['getSetVariantCategory','getSetCollectionDotGroups','getSetVersionProgress','getSetVersionProgressMarkup','getSetCompletionLevel','getSetCompletionLabel','getSetCompletionTicks','getSetDetailProgress','getSetBulkAddVariants','matchesSetVersionOwnership'].map(extract).join('\n')+'\n;({getSetVersionProgress,getSetVersionProgressMarkup,getSetBulkAddVariants,matchesSetVersionOwnership,getSetCompletionLevel})',{
+const api=runInNewContext(['getThirtyRgbMewRank','getSetVariantCategory','getSetCollectionDotGroups','getSetVersionProgress','getSetVersionProgressMarkup','getSetCompletionLevel','getSetCompletionLabel','getSetCompletionTicks','getSetDetailProgress','getSetBulkAddVariants','matchesSetVersionOwnership'].map(extract).join('\n')+'\n;({getSetVersionProgress,getSetVersionProgressMarkup,getSetBulkAddVariants,matchesSetVersionOwnership,getSetCompletionLevel})',{
   getAvailableSetCardVariants:card=>card.variants,
   getOwnedSetCardVariants:card=>card.owned,
   isUnreleasedEnglishPromo:card=>card.unreleased,
@@ -118,4 +118,23 @@ test('Pitch Black Master count can exceed 194 only as extras, and Plus requires 
  assert.doesNotMatch(summary(119,74,11),/data-completion-ticks=|Master Set Plus/);
  assert.match(summary(120,73,11),/Complete Set<\/span>.*204\/194 · 99%.*data-completion-ticks="1"/);
  assert.doesNotMatch(summary(120,73,11),/Master Set Plus/);
+});
+
+test('30th RGB Mews are blue bonus printings with stable standard ownership',()=>{
+ const numbered={id:'30th-001',name:'Bulbasaur',setName:'30th Celebration',number:'001',variants:[base],owned:['standard']};
+ const rgb=['R','G','B'].map(number=>({id:'30th-'+number.toLowerCase(),name:'Mew',setName:'30th Celebration',number,variants:[base],owned:[]}));
+ const roster=[numbered,...rgb];
+ assert.deepEqual(plain(api.getSetVersionProgress(roster).base),{total:1,collected:1});
+ assert.deepEqual(plain(api.getSetVersionProgress(roster).alternative),{total:3,collected:0});
+ for(const card of rgb){
+  assert.equal(api.getSetBulkAddVariants(card,'base').length,0);
+  assert.equal(api.getSetBulkAddVariants(card,'reverse').length,0);
+  assert.equal(api.matchesSetVersionOwnership(card,'missing','base'),false);
+  assert.equal(api.matchesSetVersionOwnership(card,'missing','alternative'),true);
+  card.owned.push('standard');
+  assert.equal(api.matchesSetVersionOwnership(card,'owned','alternative'),true);
+ }
+ assert.equal(api.getSetCompletionLevel(api.getSetVersionProgress(roster)),3);
+ assert.match(api.getSetVersionProgressMarkup(api.getSetVersionProgress(roster),'master'),/4\/1 · 100%/);
+ assert.equal(api.getSetBulkAddVariants({...rgb[0],id:'me06-r',setName:'Delta Reign'},'base').length,1);
 });

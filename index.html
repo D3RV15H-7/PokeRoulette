@@ -9459,6 +9459,9 @@ function escapeSetVariantHtml(value) {
 }
 function getSetVariantCategory(card, key, label, options = getAvailableSetCardVariants(card)) {
   const option = options.find(v => v.key === key);
+  // RGB Mews are bonus cards in the 30th collection, even though each has
+  // one physical Holo and retains its historical standard ownership/price key.
+  if (typeof getThirtyRgbMewRank === 'function' && getThirtyRgbMewRank(card) >= 0) return 'alternative';
   // Base printings (including exclusive stamped and reverse bases) stay green.
   if (options.length === 1 || (options.find(v => v.primary)?.key || 'standard') === key) return 'base';
   const text = String(label || option?.label || '');
@@ -14311,8 +14314,8 @@ function getThirtyRgbMewRank(card) {
   const setId = String(card.set?.id || card.setId || card.artworkTcgDexSetId || '').trim().toLowerCase();
   const setName = String(card.setName || card.set?.name || '').toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ').trim();
-  if (['30th-c', 'me55c'].includes(setId) || /^(?:30th-c|me55c)-/.test(id) ||
-      /classic collection/.test(setName)) return -1;
+  if (['30th-c', 'me55c', 'me06'].includes(setId) || /^(?:30th-c|me55c|me06)-/.test(id) ||
+      /classic collection|^delta reign$/.test(setName)) return -1;
   if (!['30th', 'me6', 'me55'].includes(setId) &&
       !/^(?:30th|me6|me55)-/.test(id) && setName !== '30th celebration') return -1;
   const name = String(card.name || card.cardName || '').toLowerCase().trim();
@@ -16185,9 +16188,7 @@ function getSetBulkAddVariants(card, kind) {
   if (isUnreleasedEnglishPromo(card)) return [];
   const options = getAvailableSetCardVariants(card);
   if (kind === 'base') {
-    const base = options.find(v => v.primary) || options.find(v => v.key === 'standard') ||
-      options.find(v => v.key === 'holo') || options[0];
-    return base ? [base] : [];
+    return options.filter(v => getSetVariantCategory(card,v.key,v.label,options) === 'base');
   }
   return kind === 'reverse' ? options.filter(v => getSetVariantCategory(card, v.key, v.label, options) === 'reverse') : [];
 }
@@ -16754,6 +16755,7 @@ function updateTcgSeriesOwnedCounts() {
 // stored base key even for exclusive foil/stamp printings, except the reviewed
 // Fossil Zapdos (the corrected foil retains its historical standard key).
 function isSavedOverviewBaseKey(fp, key) {
+  if (/^fp_30thcelebration_[rgb](?:rgb)?$/i.test(fp)) return false;
   if (/^fp_fossil_0*15$/i.test(fp)) {
     return key === namedVariantKey(normaliseNamedPrinting({type:'holo',subtype:'evolution-box-error'}));
   }
@@ -16798,7 +16800,7 @@ function buildSavedSetProgressIndex() {
       if (!explicit.has(raw) && isSavedOverviewBaseKey(raw,'standard')) addFingerprint(raw);
       continue;
     }
-    if (/^(?:base3-0*15|det1-0*25)$/i.test(raw)) continue;
+    if (/^(?:base3-0*15|det1-0*25|(?:30th|me55)-[rgb](?:\/rgb)?)$/i.test(raw)) continue;
     const split = raw.lastIndexOf('-');
     if (split > 0) add(byId, raw.slice(0, split).toLowerCase(), raw.slice(split + 1).toLowerCase());
   }
@@ -16812,6 +16814,7 @@ function savedSetCardCount(set, index) {
   const owned = new Set();
   const bw = typeof isBwPromoSetId === 'function' && isBwPromoSetId(set.id);
   const remember = number => {
+    if (String(set.id).toLowerCase()==='30th' && /^[rgb](?:rgb|\/rgb)?$/i.test(String(number))) return;
     if (!bw) { owned.add(String(number).replace(/^0+(?=\d)/,'')); return; }
     if (bwPromoReferenceNumber(number)) return;
     const match = /^(?:bw)?0*(\d+)$/i.exec(String(number));
@@ -16835,6 +16838,9 @@ function calculateOverviewSetProgressOriginal(set, index, cachedCards = undefine
     }
   }
   let total, collected, versionTotals=null;
+  // 158 numbered main cards + 30 Classic reprints; RGB are bonus-only.
+  // The merged overview passes a main-only flag while counting each subset.
+  const rgbBaseTarget=String(set.id).toLowerCase()==='30th' ? (set._rgbMainOnly?158:188) : 0;
   if (Array.isArray(cards) && cards.length) {
     const checklistCount=cards.length;
     cards = filterCollectorCards(cards);
@@ -16854,10 +16860,11 @@ function calculateOverviewSetProgressOriginal(set, index, cachedCards = undefine
     // A partial fetched checklist must not promote a base award. Respect the
     // existing filtered base count; require full published membership for
     // higher tiers unless the raw checklist accounted for excluded cards.
-    const expected=getDisplayedSetCardTotal(set);
+    const expected=rgbBaseTarget?rgbBaseTarget+3:getDisplayedSetCardTotal(set);
     if(expected>0&&checklistCount<expected)versionTotals=null;
+    if(rgbBaseTarget)total=Math.max(total,rgbBaseTarget);
   } else {
-    total = getDisplayedSetCardTotal(set);
+    total = rgbBaseTarget || getDisplayedSetCardTotal(set);
     collected = savedSetCardCount(set,index);
   }
   collected = total > 0 ? Math.min(total,collected) : 0;
@@ -17413,14 +17420,14 @@ function calculateOverviewSetProgress(set,index,cachedCards=undefined) {
   };
   const extraTotal=children.reduce((n,c)=>n+c.count,0);
   const alreadyIncluded=String(set.id).toLowerCase()==='30th' || (normalizedCollectorSetId(set.id)==='ex10' && Number(set.total)>=145);
-  const baseSet={...set,total:Math.max(0,(Number(set.total)||0)-extraTotal),
+  const baseSet={...set,_rgbMainOnly:String(set.id).toLowerCase()==='30th',total:Math.max(0,(Number(set.total)||0)-extraTotal),
     printedTotal:Math.max(0,(Number(set.printedTotal)||0)-(alreadyIncluded?0:extraTotal))};
   const main=Array.isArray(cachedCards)?cachedCards:readCached(set.id);
   const base=calculateOverviewSetProgressOriginal(baseSet,index,main.length?main:undefined);
   let total=base.total,collected=base.collected;
   const variants=[base.versionTotals];
   for(const child of children){
-    const childSet={id:child.id,name:child.id,total:child.count,printedTotal:child.count};
+    const childSet={id:child.id,name:child.id==='30th-c'?'30th Celebration: Classic Collection':child.id,total:child.count,printedTotal:child.count};
     const cached=readCached(child.id);
     const progress=calculateOverviewSetProgressOriginal(childSet,index,cached.length?cached:undefined);
     total+=progress.total;
@@ -18871,6 +18878,10 @@ function calculateProfileStats(sets) {
   let complete = 0, unavailable = false;
   for (const group of groups.values()) {
     if (!group.set) { unavailable = true; continue; }
+    if (String(group.set.id).toLowerCase()==='30th') {
+      if (calculateOverviewSetProgress(group.set,buildSavedSetProgressIndex()).percentage===100) complete++;
+      continue;
+    }
     const total = is30thClassicCollectionSet(group.set) ? THIRTIETH_CLASSIC_COLLECTION_COUNT :
       (cachedTotals.get(group.set.id) || getDisplayedSetCardTotal(group.set));
     if (total > 0 && group.cards.size >= total) complete++;
@@ -22338,7 +22349,7 @@ function getZoomEbayLinksByVariant(card, options) {
   const printings = options.filter(option => option.key !== 'other');
   const base = printings.find(option => option.primary) || printings.find(option => option.key === 'standard') || printings[0];
   if (!base) return new Map();
-  if (printings.length === 1) return new Map([[base.key,getZoomVariantEbayMarkup(card,base,[],'base')]]);
+  if (printings.length === 1) return new Map([[base.key,getZoomVariantEbayMarkup(card,base,[],getSetVariantCategory(card,base.key,base.label,options))]]);
   const termsByOption = new Map(printings.map(option => [option, getEbayPrintingTerms(option)]));
   // The green search stays broad unless a sibling provides a specific
   // differentiator. For example a plain card excludes only its known Reverse.

@@ -29,10 +29,10 @@ function context(cards,owned){
   getDisplayedSetCardTotal:set=>set.total,
   resolveSetName:set=>set.name,getMcDonaldsSetInfo:()=>null,
   localStorage:{getItem:()=>null},getSetCardsCacheKey:id=>id,
-  normalizedCollectorSetId:id=>id,COLLECTOR_SUBSET_MERGES:{merge:[{id:'sub',count:1}]}
+  normalizedCollectorSetId:id=>id,COLLECTOR_SUBSET_MERGES:{merge:[{id:'sub',count:1}],'30th':[{id:'30th-c',count:30}]}
  };
  vm.createContext(ctx);
- vm.runInContext(['getSetVariantCategory','getSetCollectionDotGroups','getSetVersionProgress','getSetCompletionLevel','getSetCompletionLabel','getSetCompletionTicks','getSetDetailProgress','isSavedOverviewBaseKey','buildSavedSetProgressIndex','savedSetCardCount','calculateOverviewSetProgressOriginal','calculateOverviewSetProgress'].map(extract).join('\n'),ctx);
+ vm.runInContext(['getThirtyRgbMewRank','getSetVariantCategory','getSetCollectionDotGroups','getSetVersionProgress','getSetCompletionLevel','getSetCompletionLabel','getSetCompletionTicks','getSetDetailProgress','isSavedOverviewBaseKey','buildSavedSetProgressIndex','savedSetCardCount','calculateOverviewSetProgressOriginal','calculateOverviewSetProgress'].map(extract).join('\n'),ctx);
  return ctx;
 }
 const set={id:'me06',name:'Delta Reign',total:141,printedTotal:103};
@@ -115,4 +115,26 @@ test('a partial cached checklist does not invent a higher award',()=>{
  const p=c.calculateOverviewSetProgress(set,c.buildSavedSetProgressIndex(),[card]);
  assert.equal(p.completionLevel,1);
  assert.equal(p.versionTotals,null);
+});
+
+test('30th base progress excludes RGB in cold, cached and merged views; ticks remain intact',()=>{
+ const set={id:'30th',name:'30th Celebration',total:191,printedTotal:128};
+ const main=Array.from({length:158},(_,i)=>({id:'30th-'+(i+1),name:'Pokémon',number:String(i+1),setName:set.name,variants:[std]}));
+ const classic=Array.from({length:30},(_,i)=>({id:'30th-c-'+(i+1),name:'Pokémon',number:String(i+1),setName:'30th Celebration: Classic Collection',variants:[std]}));
+ const rgb=['R','G','B'].map(number=>({id:'30th-'+number.toLowerCase(),name:'Mew',setName:set.name,number,variants:[std]}));
+ const c=context([...main,...classic,...rgb],[...main,...classic].map(card=>fp(card)+'__standard'));
+ c.memSetCardVariants.add(fp(rgb[0])+'__standard');
+ c.memSetCardCol.add('30th-g');
+ const progress=()=>c.calculateOverviewSetProgress(set,c.buildSavedSetProgressIndex());
+ assert.deepEqual(baseProgress(progress()),{total:188,collected:188,percentage:100});
+ c.window.tcgSetCardsCache={'30th':[...main,...rgb],'30th-c':classic};
+ assert.deepEqual(baseProgress(progress()),{total:188,collected:188,percentage:100});
+ c.setOverviewDetailCards.set('30th',[...main,...classic,...rgb]);
+ assert.deepEqual(baseProgress(progress()),{total:188,collected:188,percentage:100});
+ assert.equal(progress().versionTotals.alternative.total,3);
+ assert.equal(progress().versionTotals.alternative.collected,1);
+ assert.equal(c.memSetCardVariants.has(fp(rgb[0])+'__standard'),true);
+ assert.equal(c.memSetCardCol.has('30th-g'),true);
+ c.memSetCardVariants.add(fp(rgb[1])+'__standard');c.memSetCardVariants.add(fp(rgb[2])+'__standard');
+ assert.equal(progress().completionLevel,3);
 });

@@ -499,7 +499,7 @@ test('printing rows show independent prices including verified Additionals',asyn
  const r=priceRecord(printingFixture.card,null,'2026-10-29T19:00:00Z',printingData());
  const card=c.sharedPricePatch({id:'me05-028',name:'Miraidon',setName:'Pitch Black',number:'028'},r,'me05-028');
  c.getAvailableSetCardVariants=()=>[{key:'standard',label:'Holo'},{key:'reverseHolo',label:'Reverse'},{key:'v141:'+encodeURIComponent(JSON.stringify(['normal','','','standard',[]])),label:'Non Holo'}];
- c.isSetCardVariantOwned=()=>true;c.getSetVariantCategory=(_card,key)=>({standard:'base',reverseHolo:'reverse'}[key] || 'alternative');c.escapeSetVariantHtml=s=>String(s);c.getSetVariantLabelMarkup=(s,p='')=>s+p;
+ c.isSetCardVariantOwned=()=>true;c.getSetVariantCategory=(_card,key,_label,options)=>options?.length===1?'base':({standard:'base',reverseHolo:'reverse'}[key] || 'alternative');c.escapeSetVariantHtml=s=>String(s);c.getSetVariantLabelMarkup=(s,p='')=>s+p;
  c.URL=URL;
  vm.runInContext(html.slice(html.indexOf('const BW_RELEASED_PROMO_TOTAL'),html.indexOf('function getSetCardVariantKey(')),c);
  for(const name of ['normaliseVariantToken','isExcludedCardPrinting','normaliseNamedPrinting','decodeNamedVariantKey','variantDisplayName','getCardDisplayNumber','getCardEbaySearchUrl','getEbayPrintingTerms','getZoomVariantEbayMarkup','getZoomEbayLinksByVariant','getSetVariantDisplayLabel','getSetVariantOptionsMarkup']){
