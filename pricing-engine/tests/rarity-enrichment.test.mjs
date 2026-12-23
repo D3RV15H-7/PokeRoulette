@@ -420,7 +420,7 @@ test('30th Celebration resolves all 161 main and RGB cards to eight real rarity 
     assert.equal(guide.length,8,id);
     assert.equal(guide.filter(r=>r[2]==='neutral').length,0,id);
     assert.equal(guide.filter(r=>r[0]===label).length,1,id);
-    assert.equal(guide.find(r=>r[0]==='Futuristic Rare')[2],'future-split',id);
+    assert.equal(guide.find(r=>r[0]==='Futuristic Rare')[2],'future-pair',id);
     assert.equal(sandbox.resolveZoomRarityGuideRow({...card,name:'Wrong printing'}),null,id);
   }
   assert.deepEqual(counts,Object.fromEntries(Object.entries(expected).map(([k,v])=>[k,v[3]])));
@@ -437,8 +437,9 @@ test('30th Celebration resolves all 161 main and RGB cards to eight real rarity 
     assert.equal(extra.hidden,true);
     assert.equal(list.children.length,8);
     const future=list.children.find(r=>r.children[1].textContent==='Futuristic Rare').children[0];
-    assert.equal(future.className,'tcg-rarity-guide-symbol future-split');
-    assert.deepEqual(future.children[0].children[0].children.map(node=>node.attributes.fill),['#15b89b','#a955d0','none']);
+    assert.equal(future.className,'tcg-rarity-guide-symbol future-pair');
+    assert.deepEqual(future.children[0].children.map(group=>group.children[0].attributes.fill),['#a955d0','none','#15b89b']);
+    assert.equal(future.children[0].children[1].children[0].attributes.d,'M4 12 L10 2');
     assert.equal(list.children.find(r=>r.attributes['aria-current']==='true').children[1].textContent,label);
     btn.listeners.click();
   }

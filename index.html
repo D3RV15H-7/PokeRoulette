@@ -20568,12 +20568,10 @@ function createZoomRarityGuideSymbol(row){
     const shape=make(svg,'g',{transform:`translate(${16*index} 0)`});
     if(glyph==='●')make(shape,'circle',{cx:7,cy:7,r:5.2});
     else if(glyph==='◆')make(shape,'path',{d:'M7 1 L13 7 L7 13 L1 7 Z'});
-    else if(glyph==='★'&&row[2]==='future-split'){
-      // The legend represents both Futuristic prints with one symmetrical
-      // green/purple star; the individual card button keeps its exact colour.
-      make(shape,'path',{d:'M7 .65 L7 10.81 L2.92 13.17 L3.89 8.57 L.4 5.43 L5.08 4.95 Z',fill:'#15b89b'});
-      make(shape,'path',{d:'M7 .65 L8.92 4.95 L13.6 5.43 L10.11 8.57 L11.08 13.17 L7 10.81 Z',fill:'#a955d0'});
-      make(shape,'path',{d:'M7 .65 L8.92 4.95 L13.6 5.43 L10.11 8.57 L11.08 13.17 L7 10.81 L2.92 13.17 L3.89 8.57 L.4 5.43 L5.08 4.95 Z',fill:'none',stroke:'#fff','stroke-width':'.85','stroke-linejoin':'round'});
+    else if(row[2]==='future-pair'){
+      // One rarity, two possible printed colours. Keep the card trigger exact.
+      if(glyph==='/')make(shape,'path',{d:'M4 12 L10 2',fill:'none',stroke:'#f1f4fc','stroke-width':1.35,'stroke-linecap':'round'});
+      else make(shape,'path',{d:'M7 .65 L8.92 4.95 L13.6 5.43 L10.11 8.57 L11.08 13.17 L7 10.81 L2.92 13.17 L3.89 8.57 L.4 5.43 L5.08 4.95 Z',fill:index===0?'#a955d0':'#15b89b',stroke:'#fff','stroke-width':'.85','stroke-linejoin':'round'});
     }
     else if(glyph==='★'||glyph==='☆')make(shape,'path',{
       d:'M7 .65 L8.92 4.95 L13.6 5.43 L10.11 8.57 L11.08 13.17 L7 10.81 L2.92 13.17 L3.89 8.57 L.4 5.43 L5.08 4.95 Z',
@@ -20628,7 +20626,7 @@ function getZoomSetRarityRows(card,activeRow){
       if(record.setId!==setId)continue;
       const row=resolveZoomRarityRecord(record);
       if(row)unique.set(zoomRarityRowIdentity(row),row[3]==='futuristic rare'
-        ? [row[0],row[1],'future-split',row[3]] : row);
+        ? [row[0],'★/★','future-pair',row[3]] : row);
     }
     const known=new Set([...unique.values()].filter(row=>row[2]!=='neutral').map(row=>row[0].toLowerCase()));
     const order=row=>{
