@@ -20476,7 +20476,198 @@ function isZoomClassicCollectionSet(setId){
 function isZoomPromoSet(setId){
   return /^(?:mep|sv-?p|swshp|smp|xyp|bwp|dpp|hgssp|np|basep|miscp)$/i.test(String(setId||''));
 }
+// Exact reviewed Yellow A and Halloween printing identities. References
+// are scan evidence, not artwork overrides; collection/pricing stay untouched.
+// For the white-background GXs with no visible mark, the silver star denotes
+// their catalogue Ultra Rare class. Halloween uses the actual circle/diamond/star,
+// not the holiday Holo finish or generic Promo classification.
+const ZOOM_REVIEWED_COLLECTION_RARITIES=Object.freeze({
+  "xyp-xy67a":["Jirachi","XY67a","Promo","★","promo","yellow-a-alternate","https://images.pokemontcg.io/xyp/XY67a_hires.png","scan"],
+  "xyp-xy150a":["Yveltal-EX","XY150a","Promo","★","promo","yellow-a-alternate","https://images.pokemontcg.io/xyp/XY150a_hires.png","scan"],
+  "xyp-xy177a":["Karen","XY177a","Promo","★","promo","yellow-a-alternate","https://images.pokemontcg.io/xyp/XY177a_hires.png","scan"],
+  "xyp-xy198a":["M Camerupt-EX","XY198a","Promo","★","promo","yellow-a-alternate","https://images.pokemontcg.io/xyp/XY198a_hires.png","scan"],
+  "xyp-xy200a":["M Sharpedo-EX","XY200a","Promo","★","promo","yellow-a-alternate","https://images.pokemontcg.io/xyp/XY200a_hires.png","scan"],
+  "xy2-88a":["Blacksmith","88a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/xy2/88a_hires.png","scan"],
+  "xy3-55a":["M Lucario-EX","55a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/xy3/55a_hires.png","scan"],
+  "xy4-24a":["M Manectric-EX","24a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/xy4/24a_hires.png","scan"],
+  "xy4-65a":["Aegislash-EX","65a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/xy4/65a_hires.png","scan"],
+  "xy6-77a":["Shaymin-EX","77a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/xy6/77a_hires.png","scan"],
+  "xy6-92a":["Trainers' Mail","92a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/xy6/92a_hires.png","scan"],
+  "xy7-75a":["Hex Maniac","75a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/xy7/75a_hires.png","scan"],
+  "xy8-146a":["Professor's Letter","146a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/xy8/146a_hires.png","scan"],
+  "xy9-98a":["Delinquent","98a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/xy9/98a_hires.png","scan"],
+  "xy9-98b":["Delinquent","98b","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/xy9/98b_hires.png","scan"],
+  "xy9-107a":["Professor Sycamore","107a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/xy9/107a_hires.png","scan"],
+  "g1-28a":["Jolteon-EX","28a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/g1/28a_hires.png","scan"],
+  "g1-73a":["Team Flare Grunt","73a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/g1/73a_hires.png","scan"],
+  "xy10-43a":["Regirock-EX","43a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/xy10/43a_hires.png","scan"],
+  "xy10-54a":["Zygarde-EX","54a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/xy10/54a_hires.png","scan"],
+  "xy10-105a":["N","105a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/xy10/105a_hires.png","scan"],
+  "xy10-111a":["Shauna","111a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/xy10/111a_hires.png","scan"],
+  "smp-sm30a":["Tapu Koko","SM30a","Promo","★","promo","yellow-a-alternate","https://images.pokemontcg.io/smp/SM30a_hires.png","scan"],
+  "smp-sm103a":["Lunala-GX","SM103a","Promo","★","promo","yellow-a-alternate","https://images.pokemontcg.io/smp/SM103a_hires.png","scan"],
+  "smp-sm104a":["Solgaleo-GX","SM104a","Promo","★","promo","yellow-a-alternate","https://images.pokemontcg.io/smp/SM104a_hires.png","scan"],
+  "sm1-101a":["Eevee","101a","Common","●","ink","yellow-a-alternate","https://images.pokemontcg.io/sm1/101a_hires.png","scan"],
+  "sm2-19a":["Alolan Sandshrew","19a","Common","●","ink","yellow-a-alternate","https://images.pokemontcg.io/sm2/19a_hires.png","scan"],
+  "sm2-21a":["Alolan Vulpix","21a","Common","●","ink","yellow-a-alternate","https://images.pokemontcg.io/sm2/21a_hires.png","scan"],
+  "sm2-51a":["Garbodor","51a","Rare","★","ink","yellow-a-alternate","https://images.pokemontcg.io/sm2/51a_hires.png","scan"],
+  "sm2-60a":["Tapu Lele-GX","60a","Rare Holo GX","★","silver","yellow-a-alternate","https://images.pokemontcg.io/sm2/60a_hires.png","scan"],
+  "sm2-92a":["Sylveon-GX","92a","Rare Holo GX","★","silver","yellow-a-alternate","https://images.pokemontcg.io/sm2/92a_hires.png","scan"],
+  "sm2-121a":["Choice Band","121a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm2/121a_hires.png","scan"],
+  "sm2-124a":["Enhanced Hammer","124a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm2/124a_hires.png","scan"],
+  "sm2-125a":["Field Blower","125a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm2/125a_hires.png","scan"],
+  "sm2-128a":["Max Potion","128a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm2/128a_hires.png","scan"],
+  "sm2-130a":["Rescue Stretcher","130a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm2/130a_hires.png","scan"],
+  "sm2-157a":["Metagross-GX","157a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/sm2/157a_hires.png","catalogue/scan"],
+  "sm3-18a":["Charmander","18a","Common","●","ink","yellow-a-alternate","https://images.pokemontcg.io/sm3/18a_hires.png","scan"],
+  "sm3-39a":["Tapu Fini-GX","39a","Rare Holo GX","★","silver","yellow-a-alternate","https://images.pokemontcg.io/sm3/39a_hires.png","scan"],
+  "sm3-88a":["Darkrai-GX","88a","Rare Holo GX","★","silver","yellow-a-alternate","https://images.pokemontcg.io/sm3/88a_hires.png","scan"],
+  "sm3-92a":["Kirlia","92a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm3/92a_hires.png","scan"],
+  "sm3-105a":["Porygon-Z","105a","Holo Rare","★","ink","yellow-a-alternate","https://images.pokemontcg.io/sm3/105a_hires.png","scan"],
+  "sm3-112a":["Acerola","112a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm3/112a_hires.png","scan"],
+  "sm3-115a":["Guzma","115a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm3/115a_hires.png","scan"],
+  "sm3-116a":["Kiawe","116a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm3/116a_hires.png","scan"],
+  "sm35-10a":["Entei-GX","10a","Rare Holo GX","★","silver","yellow-a-alternate","https://images.pokemontcg.io/sm35/10a_hires.png","scan"],
+  "sm35-68a":["Ultra Ball","68a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm35/68a_hires.png","scan"],
+  "sm35-77a":["Zoroark-GX","77a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/sm35/77a_hires.png","catalogue/scan"],
+  "sm4-63a":["Guzzlord-GX","63a","Rare Holo GX","★","silver","yellow-a-alternate","https://images.pokemontcg.io/sm4/63a_hires.png","scan"],
+  "sm4-84a":["Regigigas","84a","Holo Rare","★","ink","yellow-a-alternate","https://images.pokemontcg.io/sm4/84a_hires.png","scan"],
+  "sm5-119a":["Cynthia","119a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm5/119a_hires.png","scan"],
+  "sm5-122a":["Escape Board","122a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm5/122a_hires.png","scan"],
+  "sm5-125a":["Lillie","125a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm5/125a_hires.png","scan"],
+  "sm5-135a":["Volkner","135a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm5/135a_hires.png","scan"],
+  "sm5-153a":["Lusamine","153a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm5/153a_hires.png","scan"],
+  "sm6-2a":["Alolan Exeggutor","2a","Rare","★","ink","yellow-a-alternate","https://images.pokemontcg.io/sm6/2a_hires.png","scan"],
+  "sm6-102a":["Beast Ring","102a","Rare","★","ink","yellow-a-alternate","https://images.pokemontcg.io/sm6/102a_hires.png","scan"],
+  "sm6-112a":["Metal Frying Pan","112a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm6/112a_hires.png","scan"],
+  "sm6-113a":["Mysterious Treasure","113a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm6/113a_hires.png","scan"],
+  "sm7-10a":["Sceptile","10a","Holo Rare","★","ink","yellow-a-alternate","https://images.pokemontcg.io/sm7/10a_hires.png","scan"],
+  "sm7-123a":["Acro Bike","123a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm7/123a_hires.png","scan"],
+  "sm7-148a":["Tate & Liza","148a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm7/148a_hires.png","scan"],
+  "sm7-177a":["Rayquaza-GX","177a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/sm7/177a_hires.png","catalogue/scan"],
+  "sm75-40a":["Altaria","40a","Holo Rare","★","ink","yellow-a-alternate","https://images.pokemontcg.io/sm75/40a_hires.png","scan"],
+  "sm75-60a":["Fiery Flint","60a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm75/60a_hires.png","scan"],
+  "sm8-172a":["Electropower","172a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm8/172a_hires.png","scan"],
+  "sm8-187a":["Net Ball","187a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm8/187a_hires.png","scan"],
+  "sm8-188a":["Professor Elm's Lecture","188a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm8/188a_hires.png","scan"],
+  "sm8-189a":["Sightseer","189a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm8/189a_hires.png","scan"],
+  "sm9-152a":["Pokémon Communication","152a","Uncommon","◆","ink","yellow-a-alternate","https://pokumon.com/card/oceania-championships-pokemon-communication-152a-181-international-championships-oceania-special-print/","catalogue/scan"],
+  "sm9-152b":["Pokémon Communication","152b","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm9/152b_hires.png","scan"],
+  "sm10-182a":["Pokégear 3.0","182a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm10/182a_hires.png","scan"],
+  "sm10-182b":["Pokégear 3.0","182b","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm10/182b_hires.png","scan"],
+  "sm10-189a":["Welder","189a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm10/189a_hires.png","scan"],
+  "sm10-195a":["Dedenne-GX","195a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/sm10/195a_hires.png","scan"],
+  "sm11-79a":["Jirachi-GX","79a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/sm11/79a_hires.png","scan"],
+  "sm11-191a":["Cherish Ball","191a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm11/191a_hires.png","scan"],
+  "sm11-206a":["Reset Stamp","206a","Uncommon","◆","ink","yellow-a-alternate","https://images.pokemontcg.io/sm11/206a_hires.png","scan"],
+  "sm12-143a":["Togepi & Cleffa & Igglybuff-GX","143a","Ultra Rare","★","silver","yellow-a-alternate","https://images.pokemontcg.io/sm12/143a_hires.png","scan"],
+  "tot22-trevenant":["Trevenant","15","Rare","★","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Trevenant-015192-Trick-or-Trade-Promo.jpg","scan","swsh2-15","015/192"],
+  "tot22-phantump":["Phantump","16","Common","●","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Phantump-016264-Trick-or-Trade-Promo.jpg","scan","swsh8-16","016/264"],
+  "tot22-hatenna":["Hatenna","18","Common","●","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Hatenna-018073-Trick-or-Trade-Promo.jpg","scan","swsh3.5-18","018/073"],
+  "tot22-litwick":["Litwick","31","Common","●","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Litwick-031192-Trick-or-Trade-Promo.jpg","scan","swsh2-31","031/192"],
+  "tot22-lampent":["Lampent","32","Uncommon","◆","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Lampent-032192-Trick-or-Trade-Promo.jpg","scan","swsh2-32","032/192"],
+  "tot22-chandelure":["Chandelure","33","Holo Rare","★","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Chandelure-105189-Trick-or-Trade-Promo.jpg","scan","swsh2-33","033/192"],
+  "tot22-pikachu":["Pikachu","49","Common","●","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Pikachu-049203-Trick-or-Trade-Promo.jpg","scan","swsh7-49","049/203"],
+  "tot22-gastly":["Gastly","55","Common","●","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Gastly-055198-Trick-or-Trade-Promo.jpg","scan","swsh6-55","055/198"],
+  "tot22-haunter":["Haunter","56","Uncommon","◆","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Haunter-056198-Trick-or-Trade-Promo.jpg","scan","swsh6-56","056/198"],
+  "tot22-mewtwo":["Mewtwo","56","Rare","★","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Mewtwo-056198-Trick-or-Trade-Promo.jpg","scan","swsh9-056","056/172"],
+  "tot22-gengar":["Gengar","57","Holo Rare","★","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Gengar-057198-Trick-or-Trade-Promo.jpg","scan","swsh6-57","057/198"],
+  "tot22-misdreavus":["Misdreavus","58","Common","●","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Misdreavus-058189-Trick-or-Trade-Promo.jpg","scan","swsh10-058","058/189"],
+  "tot22-mismagius":["Mismagius","59","Rare","★","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Mismagius-059189-Trick-or-Trade-Promo.jpg","scan","swsh10-059","059/189"],
+  "tot22-duskull":["Duskull","60","Common","●","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Duskull-060172-Trick-or-Trade-Promo.jpg","scan","swsh9-060","060/172"],
+  "tot22-dusclops":["Dusclops","61","Uncommon","◆","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Dusclops-061172-Trick-or-Trade-Promo.jpg","scan","swsh9-061","061/172"],
+  "tot22-dusknoir":["Dusknoir","62","Holo Rare","★","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Dusknoir-062172-Trick-or-Trade-Promo.jpg","scan","swsh9-062","062/172"],
+  "tot22-cubone":["Cubone","69","Common","●","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Cubone-069163-Trick-or-Trade-Promo.jpg","scan","swsh5-69","069/163"],
+  "tot22-hattrem":["Hattrem","72","Uncommon","◆","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Hattrem-072198-Trick-or-Trade-Promo.jpg","scan","swsh6-72","072/198"],
+  "tot22-hatterene":["Hatterene","73","Holo Rare","★","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Hatterene-073189-Trick-or-Trade-Promo.jpg","scan","swsh6-73","073/198"],
+  "tot22-pumpkaboo":["Pumpkaboo","76","Common","●","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Pumpkaboo-076203-Trick-or-Trade-Promo.jpg","scan","swsh7-76","076/203"],
+  "tot22-gourgeist":["Gourgeist","77","Rare","★","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Gourgeist-077203-Trick-or-Trade-Promo.jpg","scan","swsh7-77","077/203"],
+  "tot22-mimikyu":["Mimikyu","81","Rare","★","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Mimikyu-081189-Trick-or-Trade-Promo.jpg","scan","swsh3-81","081/189"],
+  "tot22-sinistea":["Sinistea","82","Common","●","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Sinistea-082189-Trick-or-Trade-Promo.jpg","scan","swsh3-82","082/189"],
+  "tot22-polteageist":["Polteageist","83","Uncommon","◆","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Polteageist-083189-Trick-or-Trade-Promo.jpg","scan","swsh3-83","083/189"],
+  "tot22-zubat":["Zubat","89","Common","●","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Zubat-089163-Trick-or-Trade-Promo.jpg","scan","swsh5-89","089/163"],
+  "tot22-murkrow":["Murkrow","93","Common","●","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Murkrow-093163-Trick-or-Trade-Promo.jpg","scan","swsh5-93","093/163"],
+  "tot22-spinarak":["Spinarak","102","Common","●","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Spinarak-102189-Trick-or-Trade-Promo.jpg","scan","swsh3-102","102/189"],
+  "tot22-ariados":["Ariados","103","Uncommon","◆","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Ariados-103189-Trick-or-Trade-Promo.jpg","scan","swsh3-103","103/189"],
+  "tot22-nickit":["Nickit","103","Common","●","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Nickit-103189-Trick-or-Trade-Promo.jpg","scan","swsh10-103","103/189"],
+  "tot22-darkrai":["Darkrai","105","Holo Rare","★","ink","tot22","https://www.pokemonkaart.nl/wp-content/uploads/Darkrai-105189-Trick-or-Trade-Promo.jpg","scan","swsh3-105","105/189"],
+  "tot23-515647":["Phantump","16","Common","●","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515647_in_400x400.jpg","scan","swsh11-016","016/196"],
+  "tot23-515648":["Trevenant","17","Holo Rare","★","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515648_in_400x400.jpg","scan","swsh11-017","017/196"],
+  "tot23-515649":["Dhelmise","19","Uncommon","◆","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515649_in_400x400.jpg","scan","swsh4-19","019/185"],
+  "tot23-515651":["Litwick","24","Common","●","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515651_in_400x400.jpg","scan","swsh11-024","024/196"],
+  "tot23-515652":["Lampent","25","Uncommon","◆","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515652_in_400x400.jpg","scan","swsh11-025","025/196"],
+  "tot23-515653":["Chandelure","26","Holo Rare","★","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515653_in_400x400.jpg","scan","swsh11-026","026/196"],
+  "tot23-515650":["Houndoom","34","Common","●","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515650_in_400x400.jpg","scan","sv01-034","034/198"],
+  "tot23-515654":["Pikachu","62","Common","●","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515654_in_400x400.jpg","scan","sv02-062","062/193"],
+  "tot23-515659":["Gastly","64","Common","●","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515659_in_400x400.jpg","scan","swsh11-064","064/196"],
+  "tot23-515660":["Haunter","65","Uncommon","◆","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515660_in_400x400.jpg","scan","swsh11-065","065/196"],
+  "tot23-515661":["Gengar","66","Holo Rare","★","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515661_in_400x400.jpg","scan","swsh11-066","066/196"],
+  "tot23-515662":["Duskull","69","Common","●","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515662_in_400x400.jpg","scan","swsh4-69","069/185"],
+  "tot23-515663":["Dusclops","70","Uncommon","◆","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515663_in_400x400.jpg","scan","swsh4-70","070/185"],
+  "tot23-515664":["Dusknoir","71","Holo Rare","★","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515664_in_400x400.jpg","scan","swsh4-71","071/185"],
+  "tot23-515666":["Banette","73","Rare","★","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515666_in_400x400.jpg","scan","swsh11-073","073/196"],
+  "tot23-515673":["Marshadow","80","Holo Rare","★","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515673_in_400x400.jpg","scan","swsh7-80","080/203"],
+  "tot23-515674":["Spectrier","81","Holo Rare","★","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515674_in_400x400.jpg","scan","swsh11-081","081/196"],
+  "tot23-515665":["Shuppet","87","Common","●","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515665_in_400x400.jpg","scan","sv01-087","087/198"],
+  "tot23-515668":["Mismagius","88","Uncommon","◆","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515668_in_400x400.jpg","scan","sv02-088","088/193"],
+  "tot23-515670":["Drifloon","89","Common","●","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515670_in_400x400.jpg","scan","sv01-089","089/198"],
+  "tot23-515675":["Sinistea","89","Common","●","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515675_in_400x400.jpg","scan","swsh1-89","089/202"],
+  "tot23-515671":["Drifblim","90","Uncommon","◆","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515671_in_400x400.jpg","scan","sv01-090","090/198"],
+  "tot23-515676":["Polteageist","90","Rare","★","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515676_in_400x400.jpg","scan","swsh1-90","090/202"],
+  "tot23-515655":["Lycanroc","95","Rare","★","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515655_in_400x400.jpg","scan","swsh4-95","095/185"],
+  "tot23-515672":["Mimikyu","97","Rare","★","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515672_in_400x400.jpg","scan","sv02-097","097/193"],
+  "tot23-515656":["Galarian Runerigus","102","Rare","★","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515656_in_400x400.jpg","scan","swsh2-102","102/192"],
+  "tot23-515679":["Zubat","103","Common","●","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515679_in_400x400.jpg","scan","swsh12-103","103/195"],
+  "tot23-515677":["Greavard","104","Common","●","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515677_in_400x400.jpg","scan","sv01-104","104/198"],
+  "tot23-515678":["Houndstone","106","Rare","★","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515678_in_400x400.jpg","scan","sv01-106","106/198"],
+  "tot23-515680":["Murkrow","131","Common","●","ink","tot23","https://tcgplayer-cdn.tcgplayer.com/product/515680_in_400x400.jpg","scan","sv02-131","131/193"],
+  "tot24-570363":["Phantump","12","Common","●","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/570363_in_400x400.jpg","scan","sv06-012","012/167"],
+  "tot24-568512":["Sprigatito","12","Common","●","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/568512_in_400x400.jpg","scan","sv02-012","012/193"],
+  "tot24-570364":["Trevenant","13","Common","●","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/570364_in_400x400.jpg","scan","sv06-013","013/167"],
+  "tot24-569132":["Pikachu","18","Common","●","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/569132_in_400x400.jpg","scan","sv04.5-018","018/091"],
+  "tot24-570365":["Poltchageist","21","Common","●","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/570365_in_400x400.jpg","scan","sv06-021","021/167"],
+  "tot24-570462":["Sinistcha","22","Rare","★","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/570462_in_400x400.jpg","scan","sv06-022","022/167"],
+  "tot24-568941":["Fuecoco","23","Common","●","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/568941_in_400x400.jpg","scan","sv04-023","023/182"],
+  "tot24-570463":["Teal Mask Ogerpon","24","Rare","★","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/570463_in_400x400.jpg","scan","sv06-024","024/167"],
+  "tot24-570563":["Litwick","36","Common","●","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/570563_in_400x400.jpg","scan","sv06-036","036/167"],
+  "tot24-570564":["Lampent","37","Common","●","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/570564_in_400x400.jpg","scan","sv06-037","037/167"],
+  "tot24-569227":["Mimikyu","37","Rare","★","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/569227_in_400x400.jpg","scan","sv04.5-037","037/091"],
+  "tot24-570565":["Chandelure","38","Rare","★","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/570565_in_400x400.jpg","scan","sv06-038","038/167"],
+  "tot24-569228":["Greavard","42","Common","●","ink","tot24","https://media.pokumon.com/card-images/special-print-20261209/0358.webp","scan","sv04.5-042","042/091"],
+  "tot24-569323":["Houndstone","43","Rare","★","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/569323_in_400x400.jpg","scan","sv04.5-043","043/091"],
+  "tot24-568513":["Quaxly","50","Common","●","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/568513_in_400x400.jpg","scan","sv02-050","050/193"],
+  "tot24-570271":["Gengar","57","Uncommon","◆","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/570271_in_400x400.jpg","scan","sv04.5-057","057/091"],
+  "tot24-568968":["Pumpkaboo","77","Common","●","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/568968_in_400x400.jpg","scan","sv04-077","077/182"],
+  "tot24-570272":["Scream Tail","77","Uncommon","◆","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/570272_in_400x400.jpg","scan","sv05-077","077/162"],
+  "tot24-570273":["Flutter Mane","78","Rare","★","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/570273_in_400x400.jpg","scan","sv05-078","078/162"],
+  "tot24-569041":["Gourgeist","78","Uncommon","◆","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/569041_in_400x400.jpg","scan","sv04-078","078/182"],
+  "tot24-570567":["Munkidori","95","Rare","★","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/570567_in_400x400.jpg","scan","sv06-095","095/167"],
+  "tot24-570568":["Fezandipiti","96","Rare","★","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/570568_in_400x400.jpg","scan","sv06-096","096/167"],
+  "tot24-570320":["Gastly","102","Common","●","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/570320_in_400x400.jpg","scan","sv05-102","102/162"],
+  "tot24-570361":["Haunter","103","Common","●","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/570361_in_400x400.jpg","scan","sv05-103","103/162"],
+  "tot24-570569":["Okidogi","111","Rare","★","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/570569_in_400x400.jpg","scan","sv06-111","111/167"],
+  "tot24-568704":["Umbreon","130","Uncommon","◆","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/568704_in_400x400.jpg","scan","sv03-130","130/197"],
+  "tot24-568705":["Houndour","131","Common","●","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/568705_in_400x400.jpg","scan","sv03-131","131/197"],
+  "tot24-568748":["Houndoom","133","Uncommon","◆","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/568748_in_400x400.jpg","scan","sv03-133","133/197"],
+  "tot24-568826":["Darkrai","136","Rare","★","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/568826_in_400x400.jpg","scan","sv03-136","136/197"],
+  "tot24-570362":["Iron Jugulis","139","Uncommon","◆","ink","tot24","https://tcgplayer-cdn.tcgplayer.com/product/570362_in_400x400.jpg","scan","sv05-139","139/162"],
+});
+function findZoomReviewedCollectionRarity(card){
+  const id=String(card?.id||'').toLowerCase().replace(/^sm3\.5-/,'sm35-').replace(/^sm7\.5-/,'sm75-');
+  return Object.hasOwn(ZOOM_REVIEWED_COLLECTION_RARITIES,id)?ZOOM_REVIEWED_COLLECTION_RARITIES[id]:null;
+}
+function resolveZoomReviewedCollectionRarity(card,proof=findZoomReviewedCollectionRarity(card)){
+  if(!proof)return null;
+  const cleanName=name=>normalizeRarityIdentity(name).replace(/[^a-z0-9]/g,'');
+  if(cleanName(card?.name)!==cleanName(proof[0])||
+      normalizeRarityNumber(String(card?.number||card?.localId||'').split('/')[0])!==normalizeRarityNumber(proof[1]))return null;
+  if(proof[9]&&card.printedNumber&&String(card.printedNumber).includes('/')&&
+      String(card.printedNumber).toLowerCase()!==proof[9].toLowerCase())return null;
+  return [proof[2],proof[3],proof[4],'reviewed-collection:'+proof[5]];
+}
 function resolveZoomRarityGuideRow(card){
+  const reviewed=findZoomReviewedCollectionRarity(card);
+  if(reviewed)return resolveZoomReviewedCollectionRarity(card,reviewed);
   // Only exact catalogue identities are trusted for printed rarity marks.
   const record=resolvePublishedCardRarity(card);
   if(record)return resolveZoomRarityRecord(record);
@@ -20645,6 +20836,16 @@ let zoomRaritySetCache={index:null,rows:new Map()};
 const zoomRarityRowIdentity=row=>row[3]==='futuristic rare'?'Futuristic Rare|★':row.slice(0,3).join('|');
 function getZoomSetRarityRows(card,activeRow){
   if(activeRow?.[3]==='classic collection')return [ZOOM_CLASSIC_COLLECTION_ROW];
+  if(activeRow?.[3]?.startsWith('reviewed-collection:')){
+    const group=activeRow[3].slice('reviewed-collection:'.length);
+    const unique=new Map();
+    for(const proof of Object.values(ZOOM_REVIEWED_COLLECTION_RARITIES)){
+      if(proof[5]!==group)continue;
+      const row=[proof[2],proof[3],proof[4],activeRow[3]];
+      unique.set(zoomRarityRowIdentity(row),row);
+    }
+    return [...unique.values()].sort((a,b)=>ZOOM_RARITY_ORDER.indexOf(a[0].toLowerCase())-ZOOM_RARITY_ORDER.indexOf(b[0].toLowerCase()));
+  }
   const setId=resolvePublishedCardRarity(card)?.setId;
   if(!setId)return activeRow?[activeRow]:[];
   if(zoomRaritySetCache.index!==publishedRarityIndex){

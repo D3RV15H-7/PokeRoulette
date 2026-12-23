@@ -371,7 +371,9 @@ test('promo emblem replaces the neutral mark for promo cards and retains exact r
       const card={id,name:row.name,number:row.number};
       const active=sandbox.resolveZoomRarityGuideRow(card);
       assert.equal(active[2],'promo',id);
-      assert.deepEqual(Array.from(sandbox.getZoomSetRarityRows(card,active),r=>r[0]),['Promo']);
+      const names=Array.from(sandbox.getZoomSetRarityRows(card,active),r=>r[0]);
+      if(active[3]==='reviewed-collection:yellow-a-alternate')assert.deepEqual(names,['Common','Uncommon','Rare','Holo Rare','Ultra Rare','Rare Holo GX','Promo']);
+      else assert.deepEqual(names,['Promo']);
     }
   }
   const row=record.cards['smp-sm01'];
@@ -489,4 +491,33 @@ test('both Classic Collection subsets use a CC badge and one labelled key for ev
  assert.equal(sandbox.resolveZoomRarityGuideRow({id:'me55c-1',name:'Charizard',number:'1'})[1],'CC');
  assert.equal(sandbox.resolveZoomRarityGuideRow({id:'unknown-4',name:'Charizard',number:'4',setName:'Celebrations'}),null);
  assert.notEqual(sandbox.resolveZoomRarityRecord({setId:'base1',rarity:'Rare'})[1],'CC');
+});
+
+test('reviewed Yellow A and Trick or Trade cards use the exact printing rarity and group key',async()=>{
+ await sandbox.loadPublishedCardRarities();
+ const proofs=vm.runInContext('ZOOM_REVIEWED_COLLECTION_RARITIES',sandbox);
+ const counts={};
+ for(const [id,p] of Object.entries(proofs)){
+   counts[p[5]]=(counts[p[5]]||0)+1;
+   const card={id,name:p[0],number:p[1],printedNumber:p[9]};
+   const row=sandbox.resolveZoomRarityGuideRow(card);
+   assert.deepEqual(Array.from(row).slice(0,3),Array.from(p).slice(2,5),id);
+   assert.equal(sandbox.resolveZoomRarityGuideRow({...card,name:'Wrong printing'}),null,id);
+   assert.equal(sandbox.resolveZoomRarityGuideRow({...card,number:'9999'}),null,id);
+   const guide=sandbox.getZoomSetRarityRows(card,row);
+   assert.equal(guide.filter(r=>r[0]===p[2]&&r[1]===p[3]&&r[2]===p[4]).length,1,id);
+   const labels=new Set(Object.values(proofs).filter(v=>v[5]===p[5]).map(v=>v[2]));
+   assert.equal(guide.length,labels.size,id);
+   assert.ok(guide.every(r=>r[2]!=='neutral'),id);
+ }
+ assert.deepEqual(counts,{'yellow-a-alternate':79,tot22:30,tot23:30,tot24:30});
+ for(const [id,name,number,label,colour] of [
+  ['g1-73a','Team Flare Grunt','73a','Ultra Rare','silver'],
+  ['xy4-65a','Aegislash EX','65a','Ultra Rare','silver'],
+  ['sm35-68a','Ultra Ball','68a','Uncommon','ink'],
+  ['sm5-153a','Lusamine','153a','Uncommon','ink'],
+  ['sm3.5-68a','Ultra Ball','68a','Uncommon','ink']]){
+   const row=sandbox.resolveZoomRarityGuideRow({id,name,number});
+   assert.equal(row[0],label);assert.equal(row[2],colour);
+ }
 });
