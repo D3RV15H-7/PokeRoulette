@@ -447,13 +447,16 @@ test('30th Celebration resolves all 161 main and RGB cards to eight real rarity 
   assert.equal(sandbox.resolveZoomRarityRecord({setId:'bw1',rarity:'Pikachu Rare'})[2],'neutral');
 });
 
-test('Dex preview button stays inside the moving carousel card and follows recycled centre slots',()=>{
+test('Every Dex carousel slot carries its own compact collection button and state',()=>{
   assert.match(source,/zoomContainer\?\.toggleAttribute\('data-dex-view', !activeTcgSet\)/);
-  assert.match(source,/<div class="flat-card-container tcg-carousel-card" data-offset="0">\s*<img[^>]*id="tcgZoomImg"[^>]*>\s*<div class="zoom-dex-action-row" id="zoomDexActionRow"/);
-  assert.match(source,/#zoomDexActionRow\{[^}]*bottom:5px;right:5px;/);
-  assert.match(source,/#zoomDexActionRow \.zoom-check-circle\{\s*min-height:24px/);
-  assert.match(source,/function renderZoomCarousel\(\) \{[\s\S]*?centreSlot\.appendChild\(dexActionRow\)/);
-  assert.match(source,/function commitZoomCarousel\(direction\)[\s\S]*?slot.dataset.offset = String\(offset\);[\s\S]*?updateZoomModalContent\(\)/);
+  const panel = source.slice(source.indexOf('id="zoomViewArea"'),source.indexOf('<div class="tcg-zoom-jump-row">',source.indexOf('id="zoomViewArea"')));
+  assert.equal((panel.match(/class="zoom-dex-action-row" hidden/g)||[]).length,5);
+  assert.match(source,/#zoomViewArea \.zoom-dex-action-row\{[^}]*bottom:5px;right:5px;/);
+  assert.match(source,/#zoomViewArea \.zoom-dex-action-row \.zoom-check-circle\{\s*min-height:24px/);
+  assert.match(source,/function renderZoomCarousel\(\) \{[\s\S]*?const card = currentCardsList\[currentZoomIndex \+ offset\];[\s\S]*?syncZoomDexSlotAction\(slot, card\)/);
+  assert.match(source,/function syncZoomDexSlotAction\(slot, card\)[\s\S]*?const owned = !row.hidden && isCardCollected\(card\)/);
+  assert.match(source,/row\.toggleAttribute\('inert', !interactive\)/);
+  assert.match(source,/if \(slot && Number\(slot.dataset.offset\) !== 0\) return;/);
   assert.match(source,/height - \(landscape \? 12 : 80\)/);
-  assert.match(source,/event.target.closest\?\.\('#zoomDexActionRow'\)/);
+  assert.match(source,/event.target.closest\?\.\('\.zoom-dex-action-row'\)/);
 });
