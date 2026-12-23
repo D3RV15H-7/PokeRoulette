@@ -447,10 +447,11 @@ test('30th Celebration resolves all 161 main and RGB cards to eight real rarity 
   assert.equal(sandbox.resolveZoomRarityRecord({setId:'bw1',rarity:'Pikachu Rare'})[2],'neutral');
 });
 
-test('Dex preview positions the collection button below the card without changing Sets',()=>{
+test('Dex preview overlays a compact collection button at the lower-right card corner without changing Sets',()=>{
   assert.match(source,/zoomContainer\?\.toggleAttribute\('data-dex-view', !activeTcgSet\)/);
   assert.match(source,/<div class="tcg-zoom-view-area" id="zoomViewArea">[\s\S]*?id="zoomDexActionRow"[\s\S]*?data-offset="-2"/);
-  assert.match(source,/#zoomDexActionRow\{[\s\S]*?right:max\(0px,calc\(50% - var\(--zoom-card-width,0px\) \/ 2\)\)/);
-  assert.match(source,/const reservedHeight = dexView \? \(landscape \? 54 : 124\) : \(landscape \? 12 : 80\)/);
+  assert.match(source,/#zoomDexActionRow\{[\s\S]*?bottom:max\(0px,calc\(50% - var\(--zoom-card-height,0px\) \/ 2 \+ 5px\)\);[\s\S]*?right:max\(0px,calc\(50% - var\(--zoom-card-width,0px\) \/ 2 \+ 5px\)\)/);
+  assert.match(source,/#zoomDexActionRow \.zoom-check-circle\{\s*min-height:24px/);
+  assert.match(source,/height - \(landscape \? 12 : 80\)/);
   assert.match(source,/event.target.closest\?\.\('#zoomDexActionRow'\)/);
 });

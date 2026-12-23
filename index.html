@@ -22658,12 +22658,9 @@ function cancelZoomCarousel() {
 function getZoomCarouselMetrics() {
   const width = zoomViewArea?.clientWidth || 0;
   const height = zoomViewArea?.clientHeight || 0;
-  // Reserve space for the name, set metadata and (in Dex) the collection
-  // control below the card. Sets retain the original carousel dimensions.
+  // Reserve room for the centred name directly above the artwork.
   const landscape = isLandscapeAppLayout();
-  const dexView = document.getElementById('zoomContainer')?.hasAttribute('data-dex-view');
-  const reservedHeight = dexView ? (landscape ? 54 : 124) : (landscape ? 12 : 80);
-  const cardWidth = Math.min(width * (landscape ? 0.78 : 0.76), Math.max(0, height - reservedHeight) * 63 / 88);
+  const cardWidth = Math.min(width * (landscape ? 0.78 : 0.76), Math.max(0, height - (landscape ? 12 : 80)) * 63 / 88);
   zoomViewArea?.style.setProperty('--zoom-card-width', `${cardWidth}px`);
   zoomViewArea?.style.setProperty('--zoom-card-height', `${cardWidth * 88 / 63}px`);
   return { step: cardWidth * 0.92 + 10, measurable: width > 0 && height > 0 };
@@ -26299,27 +26296,21 @@ async function battleStart(){
 #tcgZoomMeta .tcg-zoom-meta-number::before{content:"·";margin-inline-end:.28rem;}
 .tcg-zoom-jump-row:has(.zoom-rarity-action:not(:empty)){grid-template-columns:minmax(40px,1fr) minmax(0,auto) minmax(85px,1fr);}
 .zoom-centre-controls{grid-area:1/2;display:flex;align-items:center;justify-content:center;gap:.32rem;min-width:0;}
-/* Dex collection control is aligned with the lower-right edge of the
-   central card, in its own space below the scan, not over printed text. */
-#zoomContainer[data-dex-view] #zoomViewArea{--zoom-dex-centre-offset:18px;}
-#zoomContainer[data-dex-view] #zoomViewArea .tcg-carousel-card{
-  top:calc(50% - var(--zoom-dex-centre-offset));
-}
-#zoomContainer[data-dex-view] #zoomViewArea .tcg-zoom-title{
-  top:calc(50% - var(--zoom-dex-centre-offset) - var(--zoom-card-height,0px) / 2 - 35px);
-}
-#zoomContainer[data-dex-view] #zoomViewArea .tcg-zoom-set-link-row{
-  top:calc(50% - var(--zoom-dex-centre-offset) + var(--zoom-card-height,0px) / 2 + 46px);
-}
+/* Compact Dex-only toggle over the lower-right corner of the centre card.
+   Position against the same measured card dimensions as the carousel. */
+#zoomContainer:not([data-dex-view]) #zoomDexActionRow{display:none!important;}
 #zoomDexActionRow{
   position:absolute;z-index:6;width:auto;min-height:0;
-  top:calc(50% - var(--zoom-dex-centre-offset,0px) + var(--zoom-card-height,0px) / 2 + 10px);
-  right:max(0px,calc(50% - var(--zoom-card-width,0px) / 2));
+  bottom:max(0px,calc(50% - var(--zoom-card-height,0px) / 2 + 5px));
+  right:max(0px,calc(50% - var(--zoom-card-width,0px) / 2 + 5px));
 }
-#zoomDexActionRow .zoom-check-circle{min-height:32px;}
-@media (orientation:landscape) and (min-width:600px){
-  #zoomContainer[data-dex-view] #zoomViewArea{--zoom-dex-centre-offset:19px;}
+#zoomDexActionRow .zoom-check-circle{
+  min-height:24px;padding:2px 5px;gap:4px;font-size:10px;border-width:1.5px;
+  background:rgba(15,23,42,.94);box-shadow:0 2px 6px rgba(0,0,0,.45);
 }
+#zoomDexActionRow .zoom-check-circle.checked{background:var(--green);}
+#zoomDexActionRow .zoom-check-box{width:12px;height:12px;font-size:9px;}
+#zoomDexActionRow .zoom-check-circle:focus-visible{outline:2px solid #fff;outline-offset:2px;}
 
 .zoom-rarity-action{display:flex;flex:none;align-items:center;}
 .zoom-rarity-action:empty{display:none;}
