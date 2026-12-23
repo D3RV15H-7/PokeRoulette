@@ -325,7 +325,11 @@
     const options = card?.id ? getNamedCardVariantDefinitions(card) : [];
     const option = options.find(o=>o.primary) || options.find(o=>o.key === 'standard') || options[0];
     const printing = cardCorpus?.uiPrinting(card,option,decodeNamedVariantKey);
-    const nativeExact = !!card && (getFossilEditionPair(card) || getVerifiedVintageUnlimitedScan(card));
+    // McDonald's grid fronts already identify the physical catalogue print.
+    // Do not overlay a digital/rendered base scan that omits its confetti foil.
+    // Alternate rows still resolve independently through artworkForOption.
+    const nativeExact = !!card && (getFossilEditionPair(card) || getVerifiedVintageUnlimitedScan(card) ||
+      getMcDonaldsCardArtworkIdentity(card));
     const key = printing && !nativeExact && card?.id ? JSON.stringify([
       card.id,card.name,card.number ?? card.localId,card.originalSetId || card.setId || card.set?.id,card.language,printing
     ]) : '';

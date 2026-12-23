@@ -11411,6 +11411,19 @@ function getMcDonaldsSetInfo(id) {
   const key = String(id || '').toLowerCase();
   return MCDONALDS_CATALOGUE.find(set => set.id === key || set.dexId === key) || null;
 }
+// Match the exact English checklist identity before locking its base front.
+// A generic foil render can hide the confetti on an otherwise correct card.
+function getMcDonaldsCardArtworkIdentity(card) {
+  const candidates = [card?.originalSetId, card?.setId, card?.set?.id,
+    card?.artworkTcgDexSetId, card?.artworkPokemonSetId,
+    String(card?.id || '').replace(/-[^-]+$/, '')];
+  const info = candidates.map(getMcDonaldsSetInfo).find(Boolean);
+  if (!info || (card.language && !/^en(?:glish|[-_]|$)/i.test(card.language))) return null;
+  const number = normalizeCardNumber(String(card.localId || card.number || '').split('/')[0]);
+  const name = normalizePokemonCardName(card.name);
+  return info.cards.some(([n, title]) => normalizeCardNumber(n) === number &&
+    normalizePokemonCardName(title) === name) ? info : null;
+}
 function ensureMcDonaldsSets(sets) {
   const result = [];
   const found = new Map();
@@ -12008,7 +12021,23 @@ function getVerifiedVintageUnlimitedScan(card) {
   return identity.number(card.number ?? card.localId) === identity.number(number) &&
     identity.name(name) === identity.name(card.name) ? image : '';
 }
+function mcDonaldsArtworkScanFamily(source) {
+  return canonicalTcgArtworkUrl(source)
+    .replace(/_(?:200w|400w|in_1000x1000)\.jpg$/i, '.jpg')
+    .replace(/_hires\.png$/i, '.png')
+    .replace(/\/(?:low|high)\.(?:webp|png|jpg)$/i, '/front');
+}
 function getCardArtworkSources(card) {
+  const artwork = getUnalignedCardArtworkSources(card);
+  if (!getMcDonaldsCardArtworkIdentity(card) || !artwork.small.length) return artwork;
+  // The grid chooses the base printing. Prefer higher resolution of that
+  // same scan rather than switching to another provider's render.
+  const ordered = [...new Set(artwork.small.flatMap(source => [
+    ...artwork.large.filter(url => mcDonaldsArtworkScanFamily(url) === mcDonaldsArtworkScanFamily(source)), source
+  ]))];
+  return {small:artwork.small, large:[...new Set([...ordered,...artwork.large])]};
+}
+function getUnalignedCardArtworkSources(card) {
   const unown=typeof reviewedUnseenUnownSymbol==='function' && reviewedUnseenUnownSymbol(card);
   const unownFront=unown && window.cardCorpusArtwork?.unseenUnownFront?.(unown);
   if(unownFront)return {small:[unownFront],large:[unownFront]};
@@ -12068,13 +12097,14 @@ function getCardArtworkSources(card) {
   if (classic) return classic;
   const setId = String(card.set?.id || String(card.id || '').split('-').slice(0, -1).join('-')).trim().toLowerCase();
   const localId = String(card.localId || card.number || '').trim();
-  const mcdonalds = getMcDonaldsSetInfo(setId);
-  const checkedMcDonalds = mcdonalds && getMcDonaldsCatalogueCards(setId).find(entry =>
-    normalizeCardNumber(entry.localId) === normalizeCardNumber(localId) &&
+  const mcdonalds = getMcDonaldsCardArtworkIdentity(card);
+  const checkedMcDonalds = mcdonalds && getMcDonaldsCatalogueCards(mcdonalds.id).find(entry =>
+    normalizeCardNumber(entry.localId) === normalizeCardNumber(localId.split('/')[0]) &&
     normalizePokemonCardName(entry.name) === normalizePokemonCardName(card.name));
   if (checkedMcDonalds?.images) return {
-    small: [checkedMcDonalds.images.small, checkedMcDonalds.images.large, ...registered.small],
-    large: [checkedMcDonalds.images.large, checkedMcDonalds.images.small, ...registered.large]
+    // Both sizes of these exact TCGplayer products retain the same foil.
+    small: [checkedMcDonalds.images.small, checkedMcDonalds.images.large],
+    large: [checkedMcDonalds.images.large, checkedMcDonalds.images.small]
   };
   // The English 2011 set has no TCGdex image files. Use its exact registered
   // collector number on the Pokémon TCG CDN ahead of stale cached URLs.
@@ -22859,7 +22889,13 @@ function showTcgZoomArtwork(img, card) {
   const candidates = [...artwork.large, ...artwork.small];
   const knownPainted = painted && candidates.some(url => zoomArtworkSourceMatches(url, painted));
   const thumbnail = knownPainted ? painted : verifiedFront && artwork.large[0] === verifiedFront ? verifiedFront : card.resolvedSmallImg;
-  const large = card.largeImg || card.smallImg;
+  let large = card.largeImg || card.smallImg;
+  if (getMcDonaldsCardArtworkIdentity(card) && thumbnail &&
+      candidates.some(url => zoomArtworkSourceMatches(url, thumbnail))) {
+    // Keep the pictured printing when a grid fallback succeeded. Do not
+    // replace a foil scan with a different provider's generic front.
+    large = artwork.large.find(url => mcDonaldsArtworkScanFamily(url) === mcDonaldsArtworkScanFamily(thumbnail)) || thumbnail;
+  }
   if (!thumbnail || !candidates.some(url => zoomArtworkSourceMatches(url, thumbnail))) {
     assignTcgArtworkSource(img, large);
     return;
@@ -27596,7 +27632,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=13"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=55"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=56"></script>
 </body>
 </html>
 
