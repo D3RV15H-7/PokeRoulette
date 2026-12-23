@@ -372,7 +372,7 @@ test('promo emblem replaces the neutral mark for promo cards and retains exact r
       const active=sandbox.resolveZoomRarityGuideRow(card);
       assert.equal(active[2],'promo',id);
       const names=Array.from(sandbox.getZoomSetRarityRows(card,active),r=>r[0]);
-      if(active[3]==='reviewed-collection:yellow-a-alternate')assert.deepEqual(names,['Common','Uncommon','Rare','Holo Rare','Ultra Rare','Rare Holo GX','Promo']);
+      if(active[3]==='reviewed-collection:yellow-a-alternate')assert.deepEqual(names,['Common','Uncommon','Rare','Holo Rare','Rare Holo GX','Ultra Rare','Promo']);
       else assert.deepEqual(names,['Promo']);
     }
   }
@@ -539,4 +539,18 @@ test('Generations distinguishes outline black stars from white EX stars and reta
    assert.ok(guide.some(r=>r[0]==='Holo Rare'&&r[2]==='ink'));
    assert.ok(guide.some(r=>r[0]==='Rare Holo EX'&&r[2]==='silver'));
  }
+});
+
+test('rarity key places ordinary EX, GX and V Holo Rare categories before Ultra Rare',()=>{
+ const order=vm.runInContext('ZOOM_RARITY_ORDER',sandbox);
+ for(const label of ['rare holo ex','rare holo gx','holo rare v','holo rare vmax','holo rare vstar','rare holo v','rare holo vmax','rare holo vstar']){
+   assert.ok(order.indexOf(label)>=0 && order.indexOf(label)<order.indexOf('ultra rare'));
+ }
+ for(const card of [{id:'g1-rc32',name:'Sylveon EX',number:'RC32'},{id:'g1-11',name:'Charizard EX',number:'11'}]){
+   const active=sandbox.resolveZoomRarityGuideRow(card);
+   const labels=Array.from(sandbox.getZoomSetRarityRows(card,active),r=>r[0]);
+   assert.deepEqual(labels,['Common','Uncommon','Uncommon','Rare','Holo Rare','Rare Holo EX','Ultra Rare']);
+ }
+ assert.ok(order.indexOf('double rare')<order.indexOf('ultra rare'));
+ assert.ok(order.indexOf('ultra rare')<order.indexOf('illustration rare (ir)'));
 });
