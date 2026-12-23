@@ -443,8 +443,8 @@ test('30th Celebration resolves all 161 main and RGB cards to eight real rarity 
     assert.equal(list.children.find(r=>r.attributes['aria-current']==='true').children[1].textContent,label);
     btn.listeners.click();
   }
-  // Classic reprints keep their own printed eras; no invented rarity for unmarked cards.
-  assert.equal(sandbox.resolveZoomRarityRecord({setId:'30th-c',rarity:'None'}),null);
+  // Classic reprints use a collector-defined badge, not an invented printed rarity.
+  assert.deepEqual(Array.from(sandbox.resolveZoomRarityRecord({setId:'30th-c',rarity:'None'})),['Classic Collection','CC','classic-collection','classic collection']);
   assert.equal(sandbox.resolveZoomRarityRecord({setId:'bw1',rarity:'Pikachu Rare'})[2],'neutral');
 });
 
@@ -460,4 +460,33 @@ test('Every Dex carousel slot carries its own compact collection button and stat
   assert.match(source,/if \(slot && Number\(slot.dataset.offset\) !== 0\) return;/);
   assert.match(source,/height - \(landscape \? 12 : 80\)/);
   assert.match(source,/event.target.closest\?\.\('\.zoom-dex-action-row'\)/);
+});
+
+test('both Classic Collection subsets use a CC badge and one labelled key for every reprint',async()=>{
+ await sandbox.loadPublishedCardRarities();
+ const counts={};
+ for(const [id,r] of Object.entries(record.cards).filter(([,r])=>['30th-c','cel25cc'].includes(r.setId))){
+  counts[r.setId]=(counts[r.setId]||0)+1;
+  const card={id,name:r.name,number:r.number};
+  const active=sandbox.resolveZoomRarityGuideRow(card);
+  assert.deepEqual(Array.from(active),['Classic Collection','CC','classic-collection','classic collection'],id);
+  assert.equal(sandbox.getZoomSetRarityRows(card,active).length,1);
+  const {action}=renderRarityCase(card),button=action.children[0];
+  assert.equal(button.attributes['aria-label'],'Classic Collection; open rarity guide');
+  assert.equal(button.children[0].children[0].children[0].textContent,'CC');
+  const list=element('ul'),guide={hidden:true},extra={},variants=element('div');
+  sandbox.document.getElementById=id=>({tcgRarityGuide:guide,tcgRarityGuideList:list,tcgRarityGuideExtra:extra,
+      tcgZoomVariants:variants,zoomRarityAction:{querySelector:()=>button}})[id];
+  sandbox.stopZoomAutoplay=()=>{};
+  button.listeners.click();
+  assert.equal(extra.hidden,true);
+  assert.equal(list.children[0].children[1].textContent,'Classic Collection');
+  assert.equal(list.children[0].attributes['aria-current'],'true');
+  button.listeners.click();
+ }
+ assert.deepEqual(counts,{'30th-c':30,cel25cc:25});
+ assert.equal(sandbox.resolveZoomRarityGuideRow({id:'cel25c-4',name:'Charizard',number:'4'})[1],'CC');
+ assert.equal(sandbox.resolveZoomRarityGuideRow({id:'me55c-1',name:'Charizard',number:'1'})[1],'CC');
+ assert.equal(sandbox.resolveZoomRarityGuideRow({id:'unknown-4',name:'Charizard',number:'4',setName:'Celebrations'}),null);
+ assert.notEqual(sandbox.resolveZoomRarityRecord({setId:'base1',rarity:'Rare'})[1],'CC');
 });

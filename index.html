@@ -20467,6 +20467,12 @@ const ZOOM_SPECIAL_RARITY_RULES={
   'legend':[/^hgss4$/,'LEGEND','★','gold'],
 };
 const ZOOM_PROMO_RARITY_ROW=Object.freeze(['Promo','★','promo','promo']);
+// Collector-defined badge for the two anniversary reprint subsets. The
+// original card's printed rarity remains intact in the underlying catalogue.
+const ZOOM_CLASSIC_COLLECTION_ROW=Object.freeze(['Classic Collection','CC','classic-collection','classic collection']);
+function isZoomClassicCollectionSet(setId){
+  return /^(?:cel25c|cel25cc|30th-c|me55c)$/i.test(String(setId||''));
+}
 function isZoomPromoSet(setId){
   return /^(?:mep|sv-?p|swshp|smp|xyp|bwp|dpp|hgssp|np|basep|miscp)$/i.test(String(setId||''));
 }
@@ -20478,12 +20484,20 @@ function resolveZoomRarityGuideRow(card){
   // the promo category, not an inferred pull rarity. Never override a
   // mismatched catalogue identity or assign it to ordinary unmarked cards.
   if([card?._tcgDexDetailId,card?.id].some(id=>publishedRarityIndex?.cards?.[String(id||'').toLowerCase()]))return null;
+  // Some cached/provider aliases predate the exact rarity index. Set
+  // membership, not the Pokémon name or original artwork, denotes CC.
+  const classicSource=card?.originalSetId||card?.set?.id||card?.setId;
+  if(isZoomClassicCollectionSet(classicSource)||
+      [card?._tcgDexDetailId,card?.id].some(id=>/^(?:cel25cc?|30th-c|me55c)-/i.test(String(id||'')))||
+      /^(?:celebrations classic collection|30th(?: celebration:?)? classic collection)$/i.test(String(card?.setName||card?.set?.name||'').trim()))
+    return ZOOM_CLASSIC_COLLECTION_ROW;
   const sourceSet=card?.originalSetId||card?.set?.id||card?.setId||String(card?.id||'').split('-')[0];
   return isZoomPromoSet(sourceSet)||/^(?:promo|black star promo)$/i.test(String(card?.rarity||'').trim())
     ? ZOOM_PROMO_RARITY_ROW : null;
 }
 function resolveZoomRarityRecord(record){
   if(!record)return null;
+  if(isZoomClassicCollectionSet(record.setId))return ZOOM_CLASSIC_COLLECTION_ROW;
   // Southern Islands is a fixed 18-card release; the English prints have no mark.
   // Proof: https://images.pokemontcg.io/si1/18_hires.png (and all other set scans).
   if(record?.setId==='si1')return null;
@@ -20575,6 +20589,11 @@ function createZoomRarityGuideSymbol(row){
     return el;
   };
   const svg=make(symbol,'svg',{viewBox:`0 0 ${width} 14`,width,height:14,fill:'currentColor',focusable:'false'});
+  if(row[2]==='classic-collection'){
+    const initials=make(svg,'text',{x:width/2,y:11.5,'font-size':13.2,'font-weight':850,'font-family':'Arial,sans-serif','text-anchor':'middle',fill:'#f0f5ff'});
+    initials.textContent='CC';
+    return symbol;
+  }
   glyphs.forEach((glyph,index)=>{
     const shape=make(svg,'g',{transform:`translate(${16*index} 0)`});
     if(glyph==='●')make(shape,'circle',{cx:7,cy:7,r:5.2});
@@ -20625,6 +20644,7 @@ const ZOOM_RARITY_ORDER=[
 let zoomRaritySetCache={index:null,rows:new Map()};
 const zoomRarityRowIdentity=row=>row[3]==='futuristic rare'?'Futuristic Rare|★':row.slice(0,3).join('|');
 function getZoomSetRarityRows(card,activeRow){
+  if(activeRow?.[3]==='classic collection')return [ZOOM_CLASSIC_COLLECTION_ROW];
   const setId=resolvePublishedCardRarity(card)?.setId;
   if(!setId)return activeRow?[activeRow]:[];
   if(zoomRaritySetCache.index!==publishedRarityIndex){
