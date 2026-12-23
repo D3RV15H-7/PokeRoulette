@@ -396,3 +396,50 @@ test('promo emblem replaces the neutral mark for promo cards and retains exact r
   assert.equal(sandbox.resolveZoomRarityGuideRow({id:'ordinary-new',setId:'sv01',name:'Energy',number:'NEW'}),null);
   assert.equal(sandbox.resolveZoomRarityRecord({setId:'swshp',rarity:'Rare',printedSymbol:'black-star',printedRarity:'Rare'})[2],'ink');
 });
+
+test('30th Celebration resolves all 161 main and RGB cards to eight real rarity symbols',async()=>{
+  await sandbox.loadPublishedCardRarities();
+  const expected={
+    'Common':['Common','●','ink',68],
+    'Rare':['Rare','★','ink',18],
+    'Double rare':['Double Rare','★★','ink',12],
+    'Illustration rare':['Illustration Rare (IR)','★','gold',18],
+    'Special illustration rare':['Special Illustration Rare (SIR)','★★','gold',10],
+    'Pikachu Rare':['Pikachu Rare','P','pikachu-rare',30],
+    'RGB Rare':['RGB Rare','R','rgb-rare',3],
+    'Futuristic Rare':['Futuristic Rare','★',null,2],
+  };
+  const counts={};
+  for(const [id,row] of Object.entries(record.cards).filter(([,r])=>r.setId==='30th')){
+    const card={id,name:row.name,number:row.number};
+    const [label,glyph,colour]=expected[row.rarity];
+    counts[row.rarity]=(counts[row.rarity]||0)+1;
+    const active=sandbox.resolveZoomRarityGuideRow(card);
+    assert.deepEqual(Array.from(active).slice(0,3),[label,glyph,colour||(row.number==='157'?'future-purple':'future-teal')],id);
+    const guide=Array.from(sandbox.getZoomSetRarityRows(card,active));
+    assert.equal(guide.length,8,id);
+    assert.equal(guide.filter(r=>r[2]==='neutral').length,0,id);
+    assert.equal(guide.filter(r=>r[0]===label).length,1,id);
+    if(row.rarity==='Futuristic Rare')assert.equal(guide.find(r=>r[0]===label)[2],active[2]);
+    assert.equal(sandbox.resolveZoomRarityGuideRow({...card,name:'Wrong printing'}),null,id);
+  }
+  assert.deepEqual(counts,Object.fromEntries(Object.entries(expected).map(([k,v])=>[k,v[3]])));
+  for(const [id,colour,label] of [['30th-130','gold','Illustration Rare (IR)'],['30th-023','pikachu-rare','Pikachu Rare'],['30th-r','rgb-rare','RGB Rare'],['30th-157','future-purple','Futuristic Rare'],['30th-158','future-teal','Futuristic Rare']]){
+    const row=record.cards[id],card={id,name:row.name,number:row.number};
+    const {action}=renderRarityCase(card),btn=action.children[0];
+    assert.equal(btn.children[0].className,'tcg-rarity-guide-symbol '+colour);
+    assert.equal(btn.attributes['aria-label'],label+'; open rarity guide');
+    const list=element('ul'),guide={hidden:true},extra={},variants=element('div');
+    sandbox.document.getElementById=id=>({tcgRarityGuide:guide,tcgRarityGuideList:list,tcgRarityGuideExtra:extra,
+      tcgZoomVariants:variants,zoomRarityAction:{querySelector:()=>btn}})[id];
+    sandbox.stopZoomAutoplay=()=>{};
+    btn.listeners.click();
+    assert.equal(extra.hidden,true);
+    assert.equal(list.children.length,8);
+    assert.equal(list.children.find(r=>r.attributes['aria-current']==='true').children[1].textContent,label);
+    btn.listeners.click();
+  }
+  // Classic reprints keep their own printed eras; no invented rarity for unmarked cards.
+  assert.equal(sandbox.resolveZoomRarityRecord({setId:'30th-c',rarity:'None'}),null);
+  assert.equal(sandbox.resolveZoomRarityRecord({setId:'bw1',rarity:'Pikachu Rare'})[2],'neutral');
+});

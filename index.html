@@ -20427,6 +20427,11 @@ const ZOOM_RARITY_GUIDE_ROWS=[
 // The common marks span eras; specialist marks do not. Match a verified
 // rarity record in a set known to print that symbol (not finish or number).
 const ZOOM_SPECIAL_RARITY_RULES={
+  // 30th Celebration English checklist (30th_web_cardlist_en.pdf): Pikachu head,
+  // two black stars, one/two gold stars and Futuristic rare coloured star.
+  // Exact RGB Mew scans: TCGplayer 717607, 717608 and 717609.
+  'pikachu rare':[/^30th$/,'Pikachu Rare','P','pikachu-rare'],
+  'rgb rare':[/^30th$/,'RGB Rare','R','rgb-rare'],
   'ace spec rare':[/^sv(?:05|06(?:\.5)?|07|08(?:\.5)?)$/,'ACE SPEC Rare','★','ace-spec'],
   'shiny rare':[/^sv04\.5$/,'Shiny Rare','☆','shiny-gold'],
   'shiny ultra rare':[/^sv04\.5$/,'Shiny Ultra Rare','☆☆','shiny-gold'],
@@ -20476,7 +20481,13 @@ function resolveZoomRarityRecord(record){
   if(!key||['none','unknown','not applicable'].includes(key))return null;
   const special=ZOOM_SPECIAL_RARITY_RULES[key];
   if(special?.[0]?.test(record.setId))return [...special.slice(1,4),special[4]||key];
-  const modern=/^(?:sv\d|me\d|sv-?p$|mep$|mee$)/i.test(record.setId);
+  // The printed star is purple on Mewtwo ex #157 and teal on Mew ex #158.
+  // Exact English scans: TCGplayer 696687 and 696688.
+  if(record.setId==='30th'&&key==='futuristic rare'){
+    const n=String(record.number).replace(/^0+/,'');
+    if(n==='157'||n==='158')return ['Futuristic Rare','★',n==='157'?'future-purple':'future-teal','futuristic rare'];
+  }
+  const modern=/^(?:sv\d|me\d|sv-?p$|mep$|mee$|30th$)/i.test(record.setId);
   if(key==='common'||key==='uncommon'||key==='rare'||(modern&&/^(?:rare holo(?:foil)?|holo rare)$/.test(key))){
     return ZOOM_RARITY_GUIDE_ROWS.find(row=>row[3]===(key==='common'||key==='uncommon'?key:'rare'));
   }
@@ -20550,6 +20561,18 @@ function createZoomRarityGuideSymbol(row){
       ...(glyph==='☆'?{fill:'none',stroke:'currentColor','stroke-width':1.45,'stroke-linejoin':'round'}:{})
     });
     else if(glyph==='✧')make(shape,'path',{d:'M7 1 Q8 6 13 7 Q8 8 7 13 Q6 8 1 7 Q6 6 7 1 Z',fill:'none',stroke:'currentColor'});
+    else if(glyph==='P'){
+      // Silhouette used in the English checklist and numbered Pikachu badge.
+      make(shape,'path',{d:'M3.8 5.4 C2.7 4.5 .1 1.8 .9 .8 C2.1 -.1 5.3 3.6 5.8 5 C6.6 4.7 7.4 4.7 8.2 5 C8.7 3.6 11.9 -.1 13.1 .8 C13.9 1.8 11.3 4.5 10.2 5.4 C12.2 7.2 11.4 11.2 7 12.5 C2.6 11.2 1.8 7.2 3.8 5.4 Z',fill:'#151515',stroke:'#fff','stroke-width':'.75','stroke-linejoin':'round'});
+    }
+    else if(glyph==='R'){
+      // The three RGB Mews share the rounded red/green/blue triangle.
+      make(shape,'path',{d:'M7 .9 Q8.6 .9 9.6 2.7 L12.9 8.8 Q14 11.7 11.1 12.7 H2.9 Q0 11.7 1.1 8.8 L4.4 2.7 Q5.4 .9 7 .9 Z',fill:'#e8edf4'});
+      make(shape,'path',{d:'M7 2 Q8.1 2 9 3.6 L10.5 6.2 L7 8 L3.5 6.2 L5 3.6 Q5.9 2 7 2 Z',fill:'#f34b58'});
+      make(shape,'path',{d:'M3.5 6.2 L7 8 L7 11.6 H3 Q1.6 11.5 2.2 9.5 Z',fill:'#37d663'});
+      make(shape,'path',{d:'M10.5 6.2 L7 8 L7 11.6 H11 Q12.4 11.5 11.8 9.5 Z',fill:'#438aef'});
+      make(shape,'path',{d:'M7 6 L9 9.3 H5 Z',fill:'#fff'});
+    }
     else if(glyph==='A'){
       ['#f14969','#ffad35','#59cf59','#36abe7','#7866eb','#ef6cac'].forEach((fill,i)=>
         make(shape,'path',{d:'M7 7 L4.7 2 L7 .5 L9.3 2 Z',fill,transform:`rotate(${i*60} 7 7)`}));
@@ -20568,10 +20591,11 @@ const ZOOM_RARITY_ORDER=[
   'rare holo gx','holo rare v','holo rare vmax','holo rare vstar','rare holo v','rare holo vmax','rare holo vstar','break rare','prism star rare','rare prime','legend',
   'illustration rare (ir)','special illustration rare (sir)','hyper rare','mega hyper rare',
   'shiny rare','shiny ultra rare','ace spec rare','mega attack rare','black white rare',
+  'pikachu rare','futuristic rare','rgb rare',
   'radiant rare','amazing rare','rainbow rare','secret rare','promo'
 ];
 let zoomRaritySetCache={index:null,rows:new Map()};
-const zoomRarityRowIdentity=row=>row.slice(0,3).join('|');
+const zoomRarityRowIdentity=row=>row[3]==='futuristic rare'?'Futuristic Rare|★':row.slice(0,3).join('|');
 function getZoomSetRarityRows(card,activeRow){
   const setId=resolvePublishedCardRarity(card)?.setId;
   if(!setId)return activeRow?[activeRow]:[];
@@ -20584,7 +20608,8 @@ function getZoomSetRarityRows(card,activeRow){
     for(const record of Object.values(publishedRarityIndex.cards)){
       if(record.setId!==setId)continue;
       const row=resolveZoomRarityRecord(record);
-      if(row)unique.set(zoomRarityRowIdentity(row),row);
+      if(row)unique.set(zoomRarityRowIdentity(row),row[3]==='futuristic rare'
+        ? [row[0],row[1],'future-teal',row[3]] : row);
     }
     const known=new Set([...unique.values()].filter(row=>row[2]!=='neutral').map(row=>row[0].toLowerCase()));
     const order=row=>{
@@ -20595,6 +20620,9 @@ function getZoomSetRarityRows(card,activeRow){
       .sort((a,b)=>order(a)-order(b)||a[0].localeCompare(b[0]));
     zoomRaritySetCache.rows.set(setId,rows);
   }
+  // The official key uses teal. When viewing either Futuristic card, match
+  // its actual printed colour without duplicating the rarity in the key.
+  if(setId==='30th'&&activeRow?.[3]==='futuristic rare')return rows.map(row=>row[3]==='futuristic rare'?activeRow:row);
   return rows;
 }
 let zoomRarityKeyCard=null;
@@ -26279,6 +26307,9 @@ async function battleStart(){
 .tcg-rarity-guide-symbol.ink svg g > :is(circle,path){stroke:#fff;stroke-width:1.15;stroke-linejoin:round;}
 .tcg-rarity-guide-symbol.silver{color:#f0f5ff;}
 .tcg-rarity-guide-symbol.gold{color:#ffca64;}
+.tcg-rarity-guide-symbol.future-purple{color:#a955d0;}
+.tcg-rarity-guide-symbol.future-teal{color:#15b89b;}
+.tcg-rarity-guide-symbol:is(.future-purple,.future-teal) path{stroke:#fff;stroke-width:.85;stroke-linejoin:round;}
 .tcg-rarity-guide-symbol.ace-spec{color:#f547ac;}
 .tcg-rarity-guide-symbol.ace-spec path{stroke:#fff;stroke-width:.85;stroke-linejoin:round;}
 .tcg-rarity-guide-symbol.shiny-gold{color:#ffc94e;}
