@@ -253,7 +253,7 @@ test('printed XY and Prism stars follow exact artwork even when the rarity label
 
 test('era-specific Ultra Rare rules use single silver stars, preserve exact printed exceptions and use the promo emblem',async()=>{
   await sandbox.loadPublishedCardRarities();
-  for(const id of ['bw2-97','xy10-20','g1-1','dc1-6','sm7.5-11','swsh3.5-69','swsh12.5gg-gg35']){
+  for(const id of ['bw2-97','xy10-20','dc1-6','sm7.5-11','swsh3.5-69','swsh12.5gg-gg35']){
     const row=record.cards[id];if(!row)continue;
     assert.equal(row.rarity,'Ultra Rare',id);
     assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})),['Ultra Rare','★','silver','legacy silver star']);
@@ -493,7 +493,7 @@ test('both Classic Collection subsets use a CC badge and one labelled key for ev
  assert.notEqual(sandbox.resolveZoomRarityRecord({setId:'base1',rarity:'Rare'})[1],'CC');
 });
 
-test('reviewed Yellow A and Trick or Trade cards use the exact printing rarity and group key',async()=>{
+test('reviewed Yellow A, Generations and seasonal cards use the exact printing rarity and group key',async()=>{
  await sandbox.loadPublishedCardRarities();
  const proofs=vm.runInContext('ZOOM_REVIEWED_COLLECTION_RARITIES',sandbox);
  const counts={};
@@ -506,11 +506,11 @@ test('reviewed Yellow A and Trick or Trade cards use the exact printing rarity a
    assert.equal(sandbox.resolveZoomRarityGuideRow({...card,number:'9999'}),null,id);
    const guide=sandbox.getZoomSetRarityRows(card,row);
    assert.equal(guide.filter(r=>r[0]===p[2]&&r[1]===p[3]&&r[2]===p[4]).length,1,id);
-   const labels=new Set(Object.values(proofs).filter(v=>v[5]===p[5]).map(v=>v[2]));
+   const labels=new Set(Object.values(proofs).filter(v=>v[5]===p[5]).map(v=>v.slice(2,5).join('|')));
    assert.equal(guide.length,labels.size,id);
    assert.ok(guide.every(r=>r[2]!=='neutral'),id);
  }
- assert.deepEqual(counts,{'yellow-a-alternate':79,tot22:30,tot23:30,tot24:30});
+ assert.deepEqual(counts,{g1:115,hc22:8,hc23:8,hc24:8,hc25:8,'yellow-a-alternate':79,tot22:30,tot23:30,tot24:30});
  for(const [id,name,number,label,colour] of [
   ['g1-73a','Team Flare Grunt','73a','Ultra Rare','silver'],
   ['xy4-65a','Aegislash EX','65a','Ultra Rare','silver'],
@@ -519,5 +519,24 @@ test('reviewed Yellow A and Trick or Trade cards use the exact printing rarity a
   ['sm3.5-68a','Ultra Ball','68a','Uncommon','ink']]){
    const row=sandbox.resolveZoomRarityGuideRow({id,name,number});
    assert.equal(row[0],label);assert.equal(row[2],colour);
+ }
+});
+
+test('Generations distinguishes outline black stars from white EX stars and retains exact Radiant Collection glyphs',()=>{
+ for(const [number,name,label,glyph,colour] of [
+   ['29','Zapdos','Holo Rare','★','ink'],
+   ['25','Articuno','Holo Rare','★','ink'],
+   ['28','Jolteon EX','Rare Holo EX','★','silver'],
+   ['24','Vaporeon EX','Rare Holo EX','★','silver'],
+   ['RC16','Yveltal','Uncommon','◆','silver'],
+   ['RC29','Pikachu','Ultra Rare','★','silver'],
+ ]){
+   const card={id:'g1-'+number,name,number};
+   const row=sandbox.resolveZoomRarityGuideRow(card);
+   assert.deepEqual(Array.from(row).slice(0,3),[label,glyph,colour]);
+   assert.equal(sandbox.resolveZoomRarityGuideRow({...card,printedNumber:number+'/99'}),null);
+   const guide=sandbox.getZoomSetRarityRows(card,row);
+   assert.ok(guide.some(r=>r[0]==='Holo Rare'&&r[2]==='ink'));
+   assert.ok(guide.some(r=>r[0]==='Rare Holo EX'&&r[2]==='silver'));
  }
 });
