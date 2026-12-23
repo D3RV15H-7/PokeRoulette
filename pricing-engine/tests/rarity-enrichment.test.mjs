@@ -420,7 +420,7 @@ test('30th Celebration resolves all 161 main and RGB cards to eight real rarity 
     assert.equal(guide.length,8,id);
     assert.equal(guide.filter(r=>r[2]==='neutral').length,0,id);
     assert.equal(guide.filter(r=>r[0]===label).length,1,id);
-    if(row.rarity==='Futuristic Rare')assert.equal(guide.find(r=>r[0]===label)[2],active[2]);
+    assert.equal(guide.find(r=>r[0]==='Futuristic Rare')[2],'future-split',id);
     assert.equal(sandbox.resolveZoomRarityGuideRow({...card,name:'Wrong printing'}),null,id);
   }
   assert.deepEqual(counts,Object.fromEntries(Object.entries(expected).map(([k,v])=>[k,v[3]])));
@@ -436,10 +436,19 @@ test('30th Celebration resolves all 161 main and RGB cards to eight real rarity 
     btn.listeners.click();
     assert.equal(extra.hidden,true);
     assert.equal(list.children.length,8);
+    const future=list.children.find(r=>r.children[1].textContent==='Futuristic Rare').children[0];
+    assert.equal(future.className,'tcg-rarity-guide-symbol future-split');
+    assert.deepEqual(future.children[0].children[0].children.map(node=>node.attributes.fill),['#15b89b','#a955d0','none']);
     assert.equal(list.children.find(r=>r.attributes['aria-current']==='true').children[1].textContent,label);
     btn.listeners.click();
   }
   // Classic reprints keep their own printed eras; no invented rarity for unmarked cards.
   assert.equal(sandbox.resolveZoomRarityRecord({setId:'30th-c',rarity:'None'}),null);
   assert.equal(sandbox.resolveZoomRarityRecord({setId:'bw1',rarity:'Pikachu Rare'})[2],'neutral');
+});
+
+test('Dex preview stacks its rarity and collection controls without changing Sets',()=>{
+  assert.match(source,/zoomContainer\?\.toggleAttribute\('data-dex-view', !activeTcgSet\)/);
+  assert.match(source,/#zoomContainer\[data-dex-view\] \.zoom-centre-controls:has\(\.zoom-rarity-action:not\(:empty\)\)\{\s*flex-direction:column/);
+  assert.match(source,/#zoomContainer\[data-dex-view\]:has\(\.zoom-rarity-action:not\(:empty\)\)\{\s*grid-template-rows:40px minmax\(0,1fr\) auto minmax\(42px,auto\)/);
 });

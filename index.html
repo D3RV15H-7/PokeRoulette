@@ -20556,6 +20556,13 @@ function createZoomRarityGuideSymbol(row){
     const shape=make(svg,'g',{transform:`translate(${16*index} 0)`});
     if(glyph==='●')make(shape,'circle',{cx:7,cy:7,r:5.2});
     else if(glyph==='◆')make(shape,'path',{d:'M7 1 L13 7 L7 13 L1 7 Z'});
+    else if(glyph==='★'&&row[2]==='future-split'){
+      // The legend represents both Futuristic prints with one symmetrical
+      // green/purple star; the individual card button keeps its exact colour.
+      make(shape,'path',{d:'M7 .65 L7 10.81 L2.92 13.17 L3.89 8.57 L.4 5.43 L5.08 4.95 Z',fill:'#15b89b'});
+      make(shape,'path',{d:'M7 .65 L8.92 4.95 L13.6 5.43 L10.11 8.57 L11.08 13.17 L7 10.81 Z',fill:'#a955d0'});
+      make(shape,'path',{d:'M7 .65 L8.92 4.95 L13.6 5.43 L10.11 8.57 L11.08 13.17 L7 10.81 L2.92 13.17 L3.89 8.57 L.4 5.43 L5.08 4.95 Z',fill:'none',stroke:'#fff','stroke-width':'.85','stroke-linejoin':'round'});
+    }
     else if(glyph==='★'||glyph==='☆')make(shape,'path',{
       d:'M7 .65 L8.92 4.95 L13.6 5.43 L10.11 8.57 L11.08 13.17 L7 10.81 L2.92 13.17 L3.89 8.57 L.4 5.43 L5.08 4.95 Z',
       ...(glyph==='☆'?{fill:'none',stroke:'currentColor','stroke-width':1.45,'stroke-linejoin':'round'}:{})
@@ -20609,7 +20616,7 @@ function getZoomSetRarityRows(card,activeRow){
       if(record.setId!==setId)continue;
       const row=resolveZoomRarityRecord(record);
       if(row)unique.set(zoomRarityRowIdentity(row),row[3]==='futuristic rare'
-        ? [row[0],row[1],'future-teal',row[3]] : row);
+        ? [row[0],row[1],'future-split',row[3]] : row);
     }
     const known=new Set([...unique.values()].filter(row=>row[2]!=='neutral').map(row=>row[0].toLowerCase()));
     const order=row=>{
@@ -20620,9 +20627,6 @@ function getZoomSetRarityRows(card,activeRow){
       .sort((a,b)=>order(a)-order(b)||a[0].localeCompare(b[0]));
     zoomRaritySetCache.rows.set(setId,rows);
   }
-  // The official key uses teal. When viewing either Futuristic card, match
-  // its actual printed colour without duplicating the rarity in the key.
-  if(setId==='30th'&&activeRow?.[3]==='futuristic rare')return rows.map(row=>row[3]==='futuristic rare'?activeRow:row);
   return rows;
 }
 let zoomRarityKeyCard=null;
@@ -22456,6 +22460,7 @@ function updateZoomModalContent() {
   const zoomContainer = document.getElementById('zoomContainer');
   const dexActionRow = document.getElementById('zoomDexActionRow');
   if (dexActionRow) dexActionRow.style.display = activeTcgSet ? 'none' : 'flex';
+  zoomContainer?.toggleAttribute('data-dex-view', !activeTcgSet);
   if (zoomCheckCircle) {
     zoomCheckCircle.style.display =
       activeTcgSet ? 'none' : 'flex';
@@ -26291,6 +26296,30 @@ async function battleStart(){
 .tcg-zoom-jump-row:has(.zoom-rarity-action:not(:empty)){grid-template-columns:minmax(40px,1fr) minmax(0,auto) minmax(85px,1fr);}
 .zoom-centre-controls{grid-area:1/2;display:flex;align-items:center;justify-content:center;gap:.32rem;min-width:0;}
 .zoom-centre-controls .zoom-dex-action-row{width:auto;}
+/* Centre the two independent actions vertically in Dex, keeping the
+   navigation buttons aligned with the rarity icon and Sets unchanged. */
+#zoomContainer[data-dex-view] .tcg-zoom-jump-row:has(.zoom-rarity-action:not(:empty)){
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:start;
+}
+#zoomContainer[data-dex-view] .zoom-centre-controls:has(.zoom-rarity-action:not(:empty)){
+  flex-direction:column;gap:3px;align-self:start;
+}
+#zoomContainer[data-dex-view] .zoom-centre-controls:has(.zoom-rarity-action:not(:empty)) .zoom-rarity-action{
+  min-height:42px;
+}
+#zoomContainer[data-dex-view] .zoom-centre-controls:has(.zoom-rarity-action:not(:empty)) .zoom-dex-action-row{
+  min-height:0;white-space:nowrap;
+}
+#zoomContainer[data-dex-view] .tcg-zoom-jump-row:has(.zoom-rarity-action:not(:empty)) :is(.tcg-zoom-arrow.left,.zoom-forward-controls){
+  align-self:start;margin-top:2px;
+}
+@media (orientation:landscape) and (min-width:600px){
+  #zoomContainer[data-dex-view]:has(.zoom-rarity-action:not(:empty)){
+    grid-template-rows:40px minmax(0,1fr) auto minmax(42px,auto) auto minmax(0,1fr);
+  }
+}
+
 .zoom-rarity-action{display:flex;flex:none;align-items:center;}
 .zoom-rarity-action:empty{display:none;}
 .zoom-rarity-action .tcg-rarity-guide-trigger{min-block-size:32px;min-inline-size:36px;}
