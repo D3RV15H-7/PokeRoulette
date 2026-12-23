@@ -15694,8 +15694,9 @@ function getSetVersionProgressMarkup(totals, kind) {
   const total=totals.base.total+totals.reverse.total;
   const requiredCollected=totals.base.collected+totals.reverse.collected;
   const collected=requiredCollected+totals.alternative.collected;
-  const masterComplete=total>0&&requiredCollected===total;
-  const percentage=masterComplete?Math.round(collected*100/total):getSetDetailProgress(requiredCollected,total).percentage;
+  // Percentage tracks the required checklist only; bonus cards can raise
+  // the count above the target, but never the percentage above 100.
+  const percentage=getSetDetailProgress(requiredCollected,total).percentage;
   const award=getSetCompletionLabel(level);
   const summary = `<div class="tcg-set-version-progress-summary"><span>${award||'Master'}</span><span class="tcg-version-progress-count" title="Master target: Base + Reverse. Alternate versions count as bonus cards; they cannot replace a missing Base or Reverse.">${total ? collected+'/'+total+' · '+percentage+'%' : 'No versions'}</span>${completionBox('Master',requiredCollected,total,level,award)}</div>`;
   return summary + ['base','reverse','alternative'].map(row).join('');

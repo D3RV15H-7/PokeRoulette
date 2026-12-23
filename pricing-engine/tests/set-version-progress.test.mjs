@@ -111,9 +111,9 @@ test('Pitch Black Master count can exceed 194 only as extras, and Plus requires 
  const make=(b,r,a)=>({base:{collected:b,total:120},reverse:{collected:r,total:74},alternative:{collected:a,total:11},master:{collected:b+r+a,total:205}});
  const summary=(b,r,a)=>api.getSetVersionProgressMarkup(make(b,r,a),'master').split('data-progress-kind="base"')[0];
  assert.match(summary(120,74,0),/Master Set<\/span>.*194\/194 · 100%.*data-completion-ticks="2"/);
- assert.match(summary(120,74,1),/Master Set<\/span>.*195\/194 · 101%.*data-completion-ticks="2"/);
- assert.match(summary(120,74,10),/Master Set<\/span>.*204\/194 · 105%.*data-completion-ticks="2"/);
- assert.match(summary(120,74,11),/Master Set Plus<\/span>.*205\/194 · 106%.*data-completion-ticks="3"/);
+ assert.match(summary(120,74,1),/Master Set<\/span>.*195\/194 · 100%.*data-completion-ticks="2"/);
+ assert.match(summary(120,74,10),/Master Set<\/span>.*204\/194 · 100%.*data-completion-ticks="2"/);
+ assert.match(summary(120,74,11),/Master Set Plus<\/span>.*205\/194 · 100%.*data-completion-ticks="3"/);
  assert.match(summary(119,74,11),/Master<\/span>.*204\/194 · 99%/);
  assert.doesNotMatch(summary(119,74,11),/data-completion-ticks=|Master Set Plus/);
  assert.match(summary(120,73,11),/Complete Set<\/span>.*204\/194 · 99%.*data-completion-ticks="1"/);
