@@ -3880,7 +3880,7 @@ body.account-auth-focused .hub-outer-wrap { visibility: hidden; pointer-events: 
 /* Small autoplay control for the main card variations strip. */
 #pokeCard .tcg-strip-stage { position: relative; min-width: 0; }
 /* Snapping cancels the small per-frame movements used during playback. */
-#pokeCard .tcg-scroll-strip.is-autoplaying { scroll-snap-type: none; scroll-behavior: auto; }
+#pokeCard .tcg-scroll-strip:is(.is-autoplaying,.is-dex-picking) { scroll-snap-type:none; scroll-behavior:auto; }
 #pokeCard .tcg-autoplay-btn { position:absolute; right:0.45rem; bottom:0.55rem; z-index:5; display:flex; align-items:center; justify-content:center; width:29px; height:29px; padding:0; border:1px solid rgba(180,204,228,.72); border-radius:50%; background:rgba(12,25,45,.86); color:#e8f8ff; font-size:13px; line-height:1; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.4); -webkit-tap-highlight-color:transparent; }
 #pokeCard .tcg-autoplay-btn.is-playing { color:#37e0ca; border-color:#37e0ca; }
 #pokeCard .tcg-autoplay-btn:disabled { opacity:.35; cursor:default; }
@@ -16151,6 +16151,7 @@ function closeSetCardVariantSelector() {
   const selector = openSetCardVariantSelector;
   openSetCardVariantSelector = null;
   selector.style.display = 'none';
+  selector.closest('#tcgStrip')?.classList.remove('is-dex-picking');
   if (selector.previousElementSibling?.hasAttribute('aria-expanded')) {
     selector.previousElementSibling.setAttribute('aria-expanded', 'false');
   }
@@ -16188,6 +16189,18 @@ function refreshSetCollectionPicker(selector, card) {
   if (focused) Array.from(selector.querySelectorAll('[data-variant]'))
     .find(row => row.dataset.variant === focused)?.focus({preventScroll:true});
 }
+// On a horizontally scrollable row, mobile focus and scroll snapping can
+// shift an edge thumbnail by a few pixels after its checkbox is tapped.
+// Pause snapping while that picker is open, and reveal only the clipped edge.
+function revealWheelDexPicker(selector) {
+  const strip=selector.closest('#tcgStrip');
+  if (!strip) return;
+  strip.classList.add('is-dex-picking');
+  const view=strip.getBoundingClientRect(), popup=selector.getBoundingClientRect();
+  const offset=popup.left<view.left+2 ? popup.left-view.left-2 :
+    popup.right>view.right-2 ? popup.right-view.right+2 : 0;
+  if (Math.abs(offset)>0.5) strip.scrollLeft=Math.max(0,Math.min(strip.scrollWidth-strip.clientWidth,strip.scrollLeft+offset));
+}
 function rememberOpenDexPicker(root) {
   const selector=openSetCardVariantSelector;
   if (!selector || selector.dataset.dexPicker!=='true' || !root.contains(selector)) return null;
@@ -16207,6 +16220,7 @@ function restoreOpenDexPicker(root,saved,cards) {
   selector.previousElementSibling?.removeAttribute('aria-pressed');
   selector.previousElementSibling?.setAttribute('aria-expanded','true');
   refreshSetCollectionPicker(selector,card);
+  revealWheelDexPicker(selector);
   selector.scrollTop=saved.scroll;
   if(saved.focus) [...selector.querySelectorAll('[data-variant]')].find(option=>option.dataset.variant===saved.focus)?.focus({preventScroll:true});
 }
@@ -16237,6 +16251,7 @@ function bindDexCollectionPicker(button, selector, card, cards, ownerId) {
     openSetCardVariantSelector=selector;
     button.setAttribute('aria-expanded','true');
     refreshSetCollectionPicker(selector,card);
+    revealWheelDexPicker(selector);
     if (!event.detail) selector.querySelector('button')?.focus({preventScroll:true});
   };
   selector.onclick=event=>{
@@ -16279,9 +16294,16 @@ function bindSetCollectionPicker(button, selector, getCard) {
     if (option && card) toggle(card, option.dataset.variant);
   };
 }
-document.addEventListener('scroll', event => {
-  if (!openSetCardVariantSelector?.contains(event.target)) closeSetCardVariantSelector();
-}, { capture: true, passive: true });
+function dismissSetCardVariantsOnScroll(event) {
+  const selector=openSetCardVariantSelector;
+  if (!selector || selector.contains(event.target)) return;
+  // The wheel row may settle or reveal an edge after a tap. That scroll
+  // belongs to the open picker; a deliberate outside press or wheel gesture
+  // still closes it normally. Other grids retain their scroll dismissal.
+  if (selector.dataset.dexPicker==='true' && event.target===selector.closest('#tcgStrip')) return;
+  closeSetCardVariantSelector();
+}
+document.addEventListener('scroll', dismissSetCardVariantsOnScroll, { capture: true, passive: true });
 document.addEventListener('wheel', event => {
   if (!openSetCardVariantSelector?.contains(event.target)) closeSetCardVariantSelector();
 }, { capture: true, passive: true });
@@ -22342,8 +22364,13 @@ function toggleTcgAutoplay() {
   };
   tcgAutoplayFrame = requestAnimationFrame(step);
 }
-document.getElementById('tcgStrip')?.addEventListener('touchstart', () => { stopTcgAutoplay(true); }, {passive:true});
-document.getElementById('tcgStrip')?.addEventListener('pointerdown', () => { stopTcgAutoplay(true); }, {passive:true});
+function pauseTcgStripOnPress(event) {
+  // Tapping the version control is not a swipe: restoring snap here can
+  // move an edge card out from under the finger and dismiss its new picker.
+  stopTcgAutoplay(!event.target.closest?.('.tcg-collection-dots,.dex-variant-selector'));
+}
+document.getElementById('tcgStrip')?.addEventListener('touchstart', pauseTcgStripOnPress, {passive:true});
+document.getElementById('tcgStrip')?.addEventListener('pointerdown', pauseTcgStripOnPress, {passive:true});
 document.getElementById('tcgStrip')?.addEventListener('scroll', updateTcgScrollProgress, {passive:true});
 if(typeof ResizeObserver==='function'){const tcgStripResizeObserver=new ResizeObserver(updateTcgScrollProgress);const strip=document.getElementById('tcgStrip');if(strip)tcgStripResizeObserver.observe(strip);}
 

@@ -107,3 +107,29 @@ test('Dex thumbnail controls bind the same version picker in both card grids',as
   assert.match(html,/getSetVariantOptionsMarkup\(card,false,getDexThumbnailOptions\(card\),false,null,true\)/);
   assert.match(html,/toggleCardCollection\(card.id,ownerId\(\),variant,true\)/);
 });
+
+test('wheel picker survives its own strip scrolling but outside grid scrolling dismisses',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const ctx=vm.createContext({});
+ const strip={}, other={}, inside={};
+ let closed=0;
+ ctx.closeSetCardVariantSelector=()=>closed++;
+ ctx.openSetCardVariantSelector={dataset:{dexPicker:'true'},contains:t=>t===inside,closest:s=>s==='#tcgStrip'?strip:null};
+ for(const name of ['dismissSetCardVariantsOnScroll','pauseTcgStripOnPress']){
+  const start=html.indexOf('function '+name+'(');
+  vm.runInContext(html.slice(start,html.indexOf('\n}',start)+2),ctx);
+ }
+ ctx.dismissSetCardVariantsOnScroll({target:strip});
+ ctx.dismissSetCardVariantsOnScroll({target:inside});
+ assert.equal(closed,0);
+ ctx.dismissSetCardVariantsOnScroll({target:other});
+ assert.equal(closed,1);
+ ctx.openSetCardVariantSelector={dataset:{},contains:()=>false,closest:()=>null};
+ ctx.dismissSetCardVariantsOnScroll({target:strip});
+ assert.equal(closed,2);
+ const pauses=[];
+ ctx.stopTcgAutoplay=reset=>pauses.push(reset);
+ ctx.pauseTcgStripOnPress({target:{closest:()=>true}});
+ ctx.pauseTcgStripOnPress({target:{closest:()=>null}});
+ assert.deepEqual(pauses,[false,true]);
+});
