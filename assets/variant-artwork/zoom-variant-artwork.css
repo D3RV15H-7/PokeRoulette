@@ -93,3 +93,12 @@
 }
 .variant-artwork-peek-face[data-direction="next"] { transform-origin:center bottom; transform:translateY(7px) scale(.88); }
 .variant-artwork-peek-face[data-direction="previous"] { transform-origin:center top; transform:translateY(-7px) scale(.88); }
+
+/* Crop only the measured scanner surround on the five reviewed PBL fronts. */
+:is(.variant-artwork-content,.variant-default-layer):has(>img[data-reviewed-card-face]) {
+  border-radius:4.375% / 3.13%;overflow:hidden;
+}
+:is(.variant-artwork-content,.variant-default-layer)>img[data-reviewed-card-face] {
+  object-fit:fill;transform-origin:60% 60%;transform:scale(1.010526316,1.00753012);
+  -webkit-mask:none;mask:none;
+}

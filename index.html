@@ -1073,16 +1073,16 @@ body.has-active .hub-item-label { font-size: 0.56rem; }
   touch-action: manipulation;
 }
 /* Reuse the Sets mini mark within a compact tap target. */
-#zoomOpenSetBtn { flex-basis: 42px; width: 42px; height: 32px; border-radius: 6px; }
-#zoomOpenSetBtn > .tcg-set-symbol-slot {
+#zoomSetSymbol { display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:32px;pointer-events:none; }
+#zoomSetSymbol > .tcg-set-symbol-slot {
   position: static; width: 24px; height: 21px; padding: 2px; box-sizing: border-box;
 }
-#zoomOpenSetBtn > .tcg-set-symbol-slot.has-code-symbol { width: 32px; height: 22px; padding: 0; }
-#zoomOpenSetBtn > .tcg-burger-king-symbol.has-local-symbol { width: 24px; height: 24px; padding: 3px; background: #f4f6fa; }
-#zoomOpenSetBtn .tcg-unified-code {
+#zoomSetSymbol > .tcg-set-symbol-slot.has-code-symbol { width: 32px; height: 22px; padding: 0; }
+#zoomSetSymbol > .tcg-burger-king-symbol.has-local-symbol { width: 24px; height: 24px; padding: 3px; background: #f4f6fa; }
+#zoomSetSymbol .tcg-unified-code {
   height: 100%; font-size: 0; border: 0; box-shadow: none; background: center / contain no-repeat;
 }
-#zoomOpenSetBtn > .tcg-set-symbol-slot:not([hidden]) + .zoom-set-link-fallback { display: none; }
+#zoomSetSymbol > .tcg-set-symbol-slot:not([hidden]) + .zoom-set-link-fallback { display: none; }
 .zoom-set-link-fallback { font-size: .62rem; font-weight: 800; }
 .tcg-zoom-set-link:active { color: var(--green); }
 .tcg-zoom-set-link:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
@@ -5299,7 +5299,7 @@ html body .modal.dock-page-leaving {
   }
 }
 </style>
-<link rel="stylesheet" href="assets/variant-artwork/zoom-variant-artwork.css?v=11">
+<link rel="stylesheet" href="assets/variant-artwork/zoom-variant-artwork.css?v=57">
 </head>
 <body data-app-build="v413"><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><filter id="dockArtworkAlpha433" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.8 2.8 2.8 0 -1.25" result="maskRaw"/><feComposite in="SourceGraphic" in2="maskRaw" operator="in"/></filter><clipPath id="navCropV234_dex" clipPathUnits="userSpaceOnUse"><rect x="67" y="145" width="157" height="242"/></clipPath><clipPath id="navCropV234_sets" clipPathUnits="userSpaceOnUse"><rect x="236" y="145" width="187" height="242"/></clipPath><clipPath id="navCropV234_battle" clipPathUnits="userSpaceOnUse"><rect x="424" y="171" width="182" height="202"/></clipPath><clipPath id="navCropV234_account" clipPathUnits="userSpaceOnUse"><rect x="608" y="145" width="184" height="242"/></clipPath><clipPath id="navCropV234_info" clipPathUnits="userSpaceOnUse"><rect x="790" y="145" width="194" height="242"/></clipPath><g id="navArtworkSheetV233"><image href="assets/embedded_images/286d38e5ecedb249.png" width="1024" height="572"/></g></defs></svg>
 <div class="viewport">
@@ -5561,11 +5561,12 @@ html body .modal.dock-page-leaving {
     <div class="tcg-zoom-view-area" id="zoomViewArea">
       <div class="tcg-zoom-title" id="tcgZoomTitle">Card Title</div>
       <div class="tcg-zoom-set-link-row">
-        <button type="button" class="tcg-zoom-set-link" id="zoomOpenSetBtn" title="Open this card in its set" aria-label="Open this card in its set" onclick="openZoomCardSet(event)">
-          <span class="tcg-set-symbol-slot" aria-hidden="true" hidden><img class="tcg-set-symbol-image" alt="" hidden><span class="tcg-unified-code" hidden></span></span>
-          <span class="zoom-set-link-fallback" aria-hidden="true">Set</span>
-        </button>
-        <div class="tcg-zoom-meta" id="tcgZoomMeta">Set · Number</div>
+        <span class="tcg-zoom-set-symbol" id="zoomSetSymbol" aria-hidden="true">
+          <span class="tcg-set-symbol-slot" hidden><img class="tcg-set-symbol-image" alt="" hidden><span class="tcg-unified-code" hidden></span></span>
+          <span class="zoom-set-link-fallback">Set</span>
+        </span>
+        <div class="tcg-zoom-meta" id="tcgZoomMeta">#</div>
+        <div class="zoom-rarity-action" id="zoomRarityAction"></div>
       </div>
       <div class="flat-card-container tcg-carousel-card" data-offset="-2" aria-hidden="true" hidden>
         <img class="tcg-zoom-img" alt="Earlier card" />
@@ -5601,7 +5602,7 @@ html body .modal.dock-page-leaving {
     <div class="tcg-zoom-jump-row">
       <button type="button" aria-label="Jump to first card" title="Jump to first card" class="tcg-zoom-arrow left" id="zoomLeftArrow" onclick="jumpToZoomCardEnd(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6-6 6 6 6m8-12-6 6 6 6"/></svg></button>
       <div class="zoom-centre-controls">
-        <div class="zoom-rarity-action" id="zoomRarityAction"></div>
+        <button type="button" class="tcg-zoom-set-link" id="zoomOpenSetBtn" title="Open this card in its set" aria-label="Open this card in its set" onclick="openZoomCardSet(event)">Set</button>
       </div>
       <div class="zoom-forward-controls">
         <button type="button" id="zoomAutoplayBtn" class="zoom-autoplay-btn" aria-label="Play card slideshow" aria-pressed="false" title="Play card slideshow" onclick="toggleZoomAutoplay(event)"><svg class="zoom-autoplay-progress" viewBox="0 0 36 36" aria-hidden="true"><circle class="zoom-autoplay-track" cx="18" cy="18" r="16"/><circle id="zoomAutoplayProgress" cx="18" cy="18" r="16" pathLength="100"/></svg><span id="zoomAutoplayIcon" aria-hidden="true">▶</span></button>
@@ -21212,16 +21213,11 @@ function toggleZoomRarityGuide(activeRow,card,trigger){
 }
 function renderZoomCardMeta(container,card,rarityAction){
   if(!container)return;
-  const label=document.createElement('span');
-  label.className='tcg-zoom-meta-label';
-  const setName=collectorDisplaySetName(card);
-  label.textContent=setName;
-  label.title=setName;
   const number=document.createElement('span');
   number.className='tcg-zoom-meta-number';
   const unreleased=isUnreleasedEnglishPromo(card);
   number.textContent=`#${getCardDisplayNumber(card)}${unreleased?' · Unreleased':''}`;
-  container.replaceChildren(label,number);
+  container.replaceChildren(number);
   if(!rarityAction)return;
   if(zoomRarityKeyCard!==card)closeZoomRarityGuide();
   const row=unreleased?null:resolveZoomRarityGuideRow(card);
@@ -22449,7 +22445,7 @@ function findSetForPreviewCard(card, sets) {
 
 function renderZoomSetShortcut(button, card) {
   if (!button) return;
-  const slot = button.querySelector('.tcg-set-symbol-slot');
+  const slot = document.getElementById('zoomSetSymbol')?.querySelector('.tcg-set-symbol-slot');
   const name = collectorDisplaySetName(card);
   const destination = findSetForPreviewCard(card, tcgSetsCache) ||
     findSetForPreviewCard(card, BUNDLED_TCG_CATALOGUE_V115);
@@ -22460,6 +22456,7 @@ function renderZoomSetShortcut(button, card) {
     slot.dataset.setSymbolKey = key;
     attachSetSymbol(slot, set);
   }
+  button.textContent = name || set.name || 'Set';
   const action = `Find ${card.name} in ${name || set.name || 'its set'}`;
   button.title = action;
   button.setAttribute('aria-label', action);
@@ -26809,8 +26806,15 @@ async function battleStart(){
 .tcg-zoom-set-link-row #tcgZoomMeta{display:inline-flex!important;gap:.28rem!important;min-width:0;padding:.12em .15em!important;}
 #tcgZoomMeta .tcg-zoom-meta-label{line-height:1.25!important;white-space:nowrap!important;padding:0!important;}
 #tcgZoomMeta .tcg-zoom-meta-number{flex:none;line-height:1.25;white-space:nowrap;}
-#tcgZoomMeta .tcg-zoom-meta-number::before{content:"·";margin-inline-end:.28rem;}
-.tcg-zoom-jump-row:has(.zoom-rarity-action:not(:empty)){grid-template-columns:minmax(40px,1fr) minmax(0,auto) minmax(85px,1fr);}
+#tcgZoomMeta .tcg-zoom-meta-number::before{content:none;}
+.tcg-zoom-jump-row{grid-template-columns:85px minmax(0,1fr) 85px;}
+@media(max-width:340px){.tcg-zoom-jump-row{grid-template-columns:42px minmax(0,1fr) 85px;}}
+#zoomOpenSetBtn{width:auto;max-width:100%;min-width:0;min-height:32px;height:auto;flex:0 1 auto;padding:5px 9px;border:1px solid #596078;border-radius:7px;background:#252c40;color:var(--sub);font-size:clamp(.66rem,1.45dvh,.82rem);font-weight:700;line-height:1.17;white-space:normal;overflow-wrap:anywhere;text-align:center;}
+#zoomOpenSetBtn:active{background:#35435b;color:#fff;}
+#zoomViewArea .tcg-zoom-set-link-row,.landscape-zoom-details .tcg-zoom-set-link-row{gap:.36rem;}
+#tcgZoomMeta{flex:0 0 auto;}
+#zoomRarityAction .tcg-rarity-guide-trigger{min-block-size:28px;min-inline-size:32px;}
+
 .zoom-centre-controls{grid-area:1/2;display:flex;align-items:center;justify-content:center;gap:.32rem;min-width:0;}
 /* Every card keeps its own toggle as its carousel slot moves and scales.
    Adjacent previews keep their badge visible without intercepting navigation. */
@@ -27632,7 +27636,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=13"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=56"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=57"></script>
 </body>
 </html>
 

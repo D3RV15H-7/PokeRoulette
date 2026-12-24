@@ -4,8 +4,35 @@
   // mask matches the fitted image, not the slot, so the straight edges and
   // sizing are unchanged even for scans with different aspect ratios.
   const faceSelector = '.tcg-set-card-image-wrap > img, .tcg-zoom-img, #zoomCardMagnifierImage, .zoom-shared-card-sprite';
+  // Five exact Build & Battle non-Holo scans include a measured white
+  // scanner bed: 3px top/left and 2px bottom/right. This is outside the
+  // physical silver border. Never crop a different image by inference.
+  // CardCorpus exact English deck entries; independent non-Holo fronts.
+  // https://pokemon.cardcorpus.com/v1/sets/english/pitch-black.json
+  const pitchBlackDeckScans = Object.freeze({
+    28:['Miraidon','5aadbf36ad3c5f5491d2b389ad7e53fe'],
+    35:['Spiritomb','5b251d68054e04db6e8326c4a0ca312f'],
+    62:['Bastiodon','480fefb413500780e65a45cad8f28857'],
+    70:['Silvally','106e8df4bdfc5e916ffacefdcd14742e'],
+    84:['Voltaic Energy','f61f2f74dc5f75d2a01e100bc4d46d23']
+  });
+  const pitchBlackDeckScanHashes = new Set(Object.values(pitchBlackDeckScans).map(row=>row[1]));
+  function reviewedPitchBlackDeckArtwork(card, printing) {
+    const id=/^(?:me05|me5|pbl|blk)-0*([0-9]+)$/i.exec(String(card?.id||''));
+    const number=/^0*([0-9]+)(?:\/0*84)?$/.exec(String(card?.number||card?.localId||''));
+    const declared=String(card?.originalSetId||card?.setId||card?.set?.id||'').toLowerCase();
+    if (!id||!number||+id[1]!==+number[1]||
+        (declared&&!['me05','me5','pbl','blk'].includes(declared))||
+        (card.language&&!/^en(?:glish|[-_]|$)/i.test(card.language))||
+        printing?.type!=='normal'||printing?.foil||printing?.subtype||
+        printing?.size!=='standard'||printing?.stamp?.length) return '';
+    const row=pitchBlackDeckScans[+number[1]];
+    return row&&row[0]===card.name ? 'https://img.cardcorpus.com/s1/480/'+row[1]+'.avif' : '';
+  }
   function applyScanOutline(image) {
     const {naturalWidth: width, naturalHeight: height} = image;
+    const hash = /\/s1\/480\/([a-f0-9]{32})\.avif$/.exec(image.currentSrc || image.src)?.[1];
+    image.toggleAttribute('data-reviewed-card-face', width === 480 && height === 669 && pitchBlackDeckScanHashes.has(hash));
     if (!width || !height) {
       image.style.removeProperty('--tcg-scan-outline');
       return;
@@ -471,6 +498,8 @@
     const lookupKey = String(lookupId).toLowerCase() + ':' + key;
     const jungleEdition = typeof getReviewedJungleEditionPair === 'function' && getReviewedJungleEditionPair(card);
     const p = option.printing || decodeNamedVariantKey(key);
+    const pitchDeck=reviewedPitchBlackDeckArtwork(card,p);
+    if(pitchDeck)return pitchDeck;
     const jungleScan = jungleEdition && p?.type === 'normal' && p.stamp?.join() === '1st-edition' &&
       !p.foil && !p.subtype && p.size === 'standard'
       ? {image:fossilEditionArtworkUrl(jungleEdition[2],480),
@@ -531,8 +560,11 @@
           const finish=ok=>{
             clearTimeout(timer);
             img.onload=img.onerror=null;
-            if (ok && isUsableArtwork(img)) {applyScanOutline(img);resolve(img);}
-            else resolve(null);
+            const base = defaultImageFor(front()) || front();
+            if (ok && isUsableArtwork(img) && (!isUsableArtwork(base) ||
+                artworkIdentity(img) !== artworkIdentity(base))) {
+              applyScanOutline(img);resolve(img);
+            } else resolve(null);
           };
           const timer=setTimeout(()=>finish(false),6500);
           img.onload=()=>finish(true);
@@ -548,7 +580,10 @@
   }
 
   const artworkIdentity = img => (img?.currentSrc || img?.src || '')
-    .replace(/(img\.cardcorpus\.com\/s1\/)\d+\//,'$1');
+    .replace(/(img\.cardcorpus\.com\/s1\/)\d+\//,'$1')
+    .replace(/(tcgplayer-cdn\.tcgplayer\.com\/product\/\d+)_(?:200w|400w|in_1000x1000)\.jpg$/i,'$1.jpg')
+    .replace(/(images\.pokemontcg\.io\/[^?#]+)_hires\.png$/i,'$1.png')
+    .replace(/(assets\.tcgdex\.net\/[^?#]+)\/(?:low|high)\.(?:webp|png|jpg)$/i,'$1/front');
   async function nearestArtwork(state, from, direction, exclude, current) {
     for(let index=from+direction;index>=0&&index<state.options.length;index+=direction){
       const img=await decodedArtwork(state,state.options[index]);

@@ -54,8 +54,8 @@ test('flag and block artwork-only references before pricing and leave other card
  for(const card of refs){
   const out={replaceChildren:(...nodes)=>{out.children=nodes;}};
   c.renderZoomCardMeta(out,card);
-  assert.equal(out.children.length,2);
-  assert.match(out.children[1].textContent,/Unreleased/);
+  assert.equal(out.children.length,1);
+  assert.match(out.children[0].textContent,/Unreleased/);
   assert.match(c.getSetVariantOptionsMarkup(card),/Artwork only/);
   assert.equal(c.getSetCollectionDotGroups(card,[],new Set()).length,0);
   assert.equal(c.getZoomEbayLinksByVariant(card,[]).size,0);

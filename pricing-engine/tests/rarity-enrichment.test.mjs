@@ -41,8 +41,8 @@ function renderRarityCase(card){
   const meta=element('div');
   const action=element('div');
   sandbox.renderZoomCardMeta(meta,card,action);
-  assert.equal(meta.children.length,2);
-  assert.equal(meta.children[1].className,'tcg-zoom-meta-number');
+  assert.equal(meta.children.length,1);
+  assert.equal(meta.children[0].className,'tcg-zoom-meta-number');
   return {meta,action};
 }
 test('all nine guide symbols use a verified catalogue rarity',async()=>{
@@ -59,9 +59,8 @@ test('all nine guide symbols use a verified catalogue rarity',async()=>{
     const [id,row]=Object.entries(record.cards).find(([,r])=>r.rarity.toLowerCase()===key&&/^(sv|me)\d/.test(r.setId));
     const card={id,name:row.name,number:row.number,setName:'Test Set'};
     const {meta,action}=renderRarityCase(card);
-    const [label,number]=meta.children;
+    const [number]=meta.children;
     const [button]=action.children;
-    assert.equal(label.textContent,'Test Set');
     assert.equal(number.textContent,`#${row.number}`);
     assert.equal(button.tag,'button');
     const svg=button.children[0].children[0];
@@ -632,4 +631,13 @@ test('all rarity keys have unique case-insensitive labels',async()=>{
    const labels=Array.from(rows,r=>r[0].toLowerCase());
    assert.equal(labels.length,new Set(labels).size,card.id);
  }
+});
+
+test('the viewer puts set mark, number and rarity on the metadata row; only the set name navigates',()=>{
+ const row=source.slice(source.indexOf('<div class="tcg-zoom-set-link-row">'),source.indexOf('<div class="flat-card-container tcg-carousel-card"'));
+ assert.match(row,/<span class="tcg-zoom-set-symbol" id="zoomSetSymbol"[^>]*>/);
+ assert.ok(row.indexOf('id="zoomSetSymbol"')<row.indexOf('id="tcgZoomMeta"'));
+ assert.ok(row.indexOf('id="tcgZoomMeta"')<row.indexOf('id="zoomRarityAction"'));
+ assert.doesNotMatch(row,/openZoomCardSet/);
+ assert.match(source,/<div class="zoom-centre-controls">\s*<button[^>]+id="zoomOpenSetBtn"[^>]+onclick="openZoomCardSet\(event\)"/);
 });

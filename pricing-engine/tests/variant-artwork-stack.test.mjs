@@ -37,3 +37,23 @@ test('a late result on a different card cannot be selected or start loading more
   assert.equal(await request,null);
   assert.equal(calls,1);
 });
+
+test('only the five exact English Pitch Black non-holos use the verified crop and scan',()=>{
+ const start=source.indexOf('  const pitchBlackDeckScans'),end=source.indexOf('  // Capture native load events',start);
+ const c=vm.createContext({});
+ const {reviewedPitchBlackDeckArtwork,pitchBlackDeckScans,applyScanOutline}=vm.runInContext(source.slice(start,end)+';({reviewedPitchBlackDeckArtwork,pitchBlackDeckScans,applyScanOutline})',c);
+ const printing={type:'normal',size:'standard',foil:'',subtype:'',stamp:[]};
+ for(const [n,[name,hash]] of Object.entries(pitchBlackDeckScans)){
+  const card={id:'me05-'+n.padStart(3,'0'),number:n+'/84',setId:'me05',name};
+  const url='https://img.cardcorpus.com/s1/480/'+hash+'.avif';
+  assert.equal(reviewedPitchBlackDeckArtwork(card,printing),url);
+  for(const invalid of [{...card,name:'Unrelated'},{...card,setId:'me06'},{...card,language:'ja'},{...card,number:n+'/141'}])assert.equal(reviewedPitchBlackDeckArtwork(invalid,printing),'');
+  assert.equal(reviewedPitchBlackDeckArtwork(card,{...printing,type:'holo'}),'');
+  let crop=false;const img={src:url,naturalWidth:480,naturalHeight:669,style:{setProperty(){},removeProperty(){}},toggleAttribute:(k,v)=>{assert.equal(k,'data-reviewed-card-face');crop=v;}};
+  applyScanOutline(img);assert.equal(crop,true);
+  img.naturalHeight=670;applyScanOutline(img);assert.equal(crop,false);
+ }
+ const {artworkIdentity}=setup(()=>null);
+ assert.equal(artworkIdentity({src:'https://tcgplayer-cdn.tcgplayer.com/product/704792_200w.jpg'}),artworkIdentity({src:'https://tcgplayer-cdn.tcgplayer.com/product/704792_in_1000x1000.jpg'}));
+ assert.notEqual(artworkIdentity({src:'https://tcgplayer-cdn.tcgplayer.com/product/704792_200w.jpg'}),artworkIdentity({src:'https://tcgplayer-cdn.tcgplayer.com/product/707028_in_1000x1000.jpg'}));
+});
