@@ -723,6 +723,25 @@ body.has-active .wheel-wrap {
   font: 900 8px/1 system-ui, sans-serif;
 }
 .tcg-collection-dot.checked { background: var(--variant-colour); }
+/* One compact ring on Dex thumbnails: colour means available, fill means owned.
+   Green is first (left), yellow second, blue third. */
+.dex-printing-ring {
+  display:grid; place-items:center; position:relative; width:14px; height:14px;
+  border-radius:50%; background:var(--dex-ring); isolation:isolate;
+}
+.dex-printing-ring::before {
+  content:""; position:absolute; inset:1.5px; border-radius:50%;
+  background:var(--dex-fill); z-index:-1;
+}
+.dex-printing-ring[data-all-owned="true"] { color:#07131b; font:900 10px/1 system-ui,sans-serif; }
+.dex-printing-ring[data-multiple="true"]::after {
+  content:""; position:absolute; bottom:-2px; right:-2px; width:5px; height:5px;
+  background:var(--dex-extra); border:1px solid #0a101d; border-radius:50%;
+}
+.tcg-variant-selector.dex-variant-selector { width:calc(100% - 6px); padding:6px 4px; gap:5px; }
+.dex-variant-selector .tcg-variant-option { font-size:clamp(.54rem,2.1vw,.74rem); gap:3px; min-height:22px; }
+.dex-variant-selector .tcg-variant-circle { width:15px;height:15px;flex-basis:15px; }
+
 .tcg-collection-dot { position: relative; }
 .tcg-collection-dot-more {
   position: absolute;
@@ -9579,12 +9598,61 @@ function paintSetCollectionDots(button, card, options = getAvailableSetCardVaria
     button.setAttribute('aria-label', `Track ${getCardDisplayTitle(card)} in Sets`);
   }
 }
-function dexCollectionDotMarkup(card, checked) {
-  const options = checked ? getAvailableSetCardVariants(card) : [];
-  const baseOwned = checked && isDexPrintingOwned(card,getDexBaseVariant(card,options),options);
-  const label = escapeSetVariantHtml(`Track base version of ${getCardDisplayTitle(card)} in Dex`);
-  return `<button type="button" class="tcg-collection-dots" aria-label="${label}" aria-pressed="${baseOwned}"><span class="tcg-collection-dot-tray" aria-hidden="true">${collectionDotMarkup('base', baseOwned)}</span></button>`;
+function getDexThumbnailOptions(card) {
+  return isUnreleasedEnglishPromo(card) ? [] : getAvailableSetCardVariants(card).filter(option=>option.key !== 'other');
 }
+function getDexThumbnailRing(card, options = getDexThumbnailOptions(card)) {
+  const owned = new Set(getOwnedDexPrintingKeys(card,options));
+  const groups = getSetCollectionDotGroups(card,options,owned);
+  const colours = {base:'var(--green)',reverse:'var(--gold)',alternative:'#38bdf8'};
+  const ring=[], fill=[];
+  groups.forEach((group,i) => {
+    const begin=360*i/groups.length, end=360*(i+1)/groups.length;
+    const colour=colours[group.kind], count=group.versions.filter(v=>v.owned).length;
+    const split=begin+(end-begin)*count/group.versions.length;
+    ring.push(`${colour} ${begin}deg ${end}deg`);
+    if (count) fill.push(`${colour} ${begin}deg ${split}deg`);
+    if (split<end) fill.push(`#0a101d ${split}deg ${end}deg`);
+  });
+  const allOwned=options.length>0 && options.every(v=>owned.has(v.key));
+  const extra=[...groups].reverse().find(group=>group.versions.length>1);
+  return {ring: 'conic-gradient(from 180deg,'+ring.join(',')+')',
+    fill:'conic-gradient(from 180deg,'+fill.join(',')+')',allOwned,extra:extra?colours[extra.kind]:'',
+    owned,groups};
+}
+function paintDexCollectionDot(button, card, options = getDexThumbnailOptions(card)) {
+  if (!button) return;
+  button.hidden=!options.length;
+  if (!options.length) return;
+  const {ring,fill,allOwned,extra,owned}=getDexThumbnailRing(card,options);
+  button.innerHTML=`<span class="tcg-collection-dot-tray" aria-hidden="true"><span class="dex-printing-ring" data-all-owned="${allOwned}" data-multiple="${!!extra}" style="--dex-ring:${ring};--dex-fill:${fill};--dex-extra:${extra||'transparent'}">${allOwned?'✓':''}</span></span>`;
+  const collected=options.filter(v=>owned.has(v.key)).map(v=>getSetVariantDisplayLabel(card,v,options));
+  const label=`${getCardDisplayTitle(card)} in Dex. ${options.length} version${options.length===1?'':'s'}. ${collected.length?collected.join(', ')+' collected':'None collected'}`;
+  button.setAttribute('aria-label',label);
+  if (button.nextElementSibling===openSetCardVariantSelector || options.length>1 || !dexSingleVersionConfirmed(card)) {
+    button.removeAttribute('aria-pressed');
+    button.setAttribute('aria-expanded',String(button.nextElementSibling===openSetCardVariantSelector));
+  } else {
+    button.removeAttribute('aria-expanded');
+    button.setAttribute('aria-pressed',String(allOwned));
+  }
+}
+function dexSingleVersionConfirmed(card) {
+  // A thumbnail can arrive before its printing metadata. Don't auto-add a
+  // provisional base; present the explicit choice until evidence arrives.
+  return !!(card?._printingQuotesVersion>=252 || card?._namedVariantsVersion>=143 ||
+    card?._detailsAt || card?.variants);
+}
+function paintDexCardOwnershipIndicator(node,card) {
+  if (!node.matches('.dex-card-thumb-cell,.tcg-card-item')) return;
+  const frame=node.querySelector('.tcg-thumb-frame');
+  frame?.classList.toggle('card-owned',isCardCollected(card));
+  paintDexCollectionDot(node.querySelector('.tcg-collection-dots'),card);
+}
+function dexCollectionDotMarkup() {
+  return '<button type="button" class="tcg-collection-dots" hidden></button><div class="tcg-variant-selector dex-variant-selector" data-dex-picker="true" style="display:none"></div>';
+}
+
 function paintSetCardOwnershipIndicator(node, card) {
   if (!node.matches('.tcg-set-card')) return;
   const ownedKeys = new Set(getOwnedSetCardVariants(card));
@@ -9850,7 +9918,7 @@ function writeFullCollectionToCloud(actionMessage = null, actionType = 'success'
     });
 }
 
-function toggleCardCollection(cardId, pokemonId = null, variant = null) {
+function toggleCardCollection(cardId, pokemonId = null, variant = null, preserveThumbnails = false) {
   initAudio();
   playTick();
   const cId = String(cardId);
@@ -9890,11 +9958,15 @@ function toggleCardCollection(cardId, pokemonId = null, variant = null) {
     if (!hasAnyDexCardsForPokemon(targetPokeId)) memCol.delete(targetPokeId);
   }
   saveLocalState();
-  if (zoomCardId == null) sortCardsList(currentCardsList);
-  if (document.getElementById('dexCardsModal')?.style.display === 'flex' && activeDexModalPoke) {
-    renderDexCardsGrid(currentCardsList);
-  } else if (curPoke) {
-    renderTcgCards(currentCardsList);
+  if (preserveThumbnails) {
+    paintVisibleCardDetails(cardObj);
+  } else {
+    if (zoomCardId == null) sortCardsList(currentCardsList);
+    if (document.getElementById('dexCardsModal')?.style.display === 'flex' && activeDexModalPoke) {
+      renderDexCardsGrid(currentCardsList);
+    } else if (curPoke) {
+      renderTcgCards(currentCardsList);
+    }
   }
 
   const toastMsg = wasAdded ? "Card Added to Dex Collection" : "Card Removed from Dex Collection";
@@ -13186,6 +13258,7 @@ function paintVisibleCardDetails(card) {
   document.querySelectorAll('[data-live-card-id]').forEach(node => {
     if (node.dataset.liveCardId !== card.id) return;
     paintSetCardOwnershipIndicator(node, card);
+    paintDexCardOwnershipIndicator(node, card);
     const frame = node.querySelector('.tcg-thumb-frame');
     if (frame && card.priceGBP) {
       let price = frame.querySelector('.tcg-card-price-badge');
@@ -16108,11 +16181,70 @@ document.addEventListener('keydown', event => {
 function refreshSetCollectionPicker(selector, card) {
   const focused = selector.contains(document.activeElement) ? document.activeElement.dataset.variant : null;
   const scrollTop = selector.scrollTop;
-  selector.innerHTML = getSetVariantOptionsMarkup(card);
+  const dex=selector.dataset.dexPicker==='true';
+  selector.innerHTML = dex ? getSetVariantOptionsMarkup(card,false,getDexThumbnailOptions(card),false,null,true) : getSetVariantOptionsMarkup(card);
   fitSetVariantLabels(selector);
   selector.scrollTop = scrollTop;
   if (focused) Array.from(selector.querySelectorAll('[data-variant]'))
     .find(row => row.dataset.variant === focused)?.focus({preventScroll:true});
+}
+function rememberOpenDexPicker(root) {
+  const selector=openSetCardVariantSelector;
+  if (!selector || selector.dataset.dexPicker!=='true' || !root.contains(selector)) return null;
+  const saved={id:selector.closest('[data-live-card-id]')?.dataset.liveCardId,scroll:selector.scrollTop,
+    focus:selector.contains(document.activeElement)?document.activeElement.dataset.variant:null};
+  closeSetCardVariantSelector();
+  return saved;
+}
+function restoreOpenDexPicker(root,saved,cards) {
+  if(!saved?.id || !cards?.length) return;
+  const node=[...root.querySelectorAll('[data-live-card-id]')].find(node=>node.dataset.liveCardId===saved.id);
+  const card=cards.find(card=>String(card.id)===saved.id);
+  const selector=node?.querySelector('.dex-variant-selector');
+  if(!card || !selector || !getDexThumbnailOptions(card).length) return;
+  selector.style.display='flex';
+  openSetCardVariantSelector=selector;
+  selector.previousElementSibling?.removeAttribute('aria-pressed');
+  selector.previousElementSibling?.setAttribute('aria-expanded','true');
+  refreshSetCollectionPicker(selector,card);
+  selector.scrollTop=saved.scroll;
+  if(saved.focus) [...selector.querySelectorAll('[data-variant]')].find(option=>option.dataset.variant===saved.focus)?.focus({preventScroll:true});
+}
+function bindDexCollectionPicker(button, selector, card, cards, ownerId) {
+  if (!button || !selector) return;
+  const toggle = variant => {
+    currentCardsList=cards;
+    toggleCardCollection(card.id,ownerId(),variant,true);
+  };
+  button.onclick = event => {
+    event.stopPropagation();
+    stopTcgAutoplay();
+    const wasOpen=selector===openSetCardVariantSelector;
+    closeSetCardVariantSelector();
+    if (wasOpen) return;
+    // Use the same exact options as the enlarged viewer; refresh any price
+    // and printing metadata before deciding whether a single tap is safe.
+    currentCardsList=cards;
+    queueVisibleCardDetails(card);
+    const options=getDexThumbnailOptions(card);
+    paintDexCollectionDot(button,card,options);
+    if (!options.length) return;
+    if(options.length===1 && dexSingleVersionConfirmed(card)) {
+      toggle(options[0].key);
+      return;
+    }
+    selector.style.display='flex';
+    openSetCardVariantSelector=selector;
+    button.setAttribute('aria-expanded','true');
+    refreshSetCollectionPicker(selector,card);
+    if (!event.detail) selector.querySelector('button')?.focus({preventScroll:true});
+  };
+  selector.onclick=event=>{
+    event.stopPropagation();
+    const option=event.target.closest('button[data-variant]');
+    if(option && getDexThumbnailOptions(card).some(v=>v.key===option.dataset.variant)) toggle(option.dataset.variant);
+  };
+  paintDexCardOwnershipIndicator(button.closest('[data-live-card-id]'),card);
 }
 function bindSetCollectionPicker(button, selector, getCard) {
   const toggle = (card, variant) => {
@@ -21299,6 +21431,7 @@ function renderZoomCardIdentity(container,card) {
 function renderDexCardsGrid(cardsList) {
   const grid = document.getElementById('dexCardsGrid');
   if (!grid) return;
+  const picker=rememberOpenDexPicker(grid);
   if (!cardsList.length) {
     const message = tcgCardListStatus.get(cardsList)?.partial ? 'Search incomplete. Tap Refresh Cards to retry.' : 'No physical cards found';
     grid.innerHTML = `<div style="grid-column:span 3;text-align:center;color:var(--sub);padding:1.5rem 0;font-size:0.8rem;">${message}</div>`;
@@ -21329,13 +21462,8 @@ function renderDexCardsGrid(cardsList) {
     cell.querySelector('.dex-cell-name').title = displayName;
     cell.setAttribute('aria-label', `${displayName}, ${card.setName}, number ${getCardDisplayNumber(card)}`);
     const checkCircle = cell.querySelector('.tcg-collection-dots');
-    if (checkCircle) {
-      checkCircle.onclick = (e) => {
-        e.stopPropagation();
-        currentCardsList = cardsList;
-        toggleCardCollection(card.id, activeDexModalPoke?.id);
-      };
-    }
+    const owner = activeDexModalPoke?.id;
+    bindDexCollectionPicker(checkCircle,cell.querySelector('.dex-variant-selector'),card,cardsList,()=>owner);
     cell.onclick = (e) => {
       if (e.target.closest('.tcg-collection-dots')) return;
       const source = cell.querySelector('.tcg-card-thumb');
@@ -21351,6 +21479,7 @@ function renderDexCardsGrid(cardsList) {
   });
   grid.innerHTML = '';
   grid.appendChild(frag);
+  restoreOpenDexPicker(grid,picker,cardsList);
   updateDexCardsBackTop();
 }
 
@@ -21383,6 +21512,7 @@ function refreshCurrentCardSearch() {
   }
 }
 function closeDexCardsModal() {
+  closeSetCardVariantSelector();
   cancelDexCardsTopScroll();
   ++dexCardsRequestId;
   const modal = document.getElementById('dexCardsModal');
@@ -22222,6 +22352,7 @@ function renderTcgCards(cards) {
   const strip = document.getElementById('tcgStrip');
   const countText = document.getElementById('tcgCountText');
   if (!strip) return;
+  const picker=rememberOpenDexPicker(strip);
   const frag = document.createDocumentFragment();
   if (!cards || !cards.length) {
     updateTcgCardCount(cards);
@@ -22257,13 +22388,8 @@ function renderTcgCards(cards) {
       node.querySelector('.tcg-card-name').title = displayName;
       node.setAttribute('aria-label', `${displayName}, ${card.setName}, number ${getCardDisplayNumber(card)}`);
       const checkCircle = node.querySelector('.tcg-collection-dots');
-      if (checkCircle) {
-        checkCircle.onclick = (e) => {
-          e.stopPropagation();
-          currentCardsList = cards;
-          toggleCardCollection(card.id, curId);
-        };
-      }
+      const owner=curId;
+      bindDexCollectionPicker(checkCircle,node.querySelector('.dex-variant-selector'),card,cards,()=>owner);
       node.onclick = (e) => {
         e.stopPropagation();
         currentCardsList = cards;
@@ -22274,6 +22400,7 @@ function renderTcgCards(cards) {
   }
   strip.innerHTML = '';
   strip.appendChild(frag);
+  restoreOpenDexPicker(strip,picker,cards);
   const autoplayBtn = document.getElementById('tcgAutoplayBtn');
   if (autoplayBtn) autoplayBtn.disabled = !cards || cards.length < 2;
   updateTcgScrollProgress();

@@ -75,3 +75,35 @@ test('collection dots only render on thumbnails, not the large card preview', as
   assert.match(grid, /tcg-collection-dots/);
   assert.match(grid, /bindSetCollectionPicker/);
 });
+
+test('Dex ring has separate availability colours and fills only the exact collected printing', async()=>{
+  const {ctx,button,attributes}=await setup();
+  ctx.getOwnedDexPrintingKeys=card=>card.dexOwned;
+  const card={variants:{standard:true},owned:['standard'],dexOwned:['reverseHolo'],options:[
+    {key:'standard',label:'Standard'},{key:'reverseHolo',label:'Reverse Holo'}]};
+  const model=ctx.getDexThumbnailRing(card);
+  assert.equal(model.ring,'conic-gradient(from 180deg,var(--green) 0deg 180deg,var(--gold) 180deg 360deg)');
+  assert.equal(model.fill,'conic-gradient(from 180deg,#0a101d 0deg 180deg,var(--gold) 180deg 360deg)');
+  ctx.paintDexCollectionDot(button,card);
+  assert.equal(attributes.get('aria-expanded'),'false');
+  assert.match(attributes.get('aria-label'),/Reverse Holo collected/);
+  assert.doesNotMatch(attributes.get('aria-label'),/Standard collected/);
+  assert.equal(model.allOwned,false);
+  card.dexOwned.push('standard');
+  assert.equal(ctx.getDexThumbnailRing(card).allOwned,true);
+  card.options.push({key:'deck',label:'Non Holo'},{key:'deck2',label:'Cosmos Holo'});
+  card.dexOwned.push('deck');
+  const three=ctx.getDexThumbnailRing(card);
+  assert.match(three.ring,/#38bdf8 240deg 360deg/);
+  assert.match(three.fill,/#38bdf8 240deg 300deg,#0a101d 300deg 360deg/);
+  assert.equal(three.extra,'#38bdf8');
+});
+
+test('Dex thumbnail controls bind the same version picker in both card grids',async()=>{
+  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  const dex=html.slice(html.indexOf('function renderDexCardsGrid('),html.indexOf('function refreshCurrentCardSearch('));
+  const wheel=html.slice(html.indexOf('function renderTcgCards('),html.indexOf('const zoomShareState'));
+  for(const source of [dex,wheel]) assert.match(source,/bindDexCollectionPicker\(checkCircle/);
+  assert.match(html,/getSetVariantOptionsMarkup\(card,false,getDexThumbnailOptions\(card\),false,null,true\)/);
+  assert.match(html,/toggleCardCollection\(card.id,ownerId\(\),variant,true\)/);
+});
