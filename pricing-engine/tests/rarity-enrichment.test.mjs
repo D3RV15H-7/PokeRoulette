@@ -633,11 +633,26 @@ test('all rarity keys have unique case-insensitive labels',async()=>{
  }
 });
 
-test('the viewer puts set mark, number and rarity on the metadata row; only the set name navigates',()=>{
+test('the viewer puts set mark, number and rarity on the metadata row; the set tooltip navigates',()=>{
  const row=source.slice(source.indexOf('<div class="tcg-zoom-set-link-row">'),source.indexOf('<div class="flat-card-container tcg-carousel-card"'));
  assert.match(row,/<span class="tcg-zoom-set-symbol" id="zoomSetSymbol"[^>]*>/);
  assert.ok(row.indexOf('id="zoomSetSymbol"')<row.indexOf('id="tcgZoomMeta"'));
  assert.ok(row.indexOf('id="tcgZoomMeta"')<row.indexOf('id="zoomRarityAction"'));
  assert.doesNotMatch(row,/openZoomCardSet/);
- assert.match(source,/<div class="zoom-centre-controls">\s*<button[^>]+id="zoomOpenSetBtn"[^>]+onclick="openZoomCardSet\(event\)"/);
+ assert.match(source,/<div class="zoom-centre-controls">\s*<button[^>]+id="zoomOpenSetBtn"[^>]+onclick="toggleZoomSetTooltip\(event\)"/);
+ assert.match(source,/<div class="zoom-set-tooltip" id="zoomSetTooltip" hidden>\s*<button[^>]+id="zoomGoToSetBtn"[^>]+onclick="openZoomCardSet\(event\)"[^>]*>Go to set<\/button>/);
+});
+
+test('set name toggles only the tooltip; the tooltip opens only for the current card',()=>{
+ const start=source.indexOf('const zoomSetNavigation ='),end=source.indexOf("document.addEventListener('pointerdown',event=>{",start);
+ const button=element('button'),tooltip={hidden:true},modal={style:{display:'flex'}};
+ let stopped=0;
+ const c=vm.createContext({document:{getElementById:id=>({zoomSetTooltip:tooltip,zoomOpenSetBtn:button,tcgZoomModal:modal})[id]},currentCardsList:[{id:'me05-002'}],currentZoomIndex:0,stopZoomAutoplay:()=>stopped++});
+ vm.runInContext(source.slice(start,end),c);
+ c.toggleZoomSetTooltip({stopPropagation(){}});
+ assert.equal(tooltip.hidden,false);assert.equal(button.attributes['aria-expanded'],'true');assert.equal(stopped,1);
+ c.toggleZoomSetTooltip({stopPropagation(){}});
+ assert.equal(tooltip.hidden,true);assert.equal(button.attributes['aria-expanded'],'false');
+ modal.style.display='none';c.toggleZoomSetTooltip();assert.equal(tooltip.hidden,true);
+ assert.match(source,/if \(!card \|\| zoomSetTooltipCard !== card.id \|\| document.getElementById\('tcgZoomModal'\)/);
 });

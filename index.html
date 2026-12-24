@@ -5602,7 +5602,10 @@ html body .modal.dock-page-leaving {
     <div class="tcg-zoom-jump-row">
       <button type="button" aria-label="Jump to first card" title="Jump to first card" class="tcg-zoom-arrow left" id="zoomLeftArrow" onclick="jumpToZoomCardEnd(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6-6 6 6 6m8-12-6 6 6 6"/></svg></button>
       <div class="zoom-centre-controls">
-        <button type="button" class="tcg-zoom-set-link" id="zoomOpenSetBtn" title="Open this card in its set" aria-label="Open this card in its set" onclick="openZoomCardSet(event)">Set</button>
+        <button type="button" class="tcg-zoom-set-link" id="zoomOpenSetBtn" aria-label="Set options" aria-expanded="false" aria-controls="zoomSetTooltip" onclick="toggleZoomSetTooltip(event)">Set</button>
+        <div class="zoom-set-tooltip" id="zoomSetTooltip" hidden>
+          <button type="button" id="zoomGoToSetBtn" onclick="openZoomCardSet(event)">Go to set</button>
+        </div>
       </div>
       <div class="zoom-forward-controls">
         <button type="button" id="zoomAutoplayBtn" class="zoom-autoplay-btn" aria-label="Play card slideshow" aria-pressed="false" title="Play card slideshow" onclick="toggleZoomAutoplay(event)"><svg class="zoom-autoplay-progress" viewBox="0 0 36 36" aria-hidden="true"><circle class="zoom-autoplay-track" cx="18" cy="18" r="16"/><circle id="zoomAutoplayProgress" cx="18" cy="18" r="16" pathLength="100"/></svg><span id="zoomAutoplayIcon" aria-hidden="true">▶</span></button>
@@ -22401,6 +22404,36 @@ async function shareZoomCard(event) {
 }
 
 const zoomSetNavigation = { requestId: 0, pending: false };
+let zoomSetTooltipCard = null;
+function closeZoomSetTooltip(returnFocus = false) {
+  const tooltip = document.getElementById('zoomSetTooltip');
+  const button = document.getElementById('zoomOpenSetBtn');
+  if (tooltip) tooltip.hidden = true;
+  button?.setAttribute('aria-expanded','false');
+  zoomSetTooltipCard = null;
+  if (returnFocus) button?.focus();
+}
+function toggleZoomSetTooltip(event) {
+  event?.stopPropagation();
+  const card = currentCardsList[currentZoomIndex];
+  const tooltip = document.getElementById('zoomSetTooltip');
+  const button = document.getElementById('zoomOpenSetBtn');
+  if (!card || !tooltip || !button || zoomSetNavigation.pending ||
+      document.getElementById('tcgZoomModal')?.style.display !== 'flex') return;
+  if (!tooltip.hidden) { closeZoomSetTooltip(); return; }
+  stopZoomAutoplay();
+  zoomSetTooltipCard = card.id;
+  tooltip.hidden = false;
+  button.setAttribute('aria-expanded','true');
+}
+document.addEventListener('pointerdown',event=>{
+  if (zoomSetTooltipCard && !event.target.closest?.('#zoomOpenSetBtn,#zoomSetTooltip')) closeZoomSetTooltip();
+},true);
+document.addEventListener('keydown',event=>{
+  if (event.key === 'Escape' && zoomSetTooltipCard) {
+    event.preventDefault();event.stopPropagation();closeZoomSetTooltip(true);
+  }
+},true);
 function findSetForPreviewCard(card, sets) {
   // v340: Resolve gallery/collection cards against the visible parent set.
   // Their original printing IDs remain unchanged for artwork, ownership and pricing.
@@ -22456,10 +22489,11 @@ function renderZoomSetShortcut(button, card) {
     slot.dataset.setSymbolKey = key;
     attachSetSymbol(slot, set);
   }
+  if (zoomSetTooltipCard && zoomSetTooltipCard !== card.id) closeZoomSetTooltip();
   button.textContent = name || set.name || 'Set';
-  const action = `Find ${card.name} in ${name || set.name || 'its set'}`;
-  button.title = action;
-  button.setAttribute('aria-label', action);
+  button.setAttribute('aria-label', (name || set.name || 'Set') + '; set options');
+  const go = document.getElementById('zoomGoToSetBtn');
+  if (go) go.title = `Find ${card.name} in ${name || set.name || 'its set'}`;
 }
 
 function scrollToPreviewCardInSet(card, set, viewRequestId) {
@@ -22491,7 +22525,8 @@ async function openZoomCardSet(event) {
   event?.stopPropagation();
   if (zoomSetNavigation.pending) return;
   const card = currentCardsList[currentZoomIndex];
-  if (!card || document.getElementById('tcgZoomModal')?.style.display !== 'flex') return;
+  if (!card || zoomSetTooltipCard !== card.id || document.getElementById('tcgZoomModal')?.style.display !== 'flex') return;
+  closeZoomSetTooltip();
   const requestId = ++zoomSetNavigation.requestId;
   zoomSetNavigation.pending = true;
   const button = document.getElementById('zoomOpenSetBtn');
@@ -22761,6 +22796,7 @@ function getZoomReturnThumbnailRect() {
 }
 let zoomOpenArtworkSession = 0;
 function openTcgZoom(index, fromModal = false, source = null) {
+  closeZoomSetTooltip();
   const session = ++zoomOpenArtworkSession;
   // A close animation must not clean up a viewer that just opened again.
   if (zoomInteractiveDismiss.gesture || zoomInteractiveDismiss.animation) clearZoomInteractiveDismiss();
@@ -23555,6 +23591,7 @@ function zoomDragGeometry(panel, image, source) {
 })();
 
 function closeTcgZoom(instant = false) {
+  closeZoomSetTooltip();
   hideZoomCardMagnifier();
   if (zoomCardMotion.closing) return;
   if (zoomInteractiveDismiss.gesture || zoomInteractiveDismiss.animation) clearZoomInteractiveDismiss();
@@ -23570,6 +23607,7 @@ function closeTcgZoom(instant = false) {
   finishCloseTcgZoom();
 }
 function finishCloseTcgZoom() {
+  closeZoomSetTooltip();
   closeZoomRarityGuide();
   ++zoomOpenArtworkSession;
   closeSetCardVariantSelector();
@@ -26813,9 +26851,24 @@ async function battleStart(){
 #zoomOpenSetBtn:active{background:#35435b;color:#fff;}
 #zoomViewArea .tcg-zoom-set-link-row,.landscape-zoom-details .tcg-zoom-set-link-row{gap:.36rem;}
 #tcgZoomMeta{flex:0 0 auto;}
-#zoomRarityAction .tcg-rarity-guide-trigger{min-block-size:28px;min-inline-size:32px;}
+/* The three identity badges share the same outline, size and background.
+   Logo and number are labels, not navigation targets. Wide rarities/IDs grow naturally. */
+#zoomSetSymbol,#tcgZoomMeta,#zoomRarityAction .tcg-rarity-guide-trigger{
+  box-sizing:border-box!important;min-inline-size:48px!important;min-block-size:32px!important;height:32px!important;
+  border:1px solid #596078!important;border-radius:7px!important;background:#252c40!important;
+}
+#zoomSetSymbol{width:48px;flex:0 0 48px;}
+#tcgZoomMeta{padding:0 7px!important;font-weight:700;pointer-events:none;}
+#zoomRarityAction .tcg-rarity-guide-trigger[aria-expanded="true"]{border-color:#bb9b59!important;background:#352e26!important;}
+#zoomViewArea .tcg-zoom-set-link-row,.landscape-zoom-details .tcg-zoom-set-link-row{height:32px!important;min-height:32px!important;}
+#zoomViewArea .tcg-zoom-set-link-row{top:calc(50% + var(--zoom-card-height,0px) / 2 + 6px);}
 
-.zoom-centre-controls{grid-area:1/2;display:flex;align-items:center;justify-content:center;gap:.32rem;min-width:0;}
+.zoom-centre-controls{grid-area:1/2;display:flex;align-items:center;justify-content:center;gap:.32rem;min-width:0;position:relative;z-index:15;}
+#zoomSetTooltip{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);z-index:16;white-space:nowrap;}
+#zoomSetTooltip[hidden]{display:none!important;}
+#zoomGoToSetBtn{display:block;position:relative;padding:6px 12px;min-height:26px;border:1px solid #596078;border-radius:7px;background:#252c40;color:#e2e8f0;box-shadow:0 3px 10px rgba(0,0,0,.4);font:.68rem/1.1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;}
+#zoomGoToSetBtn::before{content:"";position:absolute;top:-4px;left:calc(50% - 3px);width:6px;height:6px;transform:rotate(45deg);background:#252c40;border-top:1px solid #596078;border-left:1px solid #596078;}
+#zoomGoToSetBtn:focus-visible,#zoomOpenSetBtn[aria-expanded="true"]{outline:1px solid #8b9ab2;outline-offset:1px;}
 /* Every card keeps its own toggle as its carousel slot moves and scales.
    Adjacent previews keep their badge visible without intercepting navigation. */
 #zoomContainer:not([data-dex-view]) .zoom-dex-action-row,
