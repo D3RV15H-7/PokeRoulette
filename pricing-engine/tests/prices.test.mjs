@@ -63,6 +63,13 @@ async function client(){
   const start=html.indexOf('function '+name+'(');vm.runInContext(html.slice(start,html.indexOf('\n}',start)+2),c);
  }
  vm.runInContext(source,c);
+ // Dex printing metadata shares the existing cardsCollection field but does
+ // not count as an extra numbered card. Legacy tests use a sole base option.
+ for(const name of ['dexPrintingTokenPrefix','getDexBaseVariant','getDexStoredPrintingKeys','getOwnedDexPrintingKeys','isDexPrintingOwned']){
+  const start=html.indexOf('function '+name+'(');vm.runInContext(html.slice(start,html.indexOf('\n}',start)+2),c);
+ }
+ c.getAvailableSetCardVariants=()=>[{key:'standard',primary:true}];
+ c.isUnreleasedEnglishPromo=()=>false;c.TOTAL=1025;
  c.fixture={schemaVersion:1,generatedAt:'2026-10-28T04:00:00Z',status:'ready',sets:{test:{name:'Test',aliases:['test','old'],names:['Test']}},cards:{'test-001':{name:'Pikachu',number:'001',setId:'test',quote:{amount:10,currency:'EUR',source:'Cardmarket trend',updated:'2026-10-27'},checkedAt:'2026-10-28T04:00:00Z'}}};
  return {c,requests:()=>requests};
 }
@@ -766,4 +773,40 @@ test('Yellow A same-number printings keep exact and separate collection keys',as
  assert.equal(c.isSetCardVariantOwned(a,'standard'),true);
  assert.equal(c.isSetCardVariantOwned(b,'standard'),false);
  assert.equal(c.memSetCardVariants.has('fp_yellowaalternate_77a__standard'),true);
+});
+
+test('Dex viewer ignores a stale previously opened Dex Pokémon and saves independent exact printings',async()=>{
+ const {c}=await client(),html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ for(const name of ['isCardCollected','toggleCardCollection','getZoomDexOwnerId']){
+  const start=html.indexOf('function '+name+'(');vm.runInContext(html.slice(start,html.indexOf('\n}',start)+2),c);
+ }
+ const makuhita={id:'ex11-75',name:'Makuhita',setName:'EX Delta Species',number:'75',priceGBP:'.68'};
+ const peer={...makuhita,id:'ex11-76',number:'76'};
+ c.dir=[{id:296,name:'Makuhita'},{id:227,name:'Skarmory'}];
+ c.activeDexModalPoke={id:227};c.openedFromDexModal=false;c.curId=296;c.curPoke=null;
+ c.memCol=new Set([227]);c.currentCardsList=[makuhita,peer];
+ c.getAvailableSetCardVariants=()=>[{key:'standard',primary:true},{key:'reverseHolo'},{key:'v141:alt'}];
+ c.initAudio=()=>{};c.playTick=()=>{};c.requireCollectionSignIn=()=>true;
+ let cloud; c.writeFullCollectionToCloud=()=>{cloud=[...c.memCardCol]};c.saveLocalState=()=>{};c.sortCardsList=()=>{};
+ assert.equal(c.getZoomDexOwnerId(makuhita),296);
+ c.toggleCardCollection(makuhita.id,c.getZoomDexOwnerId(makuhita),'reverseHolo');
+ assert.equal(c.memCol.has(296),true);assert.equal(c.memCol.has(227),true);
+ assert.deepEqual([...c.getOwnedDexPrintingKeys(makuhita)],['reverseHolo']);
+ assert.equal(c.isDexPrintingOwned(makuhita,'standard'),false);
+ assert.equal(c.isCardCollected(makuhita),true);assert.equal(c.isCardCollected(peer),false);
+ assert.equal(c.calculateProfileValues([makuhita],{ownedCardKeys:new Set()}).dex.total,1);
+ c.memCardCol=new Set(JSON.parse(JSON.stringify(cloud))); // same field used by cloud and local
+ assert.deepEqual([...c.getOwnedDexPrintingKeys(makuhita)],['reverseHolo']);
+ c.toggleCardCollection(makuhita.id,296,'standard');
+ assert.equal(c.isDexPrintingOwned(makuhita,'reverseHolo'),true);
+ assert.equal(c.isDexPrintingOwned(makuhita,'standard'),true);
+ c.toggleCardCollection(makuhita.id,296,'reverseHolo');
+ assert.equal(c.memCol.has(296),true);assert.deepEqual([...c.getOwnedDexPrintingKeys(makuhita)],['standard']);
+ c.toggleCardCollection(makuhita.id,296,'standard');
+ assert.equal(c.memCol.has(296),false);assert.equal(c.memCol.has(227),true);assert.equal(c.memSetCardVariants.size,0);
+ // Previous plain ownership still means the base, never every other foil.
+ c.memCol.add(296);c.memCardCol.add(makuhita.id);
+ assert.deepEqual([...c.getOwnedDexPrintingKeys(makuhita)],['standard']);
+ c.openedFromDexModal=true;c.activeDexModalPoke={id:296};c.curId=227;
+ assert.equal(c.getZoomDexOwnerId(makuhita),296);
 });

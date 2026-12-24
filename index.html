@@ -6033,6 +6033,31 @@ function getPromoOwnershipKeys(card) {
 
 
 
+// Dex keeps its own printing selections. Existing unqualified card ticks
+// mean the base printing; do not borrow any ownership from Sets.
+function dexPrintingTokenPrefix(key) {
+  return 'dex-printing|' + encodeURIComponent(key) + '|';
+}
+function getDexBaseVariant(card, options = getAvailableSetCardVariants(card)) {
+  return (options.find(v => v.primary) || options.find(v => v.key === 'standard') || options[0])?.key || 'standard';
+}
+function getDexStoredPrintingKeys(card) {
+  const prefixes = getCardOwnershipKeys(card).filter(key => !isAmbiguousLegacyOwnershipKey(key)).map(dexPrintingTokenPrefix);
+  const found = [];
+  for (const token of memCardCol) {
+    const prefix = prefixes.find(p => String(token).startsWith(p));
+    if (prefix) found.push({token, key:String(token).slice(prefix.length)});
+  }
+  return found;
+}
+function getOwnedDexPrintingKeys(card, options = getAvailableSetCardVariants(card)) {
+  if (!isCardCollected(card)) return [];
+  const explicit = getDexStoredPrintingKeys(card);
+  return explicit.length ? [...new Set(explicit.map(row => row.key))] : [getDexBaseVariant(card,options)];
+}
+function isDexPrintingOwned(card, key, options) {
+  return getOwnedDexPrintingKeys(card, options).includes(key);
+}
 function isCardCollected(card) {
   if (!card) return false;
   return isDexPokemonActiveForCard(card) && getCardOwnershipKeys(card).some(key => memCardCol.has(key));
@@ -9555,8 +9580,10 @@ function paintSetCollectionDots(button, card, options = getAvailableSetCardVaria
   }
 }
 function dexCollectionDotMarkup(card, checked) {
-  const label = escapeSetVariantHtml(`Track ${getCardDisplayTitle(card)} in Dex`);
-  return `<button type="button" class="tcg-collection-dots" aria-label="${label}" aria-pressed="${checked}"><span class="tcg-collection-dot-tray" aria-hidden="true">${collectionDotMarkup('base', checked)}</span></button>`;
+  const options = checked ? getAvailableSetCardVariants(card) : [];
+  const baseOwned = checked && isDexPrintingOwned(card,getDexBaseVariant(card,options),options);
+  const label = escapeSetVariantHtml(`Track base version of ${getCardDisplayTitle(card)} in Dex`);
+  return `<button type="button" class="tcg-collection-dots" aria-label="${label}" aria-pressed="${baseOwned}"><span class="tcg-collection-dot-tray" aria-hidden="true">${collectionDotMarkup('base', baseOwned)}</span></button>`;
 }
 function paintSetCardOwnershipIndicator(node, card) {
   if (!node.matches('.tcg-set-card')) return;
@@ -9569,7 +9596,7 @@ function updateSetCardOwnershipIndicators(card) {
     if (node.dataset.liveCardId === card.id) paintSetCardOwnershipIndicator(node, card);
   });
 }
-function getSetVariantOptionsMarkup(card, zoom = false, options = getAvailableSetCardVariants(card), readOnly = false, links = null) {
+function getSetVariantOptionsMarkup(card, zoom = false, options = getAvailableSetCardVariants(card), readOnly = false, links = null, dexView = false) {
   if (isUnreleasedEnglishPromo(card)) {
     const notice = isBwPromoArtworkReference(card) ? 'Artwork only · Unreleased' : 'Artwork only · No physical English release';
     return '<span class="zoom-variant-notice">' + notice + '</span>';
@@ -9580,7 +9607,7 @@ function getSetVariantOptionsMarkup(card, zoom = false, options = getAvailableSe
   return options.map(option => {
     const {key} = option;
     const label = getSetVariantDisplayLabel(card, option, options);
-    const checked = !readOnly && isSetCardVariantOwned(card,key);
+    const checked = dexView ? isDexPrintingOwned(card,key,options) : !readOnly && isSetCardVariantOwned(card,key);
     const legacyPrice = card.priceGBP;
     // The grid picker is for collection ticks only; prices belong in the enlarged viewer.
     // Retain the existing estimate for sole printings without per-version data.
@@ -9594,7 +9621,7 @@ function getSetVariantOptionsMarkup(card, zoom = false, options = getAvailableSe
     const keyHtml = escapeSetVariantHtml(key);
     const kind = getSetVariantCategory(card,key,label,options);
     const labelMarkup = '<span class="tcg-variant-label">' + getSetVariantLabelMarkup(label,price,zoom) + '</span>';
-    const button = zoom && readOnly
+    const button = zoom && readOnly && !dexView
       ? `<div class="${optionClass} is-read-only" data-variant-kind="${kind}">${labelMarkup}</div>`
       : `<button type="button" class="${optionClass}" data-variant="${keyHtml}" data-variant-kind="${kind}" aria-pressed="${checked}" title="${escapeSetVariantHtml(label)}">${labelMarkup}<span class="${circleClass}${checked ? ' checked' : ''}" aria-hidden="true">✓</span></button>`;
     // Ownership and eBay are separate interactive siblings, never nested.
@@ -9644,12 +9671,12 @@ function renderZoomSetVariants(container, card, options = getAvailableSetCardVar
   container.classList.toggle('has-few-variants', options.length > 0 && options.length < 4);
   container.style.display='grid';
   const links = getZoomEbayLinksByVariant(card,options);
-  container.innerHTML=getSetVariantOptionsMarkup(card,true,options,readOnly,links);
+  container.innerHTML=getSetVariantOptionsMarkup(card,true,options,readOnly,links,readOnly);
   const artworkOptions = options.map(option => {
     const label = getSetVariantDisplayLabel(card, option, options);
     return label === option.label ? option : {...option,label};
   });
-  globalThis.zoomVariantArtwork?.rows(card,container,artworkOptions,readOnly);
+  globalThis.zoomVariantArtwork?.rows(card,container,artworkOptions,false);
   fitSetVariantLabels(container);
   requestAnimationFrame(() => fitSetVariantLabels(container));
   container.scrollTop = scrollTop;
@@ -9664,9 +9691,14 @@ function renderZoomSetVariants(container, card, options = getAvailableSetCardVar
   container.querySelectorAll('button.tcg-zoom-variant-option[data-variant]').forEach(option => {
     option.onclick=event=>{
       event.preventDefault();event.stopPropagation();
-      toggleSetCardVariant(card,option.dataset.variant);
-      paintVisibleCardDetails(card); updateCurrentSetProgress();
-      if (activeTcgSetFilter !== 'all') renderCurrentSetCards();
+      if (readOnly) {
+        toggleCardCollection(card.id,getZoomDexOwnerId(card),option.dataset.variant);
+        updateZoomModalContent();
+      } else {
+        toggleSetCardVariant(card,option.dataset.variant);
+        paintVisibleCardDetails(card); updateCurrentSetProgress();
+        if (activeTcgSetFilter !== 'all') renderCurrentSetCards();
+      }
     };
   });
 }
@@ -9749,7 +9781,7 @@ function readStoredCollection(key) {
 }
 function reloadMemoryFromLocal() {
   // A corrupt optional cache must not hide the other saved collections.
-  memCol = readStoredCollection(getStorageKey());
+  memCol = new Set([...readStoredCollection(getStorageKey())].map(Number).filter(id=>Number.isInteger(id)&&id>0&&id<=TOTAL));
   memCardCol = readStoredCollection(getCardStorageKey());
   memSetCardCol = readStoredCollection(getSetCardStorageKey());
   memSetCardVariants = readStoredCollection(getSetCardVariantsStorageKey());
@@ -9788,6 +9820,15 @@ function saveLocalState() {
   ) {
     renderDex();
   }
+  if (document.getElementById('tcgZoomModal')?.style.display === 'flex' && !activeTcgSet) {
+    const card = currentCardsList[currentZoomIndex];
+    if (card) {
+      renderZoomVariantLinks(card);
+      document.getElementById('zoomContainer')?.classList.toggle('card-owned',isCardCollected(card));
+      zoomViewArea?.querySelectorAll('.tcg-carousel-card').forEach(slot =>
+        syncZoomDexSlotAction(slot,currentCardsList[currentZoomIndex+Number(slot.dataset.offset)]));
+    }
+  }
 }
   
 function writeFullCollectionToCloud(actionMessage = null, actionType = 'success') {
@@ -9809,46 +9850,50 @@ function writeFullCollectionToCloud(actionMessage = null, actionType = 'success'
     });
 }
 
-function toggleCardCollection(cardId, pokemonId = null) {
+function toggleCardCollection(cardId, pokemonId = null, variant = null) {
   initAudio();
   playTick();
   const cId = String(cardId);
-  const targetPokeId = parseInt(pokemonId || curId || activeDexModalPoke?.id, 10);
   const cardObj = currentCardsList.find(c => String(c.id) === cId);
+  if (!cardObj || isUnreleasedEnglishPromo(cardObj)) return;
+  const targetPokeId = Number(pokemonId || profileCardPokemonId(cardObj) || cardObj.pokemonId);
+  if (!Number.isInteger(targetPokeId) || targetPokeId < 1 || targetPokeId > TOTAL) {
+    showToast('Unable to identify this Pokémon.', 'error');
+    return;
+  }
   const fingerprint = getCardFingerprint(cardObj);
-  const ownershipKeys = getCardOwnershipKeys(cardObj);
+  const ownershipKeys = getCardOwnershipKeys(cardObj).filter(key => !isAmbiguousLegacyOwnershipKey(key));
+  const options = getAvailableSetCardVariants(cardObj);
+  const selected = variant || getDexBaseVariant(cardObj,options);
+  if (!options.some(option => option.key === selected)) return;
   const zoomCardId = document.getElementById('tcgZoomModal')?.style.display === 'flex' ? currentCardsList[currentZoomIndex]?.id : null;
-  let wasAdded = false;
-  const isCurrentlyOwned = isCardCollected(cardObj);
-  if (!isCurrentlyOwned && !requireCollectionSignIn()) return;
-  if (isCurrentlyOwned) {
-    ownershipKeys.forEach(key => memCardCol.delete(key));
-    wasAdded = false;
-  } else {
+  const stored = getDexStoredPrintingKeys(cardObj);
+  const wasAdded = !isDexPrintingOwned(cardObj,selected,options);
+  const checked = new Set(stored.length ? stored.map(row=>row.key) : getOwnedDexPrintingKeys(cardObj,options));
+  if (wasAdded && !requireCollectionSignIn()) return;
+  // An explicit touch owns only that printing. Unqualified legacy ticks
+  // remain base ticks until first edited; no existing Sets ticks are changed.
+  if (wasAdded) checked.add(selected);
+  else checked.delete(selected);
+  stored.forEach(row => memCardCol.delete(row.token));
+  if (checked.size) {
     memCardCol.add(cId);
     if (fingerprint) memCardCol.add(fingerprint);
-    if (cardObj && targetPokeId) cardObj._dexOwnerPokemonId = targetPokeId;
-    if (targetPokeId) memCol.add(targetPokeId);
-    wasAdded = true;
-  }
-  if (targetPokeId && currentCardsList.length > 0) {
-    const hasAnyCardChecked = hasAnyDexCardsForPokemon(targetPokeId);
-    if (hasAnyCardChecked) {
-      memCol.add(targetPokeId);
-    } else {
-      memCol.delete(targetPokeId);
+    for (const alias of new Set([cId,fingerprint].filter(Boolean))) {
+      const prefix = dexPrintingTokenPrefix(alias);
+      checked.forEach(key => memCardCol.add(prefix + key));
     }
+    cardObj._dexOwnerPokemonId = targetPokeId;
+    memCol.add(targetPokeId);
+  } else {
+    ownershipKeys.forEach(key => memCardCol.delete(key));
+    if (!hasAnyDexCardsForPokemon(targetPokeId)) memCol.delete(targetPokeId);
   }
   saveLocalState();
-  sortCardsList(currentCardsList);
-  if (zoomCardId != null) {
-    const selectedIndex = currentCardsList.findIndex(card => card.id === zoomCardId);
-    if (selectedIndex !== -1) currentZoomIndex = selectedIndex;
-  }
-  if (activeDexModalPoke) {
+  if (zoomCardId == null) sortCardsList(currentCardsList);
+  if (document.getElementById('dexCardsModal')?.style.display === 'flex' && activeDexModalPoke) {
     renderDexCardsGrid(currentCardsList);
-  }
-  if (curPoke) {
+  } else if (curPoke) {
     renderTcgCards(currentCardsList);
   }
 
@@ -18003,13 +18048,14 @@ function getProfileValueSnapshots(){
 // resurrect a card belonging to a Pokémon outside that collection.
 function profileCardPokemonId(card){
   const hint=Number(card?._dexOwnerPokemonId);
-  if(Number.isInteger(hint)&&hint>0&&hint<=1025)return hint;
-  if(typeof dir==='undefined'||!Array.isArray(dir)||!dir.length)return null;
+  const fallback = Number(card?.pokemonId) || hint;
+  const validFallback = Number.isInteger(fallback)&&fallback>0&&fallback<=1025 ? fallback : null;
+  if(typeof dir==='undefined'||!Array.isArray(dir)||!dir.length)return validFallback;
   const clean=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/♀/g,'female').replace(/♂/g,'male').toLowerCase().replace(/[^a-z0-9]/g,'');
   const name=String(card?.name||'').replace(/^mega\s+/i,'').replace(/(?:[-\s]+(?:ex|gx|vmax|vstar|v|break|lv\.?x|δ))$/i,'').trim();
   const matches=dir.filter(p=>[p.cleanName,p.name].some(n=>n&&clean(n)===clean(name)));
   const ids=[...new Set(matches.map(p=>Number(p.id)).filter(id=>id>0&&id<=1025))];
-  return ids.length===1?ids[0]:null;
+  return ids.length===1?ids[0]:validFallback;
 }
 function isDexPokemonActiveForCard(card){
   const id=profileCardPokemonId(card);
@@ -18226,7 +18272,7 @@ function getPrintingPriceSource(card,key){
 function calculateProfileValues(cards,stats){
   const result={};
   for(const [section,owned] of [['dex',memCardCol],['sets',stats.ownedCardKeys]]){
-    const keys=new Set([...owned].map(String).filter(key=>!isAmbiguousLegacyOwnershipKey(key))),parent=new Map(),candidates=[];
+    const keys=new Set([...owned].map(String).filter(key=>!isAmbiguousLegacyOwnershipKey(key)&&!String(key).startsWith('dex-printing|'))),parent=new Map(),candidates=[];
     const root=key=>{if(!parent.has(key))parent.set(key,key);let p=parent.get(key);if(p!==key){p=root(p);parent.set(key,p);}return p;};
     const join=(a,b)=>{a=root(a);b=root(b);if(a!==b)parent.set(b,a);};
     for(const key of keys)root(key);
@@ -18587,7 +18633,7 @@ function applySharedCardPrice(card){
 function sharedProfileValueCards(data,stats){
   const localCards=getProfileValueSnapshots();if(!validSharedPriceDocument(data))return localCards;
   const lookup=sharedPriceLookup(data),matched=new Map(),unmatched=new Map(),blocked=new Set();
-  const wanted=new Set([...memCardCol,...stats.ownedCardKeys].filter(key=>!isAmbiguousLegacyOwnershipKey(key)));
+  const wanted=new Set([...memCardCol,...stats.ownedCardKeys].filter(key=>!isAmbiguousLegacyOwnershipKey(key)&&!String(key).startsWith('dex-printing|')));
   for(const key of wanted){const id=lookup.get(String(key));if(!id)continue;if(!matched.has(id))matched.set(id,{local:null,keys:new Set()});matched.get(id).keys.add(String(key));}
   for(const card of localCards){
     const aliases=[...getCardOwnershipKeys(card),...(card._valueOwnershipKeys||[])];
@@ -23010,6 +23056,12 @@ function updateZoomModalContent() {
   syncZoomAutoplay();
 }
 
+function getZoomDexOwnerId(card) {
+  // formatPokemonCatalogueResults does not always supply pokemonId.
+  // The retained Dex modal Pokémon is NOT the owner of the wheel's cards.
+  const context = openedFromDexModal ? activeDexModalPoke?.id : curId;
+  return Number(context || profileCardPokemonId(card) || card?.pokemonId) || null;
+}
 function toggleZoomCardOwned(e) {
   stopZoomAutoplay();
   if (e) e.stopPropagation();
@@ -23043,7 +23095,7 @@ function toggleZoomCardOwned(e) {
   // ==============================
   // EXISTING DEX COLLECTION
   // ==============================
-  const targetPokeId = card.pokemonId || activeDexModalPoke?.id || curId;
+  const targetPokeId = getZoomDexOwnerId(card);
   if (!targetPokeId) {
     showToast(
       "Unable to identify this Pokémon.",
@@ -23053,12 +23105,10 @@ function toggleZoomCardOwned(e) {
   }
   toggleCardCollection(
     card.id,
-    targetPokeId
+    targetPokeId,
+    window.zoomVariantArtwork?.selectedKeyFor(card) || getDexBaseVariant(card)
   );
   updateZoomModalContent();
-  if (curId) {
-    renderTcgCards(currentCardsList);
-  }
 }
 
 function jumpToZoomCardEnd(direction) {
@@ -23221,7 +23271,8 @@ function syncZoomDexSlotAction(slot, card) {
   row.toggleAttribute('inert', !interactive);
   row.setAttribute('aria-hidden', String(!interactive));
   button.tabIndex = interactive ? 0 : -1;
-  const owned = !row.hidden && isCardCollected(card);
+  const selected = !row.hidden && (interactive ? window.zoomVariantArtwork?.selectedKeyFor(card) : null);
+  const owned = !row.hidden && isDexPrintingOwned(card, selected || getDexBaseVariant(card));
   button.classList.toggle('checked', owned);
   button.setAttribute('aria-pressed', String(owned));
   button.setAttribute('aria-label', owned ? 'Remove from Dex' : 'Add to Dex');
@@ -27697,7 +27748,7 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=13"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=57"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=58"></script>
 </body>
 </html>
 

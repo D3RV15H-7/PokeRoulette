@@ -456,7 +456,7 @@ test('Every Dex carousel slot carries its own compact collection button and stat
   assert.match(source,/#zoomViewArea \.zoom-dex-action-row\{[^}]*bottom:5px;right:5px;/);
   assert.match(source,/#zoomViewArea \.zoom-dex-action-row \.zoom-check-circle\{\s*min-height:24px/);
   assert.match(source,/function renderZoomCarousel\(\) \{[\s\S]*?const card = currentCardsList\[currentZoomIndex \+ offset\];[\s\S]*?syncZoomDexSlotAction\(slot, card\)/);
-  assert.match(source,/function syncZoomDexSlotAction\(slot, card\)[\s\S]*?const owned = !row.hidden && isCardCollected\(card\)/);
+  assert.match(source,/function syncZoomDexSlotAction\(slot, card\)[\s\S]*?const owned = !row.hidden && isDexPrintingOwned\(card, selected \|\| getDexBaseVariant\(card\)\)/);
   assert.match(source,/row\.toggleAttribute\('inert', !interactive\)/);
   assert.match(source,/if \(slot && Number\(slot.dataset.offset\) !== 0\) return;/);
   assert.match(source,/height - \(landscape \? 12 : 88\)/);

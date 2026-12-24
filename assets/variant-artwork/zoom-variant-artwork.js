@@ -435,6 +435,9 @@
       row.classList.toggle('variant-artwork-current', active);
       row.querySelector('[data-artwork-preview]')?.setAttribute('aria-current', active ? 'true' : 'false');
     });
+    // The overlaid Dex button reflects the selected printing, not a
+    // different finish of this same numbered card.
+    if (!activeTcgSet) syncZoomDexSlotAction(panel.parentElement,ctx.card);
     const rendered = panel.dataset.printing === key;
     if (rendered && !force) return;
     panel.dataset.printing = key;
@@ -763,6 +766,7 @@
   });
   window.zoomVariantArtwork = {
     clear, rows, ownsTarget, syncDefault, defaultSourceFor,
+    selectedKeyFor: card => ctx?.card.id === card?.id ? ctx.options[selected]?.key : null,
     shareBlockedFor: card => !!(ctx && ctx.card.id === card?.id &&
       ctx.options[selected]?.key !== ctx.defaultKey && ctx.options[selected]?.key !== paintedKey),
     showingAlternate: () => !!(panel?.querySelector('.variant-artwork-content img') || defaultImageFor(front())),
