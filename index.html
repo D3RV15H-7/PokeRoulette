@@ -723,8 +723,8 @@ body.has-active .wheel-wrap {
   font: 900 8px/1 system-ui, sans-serif;
 }
 .tcg-collection-dot.checked { background: var(--variant-colour); }
-/* One compact ring on Dex thumbnails: colour means available, fill means owned.
-   Green is first (left), yellow second, blue third. */
+/* Dex thumbnails show available colours until collected, then one tick
+   on the exact collected colour(s). Green, yellow, blue stay in order. */
 .dex-printing-ring {
   display:grid; place-items:center; position:relative; width:14px; height:14px;
   border-radius:50%; background:var(--dex-ring); isolation:isolate;
@@ -733,7 +733,7 @@ body.has-active .wheel-wrap {
   content:""; position:absolute; inset:1.5px; border-radius:50%;
   background:var(--dex-fill); z-index:-1;
 }
-.dex-printing-ring[data-all-owned="true"] { color:#07131b; font:900 10px/1 system-ui,sans-serif; }
+.dex-printing-ring[data-owned="true"] { color:#07131b; font:900 10px/1 system-ui,sans-serif; }
 .dex-printing-ring[data-multiple="true"]::after {
   content:""; position:absolute; bottom:-2px; right:-2px; width:5px; height:5px;
   background:var(--dex-extra); border:1px solid #0a101d; border-radius:50%;
@@ -9605,27 +9605,26 @@ function getDexThumbnailRing(card, options = getDexThumbnailOptions(card)) {
   const owned = new Set(getOwnedDexPrintingKeys(card,options));
   const groups = getSetCollectionDotGroups(card,options,owned);
   const colours = {base:'var(--green)',reverse:'var(--gold)',alternative:'#38bdf8'};
-  const ring=[], fill=[];
-  groups.forEach((group,i) => {
-    const begin=360*i/groups.length, end=360*(i+1)/groups.length;
-    const colour=colours[group.kind], count=group.versions.filter(v=>v.owned).length;
-    const split=begin+(end-begin)*count/group.versions.length;
-    ring.push(`${colour} ${begin}deg ${end}deg`);
-    if (count) fill.push(`${colour} ${begin}deg ${split}deg`);
-    if (split<end) fill.push(`#0a101d ${split}deg ${end}deg`);
-  });
+  // Dex normally records one physical card of each Pokémon. A single
+  // collected version gets a solid tick in its own colour, without the
+  // uncollected colours around it. Multiple selected printings still work.
+  const collected=groups.filter(group=>group.checked);
+  const hasOwned=collected.length>0;
+  const visible=hasOwned?collected:groups;
+  const segments=visible.map((group,i)=>
+    `${colours[group.kind]} ${360*i/visible.length}deg ${360*(i+1)/visible.length}deg`);
+  const ring=visible.length===1?colours[visible[0].kind]:'conic-gradient(from 180deg,'+segments.join(',')+')';
   const allOwned=options.length>0 && options.every(v=>owned.has(v.key));
-  const extra=[...groups].reverse().find(group=>group.versions.length>1);
-  return {ring: 'conic-gradient(from 180deg,'+ring.join(',')+')',
-    fill:'conic-gradient(from 180deg,'+fill.join(',')+')',allOwned,extra:extra?colours[extra.kind]:'',
+  const extra=!hasOwned && [...groups].reverse().find(group=>group.versions.length>1);
+  return {ring,fill:hasOwned?ring:'#0a101d',hasOwned,allOwned,extra:extra?colours[extra.kind]:'',
     owned,groups};
 }
 function paintDexCollectionDot(button, card, options = getDexThumbnailOptions(card)) {
   if (!button) return;
   button.hidden=!options.length;
   if (!options.length) return;
-  const {ring,fill,allOwned,extra,owned}=getDexThumbnailRing(card,options);
-  button.innerHTML=`<span class="tcg-collection-dot-tray" aria-hidden="true"><span class="dex-printing-ring" data-all-owned="${allOwned}" data-multiple="${!!extra}" style="--dex-ring:${ring};--dex-fill:${fill};--dex-extra:${extra||'transparent'}">${allOwned?'✓':''}</span></span>`;
+  const {ring,fill,hasOwned,allOwned,extra,owned}=getDexThumbnailRing(card,options);
+  button.innerHTML=`<span class="tcg-collection-dot-tray" aria-hidden="true"><span class="dex-printing-ring" data-owned="${hasOwned}" data-multiple="${!!extra}" style="--dex-ring:${ring};--dex-fill:${fill};--dex-extra:${extra||'transparent'}">${hasOwned?'✓':''}</span></span>`;
   const collected=options.filter(v=>owned.has(v.key)).map(v=>getSetVariantDisplayLabel(card,v,options));
   const label=`${getCardDisplayTitle(card)} in Dex. ${options.length} version${options.length===1?'':'s'}. ${collected.length?collected.join(', ')+' collected':'None collected'}`;
   button.setAttribute('aria-label',label);

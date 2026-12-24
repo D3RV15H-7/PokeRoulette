@@ -76,27 +76,43 @@ test('collection dots only render on thumbnails, not the large card preview', as
   assert.match(grid, /bindSetCollectionPicker/);
 });
 
-test('Dex ring has separate availability colours and fills only the exact collected printing', async()=>{
+test('Dex ring shows availability before ownership and one tick on the selected colours', async()=>{
   const {ctx,button,attributes}=await setup();
   ctx.getOwnedDexPrintingKeys=card=>card.dexOwned;
-  const card={variants:{standard:true},owned:['standard'],dexOwned:['reverseHolo'],options:[
-    {key:'standard',label:'Standard'},{key:'reverseHolo',label:'Reverse Holo'}]};
-  const model=ctx.getDexThumbnailRing(card);
-  assert.equal(model.ring,'conic-gradient(from 180deg,var(--green) 0deg 180deg,var(--gold) 180deg 360deg)');
-  assert.equal(model.fill,'conic-gradient(from 180deg,#0a101d 0deg 180deg,var(--gold) 180deg 360deg)');
+  const card={variants:{standard:true},owned:['standard'],dexOwned:[],options:[
+    {key:'standard',label:'Standard'},{key:'reverseHolo',label:'Reverse Holo'},
+    {key:'deck',label:'Non Holo'},{key:'deck2',label:'Cosmos Holo'}]};
+  const empty=ctx.getDexThumbnailRing(card);
+  assert.match(empty.ring,/var\(--green\) 0deg 120deg,var\(--gold\) 120deg 240deg,#38bdf8 240deg 360deg/);
+  assert.equal(empty.fill,'#0a101d');
+  assert.equal(empty.extra,'#38bdf8');
+  for(const [key,colour] of [['standard','var(--green)'],['reverseHolo','var(--gold)'],['deck','#38bdf8']]){
+    card.dexOwned=[key];
+    const model=ctx.getDexThumbnailRing(card);
+    assert.equal(model.ring,colour);
+    assert.equal(model.fill,colour);
+    assert.equal(model.hasOwned,true);
+    assert.equal(model.allOwned,false);
+    assert.equal(model.extra,'');
+    ctx.paintDexCollectionDot(button,card);
+    assert.match(button.innerHTML,/data-owned="true"/);
+    assert.equal([...button.innerHTML.matchAll(/✓/g)].length,1);
+    assert.equal(attributes.get('aria-expanded'),'false');
+    assert.match(attributes.get('aria-label'),/collected/);
+  }
+  card.dexOwned=['reverseHolo','deck'];
+  const two=ctx.getDexThumbnailRing(card);
+  assert.equal(two.ring,'conic-gradient(from 180deg,var(--gold) 0deg 180deg,#38bdf8 180deg 360deg)');
+  assert.equal(two.fill,two.ring);
   ctx.paintDexCollectionDot(button,card);
-  assert.equal(attributes.get('aria-expanded'),'false');
-  assert.match(attributes.get('aria-label'),/Reverse Holo collected/);
+  assert.match(attributes.get('aria-label'),/Reverse Holo, Non Holo collected/);
   assert.doesNotMatch(attributes.get('aria-label'),/Standard collected/);
-  assert.equal(model.allOwned,false);
-  card.dexOwned.push('standard');
-  assert.equal(ctx.getDexThumbnailRing(card).allOwned,true);
-  card.options.push({key:'deck',label:'Non Holo'},{key:'deck2',label:'Cosmos Holo'});
-  card.dexOwned.push('deck');
-  const three=ctx.getDexThumbnailRing(card);
-  assert.match(three.ring,/#38bdf8 240deg 360deg/);
-  assert.match(three.fill,/#38bdf8 240deg 300deg,#0a101d 300deg 360deg/);
-  assert.equal(three.extra,'#38bdf8');
+  assert.equal([...button.innerHTML.matchAll(/✓/g)].length,1);
+  card.dexOwned=[];
+  ctx.paintDexCollectionDot(button,card);
+  assert.match(button.innerHTML,/data-owned="false"/);
+  assert.doesNotMatch(button.innerHTML,/✓/);
+  assert.equal(ctx.getDexThumbnailRing(card).ring,empty.ring);
 });
 
 test('Dex thumbnail controls bind the same version picker in both card grids',async()=>{
