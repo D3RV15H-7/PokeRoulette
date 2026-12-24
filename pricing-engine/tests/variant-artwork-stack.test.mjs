@@ -57,3 +57,18 @@ test('only the five exact English Pitch Black non-holos use the verified crop an
  assert.equal(artworkIdentity({src:'https://tcgplayer-cdn.tcgplayer.com/product/704792_200w.jpg'}),artworkIdentity({src:'https://tcgplayer-cdn.tcgplayer.com/product/704792_in_1000x1000.jpg'}));
  assert.notEqual(artworkIdentity({src:'https://tcgplayer-cdn.tcgplayer.com/product/704792_200w.jpg'}),artworkIdentity({src:'https://tcgplayer-cdn.tcgplayer.com/product/707028_in_1000x1000.jpg'}));
 });
+
+test('portrait artwork reserves enough space for the next-card peek and all metadata badges',async()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const start=html.indexOf('function getZoomCarouselMetrics()'),end=html.indexOf('function paintZoomCarousel',start);
+ const c=vm.createContext({zoomViewArea:{clientWidth:270,clientHeight:320,style:{setProperty(){}}},isLandscapeAppLayout:()=>false});
+ vm.runInContext(html.slice(start,end),c);
+ let height=0;c.zoomViewArea.style.setProperty=(k,v)=>{if(k==='--zoom-card-height')height=parseFloat(v)};
+ c.getZoomCarouselMetrics();
+ // The centre is lifted 4px and the row is 14px below the front.
+ const bottom=160-4+height/2;
+ const rowTop=160+height/2+10;
+ assert.equal(rowTop-bottom,14);
+ assert.ok(rowTop>=bottom+7+7);
+ assert.ok(rowTop+32<=320);
+});

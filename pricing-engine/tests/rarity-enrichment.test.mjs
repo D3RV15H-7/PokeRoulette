@@ -459,7 +459,7 @@ test('Every Dex carousel slot carries its own compact collection button and stat
   assert.match(source,/function syncZoomDexSlotAction\(slot, card\)[\s\S]*?const owned = !row.hidden && isCardCollected\(card\)/);
   assert.match(source,/row\.toggleAttribute\('inert', !interactive\)/);
   assert.match(source,/if \(slot && Number\(slot.dataset.offset\) !== 0\) return;/);
-  assert.match(source,/height - \(landscape \? 12 : 80\)/);
+  assert.match(source,/height - \(landscape \? 12 : 88\)/);
   assert.match(source,/event.target.closest\?\.\('\.zoom-dex-action-row'\)/);
 });
 

@@ -23188,9 +23188,11 @@ function cancelZoomCarousel() {
 function getZoomCarouselMetrics() {
   const width = zoomViewArea?.clientWidth || 0;
   const height = zoomViewArea?.clientHeight || 0;
-  // Reserve room for the centred name directly above the artwork.
+  // Reserve 40px above and 48px below the portrait artwork. The
+  // lower 7px variant peek still leaves 7px before the 32px metadata row.
+  // Keep this space for every card so the viewer never jumps between variants.
   const landscape = isLandscapeAppLayout();
-  const cardWidth = Math.min(width * (landscape ? 0.78 : 0.76), Math.max(0, height - (landscape ? 12 : 80)) * 63 / 88);
+  const cardWidth = Math.min(width * (landscape ? 0.78 : 0.76), Math.max(0, height - (landscape ? 12 : 88)) * 63 / 88);
   zoomViewArea?.style.setProperty('--zoom-card-width', `${cardWidth}px`);
   zoomViewArea?.style.setProperty('--zoom-card-height', `${cardWidth * 88 / 63}px`);
   return { step: cardWidth * 0.92 + 10, measurable: width > 0 && height > 0 };
@@ -26861,7 +26863,13 @@ async function battleStart(){
 #tcgZoomMeta{padding:0 7px!important;font-weight:700;pointer-events:none;}
 #zoomRarityAction .tcg-rarity-guide-trigger[aria-expanded="true"]{border-color:#bb9b59!important;background:#352e26!important;}
 #zoomViewArea .tcg-zoom-set-link-row,.landscape-zoom-details .tcg-zoom-set-link-row{height:32px!important;min-height:32px!important;}
-#zoomViewArea .tcg-zoom-set-link-row{top:calc(50% + var(--zoom-card-height,0px) / 2 + 6px);}
+/* The portrait card stack sits 4px above centre, leaving a fixed gap
+   below the 7px peek. Keep badges fully within the clipped carousel. */
+@media not all and (orientation:landscape) and (min-width:600px){
+  #zoomViewArea .tcg-carousel-card{top:calc(50% - 4px);}
+  #zoomViewArea .tcg-zoom-title{top:calc(50% - var(--zoom-card-height,0px) / 2 - 39px);}
+  #zoomViewArea .tcg-zoom-set-link-row{top:calc(50% + var(--zoom-card-height,0px) / 2 + 10px);}
+}
 
 .zoom-centre-controls{grid-area:1/2;display:flex;align-items:center;justify-content:center;gap:.32rem;min-width:0;position:relative;z-index:15;}
 #zoomSetTooltip{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);z-index:16;white-space:nowrap;}
