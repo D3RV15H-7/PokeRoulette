@@ -149,3 +149,32 @@ test('wheel picker survives its own strip scrolling but outside grid scrolling d
  ctx.pauseTcgStripOnPress({target:{closest:()=>null}});
  assert.deepEqual(pauses,[false,true]);
 });
+
+test('Holo base has a foil ring and filled tick, while Standard, reverses and alternates retain their existing colours', async () => {
+  const {ctx,button} = await setup();
+  const variants = [
+    {key:'standard',label:'Standard',printing:{type:'normal'}},
+    {key:'reverseHolo',label:'Reverse Holo',printing:{type:'reverse'}},
+    {key:'alt1',label:'Cosmos Holo',printing:{type:'holo'}}
+  ];
+  for (const [base, expected] of [
+    [{label:'Standard',printing:{type:'normal'}},false],
+    [{label:'Holo'},true],
+    [{label:'Cosmos Holo',printing:{type:'holo'}},true],
+    [{label:'Stamp (Snowflake)',printing:{type:'holo'}},true],
+    [{label:'Non Holo (Deck 17)',printing:{type:'normal'}},false],
+    [{label:'Cracked Ice Reverse',printing:{type:'reverse'}},false]
+  ]) {
+    const options = [{key:'standard',...base},...variants.slice(1)];
+    for (const owned of [[],['standard'],['reverseHolo','alt1'],['standard','reverseHolo','alt1']]) {
+      ctx.paintSetCollectionDots(button,{options,owned});
+      assert.equal(button.innerHTML.includes('data-base-holo="true"'),expected,base.label);
+      assert.deepEqual(getDots(button),[['base',owned.includes('standard')],['reverse',owned.includes('reverseHolo')],['alternative',owned.includes('alt1')]]);
+      assert.doesNotMatch(button.innerHTML,/data-variant-kind="(?:reverse|alternative)" data-base-holo/);
+    }
+  }
+  ctx.paintSetCollectionDots(button,{owned:[],options:[{key:'standard',label:'Holo'}]});
+  assert.match(button.innerHTML,/data-base-holo="true"/);
+  ctx.paintSetCollectionDots(button,{owned:['standard'],options:[{key:'standard',label:'Holo'}]});
+  assert.match(button.innerHTML,/checked" data-variant-kind="base" data-base-holo="true">✓/);
+});

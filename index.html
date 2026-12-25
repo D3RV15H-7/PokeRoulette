@@ -723,6 +723,17 @@ body.has-active .wheel-wrap {
   font: 900 8px/1 system-ui, sans-serif;
 }
 .tcg-collection-dot.checked { background: var(--variant-colour); }
+/* A foil base is still green: add a static pearlescent glint to its
+   ring and filled tick, without changing the collection categories. */
+.tcg-collection-dot[data-base-holo="true"] {
+  --base-holo-sheen: linear-gradient(135deg, #0cb789 12%, #52e4b0 31%, #e1fff0 43%, #c9c6ff 52%, #39d5a2 66%, #0ca579 89%);
+  border-color: transparent;
+  background: linear-gradient(#0a101d,#0a101d) padding-box, var(--base-holo-sheen) border-box;
+}
+.tcg-collection-dot[data-base-holo="true"].checked {
+  background: var(--base-holo-sheen) border-box;
+}
+
 /* Dex thumbnails show available colours until collected, then one tick
    on the exact collected colour(s). Green, yellow, blue stay in order. */
 .dex-printing-ring {
@@ -9599,8 +9610,18 @@ function getSetCollectionDotGroups(card, options = getAvailableSetCardVariants(c
     kind, versions, checked: versions.some(version => version.owned)
   }));
 }
-function collectionDotMarkup(kind, checked, hasMore = false) {
-  return `<span class="tcg-collection-dot${checked ? ' checked' : ''}" data-variant-kind="${kind}">${checked ? '✓' : ''}${hasMore ? '<span class="tcg-collection-dot-more"></span>' : ''}</span>`;
+function isHoloBaseCollectionOption(card, option, options) {
+  if (getSetVariantCategory(card, option.key, option.label, options) !== 'base') return false;
+  const label = String(option.label || '');
+  // A reverse-only or explicitly non-Holo base must not be shown as Holo.
+  if (/\b(?:non[\s-]*holo(?:foil)?|reverse)\b/i.test(label)) return false;
+  const printing = option.printing || decodeNamedVariantKey(option.key);
+  if (printing?.type) return printing.type === 'holo';
+  // Some reviewed and legacy options have a finish label but no printing object.
+  return /\bholo(?:foil)?\b/i.test(label);
+}
+function collectionDotMarkup(kind, checked, hasMore = false, holoBase = false) {
+  return `<span class="tcg-collection-dot${checked ? ' checked' : ''}" data-variant-kind="${kind}"${kind === 'base' && holoBase ? ' data-base-holo="true"' : ''}>${checked ? '✓' : ''}${hasMore ? '<span class="tcg-collection-dot-more"></span>' : ''}</span>`;
 }
 function paintSetCollectionDots(button, card, options = getAvailableSetCardVariants(card), ownedKeys = new Set(getOwnedSetCardVariants(card))) {
   if (!button) return;
@@ -9608,7 +9629,8 @@ function paintSetCollectionDots(button, card, options = getAvailableSetCardVaria
   button.hidden = !groups.length;
   button.innerHTML = groups.length
     ? '<span class="tcg-collection-dot-tray" aria-hidden="true">' +
-      groups.map(({kind, checked, versions}) => collectionDotMarkup(kind, checked, versions.length > 1)).join('') + '</span>'
+      groups.map(({kind, checked, versions}) => collectionDotMarkup(kind, checked, versions.length > 1,
+        kind === 'base' && options.some(option => isHoloBaseCollectionOption(card, option, options)))).join('') + '</span>'
     : '';
   if (options.length < 2 && openSetCardVariantSelector?.previousElementSibling === button) closeSetCardVariantSelector();
   if (options.length > 1 && groups.length) {
