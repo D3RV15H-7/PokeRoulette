@@ -5301,7 +5301,9 @@ html body .modal.dock-page-leaving {
     background:transparent!important; border:0!important; box-shadow:none!important;
     backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
     isolation:auto!important; pointer-events:none;
-    padding:max(9px,env(safe-area-inset-top,0px)) max(5px,var(--landscape-dock-safe-right)) max(9px,env(safe-area-inset-bottom,0px)) 4px!important;
+    /* Mirror the larger vertical safe-area inset so the capsule is screen-centred. */
+    --landscape-dock-vertical-gap:max(9px,env(safe-area-inset-top,0px),env(safe-area-inset-bottom,0px));
+    padding:var(--landscape-dock-vertical-gap) max(5px,var(--landscape-dock-safe-right)) var(--landscape-dock-vertical-gap) 4px!important;
   }
   html body .hub, html body.has-active .hub {
     position:relative; pointer-events:auto; box-sizing:border-box;
