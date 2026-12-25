@@ -5251,15 +5251,16 @@ html body .modal.dock-page-leaving {
   .hub .hub-item-label {display:block; max-height:18px; opacity:1; margin-top:3px; overflow:hidden; transform:translateY(0); transition:max-height .22s ease,opacity .16s ease,margin-top .22s ease,transform .22s ease;}
   .hub.dock-compact .hub-item-label {max-height:0; opacity:0; margin-top:0; transform:translateY(4px);}
   .hub.dock-compact .is-active-tab .btn-hub {border-color:rgba(74,222,128,.65);}
+}
   .hub.has-sliding-highlight {position:relative;}
   .hub.has-sliding-highlight .hub-item-wrap {z-index:1;}
   .hub.has-sliding-highlight .is-active-tab .btn-hub {background:transparent;border-color:transparent;}
   .hub .dock-selection-highlight {
-    display:block; position:absolute; left:0; top:var(--dock-highlight-top,0px);
+    display:block; position:absolute; left:0; top:0;
     width:var(--dock-highlight-width,42px); height:var(--dock-highlight-height,42px);
     box-sizing:border-box; border:1.5px solid rgba(74,222,128,.45);
     border-radius:var(--dock-highlight-radius,13px); background:rgba(74,222,128,.09);
-    transform:translateX(var(--dock-highlight-left,0px));
+    transform:translate(var(--dock-highlight-left,0px),var(--dock-highlight-top,0px));
     pointer-events:none; visibility:hidden;
   }
   .hub.has-active-tab.has-sliding-highlight .dock-selection-highlight {visibility:visible;}
@@ -5268,7 +5269,6 @@ html body .modal.dock-page-leaving {
   @media (prefers-reduced-motion:reduce) {
     .hub.dock-highlight-in-motion .dock-selection-highlight {transition:none;}
   }
-}
 @media(prefers-reduced-motion:reduce){.hub .hub-item-label{transition:none!important;}}
 </style>
 <style id="v432-glass-overlay">
@@ -5291,6 +5291,28 @@ html body .modal.dock-page-leaving {
     scroll-padding-bottom:calc(108px + env(safe-area-inset-bottom,0px));
   }
   /* Keep battle controls and full-screen card previews clear of the dock. */
+}
+</style>
+<style id="floating-landscape-dock">
+@media (orientation:landscape) and (min-width:600px) {
+  /* Keep the layout clearance, but allow the app background to show around the dock. */
+  html body .hub-outer-wrap, html body.has-active .hub-outer-wrap,
+  html.is-standalone body .hub-outer-wrap, html.is-standalone body.has-active .hub-outer-wrap {
+    background:transparent!important; border:0!important; box-shadow:none!important;
+    backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
+    isolation:auto!important; pointer-events:none;
+    padding:max(9px,env(safe-area-inset-top,0px)) max(5px,var(--landscape-dock-safe-right)) max(9px,env(safe-area-inset-bottom,0px)) 4px!important;
+  }
+  html body .hub, html body.has-active .hub {
+    position:relative; pointer-events:auto; box-sizing:border-box;
+    height:min(100%,370px)!important; padding:7px 3px!important; gap:3px!important;
+    background:rgba(22,30,47,.58)!important; border:1px solid rgba(180,195,215,.40);
+    border-radius:999px; box-shadow:0 5px 18px rgba(0,0,0,.38);
+    backdrop-filter:blur(9px) saturate(135%); -webkit-backdrop-filter:blur(9px) saturate(135%);
+  }
+  .hub .hub-item-wrap {gap:0!important;}
+  .hub .btn-hub {background:transparent; border-color:transparent; box-shadow:none;}
+  .hub .is-active-tab .btn-hub {border-color:rgba(74,222,128,.45); background:rgba(74,222,128,.09);}
 }
 </style>
 <style id="v433-dock-transparent-artwork">
@@ -27695,7 +27717,7 @@ function updateCatalogueGridProgress(item,total,collected,progress){
  const sideRail=matchMedia('(orientation:landscape) and (min-width:600px)');
  let selected=null;
  function alignHighlight(){
-   const next=sideRail.matches?null:hub.querySelector('[data-hub-modal][aria-current="page"]');
+   const next=hub.querySelector('[data-hub-modal][aria-current="page"]');
    if(!next || !next.offsetWidth){
      selected=null;
      hub.classList.remove('has-sliding-highlight','dock-highlight-in-motion');
