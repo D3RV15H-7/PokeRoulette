@@ -43,7 +43,7 @@ test('available Set versions show one dot per colour, filled if any printing in 
     ctx.paintSetCollectionDots(button,{owned});
     assert.deepEqual(getDots(button), [['base',base],['reverse',reverse],['alternative',alternative]]);
     assert.equal(attributes.get('aria-expanded'),'false');
-    assert.deepEqual([...button.innerHTML.matchAll(/data-variant-kind="([^"]+)">[^<]*<span class="tcg-collection-dot-more"/g)].map(m=>m[1]), ['alternative']);
+    assert.deepEqual([...button.innerHTML.matchAll(/data-variant-kind="([^"]+)">(?:<svg[^>]*><path[^>]*\/><\/svg>)?<span class="tcg-collection-dot-more"/g)].map(m=>m[1]), ['alternative']);
     assert.equal(attributes.has('aria-pressed'),false);
   }
   ctx.paintSetCollectionDots(button,{owned:['alt1','alt2']});
@@ -176,7 +176,7 @@ test('Holo base has a foil ring and filled tick, while Standard, reverses and al
   ctx.paintSetCollectionDots(button,{owned:[],options:[{key:'standard',label:'Holo'}]});
   assert.match(button.innerHTML,/data-base-holo="true"/);
   ctx.paintSetCollectionDots(button,{owned:['standard'],options:[{key:'standard',label:'Holo'}]});
-  assert.match(button.innerHTML,/checked" data-variant-kind="base" data-base-holo="true"><svg class="tcg-holo-tick"/);
+  assert.match(button.innerHTML,/checked" data-variant-kind="base" data-base-holo="true"><svg class="tcg-collection-tick"/);
 });
 
 test('the enlarged price rows and Sets picker share the exact same foil tick and preserve ordinary colours', async () => {
@@ -190,10 +190,11 @@ test('the enlarged price rows and Sets picker share the exact same foil tick and
   ctx.printingPriceLabel=()=> '£0.04';
   const card={options:[{key:'standard',label:'Holo'},{key:'reverseHolo',label:'Reverse'},{key:'alt1',label:'Cosmos Holo'}],owned:['standard','reverseHolo']};
   ctx.paintSetCollectionDots(button,card);
-  const svg=button.innerHTML.match(/<svg class="tcg-holo-tick".*?<\/svg>/)[0];
+  const svg=button.innerHTML.match(/<svg class="tcg-collection-tick".*?<\/svg>/)[0];
+  assert.equal(button.innerHTML.split(svg).length-1,2);
   for(const zoom of [false,true]){
     const markup=ctx.getSetVariantOptionsMarkup(card,zoom);
-    assert.ok(markup.includes(svg));
+    assert.equal(markup.split(svg).length-1,card.options.length);
     assert.equal((markup.match(/data-base-holo="true"/g)||[]).length,1);
     assert.match(markup,/data-variant-kind="base" aria-pressed="true"[^>]*>.*?data-base-holo="true"/);
     assert.match(markup,/data-variant-kind="reverse" aria-pressed="true"/);
@@ -208,6 +209,7 @@ test('the enlarged price rows and Sets picker share the exact same foil tick and
   const angle=Math.atan2(11.4-2.688,11.5-5.4)*180/Math.PI;
   assert.ok(Math.abs(angle-55)<0.01);
   assert.match(html,/--base-holo-sheen: linear-gradient\(125deg/);
+  assert.match(html,/\.tcg-collection-dot \.tcg-collection-tick,\s*\.tcg-variant-circle \.tcg-collection-tick,\s*\.tcg-zoom-variant-circle \.tcg-collection-tick\s*\{[^}]*width: \.85em;[^}]*height: \.85em;/);
   for(const normal of ['Standard','Non Holo','Reverse Holo']){
     card.options[0]={key:'standard',label:normal};
     assert.doesNotMatch(ctx.getSetVariantOptionsMarkup(card,true),/data-base-holo/);

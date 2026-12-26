@@ -3533,15 +3533,21 @@ body:not(.has-active) #wheelWrap #wheel {
   border-color: transparent;
   background: var(--base-holo-sheen) border-box;
 }
-[data-base-holo="true"] .tcg-holo-tick {
+/* All printing circles share the same tick, sized from the original
+   text tick rather than the larger circle. Only the Holo fill differs. */
+.tcg-collection-dot .tcg-collection-tick,
+.tcg-variant-circle .tcg-collection-tick,
+.tcg-zoom-variant-circle .tcg-collection-tick {
   display: block;
-  width: 85%;
-  height: 85%;
+  width: .85em;
+  height: .85em;
+  max-width: 80%;
+  max-height: 80%;
   flex: 0 0 auto;
   pointer-events: none;
   visibility: hidden;
 }
-[data-base-holo="true"].checked .tcg-holo-tick { visibility: visible; }
+.checked > .tcg-collection-tick { visibility: visible; }
 /* Explicit label lines keep stamp names and finish names together. */
 .tcg-variant-label { display: block; min-width: 0; }
 .tcg-variant-label-line { display: block; white-space: nowrap; overflow-wrap: normal; }
@@ -9633,12 +9639,12 @@ function isHoloBaseCollectionOption(card, option, options) {
   // Some reviewed and legacy options have a finish label but no printing object.
   return /\bholo(?:foil)?\b/i.test(label);
 }
-function holoBaseTickMarkup() {
-  return '<svg class="tcg-holo-tick" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8 L5.4 11.4 L11.5 2.688"/></svg>';
+function collectionTickMarkup() {
+  return '<svg class="tcg-collection-tick" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8 L5.4 11.4 L11.5 2.688"/></svg>';
 }
 function collectionDotMarkup(kind, checked, hasMore = false, holoBase = false) {
   const foil = kind === 'base' && holoBase;
-  return `<span class="tcg-collection-dot${checked ? ' checked' : ''}" data-variant-kind="${kind}"${foil ? ' data-base-holo="true"' : ''}>${checked ? (foil ? holoBaseTickMarkup() : '✓') : ''}${hasMore ? '<span class="tcg-collection-dot-more"></span>' : ''}</span>`;
+  return `<span class="tcg-collection-dot${checked ? ' checked' : ''}" data-variant-kind="${kind}"${foil ? ' data-base-holo="true"' : ''}>${checked ? collectionTickMarkup() : ''}${hasMore ? '<span class="tcg-collection-dot-more"></span>' : ''}</span>`;
 }
 function paintSetCollectionDots(button, card, options = getAvailableSetCardVariants(card), ownedKeys = new Set(getOwnedSetCardVariants(card))) {
   if (!button) return;
@@ -9753,7 +9759,7 @@ function getSetVariantOptionsMarkup(card, zoom = false, options = getAvailableSe
     const labelMarkup = '<span class="tcg-variant-label">' + getSetVariantLabelMarkup(label,price,zoom) + '</span>';
     const holoBase = (!dexView || zoom) && isHoloBaseCollectionOption(card,option,options);
     const holoAttr = holoBase ? ' data-base-holo="true"' : '';
-    const tick = holoBase ? holoBaseTickMarkup() : '✓';
+    const tick = collectionTickMarkup();
     const button = zoom && readOnly && !dexView
       ? `<div class="${optionClass} is-read-only" data-variant-kind="${kind}">${labelMarkup}</div>`
       : `<button type="button" class="${optionClass}" data-variant="${keyHtml}" data-variant-kind="${kind}" aria-pressed="${checked}" title="${escapeSetVariantHtml(label)}">${labelMarkup}<span class="${circleClass}${checked ? ' checked' : ''}"${holoAttr} aria-hidden="true">${tick}</span></button>`;
