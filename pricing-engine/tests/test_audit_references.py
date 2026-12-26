@@ -21,4 +21,13 @@ class References(unittest.TestCase):
   names=archive({'repo/cards/en/test.json':json.dumps([{'id':'test-1','name':'Magcargo','number':'1','ancientTrait':{'name':'Ω Barrier'},'rarity':'Rare'}])})
   metadata,ref=m.build(source,names,{})
   self.assertEqual(metadata['cards']['test-001']['abilities'][0]['type'],'Ancient Trait');self.assertEqual(ref['cards']['test-1']['ancientTraitName'],'Ω Barrier')
+ def test_artist_credits_join_exact_id_number_name_and_alias(self):
+  source=archive({'repo/data/Series/Test.ts':'const set: Set = {id:"test",name:{en:"Test"}}','repo/data/Series/Test/001.ts':'const card: Card = {name:{en:"Pikachu"},illustrator:"Printed Artist",category:"Pokemon"}','repo/data/Series/Test/002.ts':'const card: Card = {name:{en:"Mew"}}','repo/data/Series/Test/003.ts':'const card: Card = {name:{en:"Raichu"}}'})
+  names=archive({'repo/cards/en/old.json':json.dumps([{'id':'old-1','name':'Pikachu','number':'1','artist':'Secondary Name'},{'id':'old-2','name':'Mew','number':'2','artist':'Fallback Artist'},{'id':'old-3','name':'Eevee','number':'3','artist':'Wrong Artist'}])})
+  metadata,ref=m.build(source,names,{'old':'test'})
+  artists=m.build_illustrators(metadata,ref,{'old':'test'})['cards']
+  self.assertEqual(artists['test-001']['artist'],'Printed Artist')
+  self.assertEqual(artists['test-002']['artist'],'Fallback Artist')
+  self.assertNotIn('test-003',artists)
+  self.assertNotEqual(artists.get('test-3',{}).get('name'),'Raichu')
 if __name__=='__main__':unittest.main()

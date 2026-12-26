@@ -1,0 +1,1139 @@
+{
+  "schemaVersion": 1,
+  "cards": {
+    "sm7-151": {
+      "name": "Rainbow Energy",
+      "number": "151",
+      "setId": "sm7",
+      "setName": "Celestial Storm",
+      "artist": "Takumi Akabane",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/celestial-storm.json"
+    },
+    "swshp-swsh139": {
+      "name": "Pikachu V-UNION",
+      "number": "SWSH139",
+      "setId": "swshp",
+      "setName": "SWSH Black Star Promos",
+      "artist": "Hitoshi Ariga / Jiro Sasumo / kawayoo / Ryota Murayama / Saya Tsuruta / sui",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/swsh-black-star-promos.json"
+    },
+    "swshp-swsh140": {
+      "name": "Pikachu V-UNION",
+      "number": "SWSH140",
+      "setId": "swshp",
+      "setName": "SWSH Black Star Promos",
+      "artist": "5ban Graphics / Kouki Saitou / Masakazu Fukuda / Naoki Saito / Narumi Sato / Taira Akitsu",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/swsh-black-star-promos.json"
+    },
+    "swshp-swsh141": {
+      "name": "Pikachu V-UNION",
+      "number": "SWSH141",
+      "setId": "swshp",
+      "setName": "SWSH Black Star Promos",
+      "artist": "Kagemaru Himeno / Miki Tanaka / Mitsuhiro Arita / OOYAMA / Sanosuke Sakuma / sowsow / Yuu Nishida",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/swsh-black-star-promos.json"
+    },
+    "swshp-swsh142": {
+      "name": "Pikachu V-UNION",
+      "number": "SWSH142",
+      "setId": "swshp",
+      "setName": "SWSH Black Star Promos",
+      "artist": "AKIRA EGAWA / Atsuko Nishida / kirisAki / Naoyo Kimura / Shibuzoh. / Tomokazu Komiya",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/swsh-black-star-promos.json"
+    },
+    "tot22-trevenant": {
+      "name": "Trevenant",
+      "number": "15",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "kawayoo",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-phantump": {
+      "name": "Phantump",
+      "number": "16",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "OKACHEKE",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-hatenna": {
+      "name": "Hatenna",
+      "number": "18",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Akira Komayama",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-litwick": {
+      "name": "Litwick",
+      "number": "31",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Sekio",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-lampent": {
+      "name": "Lampent",
+      "number": "32",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Kyoko Umemoto",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-chandelure": {
+      "name": "Chandelure",
+      "number": "33",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Taira Akitsu",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-pikachu": {
+      "name": "Pikachu",
+      "number": "49",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "chibi",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-gastly": {
+      "name": "Gastly",
+      "number": "55",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Motofumi Fujiwara",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-haunter": {
+      "name": "Haunter",
+      "number": "56",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Kagemaru Himeno",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-mewtwo": {
+      "name": "Mewtwo",
+      "number": "56",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Anesaki Dynamic",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-gengar": {
+      "name": "Gengar",
+      "number": "57",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Aya Kusube",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-misdreavus": {
+      "name": "Misdreavus",
+      "number": "58",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "AKIRA EGAWA",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-mismagius": {
+      "name": "Mismagius",
+      "number": "59",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Ligton",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-duskull": {
+      "name": "Duskull",
+      "number": "60",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "SATOSHI NAKAI",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-dusclops": {
+      "name": "Dusclops",
+      "number": "61",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "miki kudo",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-dusknoir": {
+      "name": "Dusknoir",
+      "number": "62",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "otumami",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-cubone": {
+      "name": "Cubone",
+      "number": "69",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "You Iribi",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-hattrem": {
+      "name": "Hattrem",
+      "number": "72",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "miki kudo",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-hatterene": {
+      "name": "Hatterene",
+      "number": "73",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "chibi",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-pumpkaboo": {
+      "name": "Pumpkaboo",
+      "number": "76",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Yuka Morii",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-gourgeist": {
+      "name": "Gourgeist",
+      "number": "77",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Megumi Higuchi",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-mimikyu": {
+      "name": "Mimikyu",
+      "number": "81",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Ryota Murayama",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-sinistea": {
+      "name": "Sinistea",
+      "number": "82",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Kouki Saitou",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-polteageist": {
+      "name": "Polteageist",
+      "number": "83",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "kirisAki",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-zubat": {
+      "name": "Zubat",
+      "number": "89",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Asako Ito",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-murkrow": {
+      "name": "Murkrow",
+      "number": "93",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Aya Kusube",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-spinarak": {
+      "name": "Spinarak",
+      "number": "102",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Kyoko Umemoto",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-ariados": {
+      "name": "Ariados",
+      "number": "103",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Shin Nagasawa",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-nickit": {
+      "name": "Nickit",
+      "number": "103",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "Naoyo Kimura",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot22-darkrai": {
+      "name": "Darkrai",
+      "number": "105",
+      "setId": "tot22",
+      "setName": "Trick or Trade 2022",
+      "artist": "nagimiso",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2022-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515647": {
+      "name": "Phantump",
+      "number": "16",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "AKIRA EGAWA",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515648": {
+      "name": "Trevenant",
+      "number": "17",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Yuya Oka",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515649": {
+      "name": "Dhelmise",
+      "number": "19",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Masakazu Fukuda",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515651": {
+      "name": "Litwick",
+      "number": "24",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Yuka Morii",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515652": {
+      "name": "Lampent",
+      "number": "25",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "kurumitsu",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515653": {
+      "name": "Chandelure",
+      "number": "26",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "sui",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515650": {
+      "name": "Houndoom",
+      "number": "34",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "hncl",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515654": {
+      "name": "Pikachu",
+      "number": "62",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "OKACHEKE",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515659": {
+      "name": "Gastly",
+      "number": "64",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Tika Matsuno",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515660": {
+      "name": "Haunter",
+      "number": "65",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Kouki Saitou",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515661": {
+      "name": "Gengar",
+      "number": "66",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Narumi Sato",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515662": {
+      "name": "Duskull",
+      "number": "69",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "nagimiso",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515663": {
+      "name": "Dusclops",
+      "number": "70",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Kazuma Koda",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515664": {
+      "name": "Dusknoir",
+      "number": "71",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Shigenori Negishi",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515666": {
+      "name": "Banette",
+      "number": "73",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Kagemaru Himeno",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515673": {
+      "name": "Marshadow",
+      "number": "80",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Yuya Oka",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515674": {
+      "name": "Spectrier",
+      "number": "81",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Narumi Sato",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515665": {
+      "name": "Shuppet",
+      "number": "87",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Jerky",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515668": {
+      "name": "Mismagius",
+      "number": "88",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Atsushi Furusawa",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515670": {
+      "name": "Drifloon",
+      "number": "89",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Taira Akitsu",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515675": {
+      "name": "Sinistea",
+      "number": "89",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Saya Tsuruta",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515671": {
+      "name": "Drifblim",
+      "number": "90",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Yuu Nishida",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515676": {
+      "name": "Polteageist",
+      "number": "90",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Shin Nagasawa",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515655": {
+      "name": "Lycanroc",
+      "number": "95",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Anesaki Dynamic",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515672": {
+      "name": "Mimikyu",
+      "number": "97",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Kagemaru Himeno",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515656": {
+      "name": "Galarian Runerigus",
+      "number": "102",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "TOKIYA",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515679": {
+      "name": "Zubat",
+      "number": "103",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Shigenori Negishi",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515677": {
+      "name": "Greavard",
+      "number": "104",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "yuu",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515678": {
+      "name": "Houndstone",
+      "number": "106",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Kouki Saitou",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot23-515680": {
+      "name": "Murkrow",
+      "number": "131",
+      "setId": "tot23",
+      "setName": "Trick or Trade 2023",
+      "artist": "Teeziro",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2023-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-570363": {
+      "name": "Phantump",
+      "number": "12",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Katsunori Sato",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-568512": {
+      "name": "Sprigatito",
+      "number": "12",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Megumi Mizutani",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-570364": {
+      "name": "Trevenant",
+      "number": "13",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Oswaldo KATO",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-569132": {
+      "name": "Pikachu",
+      "number": "18",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "OKACHEKE",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-570365": {
+      "name": "Poltchageist",
+      "number": "21",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Souichirou Gunjima",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-568941": {
+      "name": "Fuecoco",
+      "number": "23",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Gemi",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-570563": {
+      "name": "Litwick",
+      "number": "36",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Saya Tsuruta",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-570564": {
+      "name": "Lampent",
+      "number": "37",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Rond",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-569227": {
+      "name": "Mimikyu",
+      "number": "37",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Kagemaru Himeno",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-570565": {
+      "name": "Chandelure",
+      "number": "38",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "saino misaki",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-569228": {
+      "name": "Greavard",
+      "number": "42",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "yuu",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-569323": {
+      "name": "Houndstone",
+      "number": "43",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Kouki Saitou",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-568513": {
+      "name": "Quaxly",
+      "number": "50",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Naoki Saito",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-570271": {
+      "name": "Gengar",
+      "number": "57",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Nelnal",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-568968": {
+      "name": "Pumpkaboo",
+      "number": "77",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "saino misaki",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-570272": {
+      "name": "Scream Tail",
+      "number": "77",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "kawayoo",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-570273": {
+      "name": "Flutter Mane",
+      "number": "78",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "kodama",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-569041": {
+      "name": "Gourgeist",
+      "number": "78",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "nisimono",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-570320": {
+      "name": "Gastly",
+      "number": "102",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Fujimoto Gold",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-570361": {
+      "name": "Haunter",
+      "number": "103",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "MAHOU",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-568704": {
+      "name": "Umbreon",
+      "number": "130",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "rika",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-568705": {
+      "name": "Houndour",
+      "number": "131",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Scav",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-568748": {
+      "name": "Houndoom",
+      "number": "133",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Haru Akasaka",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-570362": {
+      "name": "Iron Jugulis",
+      "number": "139",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "KEIICHIRO ITO",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-568826": {
+      "name": "Darkrai",
+      "number": "136",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Bun Toujo",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-570462": {
+      "name": "Sinistcha",
+      "number": "22",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Kouki Saitou",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-570463": {
+      "name": "Teal Mask Ogerpon",
+      "number": "24",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Sanosuke Sakuma",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-570567": {
+      "name": "Munkidori",
+      "number": "95",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "kodama",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-570568": {
+      "name": "Fezandipiti",
+      "number": "96",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Kouki Saitou",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "tot24-570569": {
+      "name": "Okidogi",
+      "number": "111",
+      "setId": "tot24",
+      "setName": "Trick or Trade 2024",
+      "artist": "Souichirou Gunjima",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/2024-trick-or-trade-booster-bundle.json"
+    },
+    "hc22-283285": {
+      "name": "Abomasnow",
+      "number": "10",
+      "setId": "hc22",
+      "setName": "Holiday Calendar 2022",
+      "artist": "Akira Komayama",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2022.json"
+    },
+    "hc22-283287": {
+      "name": "Delibird",
+      "number": "32",
+      "setId": "hc22",
+      "setName": "Holiday Calendar 2022",
+      "artist": "Narumi Sato",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2022.json"
+    },
+    "hc22-283289": {
+      "name": "Ice Rider Calyrex V",
+      "number": "45",
+      "setId": "hc22",
+      "setName": "Holiday Calendar 2022",
+      "artist": "D.A.G Inc.",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2022.json"
+    },
+    "hc22-283290": {
+      "name": "Ice Rider Calyrex VMAX",
+      "number": "46",
+      "setId": "hc22",
+      "setName": "Holiday Calendar 2022",
+      "artist": "5ban Graphics",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2022.json"
+    },
+    "hc22-283291": {
+      "name": "Lapras",
+      "number": "48",
+      "setId": "hc22",
+      "setName": "Holiday Calendar 2022",
+      "artist": "Kazuma Koda",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2022.json"
+    },
+    "hc22-283292": {
+      "name": "Beartic",
+      "number": "49",
+      "setId": "hc22",
+      "setName": "Holiday Calendar 2022",
+      "artist": "Masakazu Fukuda",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2022.json"
+    },
+    "hc22-283298": {
+      "name": "Eiscue V",
+      "number": "55",
+      "setId": "hc22",
+      "setName": "Holiday Calendar 2022",
+      "artist": "PLANETA Tsuji",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2022.json"
+    },
+    "hc23-514447": {
+      "name": "Alolan Vulpix V",
+      "number": "33",
+      "setId": "hc23",
+      "setName": "Holiday Calendar 2023",
+      "artist": "Ryota Murayama",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2023.json"
+    },
+    "hc23-514441": {
+      "name": "Glaceon V",
+      "number": "40",
+      "setId": "hc23",
+      "setName": "Holiday Calendar 2023",
+      "artist": "5ban Graphics",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2023.json"
+    },
+    "hc23-514442": {
+      "name": "Glaceon VMAX",
+      "number": "41",
+      "setId": "hc23",
+      "setName": "Holiday Calendar 2023",
+      "artist": "PLANETA Tsuji",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2023.json"
+    },
+    "hc23-514443": {
+      "name": "Cryogonal",
+      "number": "43",
+      "setId": "hc23",
+      "setName": "Holiday Calendar 2023",
+      "artist": "Kagemaru Himeno",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2023.json"
+    },
+    "hc23-514446": {
+      "name": "Pikachu",
+      "number": "49",
+      "setId": "hc23",
+      "setName": "Holiday Calendar 2023",
+      "artist": "Souichirou Gunjima",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2023.json"
+    },
+    "hc23-514448": {
+      "name": "Glastrier",
+      "number": "51",
+      "setId": "hc23",
+      "setName": "Holiday Calendar 2023",
+      "artist": "Jiro Sasumo",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2023.json"
+    },
+    "hc23-514444": {
+      "name": "Snom",
+      "number": "84",
+      "setId": "hc23",
+      "setName": "Holiday Calendar 2023",
+      "artist": "Yuka Morii",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2023.json"
+    },
+    "hc23-514445": {
+      "name": "Stantler",
+      "number": "125",
+      "setId": "hc23",
+      "setName": "Holiday Calendar 2023",
+      "artist": "Teeziro",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2023.json"
+    },
+    "hc24-565449": {
+      "name": "Snorunt",
+      "number": "37",
+      "setId": "hc24",
+      "setName": "Holiday Calendar 2024",
+      "artist": "satoma",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2024.json"
+    },
+    "hc24-579994": {
+      "name": "Eiscue ex",
+      "number": "42",
+      "setId": "hc24",
+      "setName": "Holiday Calendar 2024",
+      "artist": "5ban Graphics",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2024.json"
+    },
+    "hc24-565448": {
+      "name": "Vanilluxe",
+      "number": "45",
+      "setId": "hc24",
+      "setName": "Holiday Calendar 2024",
+      "artist": "Nelnal",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2024.json"
+    },
+    "hc24-565438": {
+      "name": "Cetoddle",
+      "number": "53",
+      "setId": "hc24",
+      "setName": "Holiday Calendar 2024",
+      "artist": "Sekio",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2024.json"
+    },
+    "hc24-565439": {
+      "name": "Frigibax",
+      "number": "58",
+      "setId": "hc24",
+      "setName": "Holiday Calendar 2024",
+      "artist": "AKIRA EGAWA",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2024.json"
+    },
+    "hc24-565431": {
+      "name": "Chien-Pao ex",
+      "number": "61",
+      "setId": "hc24",
+      "setName": "Holiday Calendar 2024",
+      "artist": "aky CG Works",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2024.json"
+    },
+    "hc24-565434": {
+      "name": "Iron Bundle",
+      "number": "62",
+      "setId": "hc24",
+      "setName": "Holiday Calendar 2024",
+      "artist": "nagimiso",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2024.json"
+    },
+    "hc24-565437": {
+      "name": "Pikachu ex",
+      "number": "63",
+      "setId": "hc24",
+      "setName": "Holiday Calendar 2024",
+      "artist": "N-DESIGN Inc.",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2024.json"
+    },
+    "hc25-650942": {
+      "name": "Pikachu",
+      "number": "25",
+      "setId": "hc25",
+      "setName": "Holiday Calendar 2025",
+      "artist": "Naoyo Kimura",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2025.json"
+    },
+    "hc25-650960": {
+      "name": "Glaceon ex",
+      "number": "26",
+      "setId": "hc25",
+      "setName": "Holiday Calendar 2025",
+      "artist": "aky CG Works",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2025.json"
+    },
+    "hc25-650961": {
+      "name": "Articuno",
+      "number": "32",
+      "setId": "hc25",
+      "setName": "Holiday Calendar 2025",
+      "artist": "Takumi Wada",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2025.json"
+    },
+    "hc25-650941": {
+      "name": "Delibird",
+      "number": "46",
+      "setId": "hc25",
+      "setName": "Holiday Calendar 2025",
+      "artist": "miki kudo",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2025.json"
+    },
+    "hc25-650959": {
+      "name": "Cryogonal",
+      "number": "47",
+      "setId": "hc25",
+      "setName": "Holiday Calendar 2025",
+      "artist": "sui",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2025.json"
+    },
+    "hc25-650951": {
+      "name": "Eevee",
+      "number": "133",
+      "setId": "hc25",
+      "setName": "Holiday Calendar 2025",
+      "artist": "Narumi Sato",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2025.json"
+    },
+    "hc25-650958": {
+      "name": "Crabominable",
+      "number": "149",
+      "setId": "hc25",
+      "setName": "Holiday Calendar 2025",
+      "artist": "Mitsuhiro Arita",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2025.json"
+    },
+    "hc25-650957": {
+      "name": "Vanillish",
+      "number": "190",
+      "setId": "hc25",
+      "setName": "Holiday Calendar 2025",
+      "artist": "Taiga Kayama",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2025.json"
+    }
+  }
+}
