@@ -27630,8 +27630,12 @@ rarityLogoAssetKey = function(rarity){
 .tcg-compact-fallback{font-size:10px;font-weight:700;color:#fff}.tcg-compact-square .tcg-set-symbol-slot:not([hidden]) + .tcg-compact-fallback{display:none}
 #setsGrid .tcg-set-item .tcg-set-progress-info {align-items:flex-end}
 .tcg-compact-completion:empty{display:none}
-.tcg-compact-completion{max-width:100%;min-width:0}
-.tcg-compact-completion .tcg-set-complete-stamp{display:flex;flex-direction:column;gap:1px;max-width:100%;box-sizing:border-box;font-size:.43rem;letter-spacing:0;padding:2px;white-space:normal;text-align:center;overflow-wrap:normal}
+/* Fit each full completion label to its own grid tile, not the viewport.
+   Keep the tick above the wording and all label text on a single line. */
+.tcg-compact-completion{width:100%;max-width:64px;min-width:0;container-type:inline-size}
+.tcg-compact-completion .tcg-set-complete-stamp{display:flex;flex-direction:column;gap:1px;width:100%;max-width:100%;box-sizing:border-box;font-size:.43rem;letter-spacing:0;padding:2px;white-space:nowrap;text-align:center;overflow-wrap:normal}
+.tcg-compact-completion .tcg-set-complete-stamp > span{font-size:min(.43rem,calc((100cqw - 6px)/7.8));line-height:.5rem;white-space:nowrap}
+.tcg-compact-completion .tcg-set-complete-stamp[data-completion-level="3"] > span{font-size:min(.43rem,calc((100cqw - 6px)/9.25))}
 .tcg-compact-completion .tcg-set-complete-stamp svg{display:block;height:9px}
 .tcg-compact-percent{font-size:11px;color:var(--sub);font-weight:600}.set-complete .tcg-compact-percent{display:none}
 @media(min-width:650px){#setsGrid.catalogue-compact .tcg-series-sets:not([hidden]){grid-template-columns:repeat(auto-fill,minmax(62px,1fr))!important}}
