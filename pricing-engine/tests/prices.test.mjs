@@ -479,6 +479,8 @@ test('Sets sums checked printings, Dex stays base, unknown and unticked versions
  c.memCardCol.add(local.id);c.memSetCardVariants=new Set([fp+'__standard',fp+'__reverseHolo']);
  let stats=c.calculateProfileStats(),v=c.calculateProfileValues([card],stats);
  assert.equal(v.dex.pence,5);assert.equal(v.sets.pence,17);assert.equal(v.sets.total,1);assert.equal(v.sets.priced,1);
+ assert.equal(v.sets.selectedCards[0].pence,17);assert.equal(v.sets.selectedCards[0].artworkCard.id,local.id);assert.equal(v.sets.selectedCards[0].printingKeys.length,2);
+ assert.equal(v.dex.selectedCards[0].pence,5);assert.equal(v.dex.selectedCards[0].artworkCard.id,local.id);
  c.memSetCardVariants.add(fp+'__v141:'+encodeURIComponent(JSON.stringify(['holo','','','standard',[]])));
  stats=c.calculateProfileStats();assert.equal(c.calculateProfileValues([card],stats).sets.pence,17,'legacy base references count once');
  c.memSetCardVariants.add(fp+'__v141:'+encodeURIComponent(JSON.stringify(['holo','cosmos','','standard',[]])));
@@ -685,13 +687,16 @@ test('stamped printing label keeps its price within the final wording line',asyn
  assert.ok(text.endsWith("(What's Your Favourite?)<small>N/A</small></span>"));
  assert.equal(c.getSetVariantLabelMarkup('Holo','<small>£1</small>'),'Holo<small>£1</small>');
 });
-test('Account Dex tally displays descending GBP values with N/A last and stable alphabetical ties',async()=>{
- const html=await readFile(new URL('../index.html',import.meta.url),'utf8'),start=html.indexOf('function paintProfileDexSelections(');
- const list={rows:[],replaceChildren(){this.rows=[]},appendChild(n){this.rows.push(n.textContent)}},nodes={profileDexValueDetails:{},profileDexValueCards:list,profileDexValueSummary:{}};
- const c={document:{getElementById:id=>nodes[id],createElement:()=>({})},Intl};vm.createContext(c);vm.runInContext(html.slice(start,html.indexOf('\nasync function loadSharedPrices',start)),c);
+test('Account Dex and Sets tallies sort descending GBP with N/A last and stable alphabetical ties',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8'),start=html.indexOf('function sortProfileValueSelections(');
+ const c={};vm.createContext(c);vm.runInContext(html.slice(start,html.indexOf('\n}',start)+2),c);
  const cards=[{name:'Cheap',pence:100},{name:'Missing',pence:null},{name:'Zero',pence:0},{name:'Zebra',pence:2000},{name:'Alpha',pence:2000},{name:'Other missing',pence:null}];
- c.paintProfileDexSelections({total:6,selectedCards:cards});
- assert.deepEqual(list.rows,['Alpha — £20.00','Zebra — £20.00','Cheap — £1.00','Zero — £0.00','Missing — N/A','Other missing — N/A']);assert.equal(cards[0].name,'Cheap');
+ assert.equal(c.sortProfileValueSelections(cards).map(x=>x.name).join('|'),'Alpha|Zebra|Cheap|Zero|Missing|Other missing');assert.equal(cards[0].name,'Cheap');
+ assert.match(html,/paintProfileValueSelections\('Dex',values.dex\)/);
+ assert.match(html,/paintProfileValueSelections\('Sets',values.sets\)/);
+ assert.match(html,/clearProfileValueSelections\('Dex'\);\s*clearProfileValueSelections\('Sets'\);/);
+ assert.match(html,/list.appendChild\(fragment\);state.shown=end/);
+ assert.match(html,/setIllustratorTileArtwork\(img,card,'large'\)/);
 });
 test('stamped-only contest promos expose one base option even with generic finish flags and old saved ticks',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');

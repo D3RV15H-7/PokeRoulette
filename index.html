@@ -2500,10 +2500,29 @@ html.is-standalone body.has-active #pokeCard { --encounter-card-size: 112px; }
 .profile-price-guide summary { display:list-item; padding:0.3rem 0; cursor:pointer; min-height:1.4rem; }
 .profile-price-guide p { margin-top:0.15rem; }
 .profile-stat-card summary:focus-visible, .profile-pricing-details summary:focus-visible { outline:2px solid #93c5fd; outline-offset:2px; }
-#profileUnpricedDetails, #profileDexValueDetails { margin-top:.65rem; color:var(--sub); font-size:.6rem; line-height:1.5; }
-#profileUnpricedDetails summary, #profileDexValueDetails summary { cursor:pointer; color:var(--green); font-weight:700; }
-#profileUnpricedDetails ul, #profileDexValueDetails ol { padding-left:1.1rem; margin:.4rem 0; }
-#profileUnpricedDetails li, #profileDexValueDetails li { margin:.4rem 0; }
+#profileUnpricedDetails, .profile-value-details { margin-top:.65rem; color:var(--sub); font-size:.6rem; line-height:1.5; }
+#profileUnpricedDetails summary, .profile-value-details summary { cursor:pointer; color:var(--green); font-weight:700; }
+#profileUnpricedDetails ul { padding-left:1.1rem; margin:.4rem 0; }
+#profileUnpricedDetails li { margin:.4rem 0; }
+#profileSetsValueSummary{color:#93c5fd;}
+.profile-value-details:not([hidden]){margin-top:.45rem;padding-top:.4rem;border-top:1px solid rgba(148,163,184,.20);}
+.profile-value-card-list{list-style:none;padding:0;margin:.3rem 0;min-width:0;}
+.profile-value-card-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;column-gap:8px;row-gap:5px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(148,163,184,.12);min-width:0;}
+.profile-value-thumbnail,.profile-value-large-preview{display:block;padding:0;border:0;border-radius:4px;background:#111a29;color:var(--sub);cursor:pointer;overflow:hidden;touch-action:manipulation;}
+.profile-value-thumbnail{width:32px;aspect-ratio:2.5/3.5;font-size:8px;}
+.profile-value-thumbnail img,.profile-value-large-preview img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit;}
+.profile-value-thumbnail[aria-expanded="true"]{outline:1px solid var(--green);outline-offset:2px;}
+.profile-value-thumbnail:focus-visible,.profile-value-large-preview:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;}
+.profile-value-row-info{min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.25;overflow-wrap:anywhere;}
+.profile-value-row-info strong{color:#e2e8f0;font-size:.68rem;}
+.profile-value-row-info small{font-size:.58rem;}
+.profile-value-printing-note{font-size:.55rem!important;}
+.profile-value-row-price{color:#e2e8f0;font-size:.66rem;white-space:nowrap;text-align:right;}
+.profile-value-row-price small{display:block;font-size:.54rem;color:var(--sub);}
+.profile-value-large-preview{grid-column:1/-1;justify-self:center;width:min(184px,90%);aspect-ratio:2.5/3.5;border-radius:8px;}
+.profile-value-more{display:block;margin:.5rem auto .15rem;padding:6px 12px;border:1px solid #475569;border-radius:8px;background:#243247;color:#dbeafe;font-size:.65rem;cursor:pointer;}
+.profile-value-more[hidden]{display:none!important;}
+
 .profile-stats dd.profile-stat-loading { min-width: 14px; flex-shrink: 0; }
 .profile-stats dd.profile-stat-loading::before {
   content: '';
@@ -5935,7 +5954,7 @@ html body .modal.dock-page-leaving {
             <div class="profile-mini-stat"><dt>Cards collected</dt><dd id="profileStatDex" class="profile-stat-loading" aria-busy="true" aria-label="Loading statistic"></dd></div>
             <div class="profile-mini-stat"><dt>Pokémon represented</dt><dd id="profileStatDexPokemon">0 / 1,025</dd></div>
           </dl>
-          <details id="profileDexValueDetails" hidden><summary id="profileDexValueSummary">Cards included in Dex value</summary><ol id="profileDexValueCards"></ol></details>
+          <details id="profileDexValueDetails" class="profile-value-details" hidden><summary id="profileDexValueSummary">Cards included in Dex value</summary><ol id="profileDexValueCards" class="profile-value-card-list"></ol><button type="button" class="profile-value-more" hidden>Show more cards</button></details>
         </article>
         <article class="profile-stat-card profile-card-sets" aria-labelledby="profileSetsHeading">
           <div class="profile-card-header">
@@ -5948,6 +5967,7 @@ html body .modal.dock-page-leaving {
             <div class="profile-mini-stat"><dt>Sets with cards</dt><dd id="profileStatSets" class="profile-stat-loading" aria-busy="true" aria-label="Loading statistic"></dd></div>
             <div class="profile-mini-stat"><dt>Completed sets (100%)</dt><dd id="profileStatComplete" class="profile-stat-loading" aria-busy="true" aria-label="Loading statistic"></dd></div>
           </dl>
+          <details id="profileSetsValueDetails" class="profile-value-details" hidden><summary id="profileSetsValueSummary">Cards included in Sets value</summary><ol id="profileSetsValueCards" class="profile-value-card-list"></ol><button type="button" class="profile-value-more" hidden>Show more cards</button></details>
         </article>
         <article class="profile-stat-card profile-card-wheel" aria-labelledby="profileWheelHeading">
           <div class="profile-card-heading"><span class="profile-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h6m6 0h6"/><circle cx="12" cy="12" r="3"/></svg></span><h5 id="profileWheelHeading">Wheel spins</h5></div>
@@ -18601,9 +18621,12 @@ function calculateProfileValues(cards,stats){
       if(section==='dex'&&card&&!isDexPokemonActiveForCard(card)){total.total--;continue;}
       const amount=card?(card._priceQuote?getNumericPrice(convertTcgQuote(card._priceQuote)):getNumericPrice(card.priceGBP)):null;
       const entry={cardId:card?.id||group.keys.find(k=>!k.startsWith('fp_'))||group.keys[0],name:card?.name||'',setName:card?.setName||'',number:card?.number||'',pence:amount===null?null:Math.round(amount*100),reason:card?._sharedPriceMatched?(card._sharedPriceMissingReason||'source_has_no_supported_market_quote'):'unmatched_card'};
+      // The row follows the same exact card group as the total, not a new price lookup.
+      entry.artworkCard=card||null;
       let complete=amount!==null;
       if(section==='sets'&&card?._printingQuotesVersion>=252){
         const selected=selectedSetPriceKeys(card,group.keys),variants=selected.length?selected:['standard'];
+        entry.printingKeys=variants.slice();
         const quotes=variants.map(key=>selectedPrintingQuote(card,key));
         const known=quotes.filter(q=>q&&getNumericPrice(q.amount)!==null);
         entry.pence=known.length?known.reduce((sum,q)=>sum+Math.round(convertTcgQuote(q)*100),0):null;
@@ -18976,7 +18999,8 @@ function paintSharedProfileValues(data,error=false){
     node.appendChild(coverage);
   }
   paintProfileUnpricedExamples(values);
-  paintProfileDexSelections(values.dex);
+  paintProfileValueSelections('Dex',values.dex);
+  paintProfileValueSelections('Sets',values.sets);
   const status=document.getElementById('profileValueRefreshStatus');if(status){
     status.hidden=!hasCollectedValueCards();
     if(!validSharedPriceDocument(data))status.textContent='Shared prices are not available yet. Showing saved estimates where available.';
@@ -19008,16 +19032,102 @@ function paintProfileUnpricedExamples(values){
     box.appendChild(list);
   }
 }
-function paintProfileDexSelections(value){
-  const details=document.getElementById('profileDexValueDetails'),list=document.getElementById('profileDexValueCards');
-  if(!details||!list)return;list.replaceChildren();details.hidden=!value.total;
-  const summary=document.getElementById('profileDexValueSummary');
-  if(summary)summary.textContent='Cards included in Dex value ('+value.total+')';
-  const selected=[...(value.selectedCards||[])].sort((a,b)=>(Number(a.pence===null)-Number(b.pence===null))||(b.pence??0)-(a.pence??0)||String(a.name).localeCompare(String(b.name))||String(a.setName).localeCompare(String(b.setName))||String(a.number).localeCompare(String(b.number),undefined,{numeric:true})||String(a.cardId).localeCompare(String(b.cardId)));
-  for(const card of selected){
-    const row=document.createElement('li');
-    const title=[card.name,card.setName,card.number?'#'+card.number:''].filter(Boolean).join(' · ')||'Saved card '+card.cardId;
-    row.textContent=title+' — '+(card.pence===null?'N/A':new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(card.pence/100));list.appendChild(row);
+function sortProfileValueSelections(cards){
+  return [...(cards||[])].sort((a,b)=>(Number(a.pence===null)-Number(b.pence===null))||(b.pence??0)-(a.pence??0)||String(a.name).localeCompare(String(b.name))||String(a.setName).localeCompare(String(b.setName))||String(a.number).localeCompare(String(b.number),undefined,{numeric:true})||String(a.cardId).localeCompare(String(b.cardId)));
+}
+const profileValueListStates=new WeakMap();
+function clearProfileValueSelections(section){
+  const details=document.getElementById('profile'+section+'ValueDetails'),list=document.getElementById('profile'+section+'ValueCards');
+  if(!details||!list)return;
+  const state=profileValueListStates.get(list);if(state)closeProfileValuePreview(state);
+  profileValueListStates.delete(list);list.replaceChildren();details.ontoggle=null;details.hidden=true;details.open=false;
+  const more=details.querySelector('.profile-value-more');more.onclick=null;more.hidden=true;
+}
+function profileValueRowArtwork(entry){
+  const card=entry.artworkCard;
+  if(!card?.id||!card.name||!card.number)return null;
+  const setId=card.setId||card.set?.id||String(card.id).replace(/-[^-]+$/,'');
+  return {...card,setId};
+}
+function closeProfileValuePreview(state){
+  if(!state.preview)return;
+  const {button,large}=state.preview;
+  state.preview=null;
+  button.setAttribute('aria-expanded','false');large.remove();
+}
+function toggleProfileValuePreview(state,row,button,card,title){
+  if(profileValueListStates.get(state.list)!==state)return;
+  const wasOpen=state.preview?.button===button;
+  closeProfileValuePreview(state);
+  if(wasOpen)return;
+  const large=document.createElement('button');large.type='button';large.className='profile-value-large-preview';
+  large.setAttribute('aria-label','Minimise '+title+' artwork');
+  const img=document.createElement('img');img.alt=title+' base card artwork';img.decoding='async';img.draggable=false;
+  large.appendChild(img);row.appendChild(large);
+  button.setAttribute('aria-expanded','true');state.preview={button,large,cardId:row.dataset.cardId};
+  large.onclick=()=>{closeProfileValuePreview(state);button.focus({preventScroll:true});};
+  setIllustratorTileArtwork(img,card,'large');
+}
+function appendProfileValueRows(state,limit=60){
+  const {list,rows,section,details,more}=state;
+  if(profileValueListStates.get(list)!==state||!details.open)return;
+  const end=Math.min(rows.length,state.shown+limit),fragment=document.createDocumentFragment(),art=[];
+  for(let i=state.shown;i<end;i++){
+    const entry=rows[i],card=profileValueRowArtwork(entry);
+    const row=document.createElement('li');row.className='profile-value-card-row';row.dataset.cardId=String(entry.cardId||'');
+    const title=entry.name||'Saved card '+entry.cardId;
+    const button=document.createElement('button');button.type='button';button.className='profile-value-thumbnail';
+    button.setAttribute('aria-expanded','false');button.setAttribute('aria-label','Enlarge '+title+' card artwork');
+    if(card){
+      const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.draggable=false;img.alt=title+' base artwork';
+      button.appendChild(img);button.onclick=()=>toggleProfileValuePreview(state,row,button,card,title);art.push([img,card]);
+    }else{button.disabled=true;button.textContent='No art';button.setAttribute('aria-label','Artwork unavailable');}
+    const info=document.createElement('div');info.className='profile-value-row-info';
+    const name=document.createElement('strong');name.textContent=title;
+    const meta=document.createElement('small');meta.textContent=[entry.setName,entry.number?'#'+(card?getCardDisplayNumber(card):entry.number):''].filter(Boolean).join(' · ');
+    info.append(name,meta);
+    if(section==='Sets'&&entry.printingKeys?.some(key=>key!=='standard')){
+      const variant=document.createElement('small');variant.className='profile-value-printing-note';
+      variant.textContent=entry.printingKeys.length+' selected printing'+(entry.printingKeys.length===1?'':'s')+' · base artwork';
+      info.appendChild(variant);
+    }
+    const value=document.createElement('strong');value.className='profile-value-row-price';
+    value.textContent=entry.pence===null?'N/A':new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(entry.pence/100);
+    if(entry.missingVariants&&entry.pence!==null){const missing=document.createElement('small');missing.textContent='Partial';missing.title=entry.missingVariants+' selected printing(s) unpriced';value.appendChild(missing);}
+    row.append(button,info,value);fragment.appendChild(row);
+  }
+  list.appendChild(fragment);state.shown=end;
+  for(const [img,card] of art)setIllustratorTileArtwork(img,card);
+  more.hidden=end>=rows.length;
+  more.textContent='Show '+Math.min(60,rows.length-end)+' more ('+end.toLocaleString('en-GB')+' / '+rows.length.toLocaleString('en-GB')+')';
+}
+function paintProfileValueSelections(section,value){
+  const details=document.getElementById('profile'+section+'ValueDetails'),list=document.getElementById('profile'+section+'ValueCards');
+  const summary=document.getElementById('profile'+section+'ValueSummary');
+  if(!details||!list)return;
+  if(!value.total){clearProfileValueSelections(section);return;}
+  details.hidden=false;
+  if(summary)summary.textContent='Cards included in '+section+' value ('+value.total.toLocaleString('en-GB')+')';
+  const rows=sortProfileValueSelections(value.selectedCards);
+  const signature=JSON.stringify(rows.map(row=>[row.cardId,row.name,row.setName,row.number,row.pence,row.missingVariants,row.printingKeys,row.artworkCard?.id,row.artworkCard?._tcgDexDetailId,row.artworkCard?.smallImg,row.artworkCard?.largeImg]));
+  const previous=profileValueListStates.get(list);
+  if(previous?.signature===signature)return; // No flicker or collapse on an unchanged background refresh.
+  const shown=previous?.shown||60,expanded=previous?.preview?.cardId;
+  if(previous)closeProfileValuePreview(previous);
+  list.replaceChildren();
+  const more=details.querySelector('.profile-value-more');
+  more.hidden=true;
+  const state={section,details,list,rows,signature,more,shown:0,preview:null};
+  profileValueListStates.set(list,state);
+  more.onclick=()=>appendProfileValueRows(state);
+  details.ontoggle=()=>{
+    if(profileValueListStates.get(list)!==state)return;
+    if(details.open&&!state.shown)appendProfileValueRows(state,shown);
+    if(!details.open)closeProfileValuePreview(state);
+  };
+  if(details.open){
+    appendProfileValueRows(state,shown);
+    if(expanded){const row=[...list.children].find(node=>node.dataset.cardId===expanded);row?.querySelector('.profile-value-thumbnail:not(:disabled)')?.click();}
   }
 }
 // v322: source-verified pricing corrections. IDs and identity checks only;
@@ -19321,10 +19431,8 @@ async function refreshProfileStats() {
     modal.dataset.profileValueOwner = valueOwner;
     const examples = document.getElementById('profileUnpricedExamples');
     if (examples) examples.replaceChildren();
-    const selected = document.getElementById('profileDexValueCards');
-    if (selected) selected.replaceChildren();
-    const selectedDetails = document.getElementById('profileDexValueDetails');
-    if (selectedDetails) { selectedDetails.hidden = true; selectedDetails.open = false; }
+    clearProfileValueSelections('Dex');
+    clearProfileValueSelections('Sets');
     const details = document.getElementById('profileUnpricedDetails');
     if (details) { details.hidden = true; details.open = false; }
     for (const id of ['profileStatDex', 'profileStatCards', 'profileStatDexValue', 'profileStatSetsValue']) {
