@@ -45,6 +45,7 @@ def artist_name_identity(value):
 def artist_number_identity(value):
  return re.sub(r'^([a-z]*)0+(?=\d)',r'\1',str(value or '').split('/')[0].strip().lower())
 def build_illustrators(metadata,names,aliases):
+ aliases={**aliases,'me6':'me06'}
  # Join using exact source set, collector number and card name. Conflicting
  # references must never alias the artist of another printing.
  def canonical(set_id):return aliases.get(set_id,set_id).lower()
@@ -75,6 +76,31 @@ def build_illustrators(metadata,names,aliases):
   cards[card_id.lower()]={'name':row['name'],'number':row['number'],'setId':set_id,'setName':set_id,'artist':row['artist'],'source':'pokemontcg','pokemonSetId':row['sourceSetId']}
   counts['pokemontcg']+=1
  return {'schemaVersion':1,'generatedAt':metadata['generatedAt'],'aliases':aliases,'counts':counts,'cards':cards}
+def apply_reviewed_illustrators(index,reviewed):
+ # The reviewed English scan catalogue can correct a source's illustrator, but
+ # only when original set, number and card name all identify the same artwork.
+ if reviewed.get('schemaVersion')!=1:raise ValueError('Invalid reviewed artist credits')
+ aliases=index['aliases']
+ def identity(row):return (aliases.get(row['setId'],row['setId']).lower(),artist_number_identity(row['number']),artist_name_identity(row['name']))
+ existing={}
+ for key,row in index['cards'].items():existing.setdefault(identity(row),[]).append(key)
+ for key,row in reviewed['cards'].items():
+  if not row.get('artist') or row.get('source')!='cardcorpus' or not row.get('reference','').startswith('https://pokemon.cardcorpus.com/v1/sets/english/'):raise ValueError('Invalid reviewed artist record '+key)
+  matched=existing.get(identity(row),[])
+  if matched:
+   # Direct exact CardCorpus print reference resolves the credit disagreement;
+   # preserve the provider's own card and set IDs and existing artwork route.
+   for target in matched:
+    original=index['cards'][target]
+    if original['source']=='tcgdex':original['tcgDexSetId']=original['setId']
+    original.update(artist=row['artist'],source='cardcorpus',reference=row['reference'])
+    for field in ('credits','cardCorpusCardId'):
+     if field in row: original[field]=row[field]
+  elif key not in index['cards']:
+   index['cards'][key]={k:v for k,v in row.items() if k!='previousArtist'}
+   existing.setdefault(identity(row),[]).append(key)
+ index['counts']={source:sum(v['source']==source for v in index['cards'].values()) for source in ('tcgdex','pokemontcg','cardcorpus')}
+ return index
 def main():
  if len(sys.argv)>2:source_blob=pathlib.Path(sys.argv[1]).read_bytes();names_blob=pathlib.Path(sys.argv[2]).read_bytes()
  else:
@@ -87,18 +113,8 @@ def main():
  if len(metadata['cards'])<20000 or len(names['cards'])<10000:raise ValueError('Incomplete references')
  atomic('data/source-card-metadata-v1.json',metadata);atomic('data/independent-card-names-v1.json',names)
  illustrators=build_illustrators(metadata,names,aliases)
- # Exact English CardCorpus records from the separately reviewed seasonal and
- # promo checklists; add only absent source identities, never override credits.
  reviewed=json.loads((root/'scripts/verified-illustrator-credits-v1.json').read_text())
- if reviewed.get('schemaVersion')!=1:raise ValueError('Invalid reviewed artist credits')
- existing={(aliases.get(v['setId'],v['setId']).lower(),artist_number_identity(v['number']),artist_name_identity(v['name'])) for v in illustrators['cards'].values()}
- added=0
- for key,row in reviewed['cards'].items():
-  identity=(aliases.get(row['setId'],row['setId']).lower(),artist_number_identity(row['number']),artist_name_identity(row['name']))
-  if not row.get('artist') or row.get('source')!='cardcorpus' or not row.get('reference','').startswith('https://pokemon.cardcorpus.com/v1/sets/english/'):raise ValueError('Invalid reviewed artist record '+key)
-  if key in illustrators['cards'] or identity in existing:continue
-  illustrators['cards'][key]=row;existing.add(identity);added+=1
- illustrators['counts']['cardcorpus']=added
+ apply_reviewed_illustrators(illustrators,reviewed)
  atomic('data/card-illustrators-v1.json',illustrators)
  print(json.dumps({'illustratorRecords':len(illustrators['cards']),'sources':illustrators['counts']}))
  print(json.dumps({'englishSourceCards':len(metadata['cards']),'independentNames':len(names['cards']),'ambiguousNames':len(names['conflicts'])}))

@@ -50,3 +50,9 @@ test('card number opens an accessible fixed-size illustrator panel, not a naviga
  assert.match(source,/data-illustrator-open/);
  assert.match(source,/function openIllustratorResult\(entry\)/);
 });
+
+test('a legacy me6 provider alias identifies the same numbered Delta Reign artwork',()=>{
+ const idx=sandbox.makePublishedIllustratorIndex({schemaVersion:1,aliases:{},cards:{'me06-001':row('Heracross','001','me06','Satoshi Ito')}});
+ assert.equal(sandbox.resolvePublishedCardIllustrator({id:'me6-1',setId:'me6',number:'1',name:'Heracross'},idx).artist,'Satoshi Ito');
+ assert.equal(sandbox.illustratorIdentity('me6','1','Heracross',idx),sandbox.illustratorIdentity('me06','001','Heracross',idx));
+});

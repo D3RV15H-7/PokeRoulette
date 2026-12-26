@@ -1134,6 +1134,1112 @@
       "artist": "Taiga Kayama",
       "source": "cardcorpus",
       "reference": "https://pokemon.cardcorpus.com/v1/sets/english/holiday-calendar-2025.json"
+    },
+    "hgss3-7": {
+      "name": "Scizor",
+      "number": "7",
+      "setId": "hgss3",
+      "setName": "Undaunted",
+      "artist": "Kent Kanetsuna",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/undaunted.json",
+      "cardCorpusCardId": "7",
+      "credits": [
+        "Kent Kanetsuna"
+      ],
+      "previousArtist": "Kent Kanetsuna/Direc. Shinji Higuchi"
+    },
+    "hgss3-36": {
+      "name": "Scyther",
+      "number": "36",
+      "setId": "hgss3",
+      "setName": "Undaunted",
+      "artist": "Wataru Kawahara",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/undaunted.json",
+      "cardCorpusCardId": "36",
+      "credits": [
+        "Wataru Kawahara"
+      ],
+      "previousArtist": "Wataru Kawahara/Direc. Shinji Higuchi"
+    },
+    "sm7-181": {
+      "name": "PokéNav",
+      "number": "181",
+      "setId": "sm7",
+      "setName": "Celestial Storm",
+      "artist": "Toyste Beach",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/celestial-storm.json",
+      "cardCorpusCardId": "181",
+      "credits": [
+        "Toyste Beach"
+      ],
+      "previousArtist": "Katsura Tabata"
+    },
+    "xy10-43a": {
+      "name": "Regirock EX",
+      "number": "43a",
+      "setId": "xy10",
+      "setName": "Fates Collide",
+      "artist": "Ryo Ueda",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/fates-collide.json",
+      "cardCorpusCardId": "43a",
+      "credits": [
+        "Ryo Ueda"
+      ],
+      "previousArtist": "PLANETA"
+    },
+    "xy10-111a": {
+      "name": "Shauna",
+      "number": "111a",
+      "setId": "xy10",
+      "setName": "Fates Collide",
+      "artist": "Naoki Saito",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/fates-collide.json",
+      "cardCorpusCardId": "111a",
+      "credits": [
+        "Naoki Saito"
+      ],
+      "previousArtist": "Ken Sugimori"
+    },
+    "xy10-125": {
+      "name": "Alakazam EX",
+      "number": "125",
+      "setId": "xy10",
+      "setName": "Fates Collide",
+      "artist": "Mitsuhiro Arita",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/fates-collide.json",
+      "cardCorpusCardId": "125",
+      "credits": [
+        "Mitsuhiro Arita"
+      ],
+      "previousArtist": "Ryo Ueda"
+    },
+    "xy9-98b": {
+      "name": "Delinquent",
+      "number": "98b",
+      "setId": "xy9",
+      "setName": "BREAKpoint",
+      "artist": "Sanosuke Sakuma",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/breakpoint.json",
+      "cardCorpusCardId": "98b",
+      "credits": [
+        "Sanosuke Sakuma"
+      ],
+      "previousArtist": "Yusuke Ohmura"
+    },
+    "xy9-107a": {
+      "name": "Professor Sycamore",
+      "number": "107a",
+      "setId": "xy9",
+      "setName": "BREAKpoint",
+      "artist": "Naoki Saito",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/breakpoint.json",
+      "cardCorpusCardId": "107a",
+      "credits": [
+        "Naoki Saito"
+      ],
+      "previousArtist": "Yusuke Ohmura"
+    },
+    "xy6-77a": {
+      "name": "Shaymin EX",
+      "number": "77a",
+      "setId": "xy6",
+      "setName": "Roaring Skies",
+      "artist": "TOKIYA",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/roaring-skies.json",
+      "cardCorpusCardId": "77a",
+      "credits": [
+        "TOKIYA"
+      ],
+      "previousArtist": "Ayaka Yoshida"
+    },
+    "xy11-115": {
+      "name": "Volcanion EX",
+      "number": "115",
+      "setId": "xy11",
+      "setName": "Steam Siege",
+      "artist": "Mitsuhiro Arita",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/steam-siege.json",
+      "cardCorpusCardId": "115",
+      "credits": [
+        "Mitsuhiro Arita"
+      ],
+      "previousArtist": "5ban Graphics"
+    },
+    "xy11-116": {
+      "name": "Gardevoir EX",
+      "number": "116",
+      "setId": "xy11",
+      "setName": "Steam Siege",
+      "artist": "Mitsuhiro Arita",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/steam-siege.json",
+      "cardCorpusCardId": "116",
+      "credits": [
+        "Mitsuhiro Arita"
+      ],
+      "previousArtist": "Eske Yoshinob"
+    },
+    "g1-28a": {
+      "name": "Jolteon-EX",
+      "number": "28a",
+      "setId": "g1",
+      "setName": "Generations",
+      "artist": "Ryo Ueda",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/generations.json",
+      "cardCorpusCardId": "28a",
+      "credits": [
+        "Ryo Ueda"
+      ],
+      "previousArtist": "Naoki Saito"
+    },
+    "g1-73a": {
+      "name": "Team Flare Grunt",
+      "number": "73a",
+      "setId": "g1",
+      "setName": "Generations",
+      "artist": "Naoki Saito",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/generations.json",
+      "cardCorpusCardId": "73a",
+      "credits": [
+        "Naoki Saito"
+      ],
+      "previousArtist": "Yusuke Ohmura"
+    },
+    "xy3-95": {
+      "name": "Korrina",
+      "number": "95",
+      "setId": "xy3",
+      "setName": "Furious Fists",
+      "artist": "Yusuke Ohmura",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/furious-fists.json",
+      "cardCorpusCardId": "95",
+      "credits": [
+        "Yusuke Ohmura"
+      ],
+      "previousArtist": "Ken Sugimori"
+    },
+    "xy7-75a": {
+      "name": "Hex Maniac",
+      "number": "75a",
+      "setId": "xy7",
+      "setName": "Ancient Origins",
+      "artist": "You Iribi",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/ancient-origins.json",
+      "cardCorpusCardId": "75a",
+      "credits": [
+        "You Iribi"
+      ],
+      "previousArtist": "Yusuke Ohmura"
+    },
+    "me02-077": {
+      "name": "Wigglytuff",
+      "number": "077",
+      "setId": "me02",
+      "setName": "Phantasmal Flames",
+      "artist": "En Morikura",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/phantasmal-flames.json",
+      "cardCorpusCardId": "077",
+      "credits": [
+        "En Morikura"
+      ],
+      "previousArtist": "Naoyo Kimura"
+    },
+    "me03-044": {
+      "name": "Tyrunt",
+      "number": "044",
+      "setId": "me03",
+      "setName": "Perfect Order",
+      "artist": "Tomoki Sone",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/perfect-order.json",
+      "cardCorpusCardId": "044",
+      "credits": [
+        "Tomoki Sone"
+      ],
+      "previousArtist": "Tomomi Kaneko"
+    },
+    "me03-054": {
+      "name": "Chien-Pao",
+      "number": "054",
+      "setId": "me03",
+      "setName": "Perfect Order",
+      "artist": "Satoshi Ito",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/perfect-order.json",
+      "cardCorpusCardId": "054",
+      "credits": [
+        "Satoshi Ito"
+      ],
+      "previousArtist": "Satoshi Ohta"
+    },
+    "me04-024": {
+      "name": "Avalugg",
+      "number": "024",
+      "setId": "me04",
+      "setName": "Chaos Rising",
+      "artist": "Tomoki Sone",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/chaos-rising.json",
+      "cardCorpusCardId": "024",
+      "credits": [
+        "Tomoki Sone"
+      ],
+      "previousArtist": "Tomomi Kaneko"
+    },
+    "me04-069": {
+      "name": "Tauros",
+      "number": "069",
+      "setId": "me04",
+      "setName": "Chaos Rising",
+      "artist": "Satoshi Ito",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/chaos-rising.json",
+      "cardCorpusCardId": "069",
+      "credits": [
+        "Satoshi Ito"
+      ],
+      "previousArtist": "Satoshi Ohta"
+    },
+    "me02.5-197": {
+      "name": "Nighttime Mine",
+      "number": "197",
+      "setId": "me02.5",
+      "setName": "Ascended Heroes",
+      "artist": "Takashi Yamaguchi",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/ascended-heroes.json",
+      "cardCorpusCardId": "197",
+      "credits": [
+        "Takashi Yamaguchi"
+      ],
+      "previousArtist": "Kenichi Yamaguchi"
+    },
+    "mep-035": {
+      "name": "Mega Emboar ex",
+      "number": "035",
+      "setId": "mep",
+      "setName": "MEP Black Star Promos",
+      "artist": "Keisuke Azuma",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/me-black-star-promos.json",
+      "cardCorpusCardId": "035",
+      "credits": [
+        "Keisuke Azuma"
+      ],
+      "previousArtist": "5ban Graphics"
+    },
+    "mep-111": {
+      "name": "Masquerain",
+      "number": "111",
+      "setId": "mep",
+      "setName": "MEP Black Star Promos",
+      "artist": "Anderson",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/me-black-star-promos.json",
+      "cardCorpusCardId": "111",
+      "credits": [
+        "Anderson"
+      ],
+      "previousArtist": "Anderson J"
+    },
+    "ecard1-119": {
+      "name": "Mareep",
+      "number": "119",
+      "setId": "ecard1",
+      "setName": "Expedition Base Set",
+      "artist": "Sumiyoshi Kizuki",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/expedition-base-set.json",
+      "cardCorpusCardId": "119",
+      "credits": [
+        "Sumiyoshi Kizuki"
+      ],
+      "previousArtist": "Sumiyoshi Kizuki\"Big Mama\" Tagawa"
+    },
+    "fut2020-1": {
+      "name": "Pikachu on the Ball",
+      "number": "1",
+      "setId": "fut2020",
+      "setName": "Pokémon Futsal 2020",
+      "artist": "The Pokémon Company Art Team",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/pokemon-futsal-collection.json",
+      "cardCorpusCardId": "1",
+      "credits": [
+        "The Pokémon Company Art Team"
+      ],
+      "previousArtist": "Illus. & Direc. The Pokémon Company Art Team"
+    },
+    "fut2020-2": {
+      "name": "Eevee on the Ball",
+      "number": "2",
+      "setId": "fut2020",
+      "setName": "Pokémon Futsal 2020",
+      "artist": "The Pokémon Company Art Team",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/pokemon-futsal-collection.json",
+      "cardCorpusCardId": "2",
+      "credits": [
+        "The Pokémon Company Art Team"
+      ],
+      "previousArtist": "Illus. & Direc. The Pokémon Company Art Team"
+    },
+    "fut2020-3": {
+      "name": "Grookey on the Ball",
+      "number": "3",
+      "setId": "fut2020",
+      "setName": "Pokémon Futsal 2020",
+      "artist": "The Pokémon Company Art Team",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/pokemon-futsal-collection.json",
+      "cardCorpusCardId": "3",
+      "credits": [
+        "The Pokémon Company Art Team"
+      ],
+      "previousArtist": "Illus. & Direc. The Pokémon Company Art Team"
+    },
+    "fut2020-4": {
+      "name": "Scorbunny on the Ball",
+      "number": "4",
+      "setId": "fut2020",
+      "setName": "Pokémon Futsal 2020",
+      "artist": "The Pokémon Company Art Team",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/pokemon-futsal-collection.json",
+      "cardCorpusCardId": "4",
+      "credits": [
+        "The Pokémon Company Art Team"
+      ],
+      "previousArtist": "Illus. & Direc. The Pokémon Company Art Team"
+    },
+    "fut2020-5": {
+      "name": "Sobble on the Ball",
+      "number": "5",
+      "setId": "fut2020",
+      "setName": "Pokémon Futsal 2020",
+      "artist": "The Pokémon Company Art Team",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/pokemon-futsal-collection.json",
+      "cardCorpusCardId": "5",
+      "credits": [
+        "The Pokémon Company Art Team"
+      ],
+      "previousArtist": "Illus. & Direc. The Pokémon Company Art Team"
+    },
+    "swsh8-53": {
+      "name": "Starmie",
+      "number": "53",
+      "setId": "swsh8",
+      "setName": "Fusion Strike",
+      "artist": "Uta",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/fusion-strike.json",
+      "cardCorpusCardId": "053",
+      "credits": [
+        "Uta"
+      ],
+      "previousArtist": "Megumi Mizutani"
+    },
+    "swsh8-167": {
+      "name": "Darkrai",
+      "number": "167",
+      "setId": "swsh8",
+      "setName": "Fusion Strike",
+      "artist": "Uta",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/fusion-strike.json",
+      "cardCorpusCardId": "167",
+      "credits": [
+        "Uta"
+      ],
+      "previousArtist": "Megumi Mizutani"
+    },
+    "swsh11-164": {
+      "name": "Miss Fortune Sisters",
+      "number": "164",
+      "setId": "swsh11",
+      "setName": "Lost Origin",
+      "artist": "Souichirou Gunjima",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/lost-origin.json",
+      "cardCorpusCardId": "164",
+      "credits": [
+        "Souichirou Gunjima"
+      ],
+      "previousArtist": "Souchirou Gunjima"
+    },
+    "swsh11-194": {
+      "name": "Miss Fortune Sisters",
+      "number": "194",
+      "setId": "swsh11",
+      "setName": "Lost Origin",
+      "artist": "Souichirou Gunjima",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/lost-origin.json",
+      "cardCorpusCardId": "194",
+      "credits": [
+        "Souichirou Gunjima"
+      ],
+      "previousArtist": "Souchirou Gunjima"
+    },
+    "swsh11-209": {
+      "name": "Miss Fortune Sisters",
+      "number": "209",
+      "setId": "swsh11",
+      "setName": "Lost Origin",
+      "artist": "Souichirou Gunjima",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/lost-origin.json",
+      "cardCorpusCardId": "209",
+      "credits": [
+        "Souichirou Gunjima"
+      ],
+      "previousArtist": "Souchirou Gunjima"
+    },
+    "np-5": {
+      "name": "Mudkip",
+      "number": "5",
+      "setId": "np",
+      "setName": "Nintendo Black Star Promos",
+      "artist": "Ken Sugimori",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/nintendo-black-star-promos.json",
+      "cardCorpusCardId": "005",
+      "credits": [
+        "Ken Sugimori"
+      ],
+      "previousArtist": "Atsuko Nishida"
+    },
+    "np-6": {
+      "name": "Torchic",
+      "number": "6",
+      "setId": "np",
+      "setName": "Nintendo Black Star Promos",
+      "artist": "Ken Sugimori",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/nintendo-black-star-promos.json",
+      "cardCorpusCardId": "006",
+      "credits": [
+        "Ken Sugimori"
+      ],
+      "previousArtist": "Atsuko Nishida"
+    },
+    "np-7": {
+      "name": "Treecko",
+      "number": "7",
+      "setId": "np",
+      "setName": "Nintendo Black Star Promos",
+      "artist": "Ken Sugimori",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/nintendo-black-star-promos.json",
+      "cardCorpusCardId": "007",
+      "credits": [
+        "Ken Sugimori"
+      ],
+      "previousArtist": "Atsuko Nishida"
+    },
+    "pop2-9": {
+      "name": "Multi Technical Machine 01",
+      "number": "9",
+      "setId": "pop2",
+      "setName": "POP Series 2",
+      "artist": "\"Big Mama\" Tagawa",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/pop-series-2.json",
+      "cardCorpusCardId": "9",
+      "credits": [
+        "\"Big Mama\" Tagawa"
+      ],
+      "previousArtist": "\"Big Mama\" Tagawa\"Big Mama\" Tagawa"
+    },
+    "gym1-59": {
+      "name": "Sabrina's Jynx",
+      "number": "59",
+      "setId": "gym1",
+      "setName": "Gym Heroes",
+      "artist": "Atsuko Nishida",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/gym-heroes.json",
+      "cardCorpusCardId": "59",
+      "credits": [
+        "Atsuko Nishida"
+      ],
+      "previousArtist": "Ken Sugimori"
+    },
+    "ex6-103": {
+      "name": "Multi Energy",
+      "number": "103",
+      "setId": "ex6",
+      "setName": "FireRed & LeafGreen",
+      "artist": "Takumi Akabane",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/ex-firered-leafgreen.json",
+      "cardCorpusCardId": "103",
+      "credits": [
+        "Takumi Akabane"
+      ],
+      "previousArtist": "Tokumi Akabane"
+    },
+    "sv10.5b-140": {
+      "name": "Klang",
+      "number": "140",
+      "setId": "sv10.5b",
+      "setName": "Black Bolt",
+      "artist": "okayamatakatoshi",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/black-bolt.json",
+      "cardCorpusCardId": "140",
+      "credits": [
+        "okayamatakatoshi"
+      ],
+      "previousArtist": "okawamatakatoshi"
+    },
+    "bwp-bw45": {
+      "name": "Mewtwo-EX",
+      "number": "BW45",
+      "setId": "bwp",
+      "setName": "BW Black Star Promos",
+      "artist": "Toyste Beach",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/bw-black-star-promos.json",
+      "cardCorpusCardId": "bw45",
+      "credits": [
+        "Toyste Beach"
+      ],
+      "previousArtist": "Shizurow"
+    },
+    "bwp-bw46": {
+      "name": "Darkrai-EX",
+      "number": "BW46",
+      "setId": "bwp",
+      "setName": "BW Black Star Promos",
+      "artist": "Toyste Beach",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/bw-black-star-promos.json",
+      "cardCorpusCardId": "bw46",
+      "credits": [
+        "Toyste Beach"
+      ],
+      "previousArtist": "Shizurow"
+    },
+    "bwp-bw58": {
+      "name": "Black Kyurem",
+      "number": "BW58",
+      "setId": "bwp",
+      "setName": "BW Black Star Promos",
+      "artist": "Shin Nagasawa",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/bw-black-star-promos.json",
+      "cardCorpusCardId": "bw58",
+      "credits": [
+        "Shin Nagasawa"
+      ],
+      "previousArtist": "5ban Graphics"
+    },
+    "bwp-bw59": {
+      "name": "White Kyurem",
+      "number": "BW59",
+      "setId": "bwp",
+      "setName": "BW Black Star Promos",
+      "artist": "Shin Nagasawa",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/bw-black-star-promos.json",
+      "cardCorpusCardId": "bw59",
+      "credits": [
+        "Shin Nagasawa"
+      ],
+      "previousArtist": "5ban Graphics"
+    },
+    "bwp-bw87": {
+      "name": "Leafeon",
+      "number": "BW87",
+      "setId": "bwp",
+      "setName": "BW Black Star Promos",
+      "artist": "The Pokémon Company Art Team",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/bw-black-star-promos.json",
+      "cardCorpusCardId": "bw87",
+      "credits": [
+        "The Pokémon Company Art Team"
+      ],
+      "previousArtist": "Illus. & Direc. The Pokémon Company Art Team"
+    },
+    "bwp-bw88": {
+      "name": "Flareon",
+      "number": "BW88",
+      "setId": "bwp",
+      "setName": "BW Black Star Promos",
+      "artist": "The Pokémon Company Art Team",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/bw-black-star-promos.json",
+      "cardCorpusCardId": "bw88",
+      "credits": [
+        "The Pokémon Company Art Team"
+      ],
+      "previousArtist": "Illus. & Direc. The Pokémon Company Art Team"
+    },
+    "bwp-bw89": {
+      "name": "Vaporeon",
+      "number": "BW89",
+      "setId": "bwp",
+      "setName": "BW Black Star Promos",
+      "artist": "The Pokémon Company Art Team",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/bw-black-star-promos.json",
+      "cardCorpusCardId": "bw89",
+      "credits": [
+        "The Pokémon Company Art Team"
+      ],
+      "previousArtist": "Illus. & Direc. The Pokémon Company Art Team"
+    },
+    "bwp-bw90": {
+      "name": "Glaceon",
+      "number": "BW90",
+      "setId": "bwp",
+      "setName": "BW Black Star Promos",
+      "artist": "The Pokémon Company Art Team",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/bw-black-star-promos.json",
+      "cardCorpusCardId": "bw90",
+      "credits": [
+        "The Pokémon Company Art Team"
+      ],
+      "previousArtist": "Illus. & Direc. The Pokémon Company Art Team"
+    },
+    "bwp-bw91": {
+      "name": "Jolteon",
+      "number": "BW91",
+      "setId": "bwp",
+      "setName": "BW Black Star Promos",
+      "artist": "The Pokémon Company Art Team",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/bw-black-star-promos.json",
+      "cardCorpusCardId": "bw91",
+      "credits": [
+        "The Pokémon Company Art Team"
+      ],
+      "previousArtist": "Illus. & Direc. The Pokémon Company Art Team"
+    },
+    "bwp-bw92": {
+      "name": "Espeon",
+      "number": "BW92",
+      "setId": "bwp",
+      "setName": "BW Black Star Promos",
+      "artist": "The Pokémon Company Art Team",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/bw-black-star-promos.json",
+      "cardCorpusCardId": "bw92",
+      "credits": [
+        "The Pokémon Company Art Team"
+      ],
+      "previousArtist": "Illus. & Direc. The Pokémon Company Art Team"
+    },
+    "bwp-bw93": {
+      "name": "Umbreon",
+      "number": "BW93",
+      "setId": "bwp",
+      "setName": "BW Black Star Promos",
+      "artist": "The Pokémon Company Art Team",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/bw-black-star-promos.json",
+      "cardCorpusCardId": "bw93",
+      "credits": [
+        "The Pokémon Company Art Team"
+      ],
+      "previousArtist": "Illus. & Direc. The Pokémon Company Art Team"
+    },
+    "bwp-bw94": {
+      "name": "Eevee",
+      "number": "BW94",
+      "setId": "bwp",
+      "setName": "BW Black Star Promos",
+      "artist": "The Pokémon Company Art Team",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/bw-black-star-promos.json",
+      "cardCorpusCardId": "bw94",
+      "credits": [
+        "The Pokémon Company Art Team"
+      ],
+      "previousArtist": "Illus. & Direc. The Pokémon Company Art Team"
+    },
+    "swshp-swsh074": {
+      "name": "Special Delivery Pikachu",
+      "number": "SWSH074",
+      "setId": "swshp",
+      "setName": "SWSH Black Star Promos",
+      "artist": "The Pokémon Company Art Team",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/swsh-black-star-promos.json",
+      "cardCorpusCardId": "swsh074",
+      "credits": [
+        "The Pokémon Company Art Team"
+      ],
+      "previousArtist": "Illus. & Direc. The Pokémon Company Art Team"
+    },
+    "swshp-swsh075": {
+      "name": "Special Delivery Charizard",
+      "number": "SWSH075",
+      "setId": "swshp",
+      "setName": "SWSH Black Star Promos",
+      "artist": "The Pokémon Company Art Team",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/swsh-black-star-promos.json",
+      "cardCorpusCardId": "swsh075",
+      "credits": [
+        "The Pokémon Company Art Team"
+      ],
+      "previousArtist": "Illus. & Direc. The Pokémon Company Art Team"
+    },
+    "swshp-swsh177": {
+      "name": "Special Delivery Bidoof",
+      "number": "SWSH177",
+      "setId": "swshp",
+      "setName": "SWSH Black Star Promos",
+      "artist": "The Pokémon Company Art Team",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/swsh-black-star-promos.json",
+      "cardCorpusCardId": "swsh177",
+      "credits": [
+        "The Pokémon Company Art Team"
+      ],
+      "previousArtist": "Illus. & Direc. The Pokémon Company Art Team"
+    },
+    "xyp-xy150a": {
+      "name": "Yveltal-EX",
+      "number": "XY150a",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Hasuno",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy150a",
+      "credits": [
+        "Hasuno"
+      ],
+      "previousArtist": "Eske Yoshinob"
+    },
+    "xyp-xy177a": {
+      "name": "Karen",
+      "number": "XY177a",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Hitoshi Ariga",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy177a",
+      "credits": [
+        "Hitoshi Ariga"
+      ],
+      "previousArtist": "You Iribi"
+    },
+    "xyp-xy185": {
+      "name": "Volcanion",
+      "number": "XY185",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Hasuno",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy185",
+      "credits": [
+        "Hasuno"
+      ],
+      "previousArtist": "TOKIYA"
+    },
+    "xyp-xy186": {
+      "name": "Magearna",
+      "number": "XY186",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Sanosuke Sakuma",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy186",
+      "credits": [
+        "Sanosuke Sakuma"
+      ],
+      "previousArtist": "Megumi Mizutani"
+    },
+    "xyp-xy188": {
+      "name": "Shaymin",
+      "number": "XY188",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Ken Sugimori",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy188",
+      "credits": [
+        "Ken Sugimori"
+      ],
+      "previousArtist": "You Iribi"
+    },
+    "xyp-xy189": {
+      "name": "Victini",
+      "number": "XY189",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Ken Sugimori",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy189",
+      "credits": [
+        "Ken Sugimori"
+      ],
+      "previousArtist": "Atsuko Nishida"
+    },
+    "xyp-xy190": {
+      "name": "Manaphy",
+      "number": "XY190",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Ken Sugimori",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy190",
+      "credits": [
+        "Ken Sugimori"
+      ],
+      "previousArtist": "Hitoshi Ariga"
+    },
+    "xyp-xy191": {
+      "name": "Keldeo",
+      "number": "XY191",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Hajime Kusajima",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy191",
+      "credits": [
+        "Hajime Kusajima"
+      ],
+      "previousArtist": "Shin Nagasawa"
+    },
+    "xyp-xy192": {
+      "name": "Mew",
+      "number": "XY192",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Saya Tsuruta",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy192",
+      "credits": [
+        "Saya Tsuruta"
+      ],
+      "previousArtist": "Kouki Saitou"
+    },
+    "xyp-xy193": {
+      "name": "Meloetta",
+      "number": "XY193",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Hasuno",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy193",
+      "credits": [
+        "Hasuno"
+      ],
+      "previousArtist": "Megumi Mizutani"
+    },
+    "xyp-xy194": {
+      "name": "Darkrai",
+      "number": "XY194",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Ken Sugimori",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy194",
+      "credits": [
+        "Ken Sugimori"
+      ],
+      "previousArtist": "kawayoo"
+    },
+    "xyp-xy195": {
+      "name": "Jirachi",
+      "number": "XY195",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Ken Sugimori",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy195",
+      "credits": [
+        "Ken Sugimori"
+      ],
+      "previousArtist": "Kagemaru Himeno"
+    },
+    "xyp-xy196": {
+      "name": "Genesect",
+      "number": "XY196",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Ken Sugimori",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy196",
+      "credits": [
+        "Ken Sugimori"
+      ],
+      "previousArtist": "PLANETA"
+    },
+    "xyp-xy197": {
+      "name": "Arceus",
+      "number": "XY197",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "kirisAki",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy197",
+      "credits": [
+        "kirisAki"
+      ],
+      "previousArtist": "Naoki Saito"
+    },
+    "xyp-xy203": {
+      "name": "Gym Badge",
+      "number": "XY203",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Ryo Ueda",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy203",
+      "credits": [
+        "Ryo Ueda"
+      ],
+      "previousArtist": "5ban Graphics"
+    },
+    "xyp-xy204": {
+      "name": "Gym Badge",
+      "number": "XY204",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Ryo Ueda",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy204",
+      "credits": [
+        "Ryo Ueda"
+      ],
+      "previousArtist": "5ban Graphics"
+    },
+    "xyp-xy205": {
+      "name": "Gym Badge",
+      "number": "XY205",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Ryo Ueda",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy205",
+      "credits": [
+        "Ryo Ueda"
+      ],
+      "previousArtist": "5ban Graphics"
+    },
+    "xyp-xy206": {
+      "name": "Gym Badge",
+      "number": "XY206",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Ryo Ueda",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy206",
+      "credits": [
+        "Ryo Ueda"
+      ],
+      "previousArtist": "5ban Graphics"
+    },
+    "xyp-xy207": {
+      "name": "Gym Badge",
+      "number": "XY207",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Ryo Ueda",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy207",
+      "credits": [
+        "Ryo Ueda"
+      ],
+      "previousArtist": "5ban Graphics"
+    },
+    "xyp-xy208": {
+      "name": "Gym Badge",
+      "number": "XY208",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Ryo Ueda",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy208",
+      "credits": [
+        "Ryo Ueda"
+      ],
+      "previousArtist": "5ban Graphics"
+    },
+    "xyp-xy209": {
+      "name": "Gym Badge",
+      "number": "XY209",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Ryo Ueda",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy209",
+      "credits": [
+        "Ryo Ueda"
+      ],
+      "previousArtist": "5ban Graphics"
+    },
+    "xyp-xy210": {
+      "name": "Gym Badge",
+      "number": "XY210",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Ryo Ueda",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy210",
+      "credits": [
+        "Ryo Ueda"
+      ],
+      "previousArtist": "5ban Graphics"
+    },
+    "xyp-xy67a": {
+      "name": "Jirachi",
+      "number": "XY67a",
+      "setId": "xyp",
+      "setName": "XY Black Star Promos",
+      "artist": "Naoki Saito",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/xy-black-star-promos.json",
+      "cardCorpusCardId": "xy67a",
+      "credits": [
+        "Naoki Saito"
+      ],
+      "previousArtist": "sui"
     }
   }
 }

@@ -30,4 +30,17 @@ class References(unittest.TestCase):
   self.assertEqual(artists['test-002']['artist'],'Fallback Artist')
   self.assertNotIn('test-003',artists)
   self.assertNotEqual(artists.get('test-3',{}).get('name'),'Raichu')
+ def test_new_mega_alias_deduplicates_and_reviewed_print_credit_corrects_only_exact_identity(self):
+  source=archive({'repo/data/Series/Delta.ts':'const set: Set = {id:"me06",name:{en:"Delta Reign"}}','repo/data/Series/Delta/001.ts':'const card: Card = {name:{en:"Heracross"},illustrator:"Satoshi Ito"}','repo/data/Series/Perfect.ts':'const set: Set = {id:"me03",name:{en:"Perfect Order"}}','repo/data/Series/Perfect/054.ts':'const card: Card = {name:{en:"Chien-Pao"},illustrator:"Satoshi Ohta"}'})
+  names=archive({'repo/cards/en/me6.json':json.dumps([{'id':'me6-1','name':'Heracross','number':'1','artist':'Satoshi Ito'}])})
+  metadata,refs=m.build(source,names,{})
+  idx=m.build_illustrators(metadata,refs,{})
+  self.assertEqual(len(idx['cards']),2)
+  self.assertNotIn('me6-1',idx['cards'])
+  proof={'schemaVersion':1,'cards':{'me03-054':{'name':'Chien-Pao','number':'54','setId':'me03','setName':'Perfect Order','artist':'Satoshi Ito','source':'cardcorpus','reference':'https://pokemon.cardcorpus.com/v1/sets/english/perfect-order.json'}}}
+  updated=m.apply_reviewed_illustrators(idx,proof)
+  self.assertEqual(updated['cards']['me03-054']['artist'],'Satoshi Ito')
+  self.assertEqual(updated['cards']['me03-054']['tcgDexSetId'],'me03')
+  self.assertEqual(updated['counts']['cardcorpus'],1)
+  self.assertEqual(updated['cards']['me06-001']['source'],'tcgdex')
 if __name__=='__main__':unittest.main()

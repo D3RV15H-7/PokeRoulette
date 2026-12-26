@@ -3260,9 +3260,8 @@ body:not(.has-active) #wheelWrap #wheel {
   grid-template-columns:minmax(0,1fr)!important;
   gap:.95rem;
 }
-#dexGrid[data-layout="4"] { --tcg-pocket-columns:2; }
 #dexGrid[data-layout="9"] { --tcg-pocket-columns:3; }
-#dexGrid[data-layout="12"] { --tcg-pocket-columns:4; }
+#dexGrid[data-layout="12"],#dexGrid[data-layout="16"] { --tcg-pocket-columns:4; }
 #dexGrid.is-binder .dex-item {
   display:flex; flex-direction:column; justify-content:center; align-items:center;
   aspect-ratio:1; min-width:0; box-sizing:border-box;
@@ -5730,7 +5729,7 @@ html body .modal.dock-page-leaving {
 </div>
 
 <dialog id="illustratorBrowser" aria-labelledby="illustratorBrowserTitle" onclose="artistBrowserState=null">
-  <div class="illustrator-browser-header"><div><small>Illustrator collection</small><h2 id="illustratorBrowserTitle"></h2></div><button type="button" aria-label="Close illustrator collection" onclick="closeIllustratorBrowser()">✕</button></div>
+  <div class="illustrator-browser-header"><div><small>Illustrator collection · All sets</small><h2 id="illustratorBrowserTitle"></h2></div><button type="button" aria-label="Close illustrator collection" onclick="closeIllustratorBrowser()">✕</button></div>
   <select id="illustratorBrowserCredit" aria-label="Choose illustrator" onchange="selectIllustratorBrowserCredit()" hidden></select>
   <input id="illustratorBrowserSearch" type="search" placeholder="Search by card name, number or set" aria-label="Search illustrator cards" oninput="renderIllustratorBrowser(true)" />
   <div id="illustratorBrowserCount"></div><div id="illustratorBrowserError" role="status"></div>
@@ -16632,7 +16631,7 @@ function getSetBinderLayoutLabel(layout) {
 }
 
 function getSetBinderLayoutIcon(layout) {
-  const [columns,rows] = layout === '4' ? [2,2] : layout === '9' ? [3,3] : layout === '12' ? [4,3] : [3,2];
+  const [columns,rows] = layout === '4' ? [2,2] : layout === '9' ? [3,3] : layout === '12' ? [4,3] : layout === '16' ? [4,4] : [3,2];
   const gap=1.6, height=Math.min((26-(rows-1)*gap)/rows,(26-(columns-1)*gap)/columns*1.4);
   const width=height/1.4, left=(36-(columns*width+(columns-1)*gap))/2, top=(36-(rows*height+(rows-1)*gap))/2;
   let pockets='';
@@ -20073,8 +20072,12 @@ function scrollDexToEdge(toBottom) {
 
 // Independent Dex overview layout: never write the per-set binder preference.
 const DEX_BINDER_LAYOUT_KEY = 'pokeroulette_dex_binder_layout_v1';
+const DEX_BINDER_LAYOUTS = Object.freeze({default:0,9:9,12:12,16:16});
+function normalizeDexBinderLayout(value) {
+  return typeof value === 'string' && Object.hasOwn(DEX_BINDER_LAYOUTS,value) ? value : 'default';
+}
 function readDexBinderLayout() {
-  try { return normalizeSetCardLayout(localStorage.getItem(DEX_BINDER_LAYOUT_KEY)); }
+  try { return normalizeDexBinderLayout(localStorage.getItem(DEX_BINDER_LAYOUT_KEY)); }
   catch (_) { return 'default'; }
 }
 function saveDexBinderLayout(layout) {
@@ -20113,7 +20116,7 @@ function bindDexBinderControls() {
   const toggle = document.getElementById('dexBinderToggle');
   const panel = document.getElementById('dexBinderOptions');
   if (!control || !toggle || !panel) return;
-  panel.innerHTML = ['default','4','9','12'].map(layout =>
+  panel.innerHTML = ['default','9','12','16'].map(layout =>
     `<button type="button" data-dex-layout="${layout}" aria-label="${getSetBinderLayoutLabel(layout)}" aria-controls="dexGrid">${getSetBinderLayoutIcon(layout)}<span>${layout === 'default' ? 'Default' : layout}</span></button>`).join('');
   syncDexBinderControls();
   toggle.addEventListener('click', () => {
@@ -20143,7 +20146,7 @@ function bindDexBinderControls() {
 }
 function applyCurrentDexBinderLayout(grid) {
   const layout = activeDexBinderLayout;
-  const pageSize = SET_CARD_LAYOUTS[layout];
+  const pageSize = DEX_BINDER_LAYOUTS[layout];
   const cells = Array.from(grid.querySelectorAll('.dex-item'));
   grid.dataset.layout = layout;
   grid.classList.toggle('is-binder', Boolean(pageSize && cells.length));
@@ -20169,7 +20172,7 @@ function applyCurrentDexBinderLayout(grid) {
   grid.replaceChildren(content);
 }
 function setCurrentDexBinderLayout(value) {
-  const layout = normalizeSetCardLayout(value);
+  const layout = normalizeDexBinderLayout(value);
   const grid = document.getElementById('dexGrid');
   if (!grid || layout === activeDexBinderLayout) return;
   activeDexBinderLayout = layout;
@@ -21648,7 +21651,7 @@ function illustratorArtistKey(value){
 }
 function illustratorSetId(value,index=publishedIllustratorIndex){
   const id=String(value??'').trim().toLowerCase();
-  return index?.aliases?.[id]||id;
+  return index?.aliases?.[id]||({me6:'me06'})[id]||id;
 }
 function illustratorIdentity(setId,number,name,index=publishedIllustratorIndex){
   return [illustratorSetId(setId,index),illustratorNumber(number),normalizePokemonCardName(name)].join('|');
@@ -21669,7 +21672,7 @@ async function loadPublishedCardIllustrators(){
   if(publishedIllustratorIndex)return publishedIllustratorIndex;
   if(publishedIllustratorRequest)return publishedIllustratorRequest;
   publishedIllustratorRequest=(async()=>{
-    const r=await fetchJsonWithRetry(new URL('data/card-illustrators-v1.json',document.baseURI).href,{timeoutMs:15000},0);
+    const r=await fetchJsonWithRetry(new URL('data/card-illustrators-v1.json',document.baseURI).href,{timeoutMs:15000,cache:'no-cache'},0);
     return publishedIllustratorIndex=makePublishedIllustratorIndex(r);
   })();
   try{return await publishedIllustratorRequest;}finally{publishedIllustratorRequest=null;}
@@ -21751,13 +21754,14 @@ function illustratorCatalogueSet(row,sets,index){
 }
 function illustratorCatalogueCard(row,set){
   return {id:row.id,name:row.name,setId:row.setId,number:row.number,localId:row.number,
-    artworkTcgDexSetId:row.source==='tcgdex'?row.setId:undefined,artworkPokemonSetId:row.pokemonSetId,
+    artworkTcgDexSetId:row.tcgDexSetId||(['tcgdex','cardcorpus'].includes(row.source)?row.setId:undefined),artworkPokemonSetId:row.pokemonSetId,
     setName:isYellowAAlternateCard(row.id)?YELLOW_A_VIRTUAL_SET.name:(row.setName===row.setId?set.name:row.setName),
     set:{id:row.setId,name:row.setName}};
 }
 function illustratorResultRows(record,index,sets,credit=record.artist){
   const seen=new Set(),out=[];
-  for(const row of index.byArtist.get(illustratorArtistKey(credit))||[]){
+  const candidates=[...(index.byArtist.get(illustratorArtistKey(credit))||[])].sort((a,b)=>Number(b.setId===illustratorSetId(b.setId,index))-Number(a.setId===illustratorSetId(a.setId,index))||Number(!!b.tcgDexSetId||b.source==='tcgdex')-Number(!!a.tcgDexSetId||a.source==='tcgdex'));
+  for(const row of candidates){
     const set=illustratorCatalogueSet(row,sets,index);
     if(!set||isExcludedCollectorSet(set))continue;
     const card=illustratorCatalogueCard(row,set);
@@ -21811,7 +21815,8 @@ function renderIllustratorBrowser(reset=false){
     setIllustratorTileArtwork(img,card);
   }
   grid.append(frag);state.shown=limit;
-  count.textContent=rows.length.toLocaleString('en-GB')+' matching card'+(rows.length===1?'':'s');
+  const setCount=new Set(rows.map(r=>r.set.id)).size;
+  count.textContent=rows.length.toLocaleString('en-GB')+' matching card'+(rows.length===1?'':'s')+' across '+setCount+' set'+(setCount===1?'':'s');
   more.hidden=limit>=rows.length;
   if(!rows.length){const empty=document.createElement('p');empty.className='illustrator-empty';empty.textContent='No matching cards';grid.append(empty);}
 }
@@ -21843,12 +21848,10 @@ function selectIllustratorBrowserCredit(){
 }
 function findIllustratorResultCard(cards,entry,index=publishedIllustratorIndex){
   const expected=entry.row;
-  const same=card=>{
-    const r=resolvePublishedCardIllustrator(card,index);
-    return r&&illustratorIdentity(r.setId,r.number,r.name,index)===illustratorIdentity(expected.setId,expected.number,expected.name,index)
-      &&illustratorArtistKey(r.artist)===illustratorArtistKey(expected.artist);
-  };
-  const exact=cards.filter(c=>String(c.id).toLowerCase()===expected.id.toLowerCase()&&same(c));
+  const same=card=>normalizePokemonCardName(card.name)===normalizePokemonCardName(expected.name)&&
+    illustratorCardSetIds(card,index).includes(illustratorSetId(expected.setId,index))&&
+    [card.localId,card.number,card.printedNumber].filter(v=>v!=null&&v!=='').map(illustratorNumber).includes(illustratorNumber(expected.number));
+  const exact=cards.filter(c=>[c.id,c._tcgDexDetailId].some(id=>String(id||'').toLowerCase()===expected.id.toLowerCase())&&same(c));
   if(exact.length===1)return exact[0];
   const matched=cards.filter(same);return matched.length===1?matched[0]:null;
 }
@@ -21871,7 +21874,6 @@ async function openIllustratorResult(entry){
     const loaded=findIllustratorResultCard(currentCardsList,entry);
     if(!loaded){showToast('Unable to open the matching card.','warning');return;}
     scrollToPreviewCardInSet(loaded,entry.set,setsViewRequestId);
-    openTcgZoom(currentCardsList.indexOf(loaded));
   }catch(_){if(artistBrowserState===state)error.textContent='Unable to open this card. Please try again.';}
   finally{state.pending=false;}
 }
