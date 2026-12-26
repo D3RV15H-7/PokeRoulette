@@ -723,17 +723,6 @@ body.has-active .wheel-wrap {
   font: 900 8px/1 system-ui, sans-serif;
 }
 .tcg-collection-dot.checked { background: var(--variant-colour); }
-/* A foil base is still green: add a static pearlescent glint to its
-   ring and filled tick, without changing the collection categories. */
-.tcg-collection-dot[data-base-holo="true"] {
-  --base-holo-sheen: linear-gradient(135deg, #0cb789 12%, #52e4b0 31%, #e1fff0 43%, #c9c6ff 52%, #39d5a2 66%, #0ca579 89%);
-  border-color: transparent;
-  background: linear-gradient(#0a101d,#0a101d) padding-box, var(--base-holo-sheen) border-box;
-}
-.tcg-collection-dot[data-base-holo="true"].checked {
-  background: var(--base-holo-sheen) border-box;
-}
-
 /* Dex thumbnails show available colours until collected, then one tick
    on the exact collected colour(s). Green, yellow, blue stay in order. */
 .dex-printing-ring {
@@ -3529,6 +3518,30 @@ body:not(.has-active) #wheelWrap #wheel {
 .zoom-check-circle.checked .zoom-check-box {
   color: #000;
 }
+/* The long SVG tick stroke rises at 55deg. A gradient at 125deg
+   places its colour bands exactly parallel to that stroke in every size. */
+.tcg-collection-dot[data-base-holo="true"],
+.tcg-variant-option[data-variant-kind="base"] .tcg-variant-circle[data-base-holo="true"],
+.tcg-zoom-variant-option[data-variant-kind="base"] .tcg-zoom-variant-circle[data-base-holo="true"] {
+  --base-holo-sheen: linear-gradient(125deg, #0cb789 12%, #52e4b0 31%, #e1fff0 43%, #c9c6ff 52%, #39d5a2 66%, #0ca579 89%);
+  border-color: transparent;
+  background: linear-gradient(#0a101d,#0a101d) padding-box, var(--base-holo-sheen) border-box;
+}
+.tcg-collection-dot[data-base-holo="true"].checked,
+.tcg-variant-option[data-variant-kind="base"] .tcg-variant-circle[data-base-holo="true"].checked,
+.tcg-zoom-variant-option[data-variant-kind="base"] .tcg-zoom-variant-circle[data-base-holo="true"].checked {
+  border-color: transparent;
+  background: var(--base-holo-sheen) border-box;
+}
+[data-base-holo="true"] .tcg-holo-tick {
+  display: block;
+  width: 85%;
+  height: 85%;
+  flex: 0 0 auto;
+  pointer-events: none;
+  visibility: hidden;
+}
+[data-base-holo="true"].checked .tcg-holo-tick { visibility: visible; }
 /* Explicit label lines keep stamp names and finish names together. */
 .tcg-variant-label { display: block; min-width: 0; }
 .tcg-variant-label-line { display: block; white-space: nowrap; overflow-wrap: normal; }
@@ -9620,8 +9633,12 @@ function isHoloBaseCollectionOption(card, option, options) {
   // Some reviewed and legacy options have a finish label but no printing object.
   return /\bholo(?:foil)?\b/i.test(label);
 }
+function holoBaseTickMarkup() {
+  return '<svg class="tcg-holo-tick" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8 L5.4 11.4 L11.5 2.688"/></svg>';
+}
 function collectionDotMarkup(kind, checked, hasMore = false, holoBase = false) {
-  return `<span class="tcg-collection-dot${checked ? ' checked' : ''}" data-variant-kind="${kind}"${kind === 'base' && holoBase ? ' data-base-holo="true"' : ''}>${checked ? '✓' : ''}${hasMore ? '<span class="tcg-collection-dot-more"></span>' : ''}</span>`;
+  const foil = kind === 'base' && holoBase;
+  return `<span class="tcg-collection-dot${checked ? ' checked' : ''}" data-variant-kind="${kind}"${foil ? ' data-base-holo="true"' : ''}>${checked ? (foil ? holoBaseTickMarkup() : '✓') : ''}${hasMore ? '<span class="tcg-collection-dot-more"></span>' : ''}</span>`;
 }
 function paintSetCollectionDots(button, card, options = getAvailableSetCardVariants(card), ownedKeys = new Set(getOwnedSetCardVariants(card))) {
   if (!button) return;
@@ -9734,9 +9751,12 @@ function getSetVariantOptionsMarkup(card, zoom = false, options = getAvailableSe
     const keyHtml = escapeSetVariantHtml(key);
     const kind = getSetVariantCategory(card,key,label,options);
     const labelMarkup = '<span class="tcg-variant-label">' + getSetVariantLabelMarkup(label,price,zoom) + '</span>';
+    const holoBase = (!dexView || zoom) && isHoloBaseCollectionOption(card,option,options);
+    const holoAttr = holoBase ? ' data-base-holo="true"' : '';
+    const tick = holoBase ? holoBaseTickMarkup() : '✓';
     const button = zoom && readOnly && !dexView
       ? `<div class="${optionClass} is-read-only" data-variant-kind="${kind}">${labelMarkup}</div>`
-      : `<button type="button" class="${optionClass}" data-variant="${keyHtml}" data-variant-kind="${kind}" aria-pressed="${checked}" title="${escapeSetVariantHtml(label)}">${labelMarkup}<span class="${circleClass}${checked ? ' checked' : ''}" aria-hidden="true">✓</span></button>`;
+      : `<button type="button" class="${optionClass}" data-variant="${keyHtml}" data-variant-kind="${kind}" aria-pressed="${checked}" title="${escapeSetVariantHtml(label)}">${labelMarkup}<span class="${circleClass}${checked ? ' checked' : ''}"${holoAttr} aria-hidden="true">${tick}</span></button>`;
     // Ownership and eBay are separate interactive siblings, never nested.
     return zoom ? `<div class="zoom-variant-row" data-printing-key="${keyHtml}">${button}${links?.get(key) || ''}</div>` : button;
   }).join('');
