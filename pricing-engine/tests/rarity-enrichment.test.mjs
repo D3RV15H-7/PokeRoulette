@@ -677,5 +677,9 @@ test('reference rarity icons use staggered pairs, white outlines and distinct sp
  const pikachu=icon(['Pikachu Rare','P','pikachu-rare','pikachu rare']).children[0];
  assert.equal(pikachu.children.length,3);assert.ok(pikachu.children.every(p=>p.attributes.fill==='#fff'));
  const rgb=icon(['RGB Rare','R','rgb-rare','rgb rare']).children[0];
- assert.deepEqual(rgb.children.slice(1,4).map(p=>p.attributes.fill),['#f03331','#1bb352','#2465c7']);
+ assert.equal(rgb.children.length,6);
+ assert.ok(rgb.children.slice(0,3).every(p=>p.attributes.fill==='#fff'&&p.attributes.cy==='4.69'&&p.attributes.r==='4.35'));
+ assert.deepEqual(rgb.children.slice(3).map(p=>p.attributes.fill),['#e92f30','#1bb352','#2155a6']);
+ assert.deepEqual(rgb.children.slice(3).map(p=>p.attributes.transform),['rotate(0 7 7)','rotate(-120 7 7)','rotate(-240 7 7)']);
+ assert.ok(rgb.children.slice(3).every(p=>p.attributes.d.startsWith('M3 4.69 A4 4')));
 });

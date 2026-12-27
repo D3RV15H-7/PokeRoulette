@@ -21716,12 +21716,14 @@ function createZoomRarityGuideSymbol(row){
       make(shape,'ellipse',{cx:10.65,cy:4.25,rx:1.6,ry:3.8,transform:'rotate(42 10.65 4.25)',fill:'#fff'});
     }
     else if(glyph==='R'){
-      // Rounded interlocking RGB lobes around a small light centre.
-      const lobe='M7 1.05 C10.2 1.05 11.65 3.62 11.15 6 C9.9 4.55 7.85 4.5 6.5 5.8 C5.45 6.8 3.45 6.45 3.1 4.6 C2.65 2.55 4.55 1.05 7 1.05 Z';
-      make(shape,'circle',{cx:7,cy:7,r:6.15,fill:'#fff'});
-      ['#f03331','#1bb352','#2465c7'].forEach((fill,i)=>
+      // Printed RGB Rare mark: three overlapping rounded lobes, not a
+      // circular badge. Red sits above green (left) and blue (right).
+      const lobe='M3 4.69 A4 4 0 0 1 11 4.69 C10.5 4.15 8.15 4 7.95 6.5 L6.092 6.427 C3.827 7.504 2.782 5.394 3 4.69 Z';
+      // The white outline follows the three-lobed perimeter, and the small
+      // central opening is white like the card's printed emblem.
+      for(let i=0;i<3;i++)make(shape,'circle',{cx:7,cy:4.69,r:4.35,fill:'#fff',transform:`rotate(${-120*i} 7 7)`});
+      ['#e92f30','#1bb352','#2155a6'].forEach((fill,i)=>
         make(shape,'path',{d:lobe,fill,transform:`rotate(${-120*i} 7 7)`}));
-      make(shape,'path',{d:'M7 5.6 L8.15 7.55 L5.85 7.55 Z',fill:'#fff'});
     }
     else if(glyph==='A'){
       ['#f14969','#ffad35','#59cf59','#36abe7','#7866eb','#ef6cac'].forEach((fill,i)=>
