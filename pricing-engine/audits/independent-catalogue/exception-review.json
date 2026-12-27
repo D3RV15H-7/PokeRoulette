@@ -1,0 +1,578 @@
+[
+  [
+    "sv1-189",
+    "Professor's Research (Professor Sada)",
+    "189",
+    "Professor's Research (Professor Sada)",
+    "189",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/scarlet-violet",
+      "id": "189"
+    },
+    "sv01-189"
+  ],
+  [
+    "sv1-190",
+    "Professor's Research (Professor Turo)",
+    "190",
+    "Professor's Research (Professor Turo)",
+    "190",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/scarlet-violet",
+      "id": "190"
+    },
+    "sv01-190"
+  ],
+  [
+    "sv1-240",
+    "Professor's Research (Professor Sada)",
+    "240",
+    "Professor's Research (Professor Sada)",
+    "240",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/scarlet-violet",
+      "id": "240"
+    },
+    "sv01-240"
+  ],
+  [
+    "sv1-241",
+    "Professor's Research (Professor Turo)",
+    "241",
+    "Professor's Research (Professor Turo)",
+    "241",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/scarlet-violet",
+      "id": "241"
+    },
+    "sv01-241"
+  ],
+  [
+    "cel25c-24_A",
+    "_____'s Pikachu",
+    "24",
+    "_____'s Pikachu",
+    "24",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/celebrations",
+      "id": "24"
+    },
+    "cel25cc-CC008"
+  ],
+  [
+    "me4-84",
+    "Bubbly Water Energy",
+    "84",
+    "Bubbly Water Energy",
+    "084",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/chaos-rising",
+      "id": "084"
+    },
+    "me04-084"
+  ],
+  [
+    "me4-85",
+    "Magnetic Metal Energy",
+    "85",
+    "Magnetic Metal Energy",
+    "085",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/chaos-rising",
+      "id": "085"
+    },
+    "me04-085"
+  ],
+  [
+    "me4-86",
+    "Nitro Fire Energy",
+    "86",
+    "Nitro Fire Energy",
+    "086",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/chaos-rising",
+      "id": "086"
+    },
+    "me04-086"
+  ],
+  [
+    "swsh35-62",
+    "Professor's Research (Professor Magnolia)",
+    "62",
+    "Professor's Research (Professor Magnolia)",
+    "62",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/champion-s-path",
+      "id": "062"
+    },
+    "swsh3.5-62"
+  ],
+  [
+    "sm5-137",
+    "Unit Energy GrassFireWater",
+    "137",
+    "Unit Energy GrassFireWater",
+    "137",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/ultra-prism",
+      "id": "137"
+    },
+    "sm5-137"
+  ],
+  [
+    "sm5-138",
+    "Unit Energy LightningPsychicMetal",
+    "138",
+    "Unit Energy LightningPsychicMetal",
+    "138",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/ultra-prism",
+      "id": "138"
+    },
+    "sm5-138"
+  ],
+  [
+    "sm5-170",
+    "Unit Energy GrassFireWater",
+    "170",
+    "Unit Energy GrassFireWater",
+    "170",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/ultra-prism",
+      "id": "170"
+    },
+    "sm5-170"
+  ],
+  [
+    "sm5-171",
+    "Unit Energy LightningPsychicMetal",
+    "171",
+    "Unit Energy LightningPsychicMetal",
+    "171",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/ultra-prism",
+      "id": "171"
+    },
+    "sm5-171"
+  ],
+  [
+    "xy4-92",
+    "Battle Compressor Team Flare Gear",
+    "92",
+    "Battle Compressor Team Flare Gear",
+    "92",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/phantom-forces",
+      "id": "92"
+    },
+    "xy4-92"
+  ],
+  [
+    "xy4-97",
+    "Head Ringer Team Flare Hyper Gear",
+    "97",
+    "Head Ringer Team Flare Hyper Gear",
+    "97",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/phantom-forces",
+      "id": "97"
+    },
+    "xy4-97"
+  ],
+  [
+    "xy4-98",
+    "Jamming Net Team Flare Hyper Gear",
+    "98",
+    "Jamming Net Team Flare Hyper Gear",
+    "98",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/phantom-forces",
+      "id": "98"
+    },
+    "xy4-98"
+  ],
+  [
+    "xy4-102",
+    "Robo Substitute Team Flare Gear",
+    "102",
+    "Robo Substitute Team Flare Gear",
+    "102",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/phantom-forces",
+      "id": "102"
+    },
+    "xy4-102"
+  ],
+  [
+    "xy4-106",
+    "Target Whistle Team Flare Gear",
+    "106",
+    "Target Whistle Team Flare Gear",
+    "106",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/phantom-forces",
+      "id": "106"
+    },
+    "xy4-106"
+  ],
+  [
+    "xy12-109",
+    "ナッシー[Exeggutor]",
+    "109",
+    "ナッシー[Exeggutor]",
+    "109",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/evolutions",
+      "id": "109"
+    },
+    "xy12-109"
+  ],
+  [
+    "dpp-DP54",
+    "Beginning Door",
+    "DP54",
+    "Beginning Door",
+    "DP54",
+    "no-english-record",
+    "non-English-review",
+    {},
+    "dpp-DP54"
+  ],
+  [
+    "dpp-DP55",
+    "Ultimate Zone",
+    "DP55",
+    "Ultimate Zone",
+    "DP55",
+    "no-english-record",
+    "non-English-review",
+    {},
+    "dpp-DP55"
+  ],
+  [
+    "cel25-23",
+    "Professor's Research (Professor Oak)",
+    "23",
+    "Professor's Research (Professor Oak)",
+    "23",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/celebrations",
+      "id": "023"
+    },
+    "cel25-23"
+  ],
+  [
+    "cel25-24",
+    "Professor's Research (Professor Oak)",
+    "24",
+    "Professor's Research (Professor Oak)",
+    "24",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/celebrations",
+      "id": "024"
+    },
+    "cel25-24"
+  ],
+  [
+    "zsv10pt5-80",
+    "Antique Cover Fossil",
+    "60",
+    "Antique Cover Fossil",
+    "080",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/black-bolt",
+      "id": "080"
+    },
+    "sv10.5b-080"
+  ],
+  [
+    "bw6-117",
+    "Blend Energy GrassFirePsychicDarkness",
+    "117",
+    "Blend Energy Grass Fire Psychic Darkness",
+    "117",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/dragons-exalted",
+      "id": "117"
+    },
+    "bw6-117"
+  ],
+  [
+    "bw6-118",
+    "Blend Energy WaterLightningFightingMetal",
+    "118",
+    "Blend Energy Water Lightning Fighting Metal",
+    "118",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/dragons-exalted",
+      "id": "118"
+    },
+    "bw6-118"
+  ],
+  [
+    "swsh1-178",
+    "Professor's Research (Professor Magnolia)",
+    "178",
+    "Professor's Research (Professor Magnolia)",
+    "178",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/sword-shield",
+      "id": "178"
+    },
+    "swsh1-178"
+  ],
+  [
+    "swsh1-201",
+    "Professor's Research (Professor Magnolia)",
+    "201",
+    "Professor's Research (Professor Magnolia)",
+    "201",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/sword-shield",
+      "id": "201"
+    },
+    "swsh1-201"
+  ],
+  [
+    "swsh1-209",
+    "Professor's Research (Professor Magnolia)",
+    "209",
+    "Professor's Research (Professor Magnolia)",
+    "209",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/sword-shield",
+      "id": "209"
+    },
+    "swsh1-209"
+  ],
+  [
+    "bwp-BW77",
+    "Pikachu",
+    "BW77",
+    "Pikachu",
+    "BW77",
+    "unmapped",
+    "artwork-only",
+    {},
+    "bwp-BW77"
+  ],
+  [
+    "bwp-BW78",
+    "Raichu",
+    "BW78",
+    "Raichu",
+    "BW78",
+    "unmapped",
+    "artwork-only",
+    {},
+    "bwp-BW78"
+  ],
+  [
+    "me55c-11",
+    "Metagross",
+    "11",
+    "Metagross",
+    "11",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/30th-celebration",
+      "id": "11-metagross"
+    },
+    "30th-c-003"
+  ],
+  [
+    "sm6-118",
+    "Unit Energy FightingDarknessFairy",
+    "118",
+    "Unit Energy FightingDarknessFairy",
+    "118",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/forbidden-light",
+      "id": "118"
+    },
+    "sm6-118"
+  ],
+  [
+    "sm6-146",
+    "Unit Energy FightingDarknessFairy",
+    "146",
+    "Unit Energy FightingDarknessFairy",
+    "146",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/forbidden-light",
+      "id": "146"
+    },
+    "sm6-146"
+  ],
+  [
+    "sv2-172",
+    "Boss's Orders (Ghetsis)",
+    "172",
+    "Boss's Orders (Ghetsis)",
+    "172",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/paldea-evolved",
+      "id": "172"
+    },
+    "sv02-172"
+  ],
+  [
+    "sv2-248",
+    "Boss's Orders (Ghetsis)",
+    "248",
+    "Boss's Orders (Ghetsis)",
+    "248",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/paldea-evolved",
+      "id": "248"
+    },
+    "sv02-248"
+  ],
+  [
+    "sv2-265",
+    "Boss's Orders (Ghetsis)",
+    "265",
+    "Boss's Orders (Ghetsis)",
+    "265",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/paldea-evolved",
+      "id": "265"
+    },
+    "sv02-265"
+  ],
+  [
+    "basep-24",
+    "_____'s Pikachu",
+    "24",
+    "___________'s Pikachu",
+    "24",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/wizards-black-star-promos",
+      "id": "24"
+    },
+    "basep-24"
+  ],
+  [
+    "ecard2-50",
+    "Golduck",
+    "50",
+    "Golduck",
+    "50a",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/aquapolis",
+      "id": "50a"
+    },
+    "ecard2-50a"
+  ],
+  [
+    "ecard2-74",
+    "Drowzee",
+    "74",
+    "Drowzee",
+    "74a",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/aquapolis",
+      "id": "74a"
+    },
+    "ecard2-74a"
+  ],
+  [
+    "ecard2-95",
+    "Mr. Mime",
+    "95",
+    "Mr. Mime",
+    "95a",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/aquapolis",
+      "id": "95a"
+    },
+    "ecard2-95a"
+  ],
+  [
+    "ecard2-103",
+    "Porygon",
+    "103",
+    "Porygon",
+    "103a",
+    "identity-review",
+    "physical",
+    {
+      "set": "english/aquapolis",
+      "id": "103a"
+    },
+    "ecard2-103a"
+  ]
+]
