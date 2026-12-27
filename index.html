@@ -5694,6 +5694,7 @@ html body .modal.dock-page-leaving {
         </button>
         <button type="button" class="tcg-zoom-meta" id="tcgZoomMeta" aria-label="Show illustrator" aria-controls="tcgIllustratorGuide" aria-expanded="false" onclick="toggleZoomIllustratorGuide(event)">#</button>
         <div class="zoom-rarity-action" id="zoomRarityAction"></div>
+        <span id="zoomInDexStamp" class="zoom-in-dex-stamp" hidden>In Dex</span>
       </div>
       <div class="flat-card-container tcg-carousel-card" data-offset="-2" aria-hidden="true" hidden>
         <img class="tcg-zoom-img" alt="Earlier card" />
@@ -19589,6 +19590,8 @@ function updateCounts() {
   updateTcgSeriesOwnedCounts();
   scheduleCollectionValueRefresh();
   if (document.getElementById('accountModal')?.style.display === 'flex') refreshProfileStats();
+  if(document.getElementById('tcgZoomModal')?.style.display==='flex')
+    paintZoomInDexStamp(currentCardsList[currentZoomIndex]);
 }
 
 let firestoreUnsubscribe = null;
@@ -22330,9 +22333,11 @@ function renderIllustratorPreview(){
   const {row,set,card}=entry;
   document.getElementById('illustratorPreviewName').textContent=getCardDisplayTitle(card);
   const caption=document.getElementById('illustratorPreviewSet');
+  const setLabel=document.createElement('span');setLabel.className='illustrator-preview-set-name';setLabel.textContent=set.name+' ·';
   const number=document.createElement('span');number.className='illustrator-preview-number';
-  number.textContent='#'+getCardDisplayNumber(card,set);
-  caption.replaceChildren(document.createTextNode(set.name+' · '),number);
+  const cardNumber=document.createElement('span');cardNumber.textContent='#'+getCardDisplayNumber(card,set);
+  number.append(cardNumber);
+  caption.replaceChildren(setLabel,number);
   if(publishedRarityIndex)paintIllustratorPreviewRarity(state,entry,number);
   else loadPublishedCardRarities().then(()=>paintIllustratorPreviewRarity(state,entry,number)).catch(()=>paintIllustratorPreviewRarity(state,entry,number));
   document.getElementById('illustratorPreviewCounter').textContent=(state.previewIndex+1).toLocaleString('en-GB')+' / '+state.previewRows.length.toLocaleString('en-GB');
@@ -24301,10 +24306,26 @@ function getZoomEbayLinksByVariant(card, options) {
       getSetVariantCategory(card, option.key, option.label, options))];
   }));
 }
+// This is a reference to the exact numbered card held in the independent
+// Dex collection, never a Set collection tick or a species-only match.
+function paintZoomInDexStamp(card,options=null){
+  const stamp=document.getElementById('zoomInDexStamp');
+  if(!stamp)return;
+  const owned=!!(activeTcgSet&&card&&!isUnreleasedEnglishPromo(card)&&isCardCollected(card));
+  stamp.hidden=!owned;
+  if(!owned){stamp.removeAttribute('title');stamp.removeAttribute('aria-label');return;}
+  const versions=options||getAvailableSetCardVariants(card);
+  const keys=getOwnedDexPrintingKeys(card,versions);
+  const labels=versions.filter(v=>keys.includes(v.key)).map(v=>getSetVariantDisplayLabel(card,v,versions));
+  const detail=labels.length?'In Dex: '+labels.join(', '):'In Dex';
+  stamp.title=detail;
+  stamp.setAttribute('aria-label',detail);
+}
 function renderZoomVariantLinks(card) {
   const options = getAvailableSetCardVariants(card);
   const variants = document.getElementById('tcgZoomVariants');
   if (variants) renderZoomSetVariants(variants,card,options,!activeTcgSet);
+  paintZoomInDexStamp(card,options);
 }
 // A painted thumbnail remains visible while an HD scan downloads/decodes.
 // Detached upgrade failures never replace the visible front with a broken img.
@@ -28301,9 +28322,12 @@ async function battleStart(){
 .illustrator-preview-caption{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;line-height:1.15;}
 .illustrator-preview-caption strong{font-size:.85rem;overflow-wrap:anywhere;}
 .illustrator-preview-caption small{font-size:.68rem;color:var(--sub);max-width:100%;overflow-wrap:anywhere;}
-.illustrator-preview-number{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;vertical-align:middle;}
-.illustrator-preview-number .tcg-rarity-guide-symbol svg{height:.90rem;width:auto;}
-.illustrator-preview-number .tcg-rarity-promo-logo{height:.90rem;width:auto;}
+#illustratorPreviewSet{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 4px;line-height:1.25;}
+.illustrator-preview-set-name{min-width:0;text-align:center;line-height:inherit;}
+.illustrator-preview-number{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;line-height:inherit;}
+.illustrator-preview-number>span:not(.tcg-rarity-guide-symbol){line-height:inherit;}
+.illustrator-preview-number .tcg-rarity-guide-symbol svg{height:1.13em;width:auto;}
+.illustrator-preview-number .tcg-rarity-promo-logo{height:1.13em;width:auto;}
 @media(orientation:landscape) and (max-height:430px){
   #illustratorPreview{gap:4px;}
   .illustrator-preview-top button,.illustrator-preview-actions button{min-height:28px;padding-block:4px;}
@@ -28365,6 +28389,11 @@ async function battleStart(){
 #tcgZoomMeta{padding:0 7px!important;font-weight:700;pointer-events:auto;}
 #zoomRarityAction .tcg-rarity-guide-trigger[aria-expanded="true"]{border-color:#bb9b59!important;background:#352e26!important;}
 #zoomViewArea .tcg-zoom-set-link-row,.landscape-zoom-details .tcg-zoom-set-link-row{height:32px!important;min-height:32px!important;}
+/* A quiet reference, not an ownership control. It never moves the badges. */
+#zoomInDexStamp[hidden]{display:none!important;}
+#zoomInDexStamp{position:absolute;right:2px;top:50%;transform:translateY(-50%) rotate(-7deg);display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:4px 5px;border:1px dashed rgba(107,214,180,.50);border-radius:4px;background:rgba(16,185,129,.025);color:rgba(161,226,204,.75);font-size:clamp(8px,2.3vw,10px);font-weight:750;line-height:1;white-space:nowrap;letter-spacing:.025em;pointer-events:none;}
+.landscape-zoom-details .tcg-zoom-set-link-row{position:relative!important;}
+
 /* The portrait card stack sits 4px above centre, leaving a fixed gap
    below the 7px peek. Keep badges fully within the clipped carousel. */
 @media not all and (orientation:landscape) and (min-width:600px){
