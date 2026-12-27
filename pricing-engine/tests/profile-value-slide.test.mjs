@@ -20,6 +20,7 @@ function fixture(reduced=false){
 test('slide prepares rows before measuring, keeps details open until collapse ends and returns to natural height',()=>{
  const f=fixture();f.toggle();assert.equal(f.getPrepared(),1);assert.equal(f.details.open,true);
  assert.deepEqual(Array.from(f.getAnimation().frames,x=>x.height),['0px','300px']);
+ assert.equal(f.getAnimation().options.duration,550);
  f.getAnimation().onfinish();assert.equal(f.markers.size,0);
  f.toggle();assert.equal(f.details.open,true);assert.equal(f.panel.inert,true);
  assert.deepEqual(Array.from(f.getAnimation().frames,x=>x.height),['300px','0px']);

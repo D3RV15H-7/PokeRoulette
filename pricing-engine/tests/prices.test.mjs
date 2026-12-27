@@ -266,8 +266,8 @@ test('a newly available direct extract rechecks same-day cached N/A entries',asy
 
 test('collected cards sort before higher-art, rarer and more valuable uncollected cards',async()=>{
  const {c}=await client(),html=await readFile(new URL('../index.html',import.meta.url),'utf8');
- const start=html.indexOf('function sortCardsList(cards)');vm.runInContext(html.slice(start,html.indexOf('\n}',start)+2),c);
- c.getPokemonCardArtPriority=card=>card.art;
+ const start=html.indexOf('function cardRaritySortKey(');vm.runInContext(html.slice(start,html.indexOf('function toTitleCase(',start)),c);
+ c.resolvePublishedCardRarity=()=>null;c.getPokemonCardArtHint=()=>0;c.getPokemonCardArtPriority=card=>card.art;
  const owned={id:'svp-75',name:'Mimikyu',setName:'SV Promos',number:'75',art:2,rarityScore:1,priceGBP:'9.43'};
  const special={id:'me2pt5-238',name:"Team Rocket’s Mimikyu",setName:'Ascended Heroes',number:'238',art:4,rarityScore:99,priceGBP:'11.46'};
  const costly={id:'sm8-226',name:'Mimikyu-GX',setName:'Lost Thunder',number:'226',art:2,rarityScore:98,priceGBP:'145.93'};

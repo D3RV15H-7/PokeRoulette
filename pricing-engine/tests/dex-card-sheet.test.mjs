@@ -21,7 +21,7 @@ function harness(...requests) {
     setBoundedCache: (map, key, value) => map.set(key, value),
     resetHubModalPull() {}, cancelDexCardsTopScroll() {}, updateDexCardsBackTop() {},
     document: {getElementById: id => id === 'dexCardsModal' ? modal : grid},
-    paintCatalogueWhenReady: (_, paint) => paint(), sortCardsList() {},
+    paintCatalogueWhenReady: (_, paint) => paint(), sortCardsList() {}, sortDexCardResults:cards=>cards, dexCardSortMode:'collection',
     updateDexCardsTitle() {},
     renderDexCardsGrid: cards => { grid.innerHTML = cards.map(card => card.id).join(','); },
     fetchTcgCardsData: async (...args) => {

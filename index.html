@@ -3064,6 +3064,11 @@ body:not(.has-active) #wheelWrap #wheel {
   padding-bottom: 0.5rem;
   flex-shrink: 0;
 }
+#dexCardsModal .dex-card-results-sort-row{flex:0 0 auto;display:flex;justify-content:flex-end;align-items:center;gap:5px;min-height:26px;margin:0 0 .25rem;color:var(--sub);}
+#dexCardsModal .dex-card-results-sort-row label{font-size:.72rem;font-weight:700;white-space:nowrap;}
+#dexCardsModal .dex-card-results-sort-row select{max-width:70%;min-height:28px;border:1px solid #35445e;border-radius:8px;padding:3px 6px;background:#1a2436;color:#d3dbe9;font-family:inherit;font-size:.72rem;font-weight:700;line-height:1.25;cursor:pointer;}
+#dexCardsModal .dex-card-results-sort-row select:disabled{opacity:.55;cursor:default;}
+#dexCardsModal .dex-card-results-sort-row select:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
 .dex-cards-header #dexCardsTitle { min-width: 0; overflow-wrap: anywhere; }
 .dex-cards-header-actions {
   display: flex;
@@ -5804,6 +5809,15 @@ html body .modal.dock-page-leaving {
         <button type="button" class="sets-refresh-btn" title="Refresh Cards" onclick="refreshCurrentCardSearch()">Refresh Cards</button>
         <button class="btn-header-action" onclick="closeDexCardsModal()">✕</button>
       </div>
+    </div>
+    <div class="dex-card-results-sort-row">
+      <label for="dexCardSortOrder">Sort</label>
+      <select id="dexCardSortOrder" aria-label="Sort Pokémon cards" aria-controls="dexCardsGrid" onchange="changeDexCardSort(this.value)" disabled>
+        <option value="collection">Collection first</option>
+        <option value="rarity">Rarity / full art</option>
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+      </select>
     </div>
     <div class="dex-cards-grid" id="dexCardsGrid">
       <div style="grid-column:span 3;text-align:center;color:var(--sub);padding:2rem 0;font-size:0.8rem;">Loading cards...</div>
@@ -10142,10 +10156,11 @@ function toggleCardCollection(cardId, pokemonId = null, variant = null, preserve
   if (preserveThumbnails) {
     paintVisibleCardDetails(cardObj);
   } else {
-    if (zoomCardId == null) sortCardsList(currentCardsList);
     if (document.getElementById('dexCardsModal')?.style.display === 'flex' && activeDexModalPoke) {
+      if(zoomCardId==null)currentCardsList=sortDexCardResults(currentCardsList);
       renderDexCardsGrid(currentCardsList);
     } else if (curPoke) {
+      if(zoomCardId==null)sortCardsList(currentCardsList);
       renderTcgCards(currentCardsList);
     }
   }
@@ -10178,19 +10193,34 @@ function toggleSetCardVariant(card, variant) {
   writeFullCollectionToCloud();
 }
 
+// One art-first ranking for every card-results view. Prefer exact published
+// rarity metadata (also available to lightweight illustrator records).
+function cardRaritySortKey(card, set=null) {
+  const published=resolvePublishedCardRarity(card) ||
+    [card.artworkTcgDexSetId,card.artworkPokemonSetId].filter(Boolean)
+      .map(id=>resolvePublishedCardRarity({...card,_tcgDexDetailId:id+'-'+(card.localId||card.number)})).find(Boolean);
+  const raw=published?.rarity||card.rarity?.name||card.rarityName||card.rarity||'';
+  const rarity=String(raw).trim();
+  const normalized=rarity.toLowerCase().replace(/^holo rare(.*)$/,'rare holo$1');
+  const rankedCard={...card,rarity,setName:card.setName||set?.name||'',set:card.set||set};
+  const known=!!rarity&&!/^(unknown|none|not applicable|n\/a)$/i.test(rarity);
+  rankedCard._artPriorityHint=Math.max(Number(card._artPriorityHint)||0,getPokemonCardArtHint(rankedCard));
+  const score=known?getRarityScore(normalized):Number(card.rarityScore)||0;
+  const promoFloor=getPokemonCardArtPriority({...rankedCard,rarity:'',_artPriorityHint:0})===2?40:0;
+  return {card,art:getPokemonCardArtPriority(rankedCard),rarity:Math.max(score,promoFloor),
+    price:parseFloat(card.priceGBP)||0};
+}
+function compareCardRaritySortKeys(a,b) {
+  return b.art-a.art||b.rarity-a.rarity||b.price-a.price;
+}
 function sortCardsList(cards) {
-  // Compute ownership once per card rather than on every sort comparison.
-  const ranked = cards.map(card => ({
-    card, art: getPokemonCardArtPriority(card), owned: Number(isCardCollected(card)),
-    rarity: Number(card.rarityScore) || 0, price: parseFloat(card.priceGBP) || 0
-  }));
-  ranked.sort((a, b) => {
-    return b.owned - a.owned || b.art - a.art || b.rarity - a.rarity || b.price - a.price ||
-      String(a.card.setName).localeCompare(String(b.card.setName)) ||
-      String(a.card.number).localeCompare(String(b.card.number), undefined, { numeric: true }) ||
-      String(a.card.id).localeCompare(String(b.card.id));
-  });
-  ranked.forEach(({ card }, index) => { cards[index] = card; });
+  // Keep the wheel and default collection view's existing owned-first behavior.
+  const ranked = cards.map(card => ({...cardRaritySortKey(card),owned:Number(isCardCollected(card))}));
+  ranked.sort((a,b)=>b.owned-a.owned||compareCardRaritySortKeys(a,b)||
+    String(a.card.setName).localeCompare(String(b.card.setName))||
+    String(a.card.number).localeCompare(String(b.card.number),undefined,{numeric:true})||
+    String(a.card.id).localeCompare(String(b.card.id)));
+  ranked.forEach(({card},index)=>{cards[index]=card;});
 }
 
 function toTitleCase(str) {
@@ -19089,7 +19119,7 @@ function toggleProfileValueSlide(details,prepare){
   panel.setAttribute('data-sliding','');
   panel.inert=!opening;
   const animation=panel.animate([{height:from+'px'},{height:to+'px'}],{
-    duration:320,easing:'cubic-bezier(.25,.8,.25,1)',fill:'both'
+    duration:550,easing:'cubic-bezier(.42,0,.30,1)',fill:'both'
   });
   const slide={panel,animation,opening};
   profileValueSlides.set(details,slide);
@@ -19906,8 +19936,9 @@ function animateHubSheet(modal, closing = false, onClose, fromDockTab = false) {
   const current = 'translateY(' + Math.max(0, (offset ?? panelTop) - panelTop) + 'px)';
   const stable = getComputedStyle(panel).transform;
   const base = stable === 'none' ? '' : ' ' + stable;
-  const options = {duration:closing ? 285 : fromDockTab ? 290 : 380,
-    easing:closing ? 'cubic-bezier(.45,0,.8,.55)' : 'cubic-bezier(.18,.8,.3,1)', fill:'both'};
+  const account=modal.id==='accountModal';
+  const options = {duration:account?(closing?420:520):(closing ? 285 : fromDockTab ? 290 : 380),
+    easing:account?'cubic-bezier(.42,0,.30,1)':closing ? 'cubic-bezier(.45,0,.8,.55)' : 'cubic-bezier(.18,.8,.3,1)', fill:'both'};
   const state = {panel, closing, animations:[], wasInert:panel.inert, clipPath:modal.style.clipPath};
   hubSheetMotions.set(modal, state);
   // Clip only during the transition so that the card cannot sweep over the dock.
@@ -20168,14 +20199,15 @@ function installHubPullToClose() {
       const pullDistance = endY - startY;
       if (dragging && pullDistance >= 70) {
         modal.dataset.pullClosing = '1';
-        body.style.transition = 'transform 220ms ease-in';
+        const duration=id==='accountModal'?340:220;
+        body.style.transition = `transform ${duration}ms ease-in`;
         body.style.transform = 'translateY(calc(100dvh + 20px))';
-        modal.style.transition = 'background-color 220ms ease-in';
+        modal.style.transition = `background-color ${duration}ms ease-in`;
         modal.style.backgroundColor = 'rgba(9, 13, 22, 0)';
         modal._pullCloseTimer = setTimeout(() => {
           if (id === 'dexCardsModal') closeDexCardsModal();
           else closeModal(null, id);
-        }, 220);
+        }, duration);
       } else if (dragging) {
         body.style.transition = 'transform 220ms ease-out';
         body.style.transform = 'translateY(0)';
@@ -20673,6 +20705,54 @@ function restoreDexPreviewGrid(state, selectedId) {
   });
   return true;
 }
+let dexCardSortMode='collection';
+function sortDexCardResults(cards,mode=dexCardSortMode) {
+  const result=[...cards];
+  if(mode==='collection')sortCardsList(result);
+  else if(mode==='rarity'){
+    const ranked=result.map(card=>cardRaritySortKey(card));
+    ranked.sort((a,b)=>compareCardRaritySortKeys(a,b)||
+      String(a.card.setName||'').localeCompare(String(b.card.setName||''))||
+      String(a.card.number||'').localeCompare(String(b.card.number||''),undefined,{numeric:true})||
+      String(a.card.id).localeCompare(String(b.card.id)));
+    ranked.forEach(({card},i)=>{result[i]=card;});
+  }else{
+    const sets=[...getBundledTcgCatalogue(),...(Array.isArray(tcgSetsCache)?tcgSetsCache:[])];
+    const entries=result.map(card=>({card,set:findSetForPreviewCard(card,sets)||card.set||{}}));
+    // Keep undated sets last in both directions.
+    const dates=new Map(entries.map(e=>[e.card,smartSetRelease(e)]));
+    result.sort((a,b)=>{
+      const ad=dates.get(a),bd=dates.get(b);
+      return Number(ad==='0000-00-00')-Number(bd==='0000-00-00')||
+        (mode==='newest'?-1:1)*ad.localeCompare(bd)||
+        String(a.setName||'').localeCompare(String(b.setName||''))||
+        String(a.number||'').localeCompare(String(b.number||''),undefined,{numeric:true})||
+        String(a.id).localeCompare(String(b.id));
+    });
+  }
+  const status=tcgCardListStatus.get(cards);if(status)tcgCardListStatus.set(result,status);
+  return result;
+}
+function changeDexCardSort(mode) {
+  if(!['collection','rarity','newest','oldest'].includes(mode))return;
+  dexCardSortMode=mode;
+  const pokemon=activeDexModalPoke;
+  const isCurrent=()=>activeDexModalPoke===pokemon&&dexCardSortMode===mode&&
+    document.getElementById('dexCardsModal')?.style.display==='flex'&&
+    document.getElementById('tcgZoomModal')?.style.display!=='flex';
+  const apply=()=>{
+    if(!isCurrent())return;
+    currentCardsList=sortDexCardResults(currentCardsList,mode);
+    cancelDexCardsTopScroll();renderDexCardsGrid(currentCardsList);
+    document.getElementById('dexCardsGrid').scrollTop=0;
+    updateDexCardsBackTop();
+  };
+  apply();
+  // Use the provider fields immediately, then the same exact rarity catalogue
+  // as the artist view if it was not loaded yet.
+  if((mode==='rarity'||mode==='collection')&&!publishedRarityIndex)
+    loadPublishedCardRarities().then(apply).catch(()=>{});
+}
 // Keep the last usable Dex grid even if storage is full or a source is down.
 const dexCardSnapshots = new Map();
 async function openDexCardsModal(p, bypassCache = false) {
@@ -20689,6 +20769,8 @@ async function openDexCardsModal(p, bypassCache = false) {
     if (grid) grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--sub);padding:1.5rem 0;font-size:0.8rem;">${message}</div>`;
   };
   if (grid) grid.scrollTop = 0;
+  const sortControl=document.getElementById('dexCardSortOrder');
+  if(sortControl){sortControl.value=dexCardSortMode;sortControl.disabled=true;}
   if (modal) {
     resetHubModalPull(modal);
     modal.style.display = 'flex';
@@ -20707,7 +20789,7 @@ async function openDexCardsModal(p, bypassCache = false) {
       if (!isCurrent() || visible === cards) return;
       visible = cards;
       updateDexCardsTitle(cleanName, cards, status);
-      currentCardsList = cards; sortCardsList(cards); renderDexCardsGrid(cards);
+      currentCardsList = sortDexCardResults(cards); renderDexCardsGrid(currentCardsList);
       if (zoomDexReturnCardId) {
         const desiredId = zoomDexReturnCardId;
         zoomDexReturnCardId = null;
@@ -22061,11 +22143,13 @@ function closeIllustratorBrowser(force=false){
 })();
 // Match the hub sheets: a downward touch from anywhere in the gallery
 // can dismiss it only when the actual card list is already at scroll top.
+// On the fullscreen preview, pull down to return to the gallery.
 (function installIllustratorGalleryPullDismissal(){
   const dialog=document.getElementById('illustratorBrowser'),pane=document.getElementById('illustratorGridPane');
   const scroller=pane?.querySelector('.illustrator-browser-scroll');
   if(!dialog||!scroller)return;
   let gesture=null,closingTimer=null,suppressClickUntil=0;
+  const atTop=()=>pane.hidden||scroller.scrollTop<=1;
   const reset=()=>{
     gesture=null;
     dialog.classList.remove('illustrator-pulling');
@@ -22081,14 +22165,14 @@ function closeIllustratorBrowser(force=false){
     if(gesture?.dragging){cancel();return;}
     suppressClickUntil=0;
     gesture=null;
-    if(!dialog.open||pane.hidden||event.touches.length!==1||scroller.scrollTop>1||
-       event.target.closest('#illustratorPullHandle,#illustratorBrowserClose,input,select,textarea,a,[contenteditable]'))return;
+    if(!dialog.open||event.touches.length!==1||!atTop()||
+       event.target.closest('#illustratorPullHandle,#illustratorBrowserClose,#illustratorPreviewBack,#illustratorPreviewGoToSet,#illustratorPreviewPrevious,#illustratorPreviewNext,input,select,textarea,a,[contenteditable]'))return;
     const touch=event.touches[0];
-    gesture={id:touch.identifier,x:touch.clientX,y:touch.clientY,dragging:false};
+    gesture={id:touch.identifier,x:touch.clientX,y:touch.clientY,dragging:false,preview:pane.hidden};
   },{passive:true});
   dialog.addEventListener('touchmove',event=>{
     if(!gesture)return;
-    if(event.touches.length!==1||pane.hidden||scroller.scrollTop>1){cancel();return;}
+    if(event.touches.length!==1||pane.hidden!==gesture.preview||!atTop()){cancel();return;}
     const touch=event.touches[0];if(touch.identifier!==gesture.id){cancel();return;}
     const dy=touch.clientY-gesture.y,dx=touch.clientX-gesture.x;
     if(!gesture.dragging){
@@ -22106,11 +22190,13 @@ function closeIllustratorBrowser(force=false){
     const touch=Array.from(event.changedTouches||[]).find(t=>t.identifier===gesture.id);
     if(!touch){cancel();return;}
     const dy=touch.clientY-gesture.y,dx=touch.clientX-gesture.x;
-    const dismiss=gesture.dragging&&!pane.hidden&&scroller.scrollTop<=1&&dy>=70&&dy>Math.abs(dx)*1.2;
+    const preview=gesture.preview;
+    const dismiss=gesture.dragging&&pane.hidden===preview&&atTop()&&dy>=70&&dy>Math.abs(dx)*1.2;
     if(gesture.dragging)suppressClickUntil=Date.now()+350;
     gesture=null;
     dialog.classList.remove('illustrator-pulling');
     if(dismiss){
+      if(preview){reset();closeIllustratorBrowser();return;} // Back to saved gallery, not to the underlying page.
       if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){reset();closeIllustratorBrowser();return;}
       dialog.style.setProperty('--illustrator-pull-y','calc(100dvh + 20px)');
       closingTimer=setTimeout(()=>{
@@ -22136,23 +22222,12 @@ function filterIllustratorBrowserRows(rows,value){
   // as well as its actual destination binder. Keep its original identity.
   return rows.filter(({row,set,card})=>!query||[row.name,row.number,row.setName,set.name,card?.sourceSetName].some(v=>v&&String(v).toLowerCase().includes(query)));
 }
-// Only use the exact catalogue rarity already used by the card viewer.
-function illustratorRarityRank(entry){
-  const rarity=resolveZoomRarityGuideRow(entry.card);
-  if(!rarity)return -1;
-  const label=String(rarity[0]).toLowerCase().trim();
-  // Promo marks and Classic Collection indicate a product/collection rather
-  // than a comparable pull rarity. Leave them, and unknown rarities, last.
-  if(label==='promo'||label==='classic collection')return -1;
-  const rank=zoomRarityOrder(rarity);
-  return rank<ZOOM_RARITY_ORDER.length?rank:(label==='full art trainer'?ZOOM_RARITY_ORDER.indexOf('ultra rare'):-1);
-}
 function sortIllustratorBrowserRows(rows,mode){
-  const ranks=mode==='rarity'?new Map(rows.map(entry=>[entry,illustratorRarityRank(entry)])):null;
+  const ranks=mode==='rarity'?new Map(rows.map(entry=>[entry,cardRaritySortKey(entry.card,entry.set)])):null;
   const date=entry=>String(entry.set.releaseDate||'');
   const compareDate=(a,b)=>!date(a)||!date(b)?Number(!date(a))-Number(!date(b)):
     (mode==='newest'?-1:1)*date(a).localeCompare(date(b));
-  return [...rows].sort((a,b)=>(ranks?ranks.get(b)-ranks.get(a):0)||compareDate(a,b)||
+  return [...rows].sort((a,b)=>(ranks?compareCardRaritySortKeys(ranks.get(a),ranks.get(b)):0)||compareDate(a,b)||
     a.set.name.localeCompare(b.set.name)||String(a.row.number).localeCompare(String(b.row.number),undefined,{numeric:true,sensitivity:'base'})||
     String(a.row.id||'').localeCompare(String(b.row.id||'')));
 }
@@ -22409,6 +22484,8 @@ function renderZoomCardIdentity(container,card) {
 function renderDexCardsGrid(cardsList) {
   const grid = document.getElementById('dexCardsGrid');
   if (!grid) return;
+  const sortControl=document.getElementById('dexCardSortOrder');
+  if(sortControl){sortControl.disabled=!cardsList.length;sortControl.value=dexCardSortMode;}
   const picker=rememberOpenDexPicker(grid);
   if (!cardsList.length) {
     const message = tcgCardListStatus.get(cardsList)?.partial ? 'Search incomplete. Tap Refresh Cards to retry.' : 'No physical cards found';
@@ -25589,21 +25666,7 @@ function smartSortEntries(entries,mode,direction){
   const text=(a,b)=>String(a??'').localeCompare(String(b??''),undefined,{numeric:true,sensitivity:'base'});
   const setOrder=(a,b)=>text(smartCardSetName(a),smartCardSetName(b));
   const cardOrder=(a,b)=>smartCompareCardNumbers(a,b)||text(a.card.name,b.card.name);
-  const rarityRank=e=>{
-    const card=e.card||{};
-    const raw=String(card.rarity?.name||card.rarityName||card.rarity||'').toLowerCase();
-    // Order rarity tiers from common to premium; unknown tiers follow by label.
-    if(/hyper rare|secret rare|gold rare/.test(raw))return 9;
-    if(/special illustration|special art|alternate art/.test(raw))return 8;
-    if(/illustration rare|art rare/.test(raw))return 7;
-    if(/ultra rare|rainbow rare/.test(raw))return 6;
-    if(/double rare|amazing rare|radiant rare/.test(raw))return 5;
-    if(/rare holo|holo rare|holographic/.test(raw))return 4;
-    if(/rare/.test(raw))return 3;
-    if(/uncommon/.test(raw))return 2;
-    if(/common/.test(raw))return 1;
-    return 0;
-  };
+  const rarityRanks=mode==='rarity'?new Map(list.map(entry=>[entry,cardRaritySortKey(entry.card,entry.set)])):null;
   const price=e=>{
     const card=e.card||{};
     // Reuse the catalogue's established GBP price resolution rather than
@@ -25620,8 +25683,7 @@ function smartSortEntries(entries,mode,direction){
       return (av===null?0:direction*(av-bv))
         || text(a.card.name,b.card.name)||setOrder(a,b)||cardOrder(a,b);
     }
-    if(mode==='rarity')return direction*(rarityRank(a)-rarityRank(b))
-      || direction*text(a.card.rarity?.name||a.card.rarityName||a.card.rarity,b.card.rarity?.name||b.card.rarityName||b.card.rarity)
+    if(mode==='rarity')return -direction*compareCardRaritySortKeys(rarityRanks.get(a),rarityRanks.get(b))
       || text(a.card.name,b.card.name)||setOrder(a,b)||cardOrder(a,b);
     if(mode==='number')return direction*smartCompareCardNumbers(a,b)
       || text(smartSetRelease(b),smartSetRelease(a))
@@ -25830,7 +25892,11 @@ async function openSmartSearch(query) {
   overlay.querySelector('#smartSearchExit').onclick=smartSearchClose;
   overlay.addEventListener('click',e=>{if(e.target===overlay)smartSearchClose();});
   smartUpdateSortButtons(overlay);
-  overlay.querySelectorAll('[data-smart]').forEach(btn=>btn.onclick=()=>{const mode=btn.dataset.smart;if(smartSearchMode!==mode){smartSearchMode=mode;smartSearchDirection=1;}else if(smartSearchDirection===1){smartSearchDirection=-1;}else{smartSearchMode=null;smartSearchDirection=1;}smartSearchLimit=100;smartUpdateSortButtons(overlay);smartSearchRender(true);document.getElementById('smartSearchResults').scrollTop=0;});
+  overlay.querySelectorAll('[data-smart]').forEach(btn=>btn.onclick=()=>{const mode=btn.dataset.smart,firstDirection=mode==='rarity'?-1:1;if(smartSearchMode!==mode){smartSearchMode=mode;smartSearchDirection=firstDirection;}else if(smartSearchDirection===firstDirection){smartSearchDirection=-firstDirection;}else{smartSearchMode=null;smartSearchDirection=1;}smartSearchLimit=100;smartUpdateSortButtons(overlay);smartSearchRender(true);document.getElementById('smartSearchResults').scrollTop=0;
+    if(smartSearchMode==='rarity'&&!publishedRarityIndex)loadPublishedCardRarities().then(()=>{
+      if(session===smartSearchSession&&smartSearchMode==='rarity'&&overlay.style.display!=='none')smartSearchRender(true);
+    }).catch(()=>{});
+  });
   document.getElementById('sList')?.style && (document.getElementById('sList').style.display='none');
   try {
     const sets=dedupeVerifiedSetOverview(normalize30thCatalogueSets(await fetchPhysicalTcgSets()));

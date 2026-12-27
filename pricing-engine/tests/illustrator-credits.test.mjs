@@ -98,14 +98,13 @@ test('illustrator sorting maintains numbered order within a set and sends unknow
  assert.deepEqual(Array.from(c.sortIllustratorBrowserRows(original,'newest')),[d,b,a,u]);
  assert.deepEqual(original,[a,u,d,b]);
 });
-test('rarity sort uses confirmed card viewer tiers, not artwork suffix or names',()=>{
- const c={resolveZoomRarityGuideRow:card=>card.rarityRow??null,ZOOM_RARITY_ORDER:['common','uncommon','rare','ultra rare','illustration rare (ir)','special illustration rare (sir)','hyper rare','promo','classic collection']};
- c.zoomRarityOrder=row=>{const i=c.ZOOM_RARITY_ORDER.indexOf(row[0].toLowerCase());return i<0?c.ZOOM_RARITY_ORDER.length:i;};
- vm.createContext(c);
- for(const fn of ['illustratorRarityRank','sortIllustratorBrowserRows'])vm.runInContext(extractPreviewHelper(fn),c);
- const make=(n,rarity)=>({card:{name:n,rarityRow:rarity?[rarity]:null},set:{name:'Test',releaseDate:'2024/01/01'},row:{id:n,number:n}});
- const common=make('1','Common'),ir=make('2','Illustration Rare (IR)'),sir=make('3','Special Illustration Rare (SIR)'),hyper=make('4','Hyper Rare'),unknown=make('5'),promo=make('6','Promo'),ultra=make('7','Ultra Rare');
- assert.deepEqual(Array.from(c.sortIllustratorBrowserRows([common,unknown,ir,sir,hyper,promo,ultra],'rarity')),[hyper,sir,ir,ultra,common,unknown,promo]);
+test('illustrator rarity sort shares the Dex art-first comparator, including promos',()=>{
+ const c={resolvePublishedCardRarity:card=>card.published?{rarity:card.published}:null};vm.createContext(c);
+ const start=source.indexOf('const RARITY_TIERS =');vm.runInContext(source.slice(start,source.indexOf('let dir =',start)),c);
+ for(const fn of ['getPokemonCardArtPriority','getPokemonCardArtHint','cardRaritySortKey','compareCardRaritySortKeys','sortIllustratorBrowserRows'])vm.runInContext(extractPreviewHelper(fn),c);
+ const make=(n,rarity)=>({card:{name:n,published:rarity},set:{name:'Test',releaseDate:'2024/01/01'},row:{id:n,number:n}});
+ const common=make('1','Common'),ir=make('2','Illustration Rare'),sir=make('3','Special Illustration Rare'),hyper=make('4','Hyper Rare'),unknown=make('5'),promo=make('6','Promo'),ultra=make('7','Ultra Rare');
+ assert.deepEqual(Array.from(c.sortIllustratorBrowserRows([common,unknown,ir,sir,hyper,promo,ultra],'rarity')),[sir,ir,hyper,ultra,promo,common,unknown]);
 });
 test('gallery sort control drives the same filtered rows used by the preview',()=>{
  assert.match(source,/id="illustratorBrowserSort"[^>]*onchange="changeIllustratorBrowserSort\(\)"/);
@@ -131,7 +130,7 @@ test('illustrator pull-down handle shares close/back behavior without capturing 
  assert.match(extractPreviewHelper('closeIllustratorBrowser'),/closeIllustratorPreview\(\);return/);
 });
 
-test('gallery pulls from card or header only at scroll top; taps, upward scroll and preview stay independent',()=>{
+test('gallery pulls at scroll top and preview pulls return back; taps and horizontal swipes stay independent',()=>{
  const start=source.indexOf('(function installIllustratorGalleryPullDismissal(){'),end=source.indexOf('\n})();',start)+6;
  const events={},style=new Map(),classes=new Set(),scroller={scrollTop:0},pane={hidden:false,querySelector:()=>scroller};
  let closes=0,timer=null;
@@ -143,7 +142,7 @@ test('gallery pulls from card or header only at scroll top; taps, upward scroll 
  events.touchstart(ev(50,100));events.touchmove(ev(50,65));events.touchend(ev(50,65));assert.equal(prevented,0);
  scroller.scrollTop=20;events.touchstart(ev(50,100));events.touchmove(ev(50,210));events.touchend(ev(50,210));assert.equal(closes,0);assert.equal(prevented,0);
  scroller.scrollTop=0;
- pane.hidden=true;events.touchstart(ev(50,100));events.touchmove(ev(50,210));events.touchend(ev(50,210));assert.equal(prevented,0);pane.hidden=false;
+ pane.hidden=true;events.touchstart(ev(50,100));events.touchmove(ev(155,120));events.touchend(ev(155,120));assert.equal(prevented,0);pane.hidden=false;
  events.touchstart(ev(50,100,true));events.touchmove(ev(50,210));events.touchend(ev(50,210));assert.equal(prevented,0);
  events.touchstart(ev(50,100));events.touchmove(ev(155,140));events.touchend(ev(155,140));assert.equal(prevented,0);
  events.touchstart(ev(50,100));events.touchmove(ev(50,128));assert.equal(style.get('--illustrator-pull-y'),'28px');events.touchend(ev(50,128));assert.equal(style.size,0);assert.equal(closes,0);
@@ -151,4 +150,5 @@ test('gallery pulls from card or header only at scroll top; taps, upward scroll 
  events.touchstart(ev(50,100));events.touchend(ev(50,100));const tap=prevented;events.click(ev(50,100));assert.equal(prevented,tap);
  events.touchstart(ev(50,100));events.touchmove(ev(50,210));events.touchcancel();assert.equal(style.size,0);assert.equal(closes,0);
  events.touchstart(ev(50,100));events.touchmove(ev(50,210));events.touchend(ev(50,210));assert.equal(style.get('--illustrator-pull-y'),'calc(100dvh + 20px)');assert.equal(closes,0);timer();assert.equal(closes,1);assert.equal(style.size,0);
+ dialog.open=true;pane.hidden=true;events.touchstart(ev(50,100));events.touchmove(ev(50,210));events.touchend(ev(50,210));assert.equal(closes,2);assert.equal(style.size,0);
 });
