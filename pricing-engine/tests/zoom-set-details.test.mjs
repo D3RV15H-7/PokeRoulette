@@ -92,3 +92,10 @@ test('Sets list has a fixed tile footprint and shared pinned symbol for both sta
  assert.match(source,/#setsGrid:not\(\.catalogue-compact\) \.tcg-set-item>\.tcg-set-overview-symbol\{\s*position:absolute!important;grid-column:auto!important;grid-row:auto!important;top:7px!important;right:14px!important/);
  assert.match(source,/\.tcg-set-overview-details\{[^}]*grid-template-rows:24px 33px minmax\(0,1fr\)/);
 });
+
+test('expanded set overview ignores tile activation until symbol closes details',()=>{
+ assert.match(extract('renderTcgSets'),/item\.onclick = \(\) => \{[\s\S]*?if\(item\.hasAttribute\('data-details-open'\)\)return;\s*openTcgSet\(set\)/);
+ assert.match(extract('toggleSetOverviewDetails'),/querySelector\('\.tcg-set-open-button'\)\.disabled=true/);
+ assert.match(extract('closeSetOverviewDetails'),/querySelector\('\.tcg-set-open-button'\)\.disabled=false/);
+ assert.match(source,/\.tcg-set-item\[data-details-open\]>\.tcg-set-open-button\{pointer-events:none;cursor:default;\}/);
+});
