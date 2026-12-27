@@ -22057,6 +22057,77 @@ function closeIllustratorBrowser(force=false){
   handle.addEventListener('lostpointercapture',reset);
   dialog.addEventListener('close',reset);
 })();
+// Match the hub sheets: a downward touch from anywhere in the gallery
+// can dismiss it only when the actual card list is already at scroll top.
+(function installIllustratorGalleryPullDismissal(){
+  const dialog=document.getElementById('illustratorBrowser'),pane=document.getElementById('illustratorGridPane');
+  const scroller=pane?.querySelector('.illustrator-browser-scroll');
+  if(!dialog||!scroller)return;
+  let gesture=null,closingTimer=null,suppressClickUntil=0;
+  const reset=()=>{
+    gesture=null;
+    dialog.classList.remove('illustrator-pulling');
+    dialog.style.removeProperty('--illustrator-pull-y');
+  };
+  const cancel=()=>{
+    if(!gesture)return;
+    if(gesture.dragging)suppressClickUntil=Date.now()+350;
+    reset();
+  };
+  dialog.addEventListener('touchstart',event=>{
+    if(closingTimer!==null)return;
+    if(gesture?.dragging){cancel();return;}
+    suppressClickUntil=0;
+    gesture=null;
+    if(!dialog.open||pane.hidden||event.touches.length!==1||scroller.scrollTop>1||
+       event.target.closest('#illustratorPullHandle,#illustratorBrowserClose,input,select,textarea,a,[contenteditable]'))return;
+    const touch=event.touches[0];
+    gesture={id:touch.identifier,x:touch.clientX,y:touch.clientY,dragging:false};
+  },{passive:true});
+  dialog.addEventListener('touchmove',event=>{
+    if(!gesture)return;
+    if(event.touches.length!==1||pane.hidden||scroller.scrollTop>1){cancel();return;}
+    const touch=event.touches[0];if(touch.identifier!==gesture.id){cancel();return;}
+    const dy=touch.clientY-gesture.y,dx=touch.clientX-gesture.x;
+    if(!gesture.dragging){
+      if(Math.abs(dx)>8&&Math.abs(dx)>=Math.abs(dy)||dy<-8){cancel();return;}
+      if(dy<8||dy<=Math.abs(dx)*1.2)return;
+      if(!event.cancelable){cancel();return;}
+      gesture.dragging=true;
+      dialog.classList.add('illustrator-pulling');
+    }
+    if(event.cancelable)event.preventDefault();
+    dialog.style.setProperty('--illustrator-pull-y',Math.max(0,dy)+'px');
+  },{passive:false});
+  dialog.addEventListener('touchend',event=>{
+    if(!gesture)return;
+    const touch=Array.from(event.changedTouches||[]).find(t=>t.identifier===gesture.id);
+    if(!touch){cancel();return;}
+    const dy=touch.clientY-gesture.y,dx=touch.clientX-gesture.x;
+    const dismiss=gesture.dragging&&!pane.hidden&&scroller.scrollTop<=1&&dy>=70&&dy>Math.abs(dx)*1.2;
+    if(gesture.dragging)suppressClickUntil=Date.now()+350;
+    gesture=null;
+    dialog.classList.remove('illustrator-pulling');
+    if(dismiss){
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){reset();closeIllustratorBrowser();return;}
+      dialog.style.setProperty('--illustrator-pull-y','calc(100dvh + 20px)');
+      closingTimer=setTimeout(()=>{
+        closingTimer=null;reset();
+        if(dialog.open&&!pane.hidden)closeIllustratorBrowser();
+      },180);
+    }else reset();
+  },{passive:true});
+  dialog.addEventListener('touchcancel',cancel,{passive:true});
+  dialog.addEventListener('click',event=>{
+    if(closingTimer!==null||Date.now()<suppressClickUntil){
+      event.preventDefault();event.stopImmediatePropagation();
+      suppressClickUntil=0;
+    }
+  },true);
+  dialog.addEventListener('close',()=>{
+    clearTimeout(closingTimer);closingTimer=null;suppressClickUntil=0;reset();
+  });
+})();
 function filterIllustratorBrowserRows(rows,value){
   const query=String(value||'').trim().toLowerCase().replace(/^#(?=[a-z0-9!?])/,'');
   // A Yellow A or Gallery card is searchable by its historical source name

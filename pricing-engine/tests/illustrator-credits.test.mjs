@@ -130,3 +130,25 @@ test('illustrator pull-down handle shares close/back behavior without capturing 
  events.pointerdown(ev(50,100));events.pointermove(ev(51,200));events.pointerup(ev(51,200));assert.equal(closes,1);assert.equal(style.size,0);assert.equal(classes.size,0);
  assert.match(extractPreviewHelper('closeIllustratorBrowser'),/closeIllustratorPreview\(\);return/);
 });
+
+test('gallery pulls from card or header only at scroll top; taps, upward scroll and preview stay independent',()=>{
+ const start=source.indexOf('(function installIllustratorGalleryPullDismissal(){'),end=source.indexOf('\n})();',start)+6;
+ const events={},style=new Map(),classes=new Set(),scroller={scrollTop:0},pane={hidden:false,querySelector:()=>scroller};
+ let closes=0,timer=null;
+ const dialog={open:true,style:{setProperty:(k,v)=>style.set(k,v),removeProperty:k=>style.delete(k)},classList:{add:k=>classes.add(k),remove:k=>classes.delete(k)},addEventListener:(k,v)=>events[k]=v};
+ const c={document:{getElementById:id=>id==='illustratorBrowser'?dialog:pane},window:{matchMedia:()=>({matches:false})},setTimeout:fn=>{timer=fn;return 1;},clearTimeout:()=>{timer=null;},closeIllustratorBrowser:()=>{closes++;dialog.open=false;}};
+ vm.createContext(c);vm.runInContext(source.slice(start,end),c);
+ let prevented=0;
+ const ev=(x,y,excluded=false)=>({target:{closest:()=>excluded},touches:[{identifier:1,clientX:x,clientY:y}],changedTouches:[{identifier:1,clientX:x,clientY:y}],cancelable:true,preventDefault:()=>prevented++,stopImmediatePropagation(){}});
+ events.touchstart(ev(50,100));events.touchmove(ev(50,65));events.touchend(ev(50,65));assert.equal(prevented,0);
+ scroller.scrollTop=20;events.touchstart(ev(50,100));events.touchmove(ev(50,210));events.touchend(ev(50,210));assert.equal(closes,0);assert.equal(prevented,0);
+ scroller.scrollTop=0;
+ pane.hidden=true;events.touchstart(ev(50,100));events.touchmove(ev(50,210));events.touchend(ev(50,210));assert.equal(prevented,0);pane.hidden=false;
+ events.touchstart(ev(50,100,true));events.touchmove(ev(50,210));events.touchend(ev(50,210));assert.equal(prevented,0);
+ events.touchstart(ev(50,100));events.touchmove(ev(155,140));events.touchend(ev(155,140));assert.equal(prevented,0);
+ events.touchstart(ev(50,100));events.touchmove(ev(50,128));assert.equal(style.get('--illustrator-pull-y'),'28px');events.touchend(ev(50,128));assert.equal(style.size,0);assert.equal(closes,0);
+ const pre=prevented;events.click(ev(50,128));assert.equal(prevented,pre+1);
+ events.touchstart(ev(50,100));events.touchend(ev(50,100));const tap=prevented;events.click(ev(50,100));assert.equal(prevented,tap);
+ events.touchstart(ev(50,100));events.touchmove(ev(50,210));events.touchcancel();assert.equal(style.size,0);assert.equal(closes,0);
+ events.touchstart(ev(50,100));events.touchmove(ev(50,210));events.touchend(ev(50,210));assert.equal(style.get('--illustrator-pull-y'),'calc(100dvh + 20px)');assert.equal(closes,0);timer();assert.equal(closes,1);assert.equal(style.size,0);
+});
