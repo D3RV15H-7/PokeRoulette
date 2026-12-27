@@ -734,8 +734,11 @@ test('same-name promo artworks use independently numbered exact corrections, nev
 test('registered artwork resolves exact GG and McDonalds fronts without crossing names or numbers',async()=>{
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');const start=html.indexOf('const REGISTERED_CARD_FRONTS'),end=html.indexOf('function getCardArtworkSources',start);
  const c={AUDITED_ARTWORK_SET_ALIASES:{swsh12pt5gg:'swsh12.5gg'}};vm.createContext(c);vm.runInContext(html.slice(start,end),c);
+ const data=JSON.parse(await readFile('data/independent-catalogue-v1.json','utf8'));
  for(const [set,number] of [['swsh12pt5gg','GG30'],['mcd16','6'],['mcd18','4'],['mcd19','6']]){
-  const r=c.registeredCardFronts({set:{id:set},number,name:'Pikachu'});assert.ok(r.small.length,set);assert.ok(r.small[0].includes('/'+number+'.png'));
+  const r=c.registeredCardFronts({set:{id:set},number,name:'Pikachu'});assert.ok(r.small.length,set);
+  const expected=data.cardsBySet[set].find(v=>v.number===number&&v.name==='Pikachu');
+  assert.equal(r.small[0],expected.images.small);assert.equal(r.large[0],expected.images.large);
   assert.equal(c.registeredCardFronts({set:{id:set},number,name:'Raichu'}).small.length,0);
  }
 });

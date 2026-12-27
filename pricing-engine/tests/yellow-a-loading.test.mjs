@@ -36,6 +36,7 @@ assert.equal(result.getYellowAArtworkSources({...shaymin,name:zoroark.name}),nul
 assert.equal(result.getYellowAArtworkSources({...shaymin,number:'77'}),null);
 for (const card of cards){
  const art=result.getYellowAArtworkSources(card);
+ if(card.id==='sm9-152a'){assert.equal(art.small.length,0);assert.equal(art.large.length,0);assert.equal(card.smallImg,'');continue;}
  assert.equal(art.small[0],card.smallImg);
  assert.equal(art.large[0],card.largeImg);
  assert.equal(art.small[1],card.largeImg);

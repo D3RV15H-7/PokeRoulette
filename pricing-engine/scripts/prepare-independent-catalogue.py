@@ -34,6 +34,11 @@ def prepare(source, output, compatibility=None):
                 raise ValueError("Unexpected stable collection ID")
             if not (card.get('sourceCard') or card.get('tcgdexId')):
                 raise ValueError("Missing independently sourced identity")
+            if card['id'].lower() == 'sm9-152a':
+                # CardCorpus's only front is the Staff-printing alias, not
+                # the non-Staff physical card. Do not display the wrong stamp.
+                card['images'] = {}
+                card['artworkUnavailable'] = True
             ids.append(card['id'])
     if len(ids) != EXPECTED or len(set(ids)) != EXPECTED:
         raise ValueError("Incomplete or duplicate catalogue IDs")

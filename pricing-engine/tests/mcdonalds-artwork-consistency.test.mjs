@@ -49,9 +49,9 @@ test('a higher-resolution scan from the grid provider precedes a different digit
  const small='https://tcgplayer-cdn.tcgplayer.com/product/614371_200w.jpg';
  const large='https://tcgplayer-cdn.tcgplayer.com/product/614371_in_1000x1000.jpg';
  const other='https://assets.tcgdex.net/en/mc/2024sv/2/high.webp';
- const c=vm.createContext({canonicalTcgArtworkUrl:x=>x,getMcDonaldsCardArtworkIdentity:match,
+ const c=vm.createContext({URL,canonicalTcgArtworkUrl:x=>x,getMcDonaldsCardArtworkIdentity:match,
   getUnalignedCardArtworkSources:()=>({small:[small],large:[other,large]})});
- vm.runInContext(html.slice(start,end),c);
+ vm.runInContext(html.slice(html.indexOf('function isRetiredCardArtworkSource('),html.indexOf('function canonicalTcgArtworkUrl('))+html.slice(start,end),c);
  const card={id:'2024sv-2',setId:'2024sv',number:'002/015',name:'Pikachu'};
  assert.equal(match(card)?.id,'mcd24');
  assert.equal(c.getCardArtworkSources(card).large[0],large);
