@@ -44,6 +44,7 @@ test('set details Cards shows every collectible version including unpriced ones'
  assert.match(elements.zoomSetDetailsCounts.innerHTML,/<small>Cards<\/small><strong>–<\/strong>/);
  c.paintZoomSetDetails(state,summary);
  const counts=elements.zoomSetDetailsCounts.innerHTML;
+ assert.deepEqual([...counts.matchAll(/<small>([^<]+)<\/small>/g)].map(m=>m[1]),['Base','Reverse','Alternate','Cards']);
  for(const [label,n] of [['Cards',205],['Base',120],['Reverse',74],['Alternate',11]])assert.ok(counts.includes('<small>'+label+'</small><strong>'+n+'</strong>'),label);
  assert.match(elements.zoomSetDetailsValues.innerHTML,/204\/205 priced/);
  assert.match(elements.zoomSetDetailsStatus.textContent,/unpriced versions excluded/);

@@ -23486,8 +23486,8 @@ function paintZoomSetDetails(state,summary,partial=false){
 }
 function paintSetDetailsContent(counts,values,status,summary,partial=false){
   const count=(label,value)=>'<span><small>'+label+'</small><strong>'+value+'</strong></span>';
-  counts.innerHTML=count('Cards',summary?summary.all.total:'–')+
-    count('Base',summary?summary.base.total:'–')+count('Reverse',summary?summary.reverse.total:'–')+count('Alternate',summary?summary.alternative.total:'–');
+  counts.innerHTML=count('Base',summary?summary.base.total:'–')+count('Reverse',summary?summary.reverse.total:'–')+
+    count('Alternate',summary?summary.alternative.total:'–')+count('Cards',summary?summary.all.total:'–');
   const value=(label,group)=>'<span><small>'+label+'</small><strong>'+(group?(group.priced?zoomSetDetailsMoney(group.pence):'N/A'):'…')+'</strong><small>'+(group?group.priced+'/'+group.total+' priced':'')+'</small></span>';
   values.innerHTML=value('Base value',summary?.base)+value('All versions',summary?.all);
   status.textContent=summary?(partial?'Partial checklist · priced subtotal only':summary.all.priced<summary.all.total?'GBP estimates · unpriced versions excluded':'GBP estimated market values'):'Loading set checklist and prices…';
