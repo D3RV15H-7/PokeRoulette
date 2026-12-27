@@ -5432,7 +5432,7 @@ html body .modal.dock-page-leaving {
     <input
       type="text"
       id="sInput"
-      placeholder="Search by Pokémon, Dex # or Type etc"
+      placeholder="Pokémon, Dex #, Type or Rarity"
       autocomplete="off"
       oninput="handleSearch(this.value)"
     />
@@ -6022,7 +6022,7 @@ html body .modal.dock-page-leaving {
     <div class="info-content info-accordion" id="infoAccordion">
       <details class="info-accordion-card info-card-0">
         <summary class="info-accordion-summary"><span class="info-accordion-icon" aria-hidden="true">◉</span><span class="info-accordion-heading"><strong>PokéRoulette Wheel</strong><small>Spin, search and discover Pokémon.</small></span><span class="info-accordion-chevron" aria-hidden="true"></span></summary>
-        <div class="info-accordion-detail"><p>Tap the Poké Ball or swipe to spin. Search by Pokémon name, Pokédex number or use the built in SmartSearch function. Explore evolutions, card artwork, previews and sharing.</p>
+        <div class="info-accordion-detail"><p>Tap the Poké Ball or swipe to spin. Search by Pokémon name, Pokédex number, type or rarity using SmartSearch. Explore evolutions, card artwork, previews and sharing.</p>
         <p><strong style="color:#22c55e !important;">Green counts:</strong> loaded / saved.<br><strong style="color:#facc15 !important;">Yellow counts:</strong> partial / loading.</p>
         <p>Pokémon data:<br>&nbsp;&nbsp;&nbsp;<strong style="color:#ef4444 !important;">PokéAPI</strong> = Pokémon data and sprites.<br>&nbsp;&nbsp;&nbsp;<strong style="color:#ef4444 !important;">TCGdex</strong> = live card catalogue and imagery.<br>&nbsp;&nbsp;&nbsp;<strong style="color:#ef4444 !important;">CardCorpus</strong> = historical card catalogue and printing scans for alternate/promos.</p></div>
       </details>
@@ -25827,11 +25827,8 @@ function handleSearch(val) {
     'Lightning','Psychic','Fighting','Darkness','Metal','Dragon','Fairy','Colorless',
     'Normal','Ice','Ground','Flying','Poison','Bug','Rock','Ghost',
     'V','VMAX','VSTAR','V-Union','GX','ex','BREAK','Holo','Non Holo','Reverse','Reverse Holo',
-    'Cosmos Holo','Stamped','Full Art','Illustration Rare',
-    'Special Illustration Rare','Hyper Rare','Gold'];
-  const smartSuggestions=smartTerms.filter(term=>
-    term.toLowerCase().startsWith(query) && (query.length>=2 || term.toLowerCase()===query)
-  ).slice(0,5);
+    'Cosmos Holo','Stamped','Full Art','Gold',...smartRarityLabels()];
+  const smartSuggestions=smartSearchSuggestions(smartTerms,query);
   // Nothing found
   if (!m.length && !smartSuggestions.length) {
     l.innerHTML = `
@@ -26081,11 +26078,50 @@ function smartScheduleRender(){
   smartSearchRenderPending=true;
   requestAnimationFrame(()=>{smartSearchRenderPending=false;smartSearchRender();});
 }
-function smartSearchTerm(query) { return SMART_SEARCH_TERMS.test(String(query || '').trim()); }
+// Rarity search uses the same exact classification as the card's rarity key.
+// Do not use substring matching: Rare, Ultra Rare, IR and SIR are distinct.
+function smartRarityKey(value) {
+  const key=String(value||'').toLowerCase().replace(/\s*\((?:ir|sir)\)\s*$/,'').replace(/[-_]/g,' ').replace(/\s+/g,' ').trim();
+  const aliases={ir:'illustration rare',sir:'special illustration rare',ur:'ultra rare',hr:'hyper rare',
+    'rare holo':'holo rare','rare holofoil':'holo rare','rare holo v':'holo rare v','rare holo vmax':'holo rare vmax','rare holo vstar':'holo rare vstar',
+    'holo rare ex':'rare holo ex','holo rare gx':'rare holo gx','holo rare lv.x':'rare holo lv.x',
+    'rare break':'break rare','ace spec':'ace spec rare','black star promo':'promo','black & white rare':'black white rare'};
+  return aliases[key]||key;
+}
+let smartRarityLabelCache=null,smartRarityKeyCache=null;
+function smartRarityLabels() {
+  if(smartRarityLabelCache)return smartRarityLabelCache;
+  const labels=ZOOM_RARITY_ORDER.map(key=>key.replace(/\s*\((?:ir|sir)\)$/,'').replace(/\b[a-z]/g,c=>c.toUpperCase())
+    .replace(/\b(?:Ace Spec|Rgb|Gx|Ex|Vmax|Vstar|Lv\.X|Legend|Break)\b/g,x=>x.toUpperCase()==='LV.X'?'Lv.X':x.toUpperCase()));
+  return smartRarityLabelCache=[...new Map(labels.map(label=>[smartRarityKey(label),label])).values()];
+}
+function smartRarityQuery(query) {
+  const key=smartRarityKey(query);
+  if(!smartRarityKeyCache)smartRarityKeyCache=new Set(smartRarityLabels().map(smartRarityKey));
+  return smartRarityKeyCache.has(key)?key:null;
+}
+function smartSearchSuggestions(terms,query) {
+  const q=String(query||'').toLowerCase().trim(),rarity=smartRarityQuery(q);
+  return [...new Set(terms)].filter(term=>
+    (term.toLowerCase().startsWith(q)&&(q.length>=2||term.toLowerCase()===q)) ||
+    (rarity&&smartRarityKey(term)===rarity)
+  ).sort((a,b)=>Number(b.toLowerCase()===q)-Number(a.toLowerCase()===q)||
+    Number(!!rarity&&smartRarityKey(b)===rarity)-Number(!!rarity&&smartRarityKey(a)===rarity)).slice(0,5);
+}
+function smartSearchRarityMatches(card,query) {
+  const key=smartRarityQuery(query);
+  if(!key)return false;
+  const row=resolveZoomRarityGuideRow(card);
+  return !!row&&smartRarityKey(row[0])===key;
+}
+function smartSearchTerm(query) {
+  return SMART_SEARCH_TERMS.test(String(query||'').trim())||!!smartRarityQuery(query);
+}
 function smartSearchText(value) { return typeof value === 'string' ? value : (value?.name || ''); }
 function smartSearchCardMatches(card, query) {
   const q = query.toLowerCase().trim();
   const name = String(card.name || '').toLowerCase();
+  if(smartRarityQuery(q)) return smartSearchRarityMatches(card,q);
   const rarity = smartSearchText(card.rarity || card.rarityName).toLowerCase();
   const cardTypes = [card.types, card.type, card.energyType, card.energyTypes, card.category, card.supertype]
     .flatMap(v => Array.isArray(v) ? v : [v]).map(smartSearchText).map(v => String(v).toLowerCase());
@@ -26106,8 +26142,7 @@ function smartSearchCardMatches(card, query) {
     catch (_) { return false; }
   }
   if (q === 'gold') return /gold|hyper rare/i.test(rarity + ' ' + name);
-  if (['full art','illustration rare','special illustration rare','hyper rare'].includes(q))
-    return rarity.includes(q) || name.includes(q);
+  if (q === 'full art') return rarity.includes(q) || name.includes(q);
   // Regional forms are card-name searches, not a single Pokédex species.
   // Accept both "Alolan Vulpix" and "Vulpix (Alolan)" naming conventions.
   const regionAliases={alola:'alolan',galar:'galarian',hisui:'hisuian',paldea:'paldean'};
@@ -26265,6 +26300,11 @@ async function openSmartSearch(query) {
   });
   document.getElementById('sList')?.style && (document.getElementById('sList').style.display='none');
   try {
+    if(smartRarityQuery(query)){
+      overlay.querySelector('#smartSearchStatus').textContent='Loading verified rarities…';
+      await loadPublishedCardRarities();
+      if(session!==smartSearchSession)return;
+    }
     const sets=dedupeVerifiedSetOverview(normalize30thCatalogueSets(await fetchPhysicalTcgSets()));
     if(session!==smartSearchSession)return;
     const status=overlay.querySelector('#smartSearchStatus');
@@ -26302,7 +26342,7 @@ function submitSearch() {
   if (!input) return;
   const query = input.value .trim() .toLowerCase();
   if (!query) return;
-  if (smartSearchTerm(query)) { openSmartSearch(query); return; }
+  if (smartSearchTerm(query)) { input.blur(); openSmartSearch(query); return; }
   // Search directly by National Dex number
   if (/^\d+$/.test(query)) {
     const id = parseInt(query, 10);
