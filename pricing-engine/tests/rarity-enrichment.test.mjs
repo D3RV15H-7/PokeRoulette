@@ -439,8 +439,9 @@ test('30th Celebration resolves all 161 main and RGB cards to eight real rarity 
     assert.equal(list.children.length,8);
     const future=list.children.find(r=>r.children[1].textContent==='Futuristic Rare').children[0];
     assert.equal(future.className,'tcg-rarity-guide-symbol future-pair');
-    assert.deepEqual(future.children[0].children.map(group=>group.children[0].attributes.fill),['#a955d0','none','#15b89b']);
-    assert.equal(future.children[0].children[1].children[0].attributes.d,'M4 12 L10 2');
+    const [mark,defs]=future.children[0].children;
+    assert.match(mark.children[0].attributes.fill,/^url\(#rarity-future-gradient-/);
+    assert.deepEqual(defs.children[0].children.map(stop=>stop.attributes['stop-color']),['#15b89b','#a955d0']);
     assert.equal(list.children.find(r=>r.attributes['aria-current']==='true').children[1].textContent,label);
     btn.listeners.click();
   }
@@ -655,4 +656,26 @@ test('set name toggles only the tooltip; the tooltip opens only for the current 
  assert.equal(tooltip.hidden,true);assert.equal(button.attributes['aria-expanded'],'false');
  modal.style.display='none';c.toggleZoomSetTooltip();assert.equal(tooltip.hidden,true);
  assert.match(source,/if \(!card \|\| zoomSetTooltipCard !== card.id \|\| document.getElementById\('tcgZoomModal'\)/);
+});
+
+
+test('reference rarity icons use staggered pairs, white outlines and distinct special silhouettes',()=>{
+ const icon=(row)=>sandbox.createZoomRarityGuideSymbol(row).children[0];
+ for(const [label,colour,fill] of [['Double Rare','ink','#191c23'],['Ultra Rare','silver','#aeb4bb'],['Special Illustration Rare (SIR)','gold','#ffbe29']]){
+   const svg=icon([label,'★★',colour,label.toLowerCase()]);
+   assert.equal(svg.attributes.viewBox,'0 0 17 14');
+   assert.equal(svg.children[0].attributes.transform,'translate(.5 .7) scale(.65)');
+   assert.equal(svg.children[1].attributes.transform,'translate(7.4 4.0) scale(.65)');
+   for(const group of svg.children){assert.equal(group.children[0].attributes.fill,fill);assert.equal(group.children[0].attributes.stroke,'#fff');}
+ }
+ const white=icon(['Holo Rare','★','silver','legacy silver star']).children[0].children[0];
+ assert.equal(white.attributes.fill,'#ffffff');assert.equal(white.attributes.stroke,'#171a20');
+ const gold=icon(['Illustration Rare','★','gold','illustration rare']).children[0].children[0];
+ assert.equal(gold.attributes.fill,'#ffbe29');assert.equal(gold.attributes.stroke,'#fff');
+ const mega=icon(['Mega Hyper Rare','✧','gold','mega hyper rare']).children[0];
+ assert.equal(mega.children.length,2);assert.ok(mega.children.every(p=>p.attributes.stroke==='#ffc32f'));
+ const pikachu=icon(['Pikachu Rare','P','pikachu-rare','pikachu rare']).children[0];
+ assert.equal(pikachu.children.length,3);assert.ok(pikachu.children.every(p=>p.attributes.fill==='#fff'));
+ const rgb=icon(['RGB Rare','R','rgb-rare','rgb rare']).children[0];
+ assert.deepEqual(rgb.children.slice(1,4).map(p=>p.attributes.fill),['#f03331','#1bb352','#2465c7']);
 });
