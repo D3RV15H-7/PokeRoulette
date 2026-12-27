@@ -6148,31 +6148,67 @@ function getYellowASplitOwnershipKey(card) {
 function isAmbiguousLegacyOwnershipKey(key) {
   // An old number-only tick cannot tell us which card the user owned.
   // Retain it in storage, but don't auto-select either printing or count it.
+  if (['fp_blackbolt_60','fp_unseenforces_','fp_exunseenforces_'].includes(String(key||'').split('__')[0].toLowerCase())) return true;
   const match = /^fp_yellowaalternate_0*(\d+[ab])(?:__.*)?$/i.exec(String(key || ''));
   return Boolean(match && YELLOW_A_SHARED_NUMBERS.has(match[1].toLowerCase()));
 }
-function getCardFingerprint(card) {
-  if (!card) return '';
+// Only the independently reviewed, exact stable IDs may acquire historical app
+// collection keys. No alias is accepted solely from matching a card number.
+let independentCollectionCompatibility = Object.create(null);
+let independentCollectionCardsByFingerprint = new Map();
+function independentCollectionNumber(value) {
+  return String(value || '').trim().toUpperCase().split('/')[0]
+    .replace(/%3F/g,'?').replace(/%21/g,'!').replace(/^([A-Z]*)0+(?=\d)/,'$1');
+}
+function independentCollectionIdentity(card, natural) {
+  const row=independentCollectionCompatibility[String(card?.id||'').toLowerCase()];
+  if (!row || !row[3].includes(natural)) return null;
+  const number=independentCollectionNumber(card.number||card.localId);
+  if (!row[1].some(n=>independentCollectionNumber(n)===number) ||
+      !row[0].some(n=>normalizePokemonCardName(n)===normalizePokemonCardName(card.name))) return null;
+  return row;
+}
+function getCardFingerprint(card, all = false) {
+  const finish=natural=>{
+    if(!natural)return all?[]:'';
+    const id=String(card?.id||'').toLowerCase();
+    let canonical=natural;
+    if (['ex10-!','ex10-?'].includes(id)) canonical='fp_exunseenforces_unown_id_'+(id.endsWith('!')?'exclamation':'question');
+    if (['zsv10pt5-60','sv10.5b-060','sv10.5b-60'].includes(id)) canonical='fp_blackbolt_60_id_escavalier';
+    const compatibility=typeof independentCollectionIdentity==='function'?independentCollectionIdentity(card,natural):null;
+    if (compatibility?.[2]) canonical=compatibility[2];
+    if(!all)return canonical;
+    const letter=typeof reviewedUnseenUnownSymbol==='function' && reviewedUnseenUnownSymbol(card);
+    const earlier=letter && /^[A-Z]$/i.test(letter)?['fp_unseenforces_'+letter.toLowerCase(),'fp_exunseenforces_'+letter.toLowerCase()]:[];
+    return [...new Set([canonical,natural,...(compatibility?.[3]||[]),...earlier])]
+      .filter(key=>key&&(typeof isAmbiguousLegacyOwnershipKey!=='function'||!isAmbiguousLegacyOwnershipKey(key)));
+  };
+  if (!card) return finish('');
   const promo = getSupplementalPromoCard(card);
-  if (promo && promo.setId !== 'ex5.5') return `fp_standalone_${promo.id}`;
+  if (promo && promo.setId !== 'ex5.5') return finish(`fp_standalone_${promo.id}`);
   const reprint = get30thClassicCollectionKey(card);
-  if (reprint) return `fp_${reprint}`;
+  if (reprint) return finish(`fp_${reprint}`);
   const classic = getClassicCollectionIdentity(card);
-  if (classic) return `fp_celebrationsclassiccollection_${classic.key}`;
+  if (classic) return finish(`fp_celebrationsclassiccollection_${classic.key}`);
   const yellowA = getYellowASplitOwnershipKey(card);
-  if (yellowA) return yellowA;
+  if (yellowA) return finish(yellowA);
   const cleanSet = String(card.setName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   // The TCGdex price and collection ID historically use %3F. Keep that
   // fingerprint when another catalogue spells the same printed number '?'.
   const unown=typeof reviewedUnseenUnownSymbol==='function' && reviewedUnseenUnownSymbol(card);
   const cleanNum = unown==='?' ? '3f' : String(card.number || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  return `fp_${cleanSet}_${cleanNum}`;
+  return finish(`fp_${cleanSet}_${cleanNum}`);
 }
 
 function getCardOwnershipKeys(card) {
   if (!card) return [];
   const id = String(card.id || '').trim();
-  const keys = [id, id.toLowerCase(), getCardFingerprint(card)];
+  const keys = [id, id.toLowerCase(), ...[].concat(getCardFingerprint(card,true))];
+  const symbol=typeof reviewedUnseenUnownSymbol==='function' && reviewedUnseenUnownSymbol(card);
+  if(symbol) {
+    keys.push('ex10-'+symbol,'ex10-'+symbol.toLowerCase());
+    if(symbol==='?')keys.push('ex10-%3F','ex10-%3f');
+  }
   if (get30thClassicCollectionKey(card)) return [...new Set(keys.filter(Boolean))];
   const classic = getClassicCollectionIdentity(card);
   if (classic) {
@@ -6185,7 +6221,7 @@ function getCardOwnershipKeys(card) {
     keys.push(`fp_celebrationsclassiccollection_${ccNumber.toLowerCase()}`);
   }
   keys.push(...getPromoOwnershipKeys(card));
-  return [...new Set(keys.filter(Boolean))];
+  return [...new Set(keys.filter(key=>key&&!isAmbiguousLegacyOwnershipKey(key)))];
 }
 
 function getPromoOwnershipKeys(card) {
@@ -6346,7 +6382,7 @@ const KNOWN_SETS = {
   'swsh10tg': 'Astral Radiance TG', 'pgo': 'Pokémon GO', 'swsh11': 'Lost Origin', 'swsh11tg': 'Lost Origin TG', 
   'swsh12': 'Silver Tempest', 'swsh12tg': 'Silver Tempest TG', 'swsh12pt5': 'Crown Zenith', 
   'swsh12pt5gg': 'Crown Zenith Galarian Gallery', 'crzgg': 'Crown Zenith Galarian Gallery', 
-  'sv1': 'Scarlet & Violet', 'sv01': 'Scarlet & Violet', 'sve': 'Scarlet & Violet', 'sv1en': 'Scarlet & Violet',
+  'sv1': 'Scarlet & Violet', 'sv01': 'Scarlet & Violet', 'sve': 'Scarlet & Violet Energies', 'sv1en': 'Scarlet & Violet',
   'sv2': 'Paldea Evolved', 'sv02': 'Paldea Evolved', 'pal': 'Paldea Evolved', 'sv2en': 'Paldea Evolved',
   'sv3': 'Obsidian Flames', 'sv03': 'Obsidian Flames', 'obf': 'Obsidian Flames', 'sv3en': 'Obsidian Flames',
   'sv03.5': '151', 'sv3pt5': '151', 'mew': '151', 'me151': '151',
@@ -6490,12 +6526,13 @@ function getSetCardVariantKey(card, variant) {
   return `${fingerprint}__${variant}`;
 }
   
+function getCompatibleSetCardVariantKeys(card, variant) {
+  if (!getSetCardVariantKey(card,variant)) return [];
+  return [].concat(getCardFingerprint(card,true)).map(key=>key+'__'+variant);
+}
 function isSetCardVariantOwned(card, variant) {
-  const key = getSetCardVariantKey(card, variant);
-  return Boolean(
-    key &&
-    memSetCardVariants.has(key)
-  );
+  if (!getSetCardVariantKey(card,variant)) return false;
+  return [].concat(getCardFingerprint(card,true)).some(key=>memSetCardVariants.has(key+'__'+variant));
 }
 // v141: keep physical printing identities, rather than grouping them as Other.
 let setVariantOwnershipIndex = null;
@@ -6525,7 +6562,7 @@ function getOwnedSetCardVariants(card) {
     setVariantOwnershipIndex = { ref: memSetCardVariants, size: memSetCardVariants.size, byCard };
   }
   // Keep old ownership keys stored for compatibility, but leave out excluded versions.
-  return [...(setVariantOwnershipIndex.byCard.get(fingerprint) || [])]
+  return [...new Set([].concat(getCardFingerprint(card,true)).flatMap(fp=>setVariantOwnershipIndex.byCard.get(fp)||[]))]
     .filter(key => !isExcludedJumboVariantOption({key}) && !isExcludedReviewedVariantKey(card,key));
 }
 function normaliseVariantToken(value) {
@@ -10023,7 +10060,7 @@ function migrateLegacySetCardOwnership(cards) {
     const legacyOwned = Boolean(
       (rawId && memSetCardCol.has(rawId)) ||
       (originalId && memSetCardCol.has(originalId)) ||
-      (fingerprint && memSetCardCol.has(fingerprint))
+      [].concat(getCardFingerprint(card,true)).some(key=>memSetCardCol.has(key))
     );
     if (!legacyOwned) return;
     // Preserve an old tick as Standard unless this card already has
@@ -10037,7 +10074,7 @@ function migrateLegacySetCardOwnership(cards) {
     }
     if (rawId && memSetCardCol.delete(rawId)) changed = true;
     if (originalId && memSetCardCol.delete(originalId)) changed = true;
-    if (fingerprint && memSetCardCol.delete(fingerprint)) changed = true;
+    for (const key of [].concat(getCardFingerprint(card,true))) if (memSetCardCol.delete(key)) changed = true;
   });
   if (changed) {
     saveLocalState();
@@ -10062,11 +10099,7 @@ function isSetCardCollected(card) {
     return true;
   }
 
-  const fingerprint = getCardFingerprint(card);
-  return Boolean(
-    fingerprint &&
-    memSetCardCol.has(fingerprint)
-  );
+  return [].concat(getCardFingerprint(card,true)).some(fingerprint=>memSetCardCol.has(fingerprint));
 }  
 
 function readStoredCollection(key) {
@@ -10212,10 +10245,10 @@ function toggleSetCardVariant(card, variant) {
   playTick();
   const key = getSetCardVariantKey(card, variant);
   if (!key) return;
-  const wasOwned = memSetCardVariants.has(key);
+  const wasOwned = isSetCardVariantOwned(card,variant);
   if (!wasOwned && !requireCollectionSignIn()) return;
   if (wasOwned) {
-    memSetCardVariants.delete(key);
+    for (const alias of getCompatibleSetCardVariantKeys(card,variant)) memSetCardVariants.delete(alias);
   } else {
     memSetCardVariants.add(key);
   }
@@ -11986,7 +12019,7 @@ async function fetchPromoCatalogueCards(setId, forceRefresh = false) {
     catch (error) {}
   }
   const sources = await Promise.allSettled([
-    fetchLegacySetCards(setId, deadline),
+    fetchIndependentSetCards(setId, deadline),
     fetchJsonWithRetry(`https://api.tcgdex.net/v2/en/sets/${encodeURIComponent(dexSetId)}`, { deadline, timeoutMs: 6500 }, 1)
   ]);
   const merged = new Map();
@@ -12859,7 +12892,7 @@ async function refreshTcgArtworkMetadata(card) {
   const deadline = Date.now()+7500;
   const tasks = [getTcgDexCardDetail(dexId, deadline, true)];
   if (/^[a-z0-9]+$/i.test(pokemonSet)) {
-    tasks.push(fetchLegacyCardDetail(pokemonSet,number,card.name,deadline));
+    tasks.push(fetchIndependentCardDetail(pokemonSet,number,card.name,deadline));
   }
   const results = await Promise.allSettled(tasks);
   for (const result of results) {
@@ -13459,7 +13492,7 @@ function flushDeferredCataloguePaint() {
 // Preserve historical IDs for exact matches; a current live checklist can
 // add new numbers, while a source disagreement at the same number is not
 // silently interpreted as another physical printing.
-function mergeLegacyAndLiveSetCards(archive,live) {
+function mergeIndependentAndLiveSetCards(archive,live) {
   if(!archive.length)return live;
   if(!live.length)return archive;
   const byNumber = new Map();
@@ -13488,7 +13521,7 @@ function mergeLegacyAndLiveSetCards(archive,live) {
 async function fetchFastSetCards(setId) {
   const deadline = Date.now() + 16000;
   for (let attempt = 0; attempt < 2; attempt++) {
-    const primary = fetchLegacySetCards(setId, deadline);
+    const primary = fetchIndependentSetCards(setId, deadline);
     const secondary = (async () => {
       const dexSet = await findTcgDexSetForPokemonTcgSet(setId, activeTcgSet?.id === setId ? activeTcgSet.name : KNOWN_SETS[setId]);
       if (!dexSet?.id) throw new Error('Set not available from TCGdex');
@@ -13506,7 +13539,7 @@ async function fetchFastSetCards(setId) {
     const [historical,current]=await Promise.allSettled([primary,secondary]);
     const a=historical.status==='fulfilled'?historical.value:[];
     const b=current.status==='fulfilled'?current.value:[];
-    if(a.length||b.length)return mergeLegacyAndLiveSetCards(a,b);
+    if(a.length||b.length)return mergeIndependentAndLiveSetCards(a,b);
     if(attempt===1||Date.now()+1000>=deadline)throw Error('Card services unavailable');
     await new Promise(resolve=>setTimeout(resolve,600));
   }
@@ -13756,21 +13789,21 @@ async function fetchWithRetry(url, options = {}, retries = 2) {
   return { ok: true, json: async () => json };
 }
 
-// Frozen compatibility source for the retiring Pokémon TCG API. TCGdex
-// remains the live catalogue; the archive retains older provider IDs/rarity
-// and exact image references, not stale prices or invented printing data.
-const LEGACY_CATALOGUE_REVISION = '90f27d0e14cefe48ccb2b8922a7a356b2fcf0072';
-let legacyCatalogue = null, legacyCatalogueRequest = null;
-async function loadLegacyCatalogue(deadline = Date.now() + 20000) {
-  if (legacyCatalogue) return legacyCatalogue;
-  if (!legacyCatalogueRequest) {
-    legacyCatalogueRequest = (async () => {
-      const data = await fetchJsonWithRetry('./data/legacy-catalogue-v1.json', {deadline,timeoutMs:12000},1);
-      if (data?.schemaVersion !== 1 || data.revision !== LEGACY_CATALOGUE_REVISION ||
+// Vetted CardCorpus + TCGdex catalogue. Existing IDs remain our app's
+// stable collection identifiers; the provider's current metadata is separate.
+const INDEPENDENT_CATALOGUE_SOURCE = 'CardCorpus and TCGdex';
+let independentCatalogue = null, independentCatalogueRequest = null;
+async function loadIndependentCatalogue(deadline = Date.now() + 20000) {
+  if (independentCatalogue) return independentCatalogue;
+  if (!independentCatalogueRequest) {
+    independentCatalogueRequest = (async () => {
+      const data = await fetchJsonWithRetry('./data/independent-catalogue-v1.json', {deadline,timeoutMs:12000},1);
+      if (data?.schemaVersion !== 1 || data.source !== INDEPENDENT_CATALOGUE_SOURCE ||
           data.cardCount !== 20776 || !Array.isArray(data.sets) || data.sets.length !== 177 ||
-          !data.cardsBySet) throw Error('Invalid historical card catalogue');
+          !data.cardsBySet || !data.ownershipCompatibility) throw Error('Invalid independent card catalogue');
       const sets = new Map(), cardsBySet = new Map(), cardsById = new Map();
-      for (const set of data.sets) {
+      for (const sourceSet of data.sets) {
+        const set=sourceSet.id==='sve'?{...sourceSet,name:'Scarlet & Violet Energies'}:sourceSet;
         const rows = data.cardsBySet[set.id];
         if (!set.id || !set.name || sets.has(set.id) || !Array.isArray(rows) || !rows.length)
           throw Error('Incomplete historical set catalogue');
@@ -13778,24 +13811,54 @@ async function loadLegacyCatalogue(deadline = Date.now() + 20000) {
         const cards = rows.map(row => {
           if (!row.id || !row.name || !row.number || cardsById.has(row.id))
             throw Error('Invalid historical card identity');
-          const card = {...row,set,artworkPokemonSetId:set.id};
+          const number = row.id==='ex10-?'?'?':(/^ecard[23]-H0*\d+$/i.test(row.id)?row.number.replace(/^H0+(?=\d)/i,'H'):row.number);
+          const goldStar=({'ex11-111':'Groudon ☆','ex11-112':'Kyogre ☆','ex11-113':'Metagross ☆','ex13-103':'Mewtwo ☆','ex13-104':'Pikachu ☆'})[row.id];
+          const name=goldStar===row.name?row.name.replace('☆','★'):row.name;
+          const card = {...row,name,number,set,artworkPokemonSetId:set.id, _tcgDexDetailId:row.tcgdexId};
           cardsById.set(card.id,card);
           return card;
         });
         cardsBySet.set(set.id,cards);
       }
       if (cardsById.size !== data.cardCount) throw Error('Incomplete historical card catalogue');
-      legacyCatalogue = {sets,cardsBySet,cardsById};
-      return legacyCatalogue;
-    })().finally(() => { legacyCatalogueRequest = null; });
+      const compatibility = data.ownershipCompatibility;
+      const knownIds = new Set([...cardsById.keys()].map(id=>id.toLowerCase()));
+      const seenKeys = new Set();
+      if (Object.keys(compatibility).length !== 5678) throw Error('Incomplete independent collection identities');
+      for (const [id,row] of Object.entries(compatibility)) {
+        if (!knownIds.has(id) || !Array.isArray(row) || row.length!==4 ||
+            !Array.isArray(row[0]) || !Array.isArray(row[1]) || !Array.isArray(row[3]) ||
+            (row[2] && !row[3].includes(row[2]))) throw Error('Invalid independent collection identity');
+        for (const key of row[3]) {
+          if (typeof key!=='string' || !key.startsWith('fp_') || seenKeys.has(key)) throw Error('Duplicate collection identity');
+          seenKeys.add(key);
+        }
+      }
+      independentCollectionCompatibility=compatibility;
+      independentCollectionCardsByFingerprint=new Map();
+      const cardsByLowerId=new Map([...cardsById.values()].map(card=>[card.id.toLowerCase(),card]));
+      for (const [id,row] of Object.entries(compatibility)) {
+        const card=cardsByLowerId.get(id);
+        for (const key of row[3]) independentCollectionCardsByFingerprint.set(key,{setId:card.set.id,number:card.number});
+      }
+      independentCatalogue = {sets,cardsBySet,cardsById};
+      return independentCatalogue;
+    })().finally(() => { independentCatalogueRequest = null; });
   }
-  return legacyCatalogueRequest;
+  return independentCatalogueRequest;
 }
-async function fetchLegacySets(deadline) {
-  return [...(await loadLegacyCatalogue(deadline)).sets.values()].map(set=>({...set}));
+async function fetchIndependentSets(deadline) {
+  return [...(await loadIndependentCatalogue(deadline)).sets.values()].map(set=>({...set}));
 }
-async function fetchLegacySetCards(setId, deadline) {
-  const archive = await loadLegacyCatalogue(deadline);
+function independentUnownSubsetCard(card) {
+  const symbol=String(card.number).toUpperCase().replace(/%3F/g,'?');
+  const id='exu-'+(symbol==='?'?'%3F':symbol);
+  const sourceNumber=symbol==='?'?'%3F':symbol;
+  return {...card,id,number:sourceNumber,localId:sourceNumber,artworkTcgDexSetId:'exu',_tcgDexDetailId:id,
+    set:{...card.set,id:'exu',name:'Unseen Forces Unown Collection',total:28,printedTotal:28}};
+}
+async function fetchIndependentSetCards(setId, deadline) {
+  const archive = await loadIndependentCatalogue(deadline);
   // Exact original set first; reviewed legacy aliases only, never name matching.
   const sourceId = setId;
   // The original archive put Unown A–Z/!/?, all 28, inside ex10.
@@ -13806,25 +13869,21 @@ async function fetchLegacySetCards(setId, deadline) {
   if(setId==='exu'){
     const matches=(archive.cardsBySet.get('ex10')||[]).filter(unseenUnown);
     if(matches.length!==28)throw Error('Incomplete historical Unown subset');
-    return matches.map(card=>{
-      const symbol=String(card.number).toUpperCase(),id='exu-'+(symbol==='?'?'%3F':symbol);
-      const sourceNumber=symbol==='?'?'%3F':symbol;
-      return {...card,id,number:sourceNumber,localId:sourceNumber,artworkTcgDexSetId:'exu',_tcgDexDetailId:id,
-        set:{...card.set,id:'exu',name:'Unseen Forces Unown Collection',total:28,printedTotal:28}};
-    });
+    return matches.map(independentUnownSubsetCard);
   }
   const rows = archive.cardsBySet.get(sourceId);
   if (!rows?.length) throw Error('Set not in historical catalogue');
   const cards=setId==='ex10'?rows.filter(card=>!unseenUnown(card)):rows;
   return cards.map(card=>({...card,set:{...card.set}}));
 }
-async function fetchLegacyPokemonCards(name, deadline) {
-  const archive = await loadLegacyCatalogue(deadline);
+async function fetchIndependentPokemonCards(name, deadline) {
+  const archive = await loadIndependentCatalogue(deadline);
   return [...archive.cardsById.values()].filter(card=>matchesExactPokemonName(card.name,name))
-    .map(card=>({...card,set:{...card.set}}));
+    .map(card=>card.set.id==='ex10' && normalizePokemonCardName(card.name)==='unown' && /^[A-Z!?]$/i.test(String(card.number))
+      ? independentUnownSubsetCard(card) : {...card,set:{...card.set}});
 }
-async function fetchLegacyCardDetail(setId, number, name, deadline) {
-  const archive=await loadLegacyCatalogue(deadline);
+async function fetchIndependentCardDetail(setId, number, name, deadline) {
+  const archive=await loadIndependentCatalogue(deadline);
   const sourceId=archive.cardsBySet.has(setId)?setId:POKEMON_TCG_SET_ALIASES[setId];
   const cards=archive.cardsBySet.get(sourceId)||[];
   const matches = cards.filter(card=>normalizeCardNumber(card.number)===normalizeCardNumber(number) &&
@@ -14468,7 +14527,7 @@ async function loadPhysicalTcgSets(forceRefresh = false) {
   // 3. Try the live API
   try {
     const sources = await Promise.allSettled([
-      fetchLegacySets(Date.now() + 10000),
+      fetchIndependentSets(Date.now() + 10000),
       fetchPhysicalPromoSets(forceRefresh),
       getNewTcgDexSetCatalogue(Date.now() + 10000)
     ]);
@@ -15586,7 +15645,7 @@ function applyCachedVariantSupplements(cards) {
 async function fetchSvpCatalogueCards() {
   const deadline = Date.now() + 12000;
   const results = await Promise.allSettled([
-    fetchLegacySetCards('svp', deadline),
+    fetchIndependentSetCards('svp', deadline),
     fetchJsonWithRetry('https://api.tcgdex.net/v2/en/sets/svp', { deadline, timeoutMs: 6500 }, 1)
   ]);
   const ioCards = results[0].status === 'fulfilled' ? results[0].value : [];
@@ -16861,7 +16920,7 @@ function addAllSetCardVersions(kind) {
   for (const card of currentCardsList) {
     for (const variant of getSetBulkAddVariants(card, kind)) {
       const key = getSetCardVariantKey(card, variant.key);
-      if (key) keys.add(key);
+      if (key) keys.add(isSetCardVariantOwned(card,variant.key)?getCompatibleSetCardVariantKeys(card,variant.key).find(k=>memSetCardVariants.has(k)):key);
     }
   }
   const label = kind === 'base' ? 'Standard' : 'Reverse';
@@ -16904,10 +16963,10 @@ function applyConfirmedSetCardBulkAction() {
   for (const card of pending.cards) {
     if (typeof isBwPromoArtworkReference === 'function' && isBwPromoArtworkReference(card)) continue;
     for (const variant of getOwnedSetCardVariants(card)) {
-      if (memSetCardVariants.delete(getSetCardVariantKey(card, variant))) changed = true;
+      for (const key of getCompatibleSetCardVariantKeys(card,variant)) if (memSetCardVariants.delete(key)) changed = true;
     }
     // Clear old Sets ticks too, so removed cards cannot reappear as owned.
-    for (const key of [String(card.id || ''), String(card.id || '').toLowerCase().trim(), getCardFingerprint(card)]) {
+    for (const key of [String(card.id || ''), String(card.id || '').toLowerCase().trim(), ...[].concat(getCardFingerprint(card,true))]) {
       if (key && memSetCardCol.delete(key)) changed = true;
     }
   }
@@ -17437,6 +17496,13 @@ function buildSavedSetProgressIndex() {
     if (typeof fp !== 'string' || !fp.startsWith('fp_') ||
         (typeof isAmbiguousLegacyOwnershipKey === 'function' && isAmbiguousLegacyOwnershipKey(fp)) ||
         /^fp_detectivepikachu_0*25$/i.test(fp)) return;
+    const independent=typeof independentCollectionCardsByFingerprint!=='undefined' && independentCollectionCardsByFingerprint.get(fp);
+    if (independent) {
+      add(byId,independent.setId.toLowerCase(),String(independent.number).toLowerCase());
+      const canonical=typeof AUDITED_ARTWORK_SET_ALIASES!=='undefined' && AUDITED_ARTWORK_SET_ALIASES[independent.setId];
+      if(canonical)add(byId,canonical.toLowerCase(),String(independent.number).toLowerCase());
+      return;
+    }
     if (fp.startsWith('fp_standalone_')) {
       const entry = typeof SUPPLEMENTAL_PROMO_BY_CARD !== 'undefined' && SUPPLEMENTAL_PROMO_BY_CARD.get(fp.slice('fp_standalone_'.length));
       if (entry) add(byId, entry.setId.toLowerCase(), entry.id.slice(entry.setId.length+1).toLowerCase());
@@ -23385,7 +23451,7 @@ function mergePokemonCardSnapshots(cards,previous=[],keepMissing=false){
 async function loadTcgCardsData(pokeName,speciesName,bypassCache=false,requestBudgetMs=32000){
  const cleanName=getCleanNationalDexName(pokeName,speciesName),key=cleanName.toLowerCase();
  const cacheKey=`tcg_complete_cache_v58_${normalizePokemonCardName(cleanName).replace(/[^a-z0-9]/g,'')}`;
- const TTL_MS=86400000,VERSION=222;
+ const TTL_MS=86400000,VERSION=223;
  let saved=memoryTcgCache.get(cacheKey)||null;
  if(!saved){try{const stored=JSON.parse(localStorage.getItem(cacheKey));if(stored?.complete===true&&Array.isArray(stored.data))saved=stored;}catch(_){}}
  let previous=saved?.data?ensureVintagePokemonCards(saved.data,cleanName):[];
@@ -23416,7 +23482,7 @@ async function loadTcgCardsData(pokeName,speciesName,bypassCache=false,requestBu
  function publish(){paintTimer=null;const cards=snapshot();if(cards.length)publishTcgProgress(key,cards);}
  function schedulePublish(){if(!paintTimer)paintTimer=setTimeout(publish,100);}
  const names=getPokemonCardSearchNames(cleanName);
- const fetchArchive=()=>fetchLegacyPokemonCards(cleanName,deadline);
+ const fetchArchive=()=>fetchIndependentPokemonCards(cleanName,deadline);
  const fetchDex=async()=>{
   const lists=await Promise.all(names.map(name=>fetchJsonWithRetry(`https://api.tcgdex.net/v2/en/cards?name=${encodeURIComponent(name)}`,
    {deadline,timeoutMs:8000},0)));
@@ -25850,7 +25916,7 @@ function smartWheelType(query){const q=String(query).trim().toLowerCase();return
 function smartTypeKey(card){return String(card?.id||'').toLowerCase().replace(/-(\d+)$/,(_,n)=>'-'+String(Number(n)));}
 function smartKnownTypes(card){return [card.types,card.pokemonTypes,card.type,card.energyType,card.energyTypes].flatMap(v=>Array.isArray(v)?v:[v]).map(v=>smartSearchText(v).toLowerCase()).filter(v=>smartPrintedTypes.includes(v));}
 async function smartLoadTypeIndex(type,onPage,active){
-  const archive=await loadLegacyCatalogue(Date.now()+25000);
+  const archive=await loadIndependentCatalogue(Date.now()+25000);
   for(const cards of archive.cardsBySet.values()){
     if(!active())return;
     for(const c of cards)if(smartKnownTypes(c).includes(type))
@@ -25873,7 +25939,7 @@ async function smartRecoverSetTypes(cards,active){
     if(!active())return;
     let request=smartTypeSetFiles.get(prefix);
     if(!request){
-      request=fetchLegacySetCards(prefix,Date.now()+14000).then(data=>{
+      request=fetchIndependentSetCards(prefix,Date.now()+14000).then(data=>{
         if(!Array.isArray(data))throw Error('Invalid type reference');
         return new Map(data.map(c=>[smartTypeKey(c),c]));
       }).catch(()=>null);

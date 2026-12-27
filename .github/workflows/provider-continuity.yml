@@ -1,7 +1,7 @@
 name: Provider continuity rehearsal
 on:
   push:
-    branches: [feature/stable-card-catalogue]
+    branches: [feature/independent-card-catalogue]
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,11 +20,8 @@ jobs:
           cp index.html _app/index.html
           cp -R pricing-engine/scripts/. _app/scripts/
           cp -R pricing-engine/tests/. _app/tests/
-          revision=90f27d0e14cefe48ccb2b8922a7a356b2fcf0072
-          workdir=$(mktemp -d)
-          curl -fLsS --retry 2 --max-time 120 "https://codeload.github.com/PokemonTCG/pokemon-tcg-data/tar.gz/$revision" -o "$workdir/archive.tar.gz"
-          tar -xzf "$workdir/archive.tar.gz" -C "$workdir"
-          python3 _app/scripts/build-legacy-catalogue.py "$workdir/pokemon-tcg-data-$revision" _app/data/legacy-catalogue-v1.json
+          python3 pricing-engine/scripts/prepare-independent-catalogue.py pricing-engine/audits/independent-catalogue/candidate.json.gz _app/data/independent-catalogue-v1.json
+          rm -f _app/data/legacy-catalogue-v1.json
       - name: Build verified rarity catalogue
         working-directory: _app
         run: node scripts/build-rarity-map.mjs

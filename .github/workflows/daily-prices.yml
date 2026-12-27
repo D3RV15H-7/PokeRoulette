@@ -70,25 +70,10 @@ jobs:
             shared-prices-v265-
             shared-prices-v264-
             shared-prices-v241-
-      - name: Prepare frozen historical compatibility catalogue
-        working-directory: _app
-        env:
-          PREVIOUS_SITE_URL: ${{ steps.pages.outputs.base_url }}
+      - name: Prepare independently sourced compatibility catalogue
         run: |
-          # Reuse a previously validated immutable snapshot; no retired API
-          # and no dependency on upstream availability for routine price runs.
-          revision=90f27d0e14cefe48ccb2b8922a7a356b2fcf0072
-          mkdir -p data
-          if curl -fLsS --max-time 30 "$PREVIOUS_SITE_URL/data/legacy-catalogue-v1.json" -o data/legacy-catalogue-v1.tmp &&
-             python3 scripts/build-legacy-catalogue.py --validate data/legacy-catalogue-v1.tmp; then
-            mv data/legacy-catalogue-v1.tmp data/legacy-catalogue-v1.json
-          else
-            rm -f data/legacy-catalogue-v1.tmp
-            workdir=$(mktemp -d)
-            curl -fLsS --retry 2 --max-time 120 "https://codeload.github.com/PokemonTCG/pokemon-tcg-data/tar.gz/$revision" -o "$workdir/archive.tar.gz"
-            tar -xzf "$workdir/archive.tar.gz" -C "$workdir"
-            python3 scripts/build-legacy-catalogue.py "$workdir/pokemon-tcg-data-$revision" data/legacy-catalogue-v1.json
-          fi
+          python3 pricing-engine/scripts/prepare-independent-catalogue.py pricing-engine/audits/independent-catalogue/candidate.json.gz _app/data/independent-catalogue-v1.json
+          rm -f _app/data/legacy-catalogue-v1.json
       - name: Refresh early-set artwork catalogue
         working-directory: _app
         env:

@@ -1,0 +1,75 @@
+{
+  "cards": 20776,
+  "sets": 177,
+  "counts": {
+    "tested": 11356,
+    "sets": 24112,
+    "dex": 24112
+  },
+  "failures": [],
+  "failedCount": 0,
+  "example": [
+    [
+      "ex3-1",
+      "fp_dragon_1",
+      [
+        "fp_dragon_1",
+        "fp_exdragon_1"
+      ]
+    ],
+    [
+      "ecard2-50",
+      "fp_aquapolis_50",
+      [
+        "fp_aquapolis_50",
+        "fp_aquapolis_50a"
+      ]
+    ],
+    [
+      "ecard2-H1",
+      "fp_aquapolis_h1",
+      [
+        "fp_aquapolis_h1",
+        "fp_aquapolis_h01"
+      ]
+    ],
+    [
+      "swsh11-1",
+      "fp_lostorigin_1",
+      [
+        "fp_lostorigin_1",
+        "fp_lostorigin_001"
+      ]
+    ],
+    [
+      "zsv10pt5-60",
+      "fp_blackbolt_60_id_escavalier",
+      [
+        "fp_blackbolt_60_id_escavalier",
+        "fp_blackbolt_060"
+      ]
+    ],
+    [
+      "zsv10pt5-80",
+      "fp_blackbolt_080",
+      [
+        "fp_blackbolt_080",
+        "fp_blackbolt_80"
+      ]
+    ],
+    [
+      "ex10-!",
+      "fp_exunseenforces_unown_id_exclamation",
+      [
+        "fp_exunseenforces_unown_id_exclamation"
+      ]
+    ],
+    [
+      "ex10-?",
+      "fp_exunseenforces_unown_id_question",
+      [
+        "fp_exunseenforces_unown_id_question"
+      ]
+    ]
+  ]
+}
