@@ -24,6 +24,60 @@ export const printings = [
  return {number,name,group,productId,printing,title:name+' - '+number+'/128 '+suffix,
    bucket:reverse?'Reverse Holofoil':'Holofoil'};
 });
+// All 30 numbered reverse/stamped Espeon and Umbreon 30th Celebration deck cards.
+// Identity verified against the deck checklist, distinct Cardmarket additionals
+// product IDs (CardStand exact numbered printing cross-references), and
+// TCGCSV group 1840's printed collector number/title/Reverse Holofoil bucket.
+// The stamped copies have their own CM -holo market column, not the booster SKU.
+// https://bulbapedia.bulbagarden.net/wiki/30th_Anniversary
+// https://cardstand.app/pokemon/chaos-rising/fennekin-011-30th-celebration-reverse-holo
+export const anniversaryDeckSpecs = [
+ ["30th","057","Zeraora","057/128",729907,"Zeraora - 057/128 (30th Celebration) (Reverse Holo)",922104,6767,"Zeraora [Rapid Draw | Electrobullet]"],
+ ["30th","114","Kangaskhan","114/128",729920,"Kangaskhan - 114/128 (30th Celebration) (Reverse Holo)",922098,6767,"Kangaskhan [Rage | Mega Punch]"],
+ ["30th","117","Eevee","117/128",729916,"Eevee - 117/128 (30th Celebration) (Reverse Holo)",922096,6767,"Eevee [Quick Attack]"],
+ ["30th","118","Eevee","118/128",729819,"Eevee - 118/128 (30th Celebration) (Reverse Holo)",922097,6767,"Eevee [Quick Attack]"],
+ ["30th","126","Poké Pad","126/128",729919,"Poke Pad - 126/128 (30th Celebration) (Reverse Holo)",922126,6767,"Poké Pad"],
+ ["30th","127","Switch","127/128",729918,"Switch - 127/128 (30th Celebration) (Reverse Holo)",922127,6767,"Switch"],
+ ["30th","128","Ultra Ball","128/128",729917,"Ultra Ball - 128/128 (30th Celebration) (Reverse Holo)",922129,6767,"Ultra Ball"],
+ ["me02","014","Moltres","014/094",729915,"Moltres - 014/094 (30th Celebration) (Reverse Holo)",922091,6300,"Moltres [Fighting Wings]"],
+ ["me02","045","Zacian","045/094",729914,"Zacian - 045/094 (30th Celebration) (Reverse Holo)",922099,6300,"Zacian [Limit Break]"],
+ ["me02","067","Toxel","067/094",729902,"Toxel - 067/094 (30th Celebration) (Reverse Holo)",922092,6300,"Toxel [Call for Family | Playful Kick]"],
+ ["me02","068","Toxtricity","068/094",731781,"Toxtricity - 068/094 (30th Celebration)",922093,6300,"Toxtricity [Sinister Surge | Gentle Slap]"],
+ ["me02","087","Dawn","087/094",729913,"Dawn - 087/094 (30th Celebration) (Reverse Holo)",922106,6300,"Dawn"],
+ ["me04","011","Fennekin","011/086",729911,"Fennekin - 011/086 (30th Celebration) (Reverse Holo)",922086,6518,"Fennekin [Call for Family | Steady Firebreathing]"],
+ ["me04","012","Braixen","012/086",729912,"Braixen - 012/086 (30th Celebration) (Reverse Holo)",922089,6518,"Braixen [Flamethrower | CRI]"],
+ ["me04","013","Delphox","013/086",729910,"Delphox - 013/086 (30th Celebration) (Reverse Holo)",922090,6518,"Delphox [Flaring Magic | Energized Storm]"],
+ ["me04","030","Emolga","030/086",729908,"Emolga - 030/086 (30th Celebration) (Reverse Holo)",922101,6518,"Emolga [Minor Errand-Running | Sky Return]"],
+ ["me01","119","Lillie's Determination","119/132",729924,"Lillie's Determination - 119/132 (30th Celebration) (Reverse Holo)",922109,6290,"Lillie's Determination"],
+ ["me01","125","Rare Candy","125/132",729926,"Rare Candy - 125/132 (30th Celebration) (Reverse Holo)",922119,6290,"Rare Candy"],
+ ["me01","088","Yveltal","088/132",729909,"Yveltal - 088/132 (30th Celebration) (Reverse Holo)",922095,6290,"Yveltal [Clutch | Dark Feather]"],
+ ["me02.5","184","Buddy-Buddy Poffin","184/217",729931,"Buddy-Buddy Poffin - 184/217 (30th Celebration) (Reverse Holo)",922113,6455,"Buddy-Buddy Poffin"],
+ ["me02.5","196","Night Stretcher","196/217",729932,"Night Stretcher - 196/217 (30th Celebration) (Reverse Holo)",922114,6455,"Night Stretcher"],
+ ["me02.5","183","Boss's Orders","183/217",729934,"Boss's Orders [Corbeau] - 183/217 (30th Celebration) (Reverse Holo)",922108,6455,"Boss's Orders - Corbeau"],
+ ["sv10.5b","079","Air Balloon","079/086",729927,"Air Balloon - 079/086 (30th Celebration) (Reverse Holo)",922111,6197,"Air Balloon"],
+ ["sv10.5b","084","Pokégear 3.0","084/086",729923,"Pokegear 3.0 - 084/086 (30th Celebration) (Reverse Holo)",922116,6197,"Pokégear 3.0"],
+ ["sv10.5w","084","Hilda","084/086",729905,"Hilda - 084/086 (30th Celebration) (Reverse Holo)",922118,6198,"Hilda"],
+ ["me05","059","Chi-Yu","059/084",729903,"Chi-Yu - 059/084 (30th Celebration) (Reverse Holo)",922094,6640,"Chi-Yu [Whirling Envy]"],
+ ["me05","084","Voltaic Lightning Energy","084/084",729904,"Voltaic Lightning Energy - 084/084 (30th Celebration) (Reverse Holo)",922133,6640,"Voltaic [L] Energy"],
+ ["sv09","146","Brock's Scouting","146/159",729906,"Brock's Scouting - 146/159 (30th Celebration) (Reverse Holo)",922121,6088,"Brock's Scouting"],
+ ["sv09","149","Iris's Fighting Spirit","149/159",729922,"Iris's Fighting Spirit - 149/159 (30th Celebration) (Reverse Holo)",922115,6088,"Iris's Fighting Spirit"],
+ ["me03","084","Rosa's Encouragement","084/088",729928,"Rosa's Encouragement - 084/088 (30th Celebration) (Reverse Holo)",922117,6516,"Rosa's Encouragement"],
+ ].map(([set,number,name,printed,productId,title,cmId,expansionId,cmName])=>({
+ set,number,name,printed,productId,title,group:1840,bucket:'Reverse Holofoil',
+ printing:{type:'reverse',foil:'',subtype:'',size:'standard',stamp:['30th-anniversary']},
+ cm:[cmId,expansionId,cmName,'-holo']
+}));
+export function applyAnniversaryDeckPrices(snapshot,previous,feed,direct,now){
+ let priced=0,retained=0;
+ for(const spec of anniversaryDeckSpecs){
+  const result=applyReviewedVariantPrices(snapshot,previous,feed,now,{
+   set:spec.set,specs:[spec],via:'verified 30th Anniversary deck reverse via TCGCSV',direct,retainExactCm:true
+  });
+  priced+=result.priced;retained+=result.retained;
+ }
+ return {anniversaryDeckPrices:priced,anniversaryDeckPricesRetained:retained};
+}
+
 // Distinct from booster Holo and Reverse; use the canonical me06 set
 // (not the historic me6 alias shared with 30th Celebration).
 // https://www.pokemon.com/us/news/get-kyogre-groudon-and-giratina-pokemon-tcg-promo-cards-at-participating-retailers
@@ -241,7 +295,7 @@ export async function fetchReviewedVariantPrices(fetchImpl=fetch,now=new Date().
 }
 // Keep the earlier public helper name for existing callers and test fixtures.
 export const fetchThirtiethVariantPrices = fetchReviewedVariantPrices;
-function applyReviewedVariantPrices(snapshot,previous,feed,now,{set,denominator,specs,via,direct=null}){
+function applyReviewedVariantPrices(snapshot,previous,feed,now,{set,denominator,specs,via,direct=null,retainExactCm=false}){
  let priced=0,retained=0;
  for(const spec of specs){
   const {number,name,group,productId,printing,title,bucket}=spec;
@@ -278,6 +332,13 @@ function applyReviewedVariantPrices(snapshot,previous,feed,now,{set,denominator,
    const prior=(old.printingQuotes||[]).filter(r=>identity(r.printing)===key);
    const q=prior.length===1?prior[0].quote:null;
    if(q?.via===via&&q.source==='TCGplayer market'&&q.currency==='USD'&&q.productId===productId&&q.finishBucket===bucket&&
+     valid(q.amount)&&fresh(q.updated,now)){quote=q;keep=true;}
+  }
+  if(!quote&&retainExactCm&&spec.cm&&!fresh(direct?.updated,now)&&matchesIdentity(old)){
+   const prior=(old.printingQuotes||[]).filter(r=>identity(r.printing)===key);
+   const q=prior.length===1?prior[0].quote:null;
+   if(q?.via==='Cardmarket daily extract'&&q.currency==='EUR'&&q.productId===spec.cm[0]&&
+     q.fieldSuffix===spec.cm[3]&&['Cardmarket trend','Cardmarket 7-day avg'].includes(q.source)&&
      valid(q.amount)&&fresh(q.updated,now)){quote=q;keep=true;}
   }
   if(!quote&&spec.productId===619563&&set==='swshp'&&number==='SWSH029'&&

@@ -136,3 +136,75 @@ test('catalogue Prize Pack review validates mappings and preserves the legacy Ro
  assert.equal(applyAuditedPrizePackPrices({cards:{'me03-084':base}},null,feed,null,now).auditedPrizePackPrices,0);
  assert.equal(base.printingQuotes[1].quote,null);
 });
+
+test('all 30 anniversary deck printings have separate and exact CM/TCG identities',async()=>{
+ const {anniversaryDeckSpecs,applyAnniversaryDeckPrices}=await import('../scripts/thirtieth-variant-prices.mjs');
+ assert.equal(anniversaryDeckSpecs.length,30);
+ assert.equal(new Set(anniversaryDeckSpecs.map(s=>s.set+'-'+s.number)).size,30);
+ assert.equal(new Set(anniversaryDeckSpecs.map(s=>s.cm[0])).size,30);
+ assert.equal(new Set(anniversaryDeckSpecs.map(s=>s.productId)).size,30);
+ const snapshot={cards:{}}, direct={updated,catalogue:new Map(),guide:new Map()};
+ const feed={1840:{updated,products:[],prices:[]}};
+ for(const s of anniversaryDeckSpecs){
+  snapshot.cards[s.set+'-'+s.number]={setId:s.set,number:s.number,name:s.name,quote:baseQuote,printingQuotes:[
+   {printing:{type:'reverse',stamp:[]},quote:baseQuote}]};
+  const [idProduct,idExpansion,name]=s.cm;
+  direct.catalogue.set(idProduct,{idProduct,idExpansion,name});
+  direct.guide.set(idProduct,{idProduct,trend:99,'trend-holo':0.24,'avg7-holo':0.22,'avg30-holo':0.23,'avg1-holo':0.25,'low-holo':0.1});
+  feed[1840].products.push({productId:s.productId,groupId:1840,categoryId:3,name:s.title,extendedData:[{name:'Number',value:s.printed}]});
+  feed[1840].prices.push({productId:s.productId,subTypeName:s.bucket,marketPrice:0.16});
+ }
+ const original=structuredClone(snapshot);
+ for(let i=0;i<2;i++)assert.equal(applyAnniversaryDeckPrices(snapshot,null,feed,direct,now).anniversaryDeckPrices,30);
+ for(const s of anniversaryDeckSpecs){
+  const id=s.set+'-'+s.number,c=snapshot.cards[id];
+  assert.equal(c.quote,baseQuote);
+  assert.deepEqual(c.printingQuotes.slice(0,1),original.cards[id].printingQuotes);
+  assert.equal(c.printingQuotes.length,2);
+  assert.equal(c.printingQuotes[1].quote.productId,s.cm[0]);
+  assert.equal(c.printingQuotes[1].quote.amount,0.24);
+  assert.equal(c.printingQuotes[1].quote.fieldSuffix,'-holo');
+  assert.deepEqual(c.printingQuotes[1].printing,s.printing);
+ }
+ const changed=structuredClone(original);
+ direct.guide.get(922086)['trend-holo']=0;
+ direct.catalogue.get(922089).idExpansion=999;
+ feed[1840].products.find(p=>p.productId===729910).extendedData[0].value='013/084';
+ direct.guide.get(922090)['trend-holo']=0;
+ direct.guide.get(922090)['avg7-holo']=0;
+ changed.cards['me05-059'].name='Chi-Yu ex';
+ const report=applyAnniversaryDeckPrices(changed,null,feed,direct,now);
+ assert.equal(report.anniversaryDeckPrices,28);
+ assert.equal(changed.cards['me04-011'].printingQuotes.at(-1).quote.source,'Cardmarket 7-day avg');
+ assert.equal(changed.cards['me04-012'].printingQuotes.at(-1).quote.source,'TCGplayer market');
+ assert.equal(changed.cards['me04-013'].printingQuotes.length,1);
+ assert.equal(changed.cards['me05-059'].printingQuotes.length,1);
+ const outage=structuredClone(original);
+ assert.equal(applyAnniversaryDeckPrices(outage,snapshot,{},null,now).anniversaryDeckPricesRetained,30);
+ assert.equal(applyAnniversaryDeckPrices(structuredClone(original),snapshot,{},null,'2027-01-01T00:00:00Z').anniversaryDeckPrices,0);
+});
+
+test('each priced deck printing has an exact matching alternate option and no borrowed booster price',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {runInNewContext}=await import('node:vm');
+ const {anniversaryDeckSpecs}=await import('../scripts/thirtieth-variant-prices.mjs');
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const extract=name=>{const start=html.indexOf('function '+name+'(');assert.ok(start>=0,name);return html.slice(start,html.indexOf('\n}',start)+2);};
+ const table=html.slice(html.indexOf('const THIRTIETH_REVERSE_STAMP_PRINTINGS'),html.indexOf('// Evolutions theme-deck exclusives'));
+ const api=runInNewContext([extract('normaliseVariantToken'),table,extract('namedVariantKey'),extract('normaliseNamedPrinting'),extract('selectedPrintingQuote'),
+  ';({getVerifiedThirtiethReversePrintings,namedVariantKey,selectedPrintingQuote})'].join('\n'),
+  {isExcludedReviewedVariantKey:()=>false});
+ const sets={'30th':'30th Celebration','me01':'Mega Evolution','me02':'Phantasmal Flames','me02.5':'Ascended Heroes','me03':'Perfect Order','me04':'Chaos Rising','me05':'Pitch Black','sv09':'Journey Together','sv10.5b':'Black Bolt','sv10.5w':'White Flare'};
+ for(const s of anniversaryDeckSpecs){
+  const quote={amount:0.25,source:'Cardmarket trend',currency:'EUR',productId:s.cm[0]};
+  const card={name:s.name,number:s.number,setName:sets[s.set],_printingQuotes:[
+   {printing:{type:'reverse',foil:'',subtype:'',size:'standard',stamp:[]},quote:baseQuote},{printing:s.printing,quote}]};
+  const options=api.getVerifiedThirtiethReversePrintings(card);
+  assert.equal(options.length,1,s.set+'-'+s.number);
+  assert.equal(api.getVerifiedThirtiethReversePrintings({...card,name:'Wrong card'}).length,0);
+  assert.equal(api.getVerifiedThirtiethReversePrintings({...card,setName:'Wrong set'}).length,0);
+  const key=api.namedVariantKey(s.printing);
+  assert.equal(api.selectedPrintingQuote(card,key),quote);
+  assert.equal(api.selectedPrintingQuote(card,'reverseHolo'),baseQuote);
+ }
+});

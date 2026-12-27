@@ -49,7 +49,7 @@ import {applyClassicPrintingReview} from './classic-printing-review.mjs';
 import {applyHolonPhantomsPrices,fetchHolonPhantomsPrices} from './holon-phantoms-prices.mjs';
 import {applyBurgerKingPrices,applyNumberedBaseRepairs,fetchNumberedBaseRepairs} from './numbered-base-repairs.mjs';
 import {applyNumberedReversePrices,fetchNumberedReversePrices} from './numbered-reverse-prices.mjs';
-import {applyWotcNyPrices,applyWStampPrices,applyArceusShinyPrices,applyThirtiethVariantPrices,applyDeltaReignVariantPrices,applyPrizePackAndBattleAcademyPrices,applyAuditedPrizePackPrices,applySmPromoExtraPrices,applySwshPromoReviewPrices,fetchReviewedVariantPrices} from './thirtieth-variant-prices.mjs';
+import {applyWotcNyPrices,applyWStampPrices,applyArceusShinyPrices,applyThirtiethVariantPrices,applyAnniversaryDeckPrices,applyDeltaReignVariantPrices,applyPrizePackAndBattleAcademyPrices,applyAuditedPrizePackPrices,applySmPromoExtraPrices,applySwshPromoReviewPrices,fetchReviewedVariantPrices} from './thirtieth-variant-prices.mjs';
 import {readFile,writeFile,mkdir,rename} from 'node:fs/promises';
 import {dirname,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -458,6 +458,7 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  Object.assign(summary,applyNeoDiscoveryFirstEdition(snapshot,previous,sunMoonReviewPrices?.neo2,now));
  Object.assign(summary,applySmPromoPrintingReview(snapshot,previous,sunMoonReviewPrices?.smp,now,reviewedVariantPrices?.[numberedSmPromoTrainerKitGroup]));
  Object.assign(summary,applyThirtiethVariantPrices(snapshot,previous,reviewedVariantPrices,now));
+ Object.assign(summary,applyAnniversaryDeckPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyDeltaReignVariantPrices(snapshot,previous,reviewedVariantPrices,now));
  Object.assign(summary,applyPrizePackAndBattleAcademyPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applySmPromoExtraPrices(snapshot,previous,reviewedVariantPrices,now));
