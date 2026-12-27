@@ -6432,6 +6432,29 @@ function getRarityScore(rarityStr) {
 let dir = [], rot = 260, audioCtx = null, curPoke = null, isShiny = false, curId = null, tabFilter = 'all', dexQuery = '', activeTcgRequestId = 0, activeLoreRequestId = 0, isSpinning = false;
 let currentCardsList = [];
 let currentZoomIndex = 0;
+// A Sets viewer is opened from a snapshot of the visible grid, but ownership,
+// catalogue hydration and set totals still operate on the full source list.
+let zoomBrowseScope = null;
+function getZoomBrowsePosition() {
+  return zoomBrowseScope?.source === currentCardsList
+    ? zoomBrowseScope.indices.indexOf(currentZoomIndex) : currentZoomIndex;
+}
+function getZoomBrowseLength() {
+  return zoomBrowseScope?.source === currentCardsList
+    ? zoomBrowseScope.indices.length : currentCardsList.length;
+}
+function getZoomBrowseIndex(position) {
+  if (position < 0 || position >= getZoomBrowseLength()) return -1;
+  return zoomBrowseScope?.source === currentCardsList
+    ? zoomBrowseScope.indices[position] : position;
+}
+function getZoomBrowseOffsetIndex(offset) {
+  return getZoomBrowseIndex(getZoomBrowsePosition() + offset);
+}
+function setZoomBrowseScope(indices, index) {
+  zoomBrowseScope = Array.isArray(indices) && indices.includes(index)
+    ? {source:currentCardsList, indices:indices.slice()} : null;
+}
 let activeDexModalPoke = null;
 let openedFromDexModal = false;
 const memoryTcgCache = new Map();
@@ -10096,7 +10119,7 @@ function saveLocalState() {
       renderZoomVariantLinks(card);
       document.getElementById('zoomContainer')?.classList.toggle('card-owned',isCardCollected(card));
       zoomViewArea?.querySelectorAll('.tcg-carousel-card').forEach(slot =>
-        syncZoomDexSlotAction(slot,currentCardsList[currentZoomIndex+Number(slot.dataset.offset)]));
+        syncZoomDexSlotAction(slot,currentCardsList[getZoomBrowseOffsetIndex(Number(slot.dataset.offset))]));
     }
   }
 }
@@ -16896,6 +16919,7 @@ function renderCurrentSetCards() {
       ? 'No cards match your search and selected filter.' : 'No cards match this filter.';
     cardGrid.appendChild(empty);
   }
+  const visibleIndices = visibleCards.map(({originalIndex}) => originalIndex);
   visibleCards.forEach(({ card, originalIndex }) => {
     const item = document.createElement('div');
     item.className = 'tcg-set-card';
@@ -16928,7 +16952,7 @@ function renderCurrentSetCards() {
     const checkCircle = item.querySelector('.tcg-collection-dots');
     paintSetCardOwnershipIndicator(item, card);
     bindSetCollectionPicker(checkCircle, item.querySelector('.tcg-variant-selector'), () => card);
-    item.onclick = () => openTcgZoom(originalIndex, false, setCardImg);
+    item.onclick = () => openTcgZoom(originalIndex, false, setCardImg, visibleIndices);
     setCardImg.setAttribute('role', 'button');
     setCardImg.setAttribute('tabindex', '0');
     setCardImg.setAttribute('aria-label', `Preview #${getCardDisplayNumber(card, activeTcgSet)} ${getCardDisplayTitle(card)}`);
@@ -24012,8 +24036,8 @@ function startZoomAutoplayProgress(duration){
 }
 function paintZoomAutoplayButton(){
  const button=document.getElementById('zoomAutoplayBtn');if(!button)return;
- const atEnd=currentZoomIndex>=currentCardsList.length-1;
- button.disabled=currentCardsList.length<2||atEnd;
+ const atEnd=getZoomBrowsePosition()>=getZoomBrowseLength()-1;
+ button.disabled=getZoomBrowseLength()<2||atEnd;
  button.classList.toggle('is-playing',zoomAutoplayActive);
  button.setAttribute('aria-pressed',String(zoomAutoplayActive));
  const label=zoomAutoplayActive?(zoomAutoplaySpeed===1?'Speed up card slideshow':'Pause card slideshow'):'Play card slideshow';
@@ -24030,7 +24054,7 @@ function stopZoomAutoplay(){
 function syncZoomAutoplay(){
  cancelZoomAutoplayProgress();setZoomAutoplayProgress(0);
  zoomAutoplayMoving=false;clearTimeout(zoomAutoplayTimer);zoomAutoplayTimer=null;
- if(document.getElementById('tcgZoomModal')?.style.display!=='flex'||currentZoomIndex>=currentCardsList.length-1||currentCardsList.length<2){stopZoomAutoplay();return;}
+ if(document.getElementById('tcgZoomModal')?.style.display!=='flex'||getZoomBrowsePosition()>=getZoomBrowseLength()-1||getZoomBrowseLength()<2){stopZoomAutoplay();return;}
  paintZoomAutoplayButton();
  if(!zoomAutoplayActive)return;
  const cards=currentCardsList;
@@ -24051,7 +24075,7 @@ function toggleZoomAutoplay(event){
   else stopZoomAutoplay();
   return;
  }
- if(document.getElementById('tcgZoomModal')?.style.display!=='flex'||currentCardsList.length<2||currentZoomIndex>=currentCardsList.length-1)return;
+ if(document.getElementById('tcgZoomModal')?.style.display!=='flex'||getZoomBrowseLength()<2||getZoomBrowsePosition()>=getZoomBrowseLength()-1)return;
  zoomAutoplayActive=true;syncZoomAutoplay();
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopZoomAutoplay();});
@@ -24218,7 +24242,7 @@ function getZoomReturnThumbnailRect() {
 
 }
 let zoomOpenArtworkSession = 0;
-function openTcgZoom(index, fromModal = false, source = null) {
+function openTcgZoom(index, fromModal = false, source = null, visibleIndices = null) {
   closeZoomIllustratorGuide();
   closeZoomSetDetails();
   closeZoomSetTooltip();
@@ -24232,6 +24256,7 @@ function openTcgZoom(index, fromModal = false, source = null) {
   zoomCardMotion.closing=false;
   window.zoomVariantArtwork?.clear();
   openedFromDexModal = fromModal;
+  setZoomBrowseScope(visibleIndices, index);
   currentZoomIndex = index;
   const card=currentCardsList[index];
   zoomCardMotion.cardId=card?.id || null;
@@ -24433,7 +24458,7 @@ function updateZoomModalContent() {
   }).catch(()=>{});
   renderZoomCardMeta(tcgZoomMeta,card,zoomRarityAction);
   renderZoomSetShortcut(document.getElementById('zoomOpenSetBtn'),card);
-  if (tcgZoomCounter) tcgZoomCounter.innerText = `${currentZoomIndex + 1} / ${currentCardsList.length}`;
+  if (tcgZoomCounter) tcgZoomCounter.innerText = `${getZoomBrowsePosition() + 1} / ${getZoomBrowseLength()}`;
   renderZoomVariantLinks(card);
   // Rows reset when moving cards, but can preserve the visible scan on refresh.
   // Read the actual front after that decision; never share another printing.
@@ -24445,8 +24470,8 @@ function updateZoomModalContent() {
   if (zoomContainer) zoomContainer.classList.toggle('card-owned', isOwned);
   const leftArrow = document.getElementById('zoomLeftArrow');
   const rightArrow = document.getElementById('zoomRightArrow');
-  if (leftArrow) leftArrow.style.display = currentZoomIndex > 0 ? 'flex' : 'none';
-  if (rightArrow) rightArrow.style.display = currentZoomIndex < currentCardsList.length - 1 ? 'flex' : 'none';
+  if (leftArrow) leftArrow.style.display = getZoomBrowsePosition() > 0 ? 'flex' : 'none';
+  if (rightArrow) rightArrow.style.display = getZoomBrowsePosition() < getZoomBrowseLength() - 1 ? 'flex' : 'none';
   renderZoomCarousel();
   syncZoomAutoplay();
 }
@@ -24508,8 +24533,8 @@ function toggleZoomCardOwned(e) {
 
 function jumpToZoomCardEnd(direction) {
   stopZoomAutoplay();
-  if (zoomCarousel.animating || ![-1, 1].includes(direction) || !currentCardsList.length) return;
-  const target = direction < 0 ? 0 : currentCardsList.length - 1;
+  if (zoomCarousel.animating || ![-1, 1].includes(direction) || !getZoomBrowseLength()) return;
+  const target = getZoomBrowseIndex(direction < 0 ? 0 : getZoomBrowseLength() - 1);
   if (target === currentZoomIndex) return;
   cancelZoomCarousel();
   currentZoomIndex = target;
@@ -24519,8 +24544,8 @@ function jumpToZoomCardEnd(direction) {
 function navigateZoomCard(d, autoplay = false) {
   if (!autoplay) stopZoomAutoplay();
   if (zoomCarousel.animating || ![-1, 1].includes(d)) return;
-  const next = currentZoomIndex + d;
-  if (next < 0 || next >= currentCardsList.length) return;
+  const next = getZoomBrowseOffsetIndex(d);
+  if (next < 0) return;
   settleZoomCarousel(d);
 }
 // v310: An isolated, full-screen artwork magnifier; no card state is changed.
@@ -24678,7 +24703,7 @@ function renderZoomCarousel() {
   if (!zoomViewArea) return;
   zoomViewArea.querySelectorAll('.tcg-carousel-card').forEach(slot => {
     const offset = Number(slot.dataset.offset);
-    const card = currentCardsList[currentZoomIndex + offset];
+    const card = currentCardsList[getZoomBrowseOffsetIndex(offset)];
     const img = slot.querySelector('img');
     slot.hidden = !card;
     syncZoomDexSlotAction(slot, card);
@@ -24751,7 +24776,7 @@ function commitZoomCarousel(direction) {
       if (offset > 2) offset = -2;
       slot.dataset.offset = String(offset);
     });
-    currentZoomIndex += direction;
+    currentZoomIndex = getZoomBrowseOffsetIndex(direction);
     updateZoomModalContent();
   } else {
     paintZoomCarousel();
@@ -24796,7 +24821,7 @@ function settleZoomCarousel(direction) {
 
 function beginZoomSwipe(x, y, id) {
   stopZoomAutoplay();
-  if (zoomCarousel.animating || currentCardsList.length < 2) return;
+  if (zoomCarousel.animating || getZoomBrowseLength() < 2) return;
   zoomCarousel.pointer = { x, y, id, startedAt: performance.now(), horizontal: false, dx: 0 };
 }
 
@@ -24819,7 +24844,7 @@ function moveZoomSwipe(x, y, event) {
   if (event.cancelable) event.preventDefault();
   pointer.dx = dx;
   const { step } = getZoomCarouselMetrics();
-  const beyondEdge = (dx > 0 && currentZoomIndex === 0) || (dx < 0 && currentZoomIndex === currentCardsList.length - 1);
+  const beyondEdge = (dx > 0 && getZoomBrowseOffsetIndex(-1) < 0) || (dx < 0 && getZoomBrowseOffsetIndex(1) < 0);
   paintZoomCarousel(Math.max(-step, Math.min(step, dx * (beyondEdge ? 0.25 : 1))));
 }
 
@@ -24831,8 +24856,8 @@ function endZoomSwipe(cancelled = false) {
   const { step } = getZoomCarouselMetrics();
   const velocity = Math.abs(pointer.dx) / Math.max(1, performance.now() - pointer.startedAt);
   let direction = !cancelled && (Math.abs(pointer.dx) > step * 0.2 || (Math.abs(pointer.dx) > 18 && velocity > 0.45)) ? (pointer.dx < 0 ? 1 : -1) : 0;
-  const next = currentZoomIndex + direction;
-  if (next < 0 || next >= currentCardsList.length) direction = 0;
+  const next = getZoomBrowseOffsetIndex(direction);
+  if (next < 0) direction = 0;
   settleZoomCarousel(direction);
 }
 if (zoomViewArea) {
@@ -25095,6 +25120,7 @@ function finishCloseTcgZoom() {
       img._tcgCard = null;
     }
   });
+  zoomBrowseScope = null;
   const returnState = dexPreviewReturnState;
   dexPreviewReturnState = null;
   if(smartSearchReturn){smartRestoreResults();return;}
