@@ -121,7 +121,7 @@ test('English reference refines broad legacy rarity labels; GX uses the legacy r
     const row=record.cards[id];
     assert.equal(row.rarity,original);
     assert.equal(row.classifiedRarity,label);
-    assert.match(row.classificationReference,/github\.com\/PokemonTCG\/pokemon-tcg-data\/blob\/[a-f0-9]{40}\//);
+    assert.match(row.classificationReference,/^https:\/\/(?:assets\.pokemon\.com\/assets\/cms2\/pdf\/trading-card-game\/checklist\/|pokemon\.cardcorpus\.com\/v1\/sets\/english\/)/);
     const card={id,name:row.name,number:row.number};
     assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow(card)).slice(0,3),[label,'★','silver']);
     assert.equal(sandbox.resolveZoomRarityGuideRow({...card,number:'999999'}),null);
@@ -682,4 +682,26 @@ test('reference rarity icons use staggered pairs, white outlines and distinct sp
  assert.deepEqual(rgb.children.slice(3).map(p=>p.attributes.fill),['#e92f30','#1bb352','#2155a6']);
  assert.deepEqual(rgb.children.slice(3).map(p=>p.attributes.transform),['rotate(0 7 7)','rotate(-120 7 7)','rotate(-240 7 7)']);
  assert.ok(rgb.children.slice(3).every(p=>p.attributes.d.startsWith('M3 4.69 A4 4')));
+});
+
+test('independent classification evidence preserves the exact GX/EX tiers and the genuinely unmarked Dragon Vault',async()=>{
+ await sandbox.loadPublishedCardRarities();
+ const reference=JSON.parse(readFileSync('scripts/reference-card-classifications-v1.json','utf8'));
+ assert.equal(reference.schemaVersion,2);
+ assert.equal(Object.keys(reference.unmarked).length,21);
+ for(const [id,row] of Object.entries(record.cards).filter(([,r])=>r.setId==='dv1')){
+  assert.equal(row.rarity,'None',id);
+  assert.match(row.unmarkedReference,/^https:\/\/img\.cardcorpus\.com\//);
+  assert.equal(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number}),null,id);
+ }
+ for(const id of ['swsh6-201','swsh6-203','swsh6-205','swsh7-205','swsh7-209','swsh7-212','swsh7-215','swsh7-218','swsh7-220','swsh8-266','swsh8-269','swsh8-270','swsh8-271']){
+  const row=record.cards[id];assert.ok(row,id);
+  assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})).slice(0,3),['Secret Rare','★','silver'],id);
+ }
+ for(const id of ['pl4-ar1','pl4-ar9','pl2-rt1','pl2-rt6']){
+  const row=record.cards[id];assert.equal(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})[0],'Rare',id);
+ }
+ assert.equal(sandbox.resolveZoomRarityRecord(record.cards['dc1-6'])[0],'Ultra Rare');
+ assert.equal(sandbox.resolveZoomRarityRecord(record.cards['sm6-36'])[0],'Holo Rare');
+ assert.doesNotMatch(JSON.stringify(record),/https?:\/\/(?:images|api)\.pokemontcg\.io|github\.com\/PokemonTCG\/pokemon-tcg-data/i);
 });

@@ -49,6 +49,7 @@ jobs:
           unzip -oq PokeRoulette_v275_Rarity_Enrichment_Setup.zip -d _app
           cp -R pricing-engine/scripts/. _app/scripts/
           cp -R pricing-engine/tests/. _app/tests/
+          cp pricing-engine/THIRD_PARTY_LICENSES.txt _app/THIRD_PARTY_LICENSES.txt
           if grep -q 'function loadSharedPrices' index.html; then
             cp index.html _app/index.html
           fi
@@ -100,6 +101,9 @@ jobs:
         env:
           PREVIOUS_SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: node scripts/update-prices.mjs --previous-url "$PREVIOUS_SITE_URL/data/prices-v1.json"
+      - name: Reconcile retained independent price proof
+        working-directory: _app
+        run: node scripts/reconcile-independent-price-evidence.mjs data/prices-v1.json .price-state/checkpoint.json
       - name: Upload price diagnostics
         if: always()
         uses: actions/upload-artifact@v4
@@ -160,6 +164,8 @@ jobs:
             mkdir -p _app/_site/data
             cp data/catalogue-audit.json _app/_site/data/catalogue-audit.json
           fi
+      - name: Verify no retired provider references in published files
+        run: node pricing-engine/scripts/assert-independent-site.mjs _app/_site
       - name: Upload app
         id: upload-pages
         uses: actions/upload-pages-artifact@v4

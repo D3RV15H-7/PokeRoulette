@@ -31,8 +31,8 @@ const number=value=>String(value??'').toUpperCase().trim().replace(/^0+(?=\d)/,'
 // More specific English set classifications can refine a broad primary label,
 // but cannot change the printed icon, override a curated correction, or add a card.
 const reference=JSON.parse(await readFile(new URL('./reference-card-classifications-v1.json',import.meta.url),'utf8'));
-if(reference.schemaVersion!==1||reference.source!=='https://github.com/PokemonTCG/pokemon-tcg-data'||
-    !/^[a-f0-9]{40}$/.test(reference.revision))throw Error('Invalid classification reference');
+if(reference.schemaVersion!==2||reference.source!=='CardCorpus English catalogue and official Pokémon set checklists'||!reference.cards||!reference.unmarked)throw Error('Invalid independent classification reference');
+const isIndependentProof=url=>typeof url==='string'&&/^https:\/\/(?:pokemon\.cardcorpus\.com\/v1\/sets\/english\/|assets\.pokemon\.com\/assets\/cms2\/pdf\/trading-card-game\/checklist\/|www\.tcgplayer\.com\/product\/|img\.cardcorpus\.com\/s1\/)/i.test(url);
 const canRefine={
   'Uncommon':new Set(['common','rare']),
   'Holo Rare':new Set(['rare','rare holo','holo rare']),
@@ -80,8 +80,8 @@ for(const [id,row] of Object.entries(cards)){
 }
 const exactReferenceIdentity=(value,label)=>identity(value).replace(/\s*([♀♂δ])\s*/g,'$1')
   .replace(/☆/g,'★').replace(/\s*★\s*/g,'★');
-for(const [referenceId,[setId,collectorNumber,name,label]] of Object.entries(reference.cards)){
-  if(!validId(referenceId)||referenceId!==setId+'-'+collectorNumber||!name||!Object.hasOwn(canRefine,label))
+for(const [referenceId,[setId,collectorNumber,name,label,proofUrl]] of Object.entries(reference.cards)){
+  if(!validId(referenceId)||referenceId!==setId+'-'+collectorNumber||!name||!Object.hasOwn(canRefine,label)||!isIndependentProof(proofUrl))
     throw Error('Invalid classification identity '+referenceId);
   const mappedSet=referenceSetAliases[setId]||setId;
   const candidates=(byNumber.get(mappedSet+'|'+number(collectorNumber))||[])
@@ -94,9 +94,20 @@ for(const [referenceId,[setId,collectorNumber,name,label]] of Object.entries(ref
   if(proof&&proof.label!==label)continue;
   if(proof||row.rarity===label)continue;
   Object.assign(row,{classifiedRarity:label,classificationReference:
-    reference.source+'/blob/'+reference.revision+'/cards/en/'+setId+'.json'});
+    proofUrl});
   classifiedRarities++;
   classificationSets.add(setId);
+}
+// Dragon Vault's 21 exact English fronts are unmarked. The set symbol is
+// not a rarity star. The card identity and evidence are independently matched.
+let unmarkedRarities=0;
+for(const [id,[setId,collectorNumber,name,proofUrl]] of Object.entries(reference.unmarked)){
+  const row=cards[id.toLowerCase()];
+  if(setId!=='dv1'||!isIndependentProof(proofUrl))throw Error('Invalid unmarked printing '+id);
+  if(!row||row.setId!==setId||number(row.number)!==number(collectorNumber)||identity(row.name)!==identity(name))continue;
+  Object.assign(row,{rarity:'None',unmarkedReference:proofUrl});
+  delete row.classifiedRarity;delete row.classificationReference;
+  unmarkedRarities++;
 }
 let printedSymbols=0,skippedPrintedSymbols=0;
 for(const [id,proof] of Object.entries(printed.cards||{})){
@@ -108,6 +119,6 @@ for(const [id,proof] of Object.entries(printed.cards||{})){
   Object.assign(row,{printedSymbol:proof.symbol,printedRarity:proof.label,printedSymbolReference:proof.reference});
   printedSymbols++;
 }
-const report={schemaVersion:1,generatedAt:new Date().toISOString(),sourceGeneratedAt:source.generatedAt,records:Object.keys(cards).length,skipped,overrides:Object.values(cards).filter(row=>row.source==='verified-override').length,printedSymbols,skippedPrintedSymbols,classifiedRarities,classificationSets:classificationSets.size};
+const report={schemaVersion:1,generatedAt:new Date().toISOString(),sourceGeneratedAt:source.generatedAt,records:Object.keys(cards).length,skipped,overrides:Object.values(cards).filter(row=>row.source==='verified-override').length,printedSymbols,skippedPrintedSymbols,classifiedRarities,classificationSets:classificationSets.size,unmarkedRarities};
 await writeFile('data/card-rarities-v1.json',JSON.stringify({...report,cards}));
 console.log(JSON.stringify(report));

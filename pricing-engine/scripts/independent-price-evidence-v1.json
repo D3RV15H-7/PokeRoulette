@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "cards": {
+    "base2-2": {
+      "name": "Electrode",
+      "number": "2",
+      "setId": "base2",
+      "productId": 273799,
+      "sourceCard": {
+        "set": "english/jungle",
+        "id": "2"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/jungle.json",
+      "variants": [
+        "unlimited-holo",
+        "first-edition-holo"
+      ],
+      "baseFinish": "holo"
+    },
+    "base5-5": {
+      "name": "Dark Dragonite",
+      "number": "5",
+      "setId": "base5",
+      "productId": 274058,
+      "sourceCard": {
+        "set": "english/team-rocket",
+        "id": "5"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/team-rocket.json",
+      "variants": [
+        "unlimited-holo",
+        "first-edition-holo"
+      ],
+      "baseFinish": "holo"
+    },
+    "base2-9": {
+      "name": "Pinsir",
+      "number": "9",
+      "setId": "base2",
+      "productId": 273806,
+      "sourceCard": {
+        "set": "english/jungle",
+        "id": "9"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/jungle.json",
+      "variants": [
+        "unlimited-holo",
+        "first-edition-holo"
+      ],
+      "baseFinish": "holo"
+    },
+    "base2-15": {
+      "name": "Vileplume",
+      "number": "15",
+      "setId": "base2",
+      "productId": 273812,
+      "sourceCard": {
+        "set": "english/jungle",
+        "id": "15"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/jungle.json",
+      "variants": [
+        "unlimited-holo",
+        "first-edition-holo"
+      ],
+      "baseFinish": "holo"
+    },
+    "base2-18": {
+      "name": "Electrode",
+      "number": "18",
+      "setId": "base2",
+      "productId": 273815,
+      "sourceCard": {
+        "set": "english/jungle",
+        "id": "18"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/jungle.json",
+      "variants": [
+        "unlimited-non-holo",
+        "first-edition-non-holo"
+      ],
+      "baseFinish": "normal"
+    },
+    "base2-19": {
+      "name": "Flareon",
+      "number": "19",
+      "setId": "base2",
+      "productId": 273816,
+      "sourceCard": {
+        "set": "english/jungle",
+        "id": "19"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/jungle.json",
+      "variants": [
+        "unlimited-non-holo",
+        "first-edition-non-holo"
+      ],
+      "baseFinish": "normal"
+    },
+    "base2-20": {
+      "name": "Jolteon",
+      "number": "20",
+      "setId": "base2",
+      "productId": 273817,
+      "sourceCard": {
+        "set": "english/jungle",
+        "id": "20"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/jungle.json",
+      "variants": [
+        "unlimited-non-holo",
+        "first-edition-non-holo"
+      ],
+      "baseFinish": "normal"
+    },
+    "base2-22": {
+      "name": "Mr. Mime",
+      "number": "22",
+      "setId": "base2",
+      "productId": 273819,
+      "sourceCard": {
+        "set": "english/jungle",
+        "id": "22"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/jungle.json",
+      "variants": [
+        "unlimited-non-holo",
+        "first-edition-non-holo"
+      ],
+      "baseFinish": "normal"
+    },
+    "base5-22": {
+      "name": "Dark Dragonite",
+      "number": "22",
+      "setId": "base5",
+      "productId": 274075,
+      "sourceCard": {
+        "set": "english/team-rocket",
+        "id": "22"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/team-rocket.json",
+      "variants": [
+        "unlimited-non-holo",
+        "first-edition-non-holo"
+      ],
+      "baseFinish": "normal"
+    },
+    "base2-23": {
+      "name": "Nidoqueen",
+      "number": "23",
+      "setId": "base2",
+      "productId": 273820,
+      "sourceCard": {
+        "set": "english/jungle",
+        "id": "23"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/jungle.json",
+      "variants": [
+        "unlimited-non-holo",
+        "first-edition-non-holo"
+      ],
+      "baseFinish": "normal"
+    },
+    "base2-24": {
+      "name": "Pidgeot",
+      "number": "24",
+      "setId": "base2",
+      "productId": 273821,
+      "sourceCard": {
+        "set": "english/jungle",
+        "id": "24"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/jungle.json",
+      "variants": [
+        "unlimited-non-holo",
+        "first-edition-non-holo"
+      ],
+      "baseFinish": "normal"
+    },
+    "base2-25": {
+      "name": "Pinsir",
+      "number": "25",
+      "setId": "base2",
+      "productId": 273822,
+      "sourceCard": {
+        "set": "english/jungle",
+        "id": "25"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/jungle.json",
+      "variants": [
+        "unlimited-non-holo",
+        "first-edition-non-holo"
+      ],
+      "baseFinish": "normal"
+    },
+    "base2-26": {
+      "name": "Scyther",
+      "number": "26",
+      "setId": "base2",
+      "productId": 273823,
+      "sourceCard": {
+        "set": "english/jungle",
+        "id": "26"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/jungle.json",
+      "variants": [
+        "unlimited-non-holo",
+        "first-edition-non-holo"
+      ],
+      "baseFinish": "normal"
+    },
+    "base2-27": {
+      "name": "Snorlax",
+      "number": "27",
+      "setId": "base2",
+      "productId": 273824,
+      "sourceCard": {
+        "set": "english/jungle",
+        "id": "27"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/jungle.json",
+      "variants": [
+        "unlimited-non-holo",
+        "first-edition-non-holo"
+      ],
+      "baseFinish": "normal"
+    },
+    "base2-28": {
+      "name": "Vaporeon",
+      "number": "28",
+      "setId": "base2",
+      "productId": 273825,
+      "sourceCard": {
+        "set": "english/jungle",
+        "id": "28"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/jungle.json",
+      "variants": [
+        "unlimited-non-holo",
+        "first-edition-non-holo"
+      ],
+      "baseFinish": "normal"
+    },
+    "base2-29": {
+      "name": "Venomoth",
+      "number": "29",
+      "setId": "base2",
+      "productId": 273826,
+      "sourceCard": {
+        "set": "english/jungle",
+        "id": "29"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/jungle.json",
+      "variants": [
+        "unlimited-non-holo",
+        "first-edition-non-holo"
+      ],
+      "baseFinish": "normal"
+    },
+    "base2-31": {
+      "name": "Vileplume",
+      "number": "31",
+      "setId": "base2",
+      "productId": 273828,
+      "sourceCard": {
+        "set": "english/jungle",
+        "id": "31"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/jungle.json",
+      "variants": [
+        "unlimited-non-holo",
+        "first-edition-non-holo"
+      ],
+      "baseFinish": "normal"
+    },
+    "base2-32": {
+      "name": "Wigglytuff",
+      "number": "32",
+      "setId": "base2",
+      "productId": 273829,
+      "sourceCard": {
+        "set": "english/jungle",
+        "id": "32"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/jungle.json",
+      "variants": [
+        "unlimited-non-holo",
+        "first-edition-non-holo"
+      ],
+      "baseFinish": "normal"
+    },
+    "sv03-062": {
+      "name": "Palafin",
+      "number": "062",
+      "setId": "sv03",
+      "productId": 725142,
+      "sourceCard": {
+        "set": "english/obsidian-flames",
+        "id": "062"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/obsidian-flames.json",
+      "variants": [
+        "holo"
+      ],
+      "baseFinish": "holo"
+    },
+    "pl3-70": {
+      "name": "Milotic",
+      "number": "70",
+      "setId": "pl3",
+      "productId": 278761,
+      "sourceCard": {
+        "set": "english/supreme-victors",
+        "id": "70"
+      },
+      "sourceUrl": "https://pokemon.cardcorpus.com/v1/marketplaces/english/supreme-victors.json",
+      "variants": [
+        "non-holo"
+      ],
+      "baseFinish": "normal"
+    }
+  }
+}

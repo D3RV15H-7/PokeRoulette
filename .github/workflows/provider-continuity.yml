@@ -20,6 +20,7 @@ jobs:
           cp index.html _app/index.html
           cp -R pricing-engine/scripts/. _app/scripts/
           cp -R pricing-engine/tests/. _app/tests/
+          cp pricing-engine/THIRD_PARTY_LICENSES.txt _app/THIRD_PARTY_LICENSES.txt
           python3 pricing-engine/scripts/prepare-independent-catalogue.py pricing-engine/audits/independent-catalogue/candidate.json.gz _app/data/independent-catalogue-v1.json
           rm -f _app/data/legacy-catalogue-v1.json
       - name: Build independent printed references
@@ -35,3 +36,14 @@ jobs:
         run: |
           node --test tests/*.test.mjs
           python3 -m unittest discover -s tests -p "test_*.py"
+      - name: Rehearse publishable bundle with current public prices
+        run: |
+          curl -fLsS --retry 2 --max-time 120 https://pokeroulette.co.uk/data/prices-v1.json -o _app/data/prices-v1.json
+          node pricing-engine/scripts/reconcile-independent-price-evidence.mjs _app/data/prices-v1.json
+          (cd _app && node scripts/prepare-pages.mjs)
+          mkdir -p _app/_site/assets _app/_site/data _app/_site/images
+          cp -R assets/. _app/_site/assets/
+          cp -R images/. _app/_site/images/
+          cp data/artwork-manifest.json data/catalogue-audit.json _app/_site/data/
+          python3 tools/bundle_variant_viewer.py _app/_site/index.html assets/variant-artwork
+          node pricing-engine/scripts/assert-independent-site.mjs _app/_site
