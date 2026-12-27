@@ -15,14 +15,14 @@ function fixture(){
  const entries=cards.map(card=>({card,set:card.set,row:{id:card.id,number:card.number}}));
  return {c,cards,entries};
 }
-test('all card-result views share the Dex full-art-first order; collection mode keeps owned-first',()=>{
+test('Dex results always lead with owned cards; other card-result views retain the shared full-art order',()=>{
  const {c,cards,entries}=fixture();const expected=['ir','rainbow','ex-full-art','promo','ordinary','unknown'];
  const ids=list=>Array.from(list,card=>card.id);
- const dex=c.sortDexCardResults(cards,'rarity');assert.deepEqual(ids(dex),expected);
+ const dex=c.sortDexCardResults(cards,'rarity');assert.deepEqual(ids(dex),['ordinary',...expected.filter(id=>id!=='ordinary')]);
  assert.deepEqual(ids(c.sortIllustratorBrowserRows(entries,'rarity').map(e=>e.card)),expected);
  assert.deepEqual(ids(c.smartSortEntries(entries,'rarity',-1).map(e=>e.card)),expected);
  assert.deepEqual(ids(c.smartSortEntries(entries,'rarity',1).map(e=>e.card)),[...expected].reverse());
- assert.equal(c.sortDexCardResults(cards,'collection')[0].id,'ordinary');
+ assert.equal(c.sortDexCardResults(cards,'rarity')[0].id,'ordinary');
  assert.equal(cards[0].id,'ordinary');
 });
 test('Dex results date modes leave undated cards last, preserve status and source order',()=>{
@@ -30,7 +30,23 @@ test('Dex results date modes leave undated cards last, preserve status and sourc
  for(const mode of ['oldest','newest']){
   const sorted=c.sortDexCardResults(cards,mode);
   assert.equal(sorted.at(-1).id,'unknown');assert.equal(c.tcgCardListStatus.get(sorted),status);
-  assert.equal(sorted[0].setId,mode==='oldest'?'old':'new');
+  assert.equal(sorted[0].id,'ordinary');
+  assert.equal(sorted[1].setId,mode==='oldest'?'old':'new');
  }
  assert.equal(cards[0].id,'ordinary');
+});
+
+test('three Dex choices, with ownership ranked first even for an undated alternate-only card',()=>{
+ const {c,cards}=fixture();cards.find(card=>card.id==='unknown').owned=true;
+ for(const mode of ['rarity','newest','oldest']){const sorted=c.sortDexCardResults(cards,mode);assert.deepEqual(Array.from(sorted.slice(0,2),v=>v.id),['ordinary','unknown']);assert.ok(sorted.slice(2).every(v=>!v.owned));}
+ const select=html.match(/<select id="dexCardSortOrder"[\s\S]*?<\/select>/)[0];assert.deepEqual([...select.matchAll(/<option value="([^"]+)">([^<]+)<\/option>/g)].map(m=>[m[1],m[2]]),[['rarity','Rarity/Full Art'],['newest','Newest'],['oldest','Oldest']]);
+ assert.match(html,/let dexCardSortMode='rarity'/);
+});
+
+test('owned ranking refreshes the mounted Dex grid without disturbing an open zoom sequence',()=>{
+ const {c,cards}=fixture();const grid={scrollTop:50,querySelectorAll:()=>[]},modal={style:{display:'flex'}},zoom={style:{display:'none'}};let rendered=0;
+ Object.assign(c,{activeDexModalPoke:{id:163},currentCardsList:c.sortDexCardResults(cards,'newest'),dexCardSortMode:'newest',document:{getElementById:id=>({dexCardsModal:modal,dexCardsGrid:grid,tcgZoomModal:zoom})[id]},renderDexCardsGrid:()=>rendered++,updateDexCardsBackTop:()=>{}});
+ vm.runInContext(extract('refreshDexCardResultsOrder'),c);
+ const last=c.currentCardsList.at(-1);last.owned=true;zoom.style.display='flex';c.refreshDexCardResultsOrder(last.id);assert.equal(rendered,0);
+ zoom.style.display='none';c.refreshDexCardResultsOrder(last.id);assert.equal(rendered,1);assert.ok(c.currentCardsList.slice(0,2).every(v=>v.owned));assert.equal(grid.scrollTop,50);
 });

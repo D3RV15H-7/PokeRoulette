@@ -5793,10 +5793,9 @@ html body .modal.dock-page-leaving {
     <div class="dex-card-results-sort-row">
       <label for="dexCardSortOrder">Sort</label>
       <select id="dexCardSortOrder" aria-label="Sort Pokémon cards" aria-controls="dexCardsGrid" onchange="changeDexCardSort(this.value)" disabled>
-        <option value="collection">Collection first</option>
-        <option value="rarity">Rarity / full art</option>
-        <option value="newest">Newest first</option>
-        <option value="oldest">Oldest first</option>
+        <option value="rarity">Rarity/Full Art</option>
+        <option value="newest">Newest</option>
+        <option value="oldest">Oldest</option>
       </select>
     </div>
     <div class="dex-cards-grid" id="dexCardsGrid">
@@ -10231,6 +10230,7 @@ function toggleCardCollection(cardId, pokemonId = null, variant = null, preserve
   saveLocalState();
   if (preserveThumbnails) {
     paintVisibleCardDetails(cardObj);
+    if(typeof refreshDexCardResultsOrder==='function')refreshDexCardResultsOrder(cardObj.id);
   } else {
     if (document.getElementById('dexCardsModal')?.style.display === 'flex' && activeDexModalPoke) {
       if(zoomCardId==null)currentCardsList=sortDexCardResults(currentCardsList);
@@ -20979,11 +20979,11 @@ function restoreDexPreviewGrid(state, selectedId) {
   if (!state || !modal || !grid || !state.cards.length) return false;
   ++dexCardsRequestId;
   activeDexModalPoke = state.pokemon;
-  currentCardsList = state.cards;
+  currentCardsList = sortDexCardResults(state.cards);
   resetHubModalPull(modal);
   modal.style.display = 'flex';
   updateDexCardsTitle(getCleanNationalDexName(state.pokemon.name, state.pokemon.species?.name), state.cards, tcgCardListStatus.get(state.cards));
-  renderDexCardsGrid(state.cards);
+  renderDexCardsGrid(currentCardsList);
   grid.scrollTop = state.scrollTop;
   const requestId = dexCardsRequestId;
   requestAnimationFrame(() => {
@@ -20999,25 +20999,23 @@ function restoreDexPreviewGrid(state, selectedId) {
   });
   return true;
 }
-let dexCardSortMode='collection';
+let dexCardSortMode='rarity';
 function sortDexCardResults(cards,mode=dexCardSortMode) {
   const result=[...cards];
-  if(mode==='collection')sortCardsList(result);
-  else if(mode==='rarity'){
-    const ranked=result.map(card=>cardRaritySortKey(card));
-    ranked.sort((a,b)=>compareCardRaritySortKeys(a,b)||
-      String(a.card.setName||'').localeCompare(String(b.card.setName||''))||
-      String(a.card.number||'').localeCompare(String(b.card.number||''),undefined,{numeric:true})||
-      String(a.card.id).localeCompare(String(b.card.id)));
-    ranked.forEach(({card},i)=>{result[i]=card;});
-  }else{
+  // Dex ownership identifies a card with any saved printing, including a
+  // reverse or alternate-only selection. Sets ownership stays independent.
+  if(mode!=='newest'&&mode!=='oldest')sortCardsList(result);
+  else{
     const sets=[...getBundledTcgCatalogue(),...(Array.isArray(tcgSetsCache)?tcgSetsCache:[])];
     const entries=result.map(card=>({card,set:findSetForPreviewCard(card,sets)||card.set||{}}));
-    // Keep undated sets last in both directions.
+    // Date order is secondary to ownership. Undated sets are last within
+    // each ownership group, regardless of the selected date direction.
     const dates=new Map(entries.map(e=>[e.card,smartSetRelease(e)]));
+    const owned=new Map(result.map(card=>[card,Number(isCardCollected(card))]));
     result.sort((a,b)=>{
       const ad=dates.get(a),bd=dates.get(b);
-      return Number(ad==='0000-00-00')-Number(bd==='0000-00-00')||
+      return owned.get(b)-owned.get(a)||
+        Number(ad==='0000-00-00')-Number(bd==='0000-00-00')||
         (mode==='newest'?-1:1)*ad.localeCompare(bd)||
         String(a.setName||'').localeCompare(String(b.setName||''))||
         String(a.number||'').localeCompare(String(b.number||''),undefined,{numeric:true})||
@@ -21027,8 +21025,27 @@ function sortDexCardResults(cards,mode=dexCardSortMode) {
   const status=tcgCardListStatus.get(cards);if(status)tcgCardListStatus.set(result,status);
   return result;
 }
+// Keep the displayed ordering consistent after collecting or removing a
+// version, but never rearrange the active large-card swipe sequence.
+function refreshDexCardResultsOrder(selectedId) {
+  const modal=document.getElementById('dexCardsModal');
+  const grid=document.getElementById('dexCardsGrid');
+  if(!activeDexModalPoke||!grid||modal?.style.display!=='flex'||document.getElementById('tcgZoomModal')?.style.display==='flex')return;
+  const sorted=sortDexCardResults(currentCardsList);
+  if(sorted.every((card,index)=>card===currentCardsList[index]))return;
+  const top=grid.scrollTop;
+  currentCardsList=sorted;
+  renderDexCardsGrid(currentCardsList);
+  grid.scrollTop=top;
+  const cell=[...grid.querySelectorAll('.dex-card-thumb-cell')].find(node=>node.dataset.liveCardId===String(selectedId));
+  if(cell){
+    const box=cell.getBoundingClientRect(),view=grid.getBoundingClientRect();
+    if(box.top<view.top||box.bottom>view.bottom-100)cell.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+  }
+  updateDexCardsBackTop();
+}
 function changeDexCardSort(mode) {
-  if(!['collection','rarity','newest','oldest'].includes(mode))return;
+  if(!['rarity','newest','oldest'].includes(mode))return;
   dexCardSortMode=mode;
   const pokemon=activeDexModalPoke;
   const isCurrent=()=>activeDexModalPoke===pokemon&&dexCardSortMode===mode&&
@@ -21044,7 +21061,7 @@ function changeDexCardSort(mode) {
   apply();
   // Use the provider fields immediately, then the same exact rarity catalogue
   // as the artist view if it was not loaded yet.
-  if((mode==='rarity'||mode==='collection')&&!publishedRarityIndex)
+  if(mode==='rarity'&&!publishedRarityIndex)
     loadPublishedCardRarities().then(apply).catch(()=>{});
 }
 // Keep the last usable Dex grid even if storage is full or a source is down.
@@ -25386,6 +25403,7 @@ function finishCloseTcgZoom() {
     const selectedId = currentCardsList[currentZoomIndex]?.id || null;
     const parent=document.getElementById('dexCardsModal');
     if (returnState && parent?.style.display === 'flex') {
+      refreshDexCardResultsOrder(selectedId);
       updateDexCardsBackTop();
       return;
     }
