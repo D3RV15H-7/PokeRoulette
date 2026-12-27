@@ -1,3 +1,4 @@
+import {reviewedGapPriceRows} from './reviewed-gap-price-rows.mjs';
 import {numberedSmPromoTrainerKitGroup} from './sm-promo-printing-review.mjs';
 import {prizePackReviewedRows} from './prize-pack-reviewed-rows.mjs';
 import {trendProblem,usableWeekly} from './weekly-market-policy.mjs';
@@ -263,7 +264,7 @@ export async function fetchReviewedVariantPrices(fetchImpl=fetch,now=new Date().
   if(!res.ok)throw Error('TCGCSV '+res.status);
   return res;
  };
- const groups=[...new Set([...printings,...deltaReignPrintings,...perfectOrderStamps,...raichuDeckStamps,...pikachuDeckStamps,...swshPromoReviewSpecs,...arceusShinySpecs,...wotcNySpecs].map(p=>p.group).concat(numberedSmPromoTrainerKitGroup,1368,1369,1370,1376,1377,1378,1380,1382,1383,1384,1385,1386,1390,1392,1393,1394,1395,1398,1399,1400,1402,1403,1404,1405,1406,1407,1408,1409,1410,1411,1412,1413,1415,1416,1417,1419,1421,1423,1424,1428,1430,1387,1451,1464,1465,1481,1494,1509,1522,1539,1728,1729,1840,2289,2332,2374))];
+ const groups=[...new Set([...printings,...deltaReignPrintings,...perfectOrderStamps,...raichuDeckStamps,...pikachuDeckStamps,...swshPromoReviewSpecs,...arceusShinySpecs,...wotcNySpecs,...reviewedGapPriceRows].map(p=>p.group).filter(Number.isInteger).concat(numberedSmPromoTrainerKitGroup,1368,1369,1370,1376,1377,1378,1380,1382,1383,1384,1385,1386,1390,1392,1393,1394,1395,1398,1399,1400,1402,1403,1404,1405,1406,1407,1408,1409,1410,1411,1412,1413,1415,1416,1417,1419,1421,1423,1424,1428,1430,1387,1451,1464,1465,1481,1494,1509,1522,1539,1728,1729,1840,2289,2332,2374))];
  const updated=get('/last-updated.txt').then(r=>r.text()).then(t=>t.trim()).catch(()=>null);
  const results=await Promise.all(groups.map(async group=>{
   try{
@@ -389,4 +390,68 @@ export function applyPrizePackAndBattleAcademyPrices(snapshot,previous,feed,dire
    set:'swsh4',specs:pikachuDeckStamps,via:'verified Battle Academy 2022 printing via TCGCSV',direct})];
  return {reviewedStampVariantPrices:counts.reduce((a,b)=>a+b.priced,0),
     reviewedStampVariantPricesRetained:counts.reduce((a,b)=>a+b.retained,0)};
+}
+
+// Late catalogue review runs after set-specific repairs. The only new
+// records are uniquely reviewed Yellow A source cards omitted from the
+// provider catalogue; validate live market identity before adding.
+export function applyCatalogueGapPrices(snapshot,previous,feed,direct,now) {
+ const totals={catalogueGapPrices:0,catalogueGapPricesRetained:0,catalogueManualBases:0,catalogueSeasonalAliases:0};
+ const options={via:'verified catalogue-gap printing via TCGCSV',direct,retainExactCm:true};
+ for(const spec of reviewedGapPriceRows){
+  let target=snapshot;
+  const id=spec.id;
+  if(spec.virtual){
+   const existing=Object.keys(snapshot.cards).find(k=>k.toLowerCase()===id.toLowerCase());
+   if(existing && existing!==id)continue;
+   if(snapshot.cards[id]?.quote&&!snapshot.cards[id].catalogueGapManual)continue;
+   if(!snapshot.sets?.[spec.set])continue;
+   const record={name:spec.name,setId:spec.set,number:spec.number,baseFinish:spec.printing.type,
+     quote:null,checkedAt:now,lastAttemptAt:now,printingQuotes:[],printingQuotesVersion:252,
+     ownershipAliases:[id],catalogueGapManual:true,rejectCachedQuote:true,pricingModelVersion:snapshot.pricingModelVersion||324};
+   target={...snapshot,cards:{[id]:record}};
+  }
+  const result=applyReviewedVariantPrices(target,previous,feed,now,{...options,set:spec.set,specs:[spec]});
+  if(spec.virtual && result.priced){
+   snapshot.cards[id]={...target.cards[id],rejectCachedQuote:false};
+   totals.catalogueManualBases++;
+  }
+  if(!spec.virtual)totals.catalogueGapPrices+=result.priced;
+  totals.catalogueGapPricesRetained+=result.retained;
+ }
+ // The original expansion also exposes these five already-audited
+ // Trick or Trade printings. Their separate seasonal sets use the exact
+ // same physical numbered stamped card; copy only its established quote.
+ totals.catalogueSeasonalAliases=applyCatalogueSeasonalAliases(snapshot,now);
+ return totals;
+}
+const seasonalGapAliases=[
+ ['sv02-097','sv02','097','Mimikyu','tot23-515672','tot23','holo','',731941,515672],
+ ['sv03-130','sv03','130','Umbreon','tot24-568704','tot24','normal','',785587,568704],
+ ['sv03-131','sv03','131','Houndour','tot24-568705','tot24','normal','',785589,568705],
+ ['sv03-133','sv03','133','Houndoom','tot24-568748','tot24','normal','',785591,568748],
+ ['sv03-136','sv03','136','Darkrai','tot24-568826','tot24','holo','cosmos',null,568826]
+];
+export function applyCatalogueSeasonalAliases(snapshot,now){
+ let count=0;
+ for(const [id,set,number,name,sourceId,sourceSet,type,foil,cmId,tcgId] of seasonalGapAliases){
+  const card=snapshot.cards[id],source=snapshot.cards[sourceId];
+  if(card?.setId!==set||source?.setId!==sourceSet||clean(card.name)!==clean(name)||
+     clean(source.name)!==clean(name)||String(card.number).padStart(3,'0')!==number||
+     String(source.number).padStart(3,'0')!==number)continue;
+  const printing={type,foil:'',subtype:'',size:'standard',stamp:['trick-or-trade']};
+  const exact={...printing,foil};
+  const sourceRows=(source.printingQuotes||[]).filter(r=>identity(r.printing)===identity(exact));
+  const q=sourceRows.length===1?sourceRows[0].quote:null;
+  if(!valid(q?.amount)||!fresh(q.updated,now)||
+    !(cmId&&q.productId===cmId&&q.currency==='EUR'&&q.via==='Cardmarket daily extract'||
+      q.productId===tcgId&&q.currency==='USD'&&q.source==='TCGplayer market'))continue;
+  const rows=card.printingQuotes||[], matches=rows.filter(r=>identity(r.printing)===identity(printing));
+  if(matches.length>1||matches[0]?.quote)continue;
+  const row={printing,quote:{...q},reason:null};
+  snapshot.cards[id]={...card,printingQuotesVersion:Math.max(card.printingQuotesVersion||0,252),
+   printingQuotes:matches.length?rows.map(r=>r===matches[0]?row:r):[...rows,row]};
+  count++;
+ }
+ return count;
 }

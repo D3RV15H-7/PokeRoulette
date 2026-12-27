@@ -441,29 +441,6 @@ body.has-active .wheel-wrap {
   80% { opacity: 1; }
   100% { transform: translate(-50%, -50%) rotate(360deg) translate(55px) rotate(-360deg); opacity: 0; }
 }
-.tick-badge {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  background: var(--green);
-  color: #fff;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.82rem;
-  font-weight: 900;
-  border: 2px solid #fff;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.6), 0 0 12px rgba(16, 185, 129, 0.7);
-  opacity: 0;
-  transform: scale(0.4);
-  pointer-events: none;
-  z-index: 15;
-  transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.tick-badge.active { opacity: 1; transform: scale(1); }
 .poke-name {
   font-size: clamp(1.05rem, 2.1dvh, 1.3rem);
   font-weight: 800;
@@ -5532,7 +5509,7 @@ html body .modal.dock-page-leaving {
         <div class="orbiting-star" style="animation-delay: 0s;">✨</div>
         <div class="orbiting-star" style="animation-delay: -0.45s;">⭐</div>
       </div>
-      <div class="tick-badge" id="cardTick">✓</div>
+      <span id="cardTick" class="zoom-in-dex-stamp wheel-in-dex-stamp" hidden>In Dex</span>
     </div>
     <div class="pokemon-swipe-neighbour" data-dex-direction="-1" aria-hidden="true"><img class="main-art" alt="" draggable="false" /></div>
     <div class="pokemon-swipe-neighbour" data-dex-direction="1" aria-hidden="true"><img class="main-art" alt="" draggable="false" /></div>
@@ -6263,7 +6240,7 @@ function isCardCollected(card) {
 
 function updateBtn(owned) {
   const cardTick = document.getElementById('cardTick');
-  if (cardTick) cardTick.classList.toggle('active', Boolean(owned));
+  if (cardTick) cardTick.hidden = !owned;
 }
 
 function initFirebaseIfReady() {
@@ -7327,7 +7304,8 @@ function getVerifiedDeltaReignVariantDefinitions(card) {
 }
 // v304: Verified Scarlet & Violet Energies physical printing groups.
 // #001–#008: Standard, Poké Ball Reverse, Cosmos Holo, Professor Program.
-// #009–#017: Standard, Cracked Ice Holo, Mirror Holo, Professor Program.
+// #009–#016: Standard, Cracked Ice Holo, Mirror Holo, Professor Program.
+// #017–#024: Standard and Tinsel Reverse. Preserve saved variant IDs.
 // Scope this to the SVE set so other Energy cards are not affected.
 function getScarletVioletEnergyVariantNumber(card) {
   if (!card) return 0;
@@ -7341,10 +7319,10 @@ function getScarletVioletEnergyVariantNumber(card) {
   if (!matchesSet) return 0;
   const numberText = String(card.localId ?? card.number ??
     cardId.match(/^sve-(\d{1,3})$/)?.[1] ?? '').trim();
-  const numberMatch = /^0*(\d{1,3})(?:\s*\/\s*17)?$/.exec(numberText);
+  const numberMatch = /^0*(\d{1,3})(?:\s*\/\s*(?:17|24))?$/.exec(numberText);
   if (!numberMatch) return 0;
   const number = Number(numberMatch[1]);
-  return number >= 1 && number <= 17 ? number : 0;
+  return number >= 1 && number <= 24 ? number : 0;
 }
 function getScarletVioletEnergyVariantDefinitions(card) {
   const number = getScarletVioletEnergyVariantNumber(card);
@@ -7362,11 +7340,14 @@ function getScarletVioletEnergyVariantDefinitions(card) {
       define(null, 'Poke Ball Reverse', {type:'reverse', subtype:'pokeball'}),
       define(null, 'Cosmos Holo', {type:'holo', foil:'cosmos'})
     );
-  } else {
+  } else if(number<=16) {
     options.push(
       define(null, 'Cracked Ice Holo', {type:'holo', foil:'cracked-ice'}),
       define(null, 'Mirror Holo', {type:'holo', foil:'mirror'})
     );
+  } else {
+    options.push(define(null,'Tinsel Reverse',{type:'reverse',foil:'tinsel'}));
+    return sortSetCardVariantDefinitions(card,options);
   }
   options.push(define(null, 'Stamp (Professor Program)',
     {type:'normal', stamp:['professor-program']}));
@@ -18624,7 +18605,17 @@ function selectedPrintingQuote(card,key){
     matches=rows.filter(({printing:p})=>p.type==='reverse'&&p.size==='standard'&&!p.foil&&!p.subtype&&
       p.stamp?.length===1&&p.stamp[0]==='set-logo');
   }
-  else if(key==='reverseHolo')matches=rows.filter(r=>r.printing.type==='reverse'&&plain(r.printing));
+  else if(key==='reverseHolo'){
+    matches=rows.filter(r=>r.printing.type==='reverse'&&plain(r.printing));
+    // Legendary Collection has one regular reverse foil: Firework. Provider
+    // spelling varies between plain reverse and explicit Firework.
+    const setId=String(card.setId||card.set?.id||card._tcgDexDetailId?.split('-')[0]||'').toLowerCase();
+    const number=Number(String(card.number||card.localId||'').split('/')[0]);
+    if(setId==='lc'&&number>=1&&number<=110&&!matches.some(r=>r.quote)){
+      const firework=rows.filter(({printing:p})=>p?.type==='reverse'&&p.foil==='firework'&&!p.subtype&&p.size==='standard'&&!p.stamp?.length);
+      if(firework.length===1)matches=firework;
+    }
+  }
   else if(key==='holo')matches=rows.filter(r=>r.printing.type==='holo'&&plain(r.printing));
   else if(key==='other')matches=rows.filter(r=>r.printing.type!==card.baseFinish&&r.printing.type!=='reverse');
   else if(key.startsWith('v141:')){try{
@@ -18633,6 +18624,18 @@ function selectedPrintingQuote(card,key){
     // Match the other saved spelling only for the three verified sole Cosmos
     // Trainer printings. Neither artwork selection nor ownership is mutated.
     const p = decodeNamedVariantKey(key);
+    // SVE's all-over energy foil is described as Reverse by the provider
+    // and Holo in the app. Alias only the exact numbered physical printing.
+    const sve=typeof getScarletVioletEnergyVariantNumber==='function'&&getScarletVioletEnergyVariantNumber(card);
+    if(sve>=1&&sve<=16&&!matches.some(r=>r.quote)&&p?.size==='standard'&&!p.stamp?.length){
+      const alias=sve<=8&&p.type==='reverse'&&p.subtype==='pokeball'&&!p.foil?'pokeball':
+        sve<=8&&p.type==='holo'&&p.foil==='cosmos'&&!p.subtype?'cosmos':
+        sve>=9&&p.type==='holo'&&p.foil==='cracked-ice'&&!p.subtype?'cracked-ice':'';
+      if(alias){
+        const exact=rows.filter(({printing:q})=>q?.type==='reverse'&&q.foil===alias&&!q.subtype&&q.size==='standard'&&!q.stamp?.length);
+        if(exact.length===1)matches=exact;
+      }
+    }
     if (!matches.length && isReviewedPerfectOrderCosmosPrize(card) &&
         playPokemonPrizeFinishLabel(card,p) === 'Cosmos Holo') {
       matches=rows.filter(row=>playPokemonPrizeFinishLabel(card,row.printing)==='Cosmos Holo');
@@ -18939,7 +18942,12 @@ function sharedPricePatch(card,record,id){
   const validQuote=q=>q&&['EUR','USD'].includes(q.currency)&&getNumericPrice(q.amount)!==null;
   const oldIsNewer=validQuote(oldQuote)&&validQuote(sourceQuote)&&Date.parse(oldQuote.updated)>Date.parse(sourceQuote.updated);
   const authoritative=record.rejectCachedQuote===true;
-  const keepLocal=!authoritative&&validQuote(oldQuote)&&(!validQuote(sourceQuote)||oldIsNewer);
+  // New manual Yellow A rows are a fallback for cards missing from shared
+  // catalogue pricing, not authority to replace a fresh exact local CM value.
+  const manualPrefersLocalCm=record.catalogueGapManual===true&&sourceQuote?.source==='TCGplayer market'&&
+    ['Cardmarket trend','Cardmarket 7-day avg','Cardmarket 30-day avg'].includes(oldQuote?.source)&&
+    oldQuote.currency==='EUR'&&Date.now()-Date.parse(oldQuote.updated)<=7*86400000&&Date.parse(oldQuote.updated)<=Date.now()+86400000;
+  const keepLocal=!authoritative&&validQuote(oldQuote)&&(!validQuote(sourceQuote)||oldIsNewer||manualPrefersLocalCm);
   const quote=keepLocal?oldQuote:validQuote(sourceQuote)?sourceQuote:null;
   const localAmount=authoritative?null:getNumericPrice(card.priceGBP);
   const patch = {...card,_tcgDexDetailId:id,_priceQuote:quote,
@@ -28420,8 +28428,10 @@ async function battleStart(){
 #zoomRarityAction .tcg-rarity-guide-trigger[aria-expanded="true"]{border-color:#bb9b59!important;background:#352e26!important;}
 #zoomViewArea .tcg-zoom-set-link-row,.landscape-zoom-details .tcg-zoom-set-link-row{height:32px!important;min-height:32px!important;}
 /* A quiet reference, not an ownership control. It never moves the badges. */
-#zoomInDexStamp[hidden]{display:none!important;}
-#zoomInDexStamp{position:absolute;right:2px;top:50%;transform:translateY(-50%) rotate(-7deg);display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:4px 5px;border:1px dashed rgba(107,214,180,.50);border-radius:4px;background:rgba(16,185,129,.025);color:rgba(161,226,204,.75);font-size:clamp(8px,2.3vw,10px);font-weight:750;line-height:1;white-space:nowrap;letter-spacing:.025em;pointer-events:none;}
+.zoom-in-dex-stamp[hidden]{display:none!important;}
+.zoom-in-dex-stamp{position:absolute;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:4px 5px;border:1px dashed rgba(107,214,180,.50);border-radius:4px;background:rgba(16,185,129,.025);color:rgba(161,226,204,.75);font-size:clamp(8px,2.3vw,10px);font-weight:750;line-height:1;white-space:nowrap;letter-spacing:.025em;pointer-events:none;}
+#zoomInDexStamp{right:2px;top:50%;transform:translateY(-50%) rotate(-7deg);}
+#cardTick.wheel-in-dex-stamp{right:-8px;top:4px;transform:rotate(-7deg);z-index:15;}
 .landscape-zoom-details .tcg-zoom-set-link-row{position:relative!important;}
 
 /* The portrait card stack sits 4px above centre, leaving a fixed gap
