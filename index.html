@@ -11868,6 +11868,19 @@ function ensureSupplementalPromoSets(sets) {
   }
   return [...result.values()].sort((a, b) => String(b.releaseDate).localeCompare(String(a.releaseDate)));
 }
+// Published Halloween checklist order: original expansion chronology, then
+// original collector number. Use the reviewed stable IDs (numbers can repeat).
+// https://bulbapedia.bulbagarden.net/wiki/Trick_or_Trade_2022_(TCG)
+// https://bulbapedia.bulbagarden.net/wiki/Trick_or_Trade_2023_(TCG)
+// https://bulbapedia.bulbagarden.net/wiki/Trick_or_Trade_2024_(TCG)
+const TRICK_OR_TRADE_CHECKLIST_ORDER = Object.freeze({"tot22":["tot22-trevenant","tot22-litwick","tot22-lampent","tot22-chandelure","tot22-mimikyu","tot22-sinistea","tot22-polteageist","tot22-spinarak","tot22-ariados","tot22-darkrai","tot22-hatenna","tot22-cubone","tot22-zubat","tot22-murkrow","tot22-gastly","tot22-haunter","tot22-gengar","tot22-hattrem","tot22-hatterene","tot22-pikachu","tot22-pumpkaboo","tot22-gourgeist","tot22-phantump","tot22-mewtwo","tot22-duskull","tot22-dusclops","tot22-dusknoir","tot22-misdreavus","tot22-mismagius","tot22-nickit"],"tot23":["tot23-515675","tot23-515676","tot23-515656","tot23-515649","tot23-515662","tot23-515663","tot23-515664","tot23-515655","tot23-515673","tot23-515647","tot23-515648","tot23-515651","tot23-515652","tot23-515653","tot23-515659","tot23-515660","tot23-515661","tot23-515666","tot23-515674","tot23-515679","tot23-515650","tot23-515665","tot23-515670","tot23-515671","tot23-515677","tot23-515678","tot23-515654","tot23-515668","tot23-515672","tot23-515680"],"tot24":["tot24-568512","tot24-568513","tot24-568704","tot24-568705","tot24-568748","tot24-568826","tot24-568941","tot24-568968","tot24-569041","tot24-569132","tot24-569227","tot24-569228","tot24-569323","tot24-570271","tot24-570272","tot24-570273","tot24-570320","tot24-570361","tot24-570362","tot24-570363","tot24-570364","tot24-570365","tot24-570462","tot24-570463","tot24-570563","tot24-570564","tot24-570565","tot24-570567","tot24-570568","tot24-570569"]});
+function orderTrickOrTradeChecklistCards(setId,cards) {
+  const sequence=TRICK_OR_TRADE_CHECKLIST_ORDER[String(setId||'').toLowerCase()];
+  if (!sequence || !Array.isArray(cards)) return cards;
+  const rank=new Map(sequence.map((id,index)=>[id,index]));
+  return cards.map((card,index)=>({card,index,position:rank.get(String(card?.id||''))??sequence.length}))
+    .sort((a,b)=>a.position-b.position||a.index-b.index).map(entry=>entry.card);
+}
 function loadSupplementalPromoCards(setId, forceRefresh = false) {
   const info = SUPPLEMENTAL_PROMO_BY_SET.get(setId);
   if (!info) return [];
@@ -11882,10 +11895,11 @@ function loadSupplementalPromoCards(setId, forceRefresh = false) {
   // must never leave these sets empty or lose their stamped artwork.
   if (!forceRefresh && previous?.length === info.cards.length && previous.every(card =>
     getSupplementalPromoCard(card) && card.catalogueVersion === 84)) {
+    previous = orderTrickOrTradeChecklistCards(setId,previous);
     window.tcgSetCardsCache[setId] = previous;
     return previous;
   }
-  const cards = info.cards.map(entry => {
+  const cards = orderTrickOrTradeChecklistCards(setId,info.cards.map(entry => {
     const artwork = getSupplementalPromoArtwork(entry);
     const old = previous?.find(card => card.id === entry.id && card.name === entry.name);
     const holo = entry.finish === 'holo';
@@ -11901,7 +11915,7 @@ function loadSupplementalPromoCards(setId, forceRefresh = false) {
         hasHolo: holo, hasNormal: !holo, baseFinish: holo ? 'holo' : 'normal',
         source: 'checked-standalone-promo' }, catalogueVersion: 84
     };
-  });
+  }));
   window.tcgSetCardsCache[setId] = cards;
   try { localStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), data: cards })); }
   catch (error) { console.warn('[SETS] Could not save promo cards:', error); }
@@ -17874,6 +17888,7 @@ async function fetchPhysicalTcgSets(forceRefresh = false) {
 }
 function orderMergedCollectorCards(setId,cards) {
  if (!Array.isArray(cards)) return cards;
+ if (/^tot(?:22|23|24)$/i.test(String(setId||''))) return orderTrickOrTradeChecklistCards(setId,cards);
  if (normalizedCollectorSetId(setId)!=='30th') return cards;
  const classic=[],main=[];
  for(const card of cards){
