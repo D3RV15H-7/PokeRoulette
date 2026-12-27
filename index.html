@@ -5261,7 +5261,7 @@ body.has-active #wheelWrap {
 .smart-search-card img{width:85px;aspect-ratio:63/88;object-fit:contain;flex:none;border-radius:5px}.smart-search-card .smart-search-info{display:flex;flex-direction:column;min-width:0}.smart-search-header .zoom-preview-close-icon{width:30px;height:30px;padding:0;font-size:16px;background:#334155;line-height:1}.smart-search-more{color:#cbd5e1;background:#17223b;border:1px solid #465574;border-radius:12px;padding:12px;width:100%}.smart-search-panel [hidden]{display:none!important}
 #sInput{min-width:0;padding-inline:clamp(8px,2.5vw,16px)}
 #sInput::placeholder{font-size:clamp(10px,3.05vw,13px);letter-spacing:-.15px}
-#smartSearchResults{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:9px 7px;min-height:0}
+#smartSearchResults{overflow-anchor:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:9px 7px;min-height:0}
 .smart-search-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:5px 3px 7px;margin:0;text-align:center;min-width:0;align-self:start}
 .smart-search-card img{width:100%;height:auto;aspect-ratio:63/88;object-fit:contain}
 .smart-search-card .smart-search-info{width:100%;align-items:center}.smart-search-card small{font-size:10px;line-height:1.25;overflow-wrap:anywhere;margin:0}.smart-search-card small span{display:block}.smart-search-more{grid-column:1/-1}
@@ -25827,7 +25827,7 @@ function handleSearch(val) {
     'Lightning','Psychic','Fighting','Darkness','Metal','Dragon','Fairy','Colorless',
     'Normal','Ice','Ground','Flying','Poison','Bug','Rock','Ghost',
     'V','VMAX','VSTAR','V-Union','GX','ex','BREAK','Holo','Non Holo','Reverse','Reverse Holo',
-    'Cosmos Holo','Stamped','Full Art','Gold',...smartRarityLabels()];
+    'Cosmos Holo','Stamped','Gold',...smartRarityLabels()];
   const smartSuggestions=smartSearchSuggestions(smartTerms,query);
   // Nothing found
   if (!m.length && !smartSuggestions.length) {
@@ -25885,7 +25885,7 @@ function handleSearch(val) {
 }
 
 // v385: Cross-set Smart Search. Existing Pokémon lookup remains the default.
-const SMART_SEARCH_TERMS = /^(?:vmax|vstar|v-union|vunion|v|gx|ex|break|grass|fire|water|lightning|electric|psychic|fighting|darkness|dark|metal|steel|dragon|fairy|colorless|colourless|normal|ice|ground|flying|poison|bug|rock|ghost|full art|illustration rare|special illustration rare|hyper rare|gold|reverse|reverse holo|cosmos holo|stamped|holo|non holo|non-holo|nonholo|alolan|alola|galarian|galar|hisuian|hisui|paldean|paldea)$/i;
+const SMART_SEARCH_TERMS = /^(?:vmax|vstar|v-union|vunion|v|gx|ex|break|grass|fire|water|lightning|electric|psychic|fighting|darkness|dark|metal|steel|dragon|fairy|colorless|colourless|normal|ice|ground|flying|poison|bug|rock|ghost|illustration rare|special illustration rare|hyper rare|gold|reverse|reverse holo|cosmos holo|stamped|holo|non holo|non-holo|nonholo|alolan|alola|galarian|galar|hisuian|hisui|paldean|paldea)$/i;
 let smartSearchSession = 0;
 let smartSearchMatches = [];
 let smartSearchMode = 'name';
@@ -25894,6 +25894,7 @@ const smartTypeSetFiles = new Map();
 let smartTypeVerified = new Set();
 let smartSearchIndex = new Map();
 let smartSearchReturn = false;
+let smartSearchReturnPosition = null;
 let smartSearchLimit = 100;
 let smartSearchRendered = [];
 let smartSearchCardNodes = new Map();
@@ -26161,7 +26162,6 @@ function smartSearchCardMatches(card, query) {
     catch (_) { return false; }
   }
   if (q === 'gold') return /gold|hyper rare/i.test(rarity + ' ' + name);
-  if (q === 'full art') return rarity.includes(q) || name.includes(q);
   // Regional forms are card-name searches, not a single Pokédex species.
   // Accept both "Alolan Vulpix" and "Vulpix (Alolan)" naming conventions.
   const regionAliases={alola:'alolan',galar:'galarian',hisui:'hisuian',paldea:'paldean'};
@@ -26174,14 +26174,42 @@ function smartSearchCardMatches(card, query) {
   return new RegExp('(?:^|\\s)' + suffix.replace('-', '[ -]?') + '$','i').test(name);
 }
 function smartSearchClose() {
-  ++smartSearchSession;smartSearchReturn=false;
+  ++smartSearchSession;smartSearchReturn=false;smartSearchReturnPosition=null;
   document.getElementById('smartSearchOverlay')?.remove();
 }
-function smartSearchRender(reset=false) {
+function smartCaptureResultsPosition(list,preferredKey=null) {
+  if(!list)return null;
+  const bounds=list.getBoundingClientRect();
+  let anchor=preferredKey?smartSearchCardNodes.get(preferredKey):null;
+  if(!anchor||!list.contains(anchor)){
+    anchor=[...list.querySelectorAll('.smart-search-card')].find(node=>{
+      const rect=node.getBoundingClientRect();
+      return rect.bottom>bounds.top&&rect.top<bounds.bottom;
+    });
+  }
+  return {top:list.scrollTop,key:anchor?.dataset.smartResultKey||null,
+    offset:anchor?anchor.getBoundingClientRect().top-bounds.top:0};
+}
+function smartApplyResultsPosition(list,position) {
+  if(!list||!position)return;
+  list.scrollTop=position.top;
+  const anchor=smartSearchCardNodes.get(position.key);
+  if(anchor&&list.contains(anchor)){
+    list.scrollTop+=anchor.getBoundingClientRect().top-list.getBoundingClientRect().top-position.offset;
+  }
+}
+function smartSearchRender(reset=false,restoredPosition=null) {
   const list = document.getElementById('smartSearchResults');
-  if (!list) return;
+  // Catalogue lookups may finish while the full-size viewer is open. Defer
+  // DOM replacement until the visible search grid can restore its anchor.
+  if (!list||smartSearchReturn) return;
+  const position=restoredPosition||(!reset&&list.scrollTop>0?smartCaptureResultsPosition(list):null);
   const matches = smartSortEntries(smartSearchMatches,smartSearchMode,smartSearchDirection);
   document.getElementById('smartSearchCount').textContent = `${matches.length} matching cards`;
+  if(position?.key){
+    const index=matches.findIndex(entry=>smartResultIdentity(entry.card,entry.set)===position.key);
+    if(index>=smartSearchLimit)smartSearchLimit=Math.ceil((index+1)/100)*100;
+  }
   const shown=matches.slice(0,smartSearchLimit);
   // Preserve image elements across incremental updates and sorting; moving an
   // existing node does not restart its image request or cause a visual flash.
@@ -26191,7 +26219,7 @@ function smartSearchRender(reset=false) {
     const cached=smartSearchCardNodes.get(key);
     if(cached){frag.append(cached);return;}
     const {card,set}=entry;
-    const row=document.createElement('button');row.type='button';row.className='smart-search-card';
+    const row=document.createElement('button');row.type='button';row.className='smart-search-card';row.dataset.smartResultKey=key;
     const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='';
     const artwork=getCardArtworkSources(card);const sources=[...new Set([card.resolvedSmallImg,...artwork.small,...artwork.large].filter(url=>url && !isRetiredCardArtworkSource(url)))];
     let next=0;img.onerror=()=>{if(next<sources.length)img.src=sources[next++];else{img.onerror=null;img.src=TCG_CARD_ARTWORK_UNAVAILABLE;}};img.onerror();
@@ -26203,6 +26231,7 @@ function smartSearchRender(reset=false) {
     row.onclick=async()=>{
       if(smartSearchReturn)return;
       const overlay=document.getElementById('smartSearchOverlay');if(!overlay)return;
+      smartSearchReturnPosition=smartCaptureResultsPosition(list,key);
       smartSearchReturn=true;overlay.style.display='none';
       document.getElementById('sInput')?.blur();
       try{
@@ -26217,14 +26246,15 @@ function smartSearchRender(reset=false) {
   });
   list.replaceChildren(frag);smartSearchRendered=shown;
   if(matches.length>shown.length){const more=document.createElement('button');more.type='button';more.className='smart-search-more';more.textContent=`Show more (${shown.length} of ${matches.length})`;more.onclick=()=>{smartSearchLimit+=100;smartSearchRender();};list.append(more);}
+  smartApplyResultsPosition(list,position);
 }
 function smartRestoreResults(){
   if(!smartSearchReturn)return;
-  smartSearchReturn=false;
+  const position=smartSearchReturnPosition;
+  smartSearchReturn=false;smartSearchReturnPosition=null;
   closeModal(null,'setsModal',true);
   const overlay=document.getElementById('smartSearchOverlay');if(!overlay)return;
-  const list=document.getElementById('smartSearchResults');const top=list?.scrollTop||0;
-  overlay.style.display='flex';smartSearchRender(true);if(list)list.scrollTop=top;
+  overlay.style.display='flex';smartSearchRender(true,position);
 }
 async function openSmartSearch(query) {
   smartSearchClose();

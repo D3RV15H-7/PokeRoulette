@@ -33,7 +33,8 @@ test('exact visible rarity is authoritative; no generic name or unknown guesses'
  assert.equal(c.smartSearchCardMatches({reviewed:'Common',types:['fire']},'Fire'),true);
  assert.equal(c.smartSearchCardMatches({name:'Pikachu VMAX'},'VMAX'),true);
  assert.equal(c.smartSearchCardMatches({variants:[{label:'Reverse Holo'}]},'reverse'),true);
- assert.equal(c.smartSearchCardMatches({rarity:'Ultra Rare Full Art'},'full art'),true);
+ assert.equal(c.smartSearchTerm('Full Art'),false);
+ assert.equal(c.smartSearchCardMatches({rarity:'Ultra Rare Full Art'},'full art'),false);
 });
 test('rarity searches load the verified index before scanning and retain the main search entry point',()=>{
  const source=html.slice(html.indexOf('async function openSmartSearch('),html.indexOf('function submitSearch()'));
@@ -56,4 +57,12 @@ test('partial rarity searches match every exact visible label containing the fra
  assert.equal(c.smartSearchCardMatches({reviewed:'Pikachu Rare'},'pikachu'),true);
  // Main form selects a real Pokémon name before evaluating partial rarity.
  const submit=extract('submitSearch');assert.ok(submit.indexOf('const exact = dir.find')<submit.indexOf('if (smartSearchTerm(query))'));
+});
+
+test('Full Art is not offered as a standalone SmartSearch category',()=>{
+ const c=fixture();
+ assert.equal(c.smartSearchTerm('full art'),false);
+ const terms=html.slice(html.indexOf('const smartTerms='),html.indexOf('const smartSuggestions='));
+ assert.doesNotMatch(terms,/'Full Art'/);
+ assert.match(html,/Rarity\/Full Art/);
 });
