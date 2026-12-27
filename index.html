@@ -1173,6 +1173,11 @@ body.has-active .hub-item-label { font-size: 0.56rem; }
 }
 .dex-search-input:focus { border-color: var(--red); }
 .dex-ownership-filter { margin-bottom: 0.55rem; }
+#dexModal .dex-sort-row { flex:0 0 auto; display:flex; justify-content:flex-end; align-items:center; gap:5px; margin:-.25rem 0 .35rem; min-height:26px; color:var(--sub); }
+#dexModal .dex-sort-row label { font-size:.72rem; font-weight:700; white-space:nowrap; }
+#dexModal .dex-sort-row select { width:auto; max-width:65%; min-height:28px; border:1px solid #35445e; border-radius:8px; padding:3px 6px; background:#1a2436; color:#d3dbe9; font-family:inherit; font-weight:700; line-height:1.25; font-size:.72rem; cursor:pointer; }
+#dexModal .dex-sort-row select:focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+#dexModal .dex-sort-row select:disabled { opacity:.55; cursor:default; }
 .list-view {
   list-style: none;
   overflow-y: auto;
@@ -5829,6 +5834,14 @@ html body .modal.dock-page-leaving {
       <button type="button" id="tab-all" aria-controls="dexGrid" aria-pressed="true" onclick="setDexTab('all')">All (1025)</button>
       <button type="button" id="tab-owned" aria-controls="dexGrid" aria-pressed="false" onclick="setDexTab('owned')">Owned (<span id="tOwned">0</span>)</button>
       <button type="button" id="tab-missing" aria-controls="dexGrid" aria-pressed="false" onclick="setDexTab('missing')">Missing (<span id="tMissing">1025</span>)</button>
+    </div>
+    <div class="dex-sort-row">
+      <label for="dexSortOrder">Sort</label>
+      <select id="dexSortOrder" aria-label="Sort Dex collection" aria-controls="dexGrid" onchange="setDexSortOrder(this.value)">
+        <option value="dex">Dex order</option>
+        <option value="newest">Newest added</option>
+        <option value="oldest">Oldest added</option>
+      </select>
     </div>
     <div class="list-view grid" id="dexGrid"></div>
   </div>
@@ -20339,6 +20352,50 @@ function setCurrentDexBinderLayout(value) {
 }
 bindDexBinderControls();
 
+// The saved Dex membership array already preserves Set insertion order.
+// Use it directly, not inferred dates or card IDs; existing ownership stays unchanged.
+const DEX_SORT_ORDER_KEY = 'pokeroulette_dex_sort_order_v1';
+function normalizeDexSortOrder(value) {
+  return value === 'newest' || value === 'oldest' ? value : 'dex';
+}
+function readDexSortOrder() {
+  try { return normalizeDexSortOrder(localStorage.getItem(DEX_SORT_ORDER_KEY)); }
+  catch (_) { return 'dex'; }
+}
+let activeDexSortOrder = readDexSortOrder();
+function syncDexSortControl() {
+  const select = document.getElementById('dexSortOrder');
+  if (!select) return;
+  const missing = tabFilter === 'missing';
+  select.disabled = missing;
+  select.value = missing ? 'dex' : activeDexSortOrder;
+  select.title = missing ? 'Missing Pokémon use Dex order' : 'Sort by Dex number or collection addition order';
+}
+function setDexSortOrder(value) {
+  const order = normalizeDexSortOrder(value);
+  if (order === activeDexSortOrder || tabFilter === 'missing') return;
+  activeDexSortOrder = order;
+  try { localStorage.setItem(DEX_SORT_ORDER_KEY,order); } catch (_) {}
+  renderDex();
+  resetDexScrollToTop();
+  updateDexScrollArrows();
+}
+function sortDexCollection(list, order, ownedIds) {
+  const ordered = [...list];
+  const byDex = (a,b) => Number(a.id)-Number(b.id);
+  if (normalizeDexSortOrder(order) === 'dex') return ordered.sort(byDex);
+  const rank = new Map(Array.from(ownedIds,(id,i)=>[Number(id),i]));
+  const direction = order === 'newest' ? -1 : 1;
+  return ordered.sort((a,b) => {
+    const ra=rank.get(Number(a.id)), rb=rank.get(Number(b.id));
+    if (ra === undefined && rb === undefined) return byDex(a,b);
+    if (ra === undefined) return 1;
+    if (rb === undefined) return -1;
+    return direction*(ra-rb) || byDex(a,b);
+  });
+}
+syncDexSortControl();
+
 function setDexTab(t) {
   tabFilter = t;
   ['all', 'owned', 'missing'].forEach(x => {
@@ -20363,6 +20420,8 @@ function renderDex() {
     const isN = !isNaN(parseInt(dexQuery));
     list = list.filter(p => isN ? (p.id === parseInt(dexQuery) || String(p.id).startsWith(dexQuery)) : p.cleanName.toLowerCase().includes(dexQuery));
   }
+  syncDexSortControl();
+  list = sortDexCollection(list,tabFilter === 'missing' ? 'dex' : activeDexSortOrder,memCol);
   if (!list.length) {
     g.innerHTML = '<div class="dex-grid-empty">No Pokémon found!</div>';
     applyCurrentDexBinderLayout(g);
