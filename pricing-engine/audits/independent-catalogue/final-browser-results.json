@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "testBranchCommit": "acdf30d64fd0d30f96113ad9641e9160c41b33cf",
+  "ciRun": 52183392865,
+  "ciConclusion": "success",
+  "sizes": [
+    {
+      "width": 393,
+      "height": 852
+    },
+    {
+      "width": 320,
+      "height": 740
+    },
+    {
+      "width": 820,
+      "height": 390
+    }
+  ],
+  "remoteImageDecodes": 17,
+  "remoteImageAttempts": 17,
+  "retiredRequests": [],
+  "pageErrors": [],
+  "examples": [
+    {
+      "id": "base1-4",
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "rarity": "Holo Rare",
+      "prices": [
+        {
+          "key": "standard",
+          "label": "Holo",
+          "price": "£271.86"
+        },
+        {
+          "key": "v141:%5B%22holo%22%2C%22%22%2C%22shadowless%22%2C%22standard%22%2C%5B%5D%5D",
+          "label": "Holo · Shadowless",
+          "price": "£2589.89"
+        },
+        {
+          "key": "v141:%5B%22holo%22%2C%22%22%2C%22shadowless%22%2C%22standard%22%2C%5B%221st-edition%22%5D%5D",
+          "label": "Shadowless · Stamp (1st Edition)",
+          "price": "£2589.89"
+        }
+      ],
+      "decodedWidth": 480,
+      "source": "https://img.cardcorpus.com/s1/480/2aca2cf3e9ca6703b5edea32eb3177ea.avif",
+      "selected": null,
+      "alternateScan": null
+    },
+    {
+      "id": "base2-61",
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "rarity": "Common",
+      "prices": [
+        {
+          "key": "standard",
+          "label": "Standard",
+          "price": "£0.38"
+        },
+        {
+          "key": "v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%221st-edition%22%5D%5D",
+          "label": "Stamp (1st Edition)",
+          "price": "£1.94"
+        }
+      ],
+      "decodedWidth": 480,
+      "source": "https://img.cardcorpus.com/s1/480/24245c1e065e63c35bb2c664812a7345.avif",
+      "selected": "v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%221st-edition%22%5D%5D",
+      "alternateScan": null
+    },
+    {
+      "id": "sm5-90",
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "rarity": "Rare Holo GX",
+      "prices": [
+        {
+          "key": "standard",
+          "label": "Holo",
+          "price": "£5.40"
+        }
+      ],
+      "decodedWidth": 600,
+      "source": "https://assets.tcgdex.net/en/sm/sm5/90/high.webp",
+      "selected": null,
+      "alternateScan": null
+    },
+    {
+      "id": "mcd11-1",
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "rarity": null,
+      "prices": [
+        {
+          "key": "standard",
+          "label": "Holo",
+          "price": "£1.34"
+        }
+      ],
+      "decodedWidth": 734,
+      "source": "https://img.cardcorpus.com/s1/960/78e78adfac5b1131fd2310800b55c836.avif",
+      "selected": null,
+      "alternateScan": null
+    },
+    {
+      "id": "xy4-24a",
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "rarity": "Ultra Rare",
+      "prices": [
+        {
+          "key": "standard",
+          "label": "Holo",
+          "price": "£34.68"
+        }
+      ],
+      "decodedWidth": 734,
+      "source": "https://img.cardcorpus.com/s1/960/d8b28036176efac356e539a9971d369d.avif",
+      "selected": null,
+      "alternateScan": null
+    },
+    {
+      "id": "sm9-152a",
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "rarity": "Uncommon",
+      "prices": [
+        {
+          "key": "standard",
+          "label": "Standard",
+          "price": "N/A"
+        }
+      ],
+      "decodedWidth": 630,
+      "source": "artwork-unavailable placeholder",
+      "selected": null,
+      "alternateScan": null
+    },
+    {
+      "id": "dv1-1",
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "rarity": null,
+      "prices": [
+        {
+          "key": "standard",
+          "label": "Holo",
+          "price": "£1.06"
+        }
+      ],
+      "decodedWidth": 600,
+      "source": "https://assets.tcgdex.net/en/bw/dv1/1/high.webp",
+      "selected": null,
+      "alternateScan": null
+    },
+    {
+      "id": "swsh7-218",
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "rarity": "Secret Rare",
+      "prices": [
+        {
+          "key": "standard",
+          "label": "Holo",
+          "price": "£570.38"
+        }
+      ],
+      "decodedWidth": 600,
+      "source": "https://assets.tcgdex.net/en/swsh/swsh7/218/high.webp",
+      "selected": null,
+      "alternateScan": null
+    },
+    {
+      "id": "base2-61",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      },
+      "rarity": "Common",
+      "prices": [
+        {
+          "key": "standard",
+          "label": "Standard",
+          "price": "£0.38"
+        },
+        {
+          "key": "v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%221st-edition%22%5D%5D",
+          "label": "Stamp (1st Edition)",
+          "price": "£1.94"
+        }
+      ],
+      "decodedWidth": 480,
+      "source": "https://img.cardcorpus.com/s1/480/24245c1e065e63c35bb2c664812a7345.avif",
+      "selected": "v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%221st-edition%22%5D%5D",
+      "alternateScan": null
+    },
+    {
+      "id": "sm5-90",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      },
+      "rarity": "Rare Holo GX",
+      "prices": [
+        {
+          "key": "standard",
+          "label": "Holo",
+          "price": "£5.40"
+        }
+      ],
+      "decodedWidth": 600,
+      "source": "https://assets.tcgdex.net/en/sm/sm5/90/high.webp",
+      "selected": null,
+      "alternateScan": null
+    },
+    {
+      "id": "base2-61",
+      "viewport": {
+        "width": 820,
+        "height": 390
+      },
+      "rarity": "Common",
+      "prices": [
+        {
+          "key": "standard",
+          "label": "Standard",
+          "price": "£0.38"
+        },
+        {
+          "key": "v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%221st-edition%22%5D%5D",
+          "label": "Stamp (1st Edition)",
+          "price": "£1.94"
+        }
+      ],
+      "decodedWidth": 480,
+      "source": "https://img.cardcorpus.com/s1/480/24245c1e065e63c35bb2c664812a7345.avif",
+      "selected": "v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%221st-edition%22%5D%5D",
+      "alternateScan": null
+    },
+    {
+      "id": "sm5-90",
+      "viewport": {
+        "width": 820,
+        "height": 390
+      },
+      "rarity": "Rare Holo GX",
+      "prices": [
+        {
+          "key": "standard",
+          "label": "Holo",
+          "price": "£5.40"
+        }
+      ],
+      "decodedWidth": 600,
+      "source": "https://assets.tcgdex.net/en/sm/sm5/90/high.webp",
+      "selected": null,
+      "alternateScan": null
+    },
+    {
+      "id": "base2-61",
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "rarity": "Common",
+      "prices": [
+        {
+          "key": "standard",
+          "label": "Standard",
+          "price": "£0.38"
+        },
+        {
+          "key": "v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%221st-edition%22%5D%5D",
+          "label": "Stamp (1st Edition)",
+          "price": "£1.94"
+        }
+      ],
+      "decodedWidth": 480,
+      "source": "https://img.cardcorpus.com/s1/480/24245c1e065e63c35bb2c664812a7345.avif",
+      "selected": "v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%221st-edition%22%5D%5D",
+      "alternateScan": {
+        "src": "https://img.cardcorpus.com/s1/480/b8c9e99e443c18ee313fd64521160e75.avif",
+        "width": 480
+      }
+    },
+    {
+      "id": "exu-%3F",
+      "viewport": {
+        "width": 393,
+        "height": 852
+      },
+      "rarity": "Rare",
+      "prices": [
+        {
+          "key": "standard",
+          "label": "Holo",
+          "price": "£36.17"
+        }
+      ],
+      "decodedWidth": 480,
+      "source": "https://img.cardcorpus.com/s1/480/ea5342638b2f52bef0a7e6e734b7720d.avif",
+      "selected": null,
+      "alternateScan": null
+    }
+  ]
+}
