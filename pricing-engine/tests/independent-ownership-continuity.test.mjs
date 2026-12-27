@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {priceRecord} from '../scripts/update-prices.mjs';
 
 const html=readFileSync('index.html','utf8');
 const snapshot=JSON.parse(readFileSync('data/independent-catalogue-v1.json','utf8'));
@@ -17,7 +18,7 @@ function sandbox(){
    normalizePokemonCardName:x=>String(x).toLowerCase(),isStoredSetVariantName:()=>true,isExcludedJumboVariantOption:()=>false,isExcludedReviewedVariantKey:()=>false,isMissingSymbolSetVariant:()=>false,isBwPromoArtworkReference:()=>false,
    memSetCardVariants:new Set(),setVariantOwnershipIndex:null,initAudio(){},playTick(){},migrateReprintSetCardVariants(){},updateSetCardOwnershipIndicators(){},saveLocalState(){},showToast(){},writeFullCollectionToCloud(){},requireCollectionSignIn:()=>true
  });
- vm.runInContext(['isAmbiguousLegacyOwnershipKey','independentCollectionNumber','independentCollectionIdentity','getCardFingerprint','getCardOwnershipKeys','getSetCardVariantKey','getCompatibleSetCardVariantKeys','isSetCardVariantOwned','invalidateSetVariantOwnershipIndex','getOwnedSetCardVariants','toggleSetCardVariant'].map(f).join('\n'),ctx);
+ vm.runInContext(['isFrenchOnlyDpPromo','isAmbiguousLegacyOwnershipKey','independentCollectionNumber','independentCollectionIdentity','getCardFingerprint','getCardOwnershipKeys','getSetCardVariantKey','getCompatibleSetCardVariantKeys','isSetCardVariantOwned','invalidateSetVariantOwnershipIndex','getOwnedSetCardVariants','toggleSetCardVariant'].map(f).join('\n'),ctx);
  return ctx;
 }
 test('all retained compatibility aliases are unique and exact stable IDs are present',()=>{
@@ -60,4 +61,20 @@ test('ambiguous earlier punctuation and Black Bolt number keys are not assigned 
  assert.notEqual(c.getCardFingerprint(a),c.getCardFingerprint(b));
  assert.notEqual(c.getCardFingerprint(ex),c.getCardFingerprint(q));
  assert.equal(c.memSetCardVariants.size,3); // no automatic deletion
+});
+
+test('French-only DP54 and DP55 remain excluded without deleting historical collection keys',()=>{
+ const c=sandbox();
+ const a=cards.get('dpp-DP54'),b=cards.get('dpp-DP55');
+ assert.ok(a&&b);
+ c.memSetCardVariants=new Set(['dpp-DP54__standard','dpp-DP55__standard']);
+ for(const card of [a,b]){assert.equal(c.isFrenchOnlyDpPromo(card),true);assert.equal(c.getSetCardVariantKey(card,'standard'),'');}
+ assert.equal(c.isFrenchOnlyDpPromo({id:'xy4-54',number:'54'}),false);
+ assert.equal(c.isFrenchOnlyDpPromo({id:'dpp-DP53',number:'DP53'}),false);
+ assert.equal(c.memSetCardVariants.size,2);
+});
+
+test('French-only DP promos cannot retain an English quote during source outage',()=>{
+ const old={quote:{amount:42,currency:'GBP'},pricingModelVersion:999};
+ for(const id of ['dpp-DP54','dpp-DP55']){const record=priceRecord({id,name:'Arceus',localId:id.split('-')[1]},old,'2026-12-27T00:00:00Z');assert.equal(record.quote,null);assert.equal(record.rejectCachedQuote,true);assert.equal(record.marketMatchReason,'french_only_printing');}
 });

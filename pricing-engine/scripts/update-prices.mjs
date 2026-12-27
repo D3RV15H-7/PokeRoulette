@@ -118,6 +118,10 @@ function setMetadata(sets,manifest){
  return result;
 }
 export function priceRecord(card,previous,now,directData=null){
+ // English DP promos DP54/55 do not exist; their physical release is French
+ // only. Never value those as the English Arceus expansion copies.
+ if(/^dpp-(?:dp)?0*5[45]$/i.test(String(card?.id||'')))
+  return {name:card.name,setId:'dpp',number:String(card.localId||card.number||card.id.split('-').pop()),baseFinish:null,quote:null,printingQuotes:[],printingQuotesVersion:252,checkedAt:now,lastAttemptAt:now,retained:false,rejectCachedQuote:true,pricingModelVersion:PRICING_MODEL_VERSION,identityStatus:'unreleased_english_promo',noPriceReason:'unreleased_english_promo',marketMatchReason:'french_only_printing'};
  if(!directData?.updated&&previous?.pricingModelVersion>=253&&previous.quote)return {...previous,lastAttemptAt:now,retained:true,noFreshQuote:true};
  const originalCard=card;
  let policy=identityPolicy(card,directData)||(!directData&&previous?.rejectCachedQuote?{kind:'conflict'}:null);

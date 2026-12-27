@@ -22,6 +22,11 @@ jobs:
           cp -R pricing-engine/tests/. _app/tests/
           python3 pricing-engine/scripts/prepare-independent-catalogue.py pricing-engine/audits/independent-catalogue/candidate.json.gz _app/data/independent-catalogue-v1.json
           rm -f _app/data/legacy-catalogue-v1.json
+      - name: Build independent printed references
+        working-directory: _app
+        run: |
+          python3 scripts/build-product-map.py
+          python3 scripts/build-audit-references.py
       - name: Build verified rarity catalogue
         working-directory: _app
         run: node scripts/build-rarity-map.mjs

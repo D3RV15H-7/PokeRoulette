@@ -86,15 +86,7 @@ jobs:
         run: |
           python3 scripts/build-product-map.py
           python3 scripts/build-audit-references.py
-          # A transient reference download failure must not remove a published artist index.
-          if [ ! -s data/card-illustrators-v1.json ]; then
-            if curl -fLsS --max-time 30 "${PREVIOUS_SITE_URL}/data/card-illustrators-v1.json" -o data/card-illustrators-v1.tmp; then
-              if python3 -c 'import json; d=json.load(open("data/card-illustrators-v1.tmp")); assert d["schemaVersion"]==1 and len(d["cards"])>10000'; then
-                mv data/card-illustrators-v1.tmp data/card-illustrators-v1.json
-              fi
-            fi
-            rm -f data/card-illustrators-v1.tmp
-          fi
+          test -s data/card-illustrators-v1.json
       - name: Build verified rarity catalogue
         working-directory: _app
         run: node scripts/build-rarity-map.mjs

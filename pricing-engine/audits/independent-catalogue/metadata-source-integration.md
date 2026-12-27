@@ -1,0 +1,9 @@
+# Independent printed-reference rehearsal
+
+The live site has not been changed by this branch.
+
+* The printed reference is built from 168 English CardCorpus set records and six exact card-text sets. It covers 20,772 mapped English records. The pinned compressed reference is verified by the builder. TCGdex metadata is independently reconciled via exact identities; the optional fresh CardCorpus crosswalk supplements 681 newer references.
+* Same-feed price generator comparison: 5,204 incumbent numbered matches, 5,202 independent matches (DP54 and DP55 are French-only); 9,676 to 10,053 verified source-base links; 424 to 426 corrections; zero processing errors. In 432 changed records, no previously non-null quote was lost in the model comparison. Most differences add an explicit verified foil finish or identical printing quote. Three amount changes select exact Cardmarket products: Basic Water Energy MEE 003 (851010, €0.02), Basic Metal Energy SVE 024 (836256, €0.06), Gardevoir ex Celebrations Classic CC014 (576784, €15.56).
+* DP54/55 have no physical English printing, independently documented by Bulbapedia DP Promotional Cards and the contemporary PokéBeach French release report. Exclude both from the UK collector catalogue and prevent their cached prices from resurfacing, without deleting historical user keys. BW77/78 artwork-only policy is unchanged.
+* 601 JavaScript and 9 Python tests passed locally, including synthetic ownership and French-only DP promo regression tests. The daily pipeline and branch rehearsal now regenerate the independent printed names and illustrator index instead of pulling the original data repository or recovering an old artist index.
+* Remaining work: independent rarity-classification sources; complete removal of old artwork/logo URLs and proof paths; full production-equivalent test blocking the former API and image hosts. This commit alone does not establish complete independence.
