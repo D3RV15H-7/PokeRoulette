@@ -1,0 +1,4487 @@
+{
+  "date": "2026-12-27",
+  "snapshot_generated_at": "2026-12-27T12:23:42.498Z",
+  "method": "Fresh local browser, actual getAvailableSetCardVariants, sharedPricePatch, selectedPrintingQuote and zoomDisplayedPrintingPrice; eligible shared-source records + published metadata. Source groups do not equal visible merged Sets tiles; no saved collection/cache. Manual Yellow A checked through fetchYellowAAlternateCards separately; 10 Sample cards checked against official supported price feeds. Counts exclude hidden/unreleased/non-eligible records by runtime policy; further dynamic provider or legacy ownership may vary. The final display count uses the locally replayed exact daily quotes and the later Halloween duplicate suppression; publication separately verified the daily refresh and all mapping totals.",
+  "before": {
+    "source_groups": 190,
+    "source_card_records": 21072,
+    "displayed_printing_rows": 36340,
+    "priced": 35810,
+    "unpriced": 530,
+    "errors": 0
+  },
+  "after": {
+    "source_groups": 190,
+    "source_card_records": 21121,
+    "displayed_printing_rows": 36381,
+    "priced": 36229,
+    "unpriced": 152,
+    "errors": 0
+  },
+  "verified_snapshot_mappings": {
+    "catalogueGapPrices": 247,
+    "catalogueGapPricesRetained": 0,
+    "catalogueManualBases": 49,
+    "catalogueSeasonalAliases": 5
+  },
+  "yellow_a_manual_grid": {
+    "cards": 79,
+    "priced": 73,
+    "unpriced": 6,
+    "note": "49 newly exact shared records included in after snapshot; six unpriced outside snapshot count."
+  },
+  "sample_manual_grid": {
+    "cards": 10,
+    "priced": 0,
+    "unpriced": 10,
+    "note": "All ten outside snapshot count."
+  },
+  "remaining_identified": 168,
+  "remaining_by_set": {
+    "Nintendo Black Star Promos": 10,
+    "Sample Set (e-Reader Promos)": 10,
+    "Roaring Skies": 9,
+    "Obsidian Flames": 8,
+    "Black Bolt": 7,
+    "Wizards Black Star Promos": 6,
+    "Plasma Storm": 6,
+    "Temporal Forces": 6,
+    "Yellow A Alternate": 6,
+    "Fossil": 5,
+    "151": 5,
+    "Dragons Exalted": 4,
+    "Burning Shadows": 4,
+    "Paldean Fates": 4,
+    "FireRed & LeafGreen": 4,
+    "Journey Together": 4,
+    "Team Rocket": 3,
+    "Paradox Rift": 3,
+    "Boundaries Crossed": 3,
+    "Rebel Clash": 3,
+    "Surging Sparks": 3,
+    "Ruby & Sapphire": 3,
+    "DP Black Star Promos": 3,
+    "Gym Challenge": 2,
+    "Triumphant": 2,
+    "McDonald's Collection 2021": 2,
+    "Rising Rivals": 2,
+    "Jungle": 2,
+    "Flashfire": 2,
+    "Dark Explorers": 2,
+    "Plasma Freeze": 2,
+    "POP Series 5": 2,
+    "Next Destinies": 2,
+    "XY": 2,
+    "Evolutions": 2,
+    "Expedition Base Set": 2,
+    "Dragon Frontiers": 2,
+    "Twilight Masquerade": 2,
+    "Darkness Ablaze": 2,
+    "SWSH Black Star Promos": 2,
+    "Brilliant Stars Trainer Gallery": 2,
+    "MEP Black Star Promos": 2,
+    "POP Series 7": 1,
+    "POP Series 9": 1,
+    "Plasma Blast": 1,
+    "SVP Black Star Promos": 1,
+    "Destined Rivals": 1,
+    "Pokémon GO": 1,
+    "Delta Species": 1,
+    "Legendary Collection": 1,
+    "Mega Evolution": 1,
+    "Brilliant Stars": 1,
+    "Vivid Voltage": 1
+  },
+  "remaining_by_reason": {
+    "Exact printing identity not verified by pricing provider": 36,
+    "Exact error/test/alternate printing needs separate supported market evidence": 26,
+    "UK release or exact regional-stamp market not established": 25,
+    "No exact supported market quote established; do not borrow a different printing": 18,
+    "Exact deck Sheen Holo quote not separately established": 16,
+    "Reliable current market or weekly average unavailable": 13,
+    "Verified printing but no usable market quote": 13,
+    "No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices": 10,
+    "Ambiguous event placement or non-UK release; exact market mapping pending": 6,
+    "Card/source identity conflict remains": 4,
+    "Stamp positions differ; generic stamped row cannot select the correct distinct market": 1
+  },
+  "sets": {
+    "exu": {
+      "before": {
+        "name": "Unseen Forces Unown Collection",
+        "cards": 28,
+        "variants": 28,
+        "missing": 0
+      },
+      "after": {
+        "name": "Unseen Forces Unown Collection",
+        "cards": 28,
+        "variants": 28,
+        "missing": 0
+      }
+    },
+    "hgss3": {
+      "before": {
+        "name": "Undaunted",
+        "cards": 91,
+        "variants": 181,
+        "missing": 0
+      },
+      "after": {
+        "name": "Undaunted",
+        "cards": 91,
+        "variants": 181,
+        "missing": 0
+      }
+    },
+    "hgss4": {
+      "before": {
+        "name": "Triumphant",
+        "cards": 103,
+        "variants": 203,
+        "missing": 9
+      },
+      "after": {
+        "name": "Triumphant",
+        "cards": 103,
+        "variants": 203,
+        "missing": 2
+      }
+    },
+    "hgss1": {
+      "before": {
+        "name": "HeartGold SoulSilver",
+        "cards": 124,
+        "variants": 250,
+        "missing": 0
+      },
+      "after": {
+        "name": "HeartGold SoulSilver",
+        "cards": 124,
+        "variants": 250,
+        "missing": 0
+      }
+    },
+    "sm7.5": {
+      "before": {
+        "name": "Dragon Majesty",
+        "cards": 78,
+        "variants": 99,
+        "missing": 0
+      },
+      "after": {
+        "name": "Dragon Majesty",
+        "cards": 80,
+        "variants": 101,
+        "missing": 0
+      }
+    },
+    "hgss2": {
+      "before": {
+        "name": "Unleashed",
+        "cards": 96,
+        "variants": 188,
+        "missing": 0
+      },
+      "after": {
+        "name": "Unleashed",
+        "cards": 96,
+        "variants": 188,
+        "missing": 0
+      }
+    },
+    "sm1": {
+      "before": {
+        "name": "Sun & Moon",
+        "cards": 172,
+        "variants": 307,
+        "missing": 0
+      },
+      "after": {
+        "name": "Sun & Moon",
+        "cards": 173,
+        "variants": 308,
+        "missing": 0
+      }
+    },
+    "sm115": {
+      "before": {
+        "name": "Hidden Fates",
+        "cards": 69,
+        "variants": 76,
+        "missing": 0
+      },
+      "after": {
+        "name": "Hidden Fates",
+        "cards": 69,
+        "variants": 76,
+        "missing": 0
+      }
+    },
+    "sm9": {
+      "before": {
+        "name": "Team Up",
+        "cards": 196,
+        "variants": 262,
+        "missing": 0
+      },
+      "after": {
+        "name": "Team Up",
+        "cards": 197,
+        "variants": 263,
+        "missing": 0
+      }
+    },
+    "sm10": {
+      "before": {
+        "name": "Unbroken Bonds",
+        "cards": 235,
+        "variants": 378,
+        "missing": 0
+      },
+      "after": {
+        "name": "Unbroken Bonds",
+        "cards": 238,
+        "variants": 381,
+        "missing": 0
+      }
+    },
+    "sm12": {
+      "before": {
+        "name": "Cosmic Eclipse",
+        "cards": 271,
+        "variants": 464,
+        "missing": 0
+      },
+      "after": {
+        "name": "Cosmic Eclipse",
+        "cards": 272,
+        "variants": 465,
+        "missing": 0
+      }
+    },
+    "sm3.5": {
+      "before": {
+        "name": "Shining Legends",
+        "cards": 78,
+        "variants": 114,
+        "missing": 0
+      },
+      "after": {
+        "name": "Shining Legends",
+        "cards": 81,
+        "variants": 117,
+        "missing": 0
+      }
+    },
+    "det1": {
+      "before": {
+        "name": "Detective Pikachu",
+        "cards": 18,
+        "variants": 18,
+        "missing": 0
+      },
+      "after": {
+        "name": "Detective Pikachu",
+        "cards": 18,
+        "variants": 18,
+        "missing": 0
+      }
+    },
+    "sm3": {
+      "before": {
+        "name": "Burning Shadows",
+        "cards": 169,
+        "variants": 299,
+        "missing": 4
+      },
+      "after": {
+        "name": "Burning Shadows",
+        "cards": 176,
+        "variants": 306,
+        "missing": 4
+      }
+    },
+    "sm7": {
+      "before": {
+        "name": "Celestial Storm",
+        "cards": 183,
+        "variants": 267,
+        "missing": 0
+      },
+      "after": {
+        "name": "Celestial Storm",
+        "cards": 187,
+        "variants": 271,
+        "missing": 0
+      }
+    },
+    "sm5": {
+      "before": {
+        "name": "Ultra Prism",
+        "cards": 173,
+        "variants": 298,
+        "missing": 0
+      },
+      "after": {
+        "name": "Ultra Prism",
+        "cards": 176,
+        "variants": 301,
+        "missing": 0
+      }
+    },
+    "sm2": {
+      "before": {
+        "name": "Guardians Rising",
+        "cards": 169,
+        "variants": 279,
+        "missing": 0
+      },
+      "after": {
+        "name": "Guardians Rising",
+        "cards": 179,
+        "variants": 289,
+        "missing": 0
+      }
+    },
+    "sm4": {
+      "before": {
+        "name": "Crimson Invasion",
+        "cards": 125,
+        "variants": 203,
+        "missing": 0
+      },
+      "after": {
+        "name": "Crimson Invasion",
+        "cards": 126,
+        "variants": 204,
+        "missing": 0
+      }
+    },
+    "sm6": {
+      "before": {
+        "name": "Forbidden Light",
+        "cards": 146,
+        "variants": 228,
+        "missing": 0
+      },
+      "after": {
+        "name": "Forbidden Light",
+        "cards": 150,
+        "variants": 232,
+        "missing": 0
+      }
+    },
+    "sm8": {
+      "before": {
+        "name": "Lost Thunder",
+        "cards": 236,
+        "variants": 301,
+        "missing": 0
+      },
+      "after": {
+        "name": "Lost Thunder",
+        "cards": 239,
+        "variants": 304,
+        "missing": 0
+      }
+    },
+    "sm11": {
+      "before": {
+        "name": "Unified Minds",
+        "cards": 258,
+        "variants": 405,
+        "missing": 0
+      },
+      "after": {
+        "name": "Unified Minds",
+        "cards": 261,
+        "variants": 408,
+        "missing": 0
+      }
+    },
+    "sv04": {
+      "before": {
+        "name": "Paradox Rift",
+        "cards": 266,
+        "variants": 447,
+        "missing": 3
+      },
+      "after": {
+        "name": "Paradox Rift",
+        "cards": 266,
+        "variants": 447,
+        "missing": 3
+      }
+    },
+    "ex5.5": {
+      "before": {
+        "name": "Poké Card Creator Pack",
+        "cards": 5,
+        "variants": 5,
+        "missing": 0
+      },
+      "after": {
+        "name": "Poké Card Creator Pack",
+        "cards": 5,
+        "variants": 5,
+        "missing": 0
+      }
+    },
+    "ex2": {
+      "before": {
+        "name": "Sandstorm",
+        "cards": 100,
+        "variants": 193,
+        "missing": 0
+      },
+      "after": {
+        "name": "Sandstorm",
+        "cards": 100,
+        "variants": 193,
+        "missing": 0
+      }
+    },
+    "ex3": {
+      "before": {
+        "name": "Dragon",
+        "cards": 100,
+        "variants": 188,
+        "missing": 0
+      },
+      "after": {
+        "name": "Dragon",
+        "cards": 100,
+        "variants": 188,
+        "missing": 0
+      }
+    },
+    "ex5": {
+      "before": {
+        "name": "Hidden Legends",
+        "cards": 102,
+        "variants": 197,
+        "missing": 0
+      },
+      "after": {
+        "name": "Hidden Legends",
+        "cards": 102,
+        "variants": 197,
+        "missing": 0
+      }
+    },
+    "xy10": {
+      "before": {
+        "name": "Fates Collide",
+        "cards": 129,
+        "variants": 195,
+        "missing": 0
+      },
+      "after": {
+        "name": "Fates Collide",
+        "cards": 129,
+        "variants": 195,
+        "missing": 0
+      }
+    },
+    "xy4": {
+      "before": {
+        "name": "Phantom Forces",
+        "cards": 124,
+        "variants": 242,
+        "missing": 0
+      },
+      "after": {
+        "name": "Phantom Forces",
+        "cards": 124,
+        "variants": 242,
+        "missing": 0
+      }
+    },
+    "xy2": {
+      "before": {
+        "name": "Flashfire",
+        "cards": 110,
+        "variants": 218,
+        "missing": 2
+      },
+      "after": {
+        "name": "Flashfire",
+        "cards": 110,
+        "variants": 218,
+        "missing": 2
+      }
+    },
+    "xy8": {
+      "before": {
+        "name": "BREAKthrough",
+        "cards": 165,
+        "variants": 210,
+        "missing": 0
+      },
+      "after": {
+        "name": "BREAKthrough",
+        "cards": 165,
+        "variants": 210,
+        "missing": 0
+      }
+    },
+    "xy9": {
+      "before": {
+        "name": "BREAKpoint",
+        "cards": 126,
+        "variants": 190,
+        "missing": 0
+      },
+      "after": {
+        "name": "BREAKpoint",
+        "cards": 126,
+        "variants": 190,
+        "missing": 0
+      }
+    },
+    "xy0": {
+      "before": {
+        "name": "Kalos Starter Set",
+        "cards": 39,
+        "variants": 51,
+        "missing": 0
+      },
+      "after": {
+        "name": "Kalos Starter Set",
+        "cards": 39,
+        "variants": 51,
+        "missing": 0
+      }
+    },
+    "xy6": {
+      "before": {
+        "name": "Roaring Skies",
+        "cards": 112,
+        "variants": 150,
+        "missing": 9
+      },
+      "after": {
+        "name": "Roaring Skies",
+        "cards": 112,
+        "variants": 150,
+        "missing": 9
+      }
+    },
+    "xy11": {
+      "before": {
+        "name": "Steam Siege",
+        "cards": 116,
+        "variants": 169,
+        "missing": 0
+      },
+      "after": {
+        "name": "Steam Siege",
+        "cards": 116,
+        "variants": 169,
+        "missing": 0
+      }
+    },
+    "g1": {
+      "before": {
+        "name": "Generations",
+        "cards": 117,
+        "variants": 194,
+        "missing": 0
+      },
+      "after": {
+        "name": "Generations",
+        "cards": 117,
+        "variants": 194,
+        "missing": 0
+      }
+    },
+    "xy1": {
+      "before": {
+        "name": "XY",
+        "cards": 146,
+        "variants": 303,
+        "missing": 2
+      },
+      "after": {
+        "name": "XY",
+        "cards": 146,
+        "variants": 303,
+        "missing": 2
+      }
+    },
+    "xy3": {
+      "before": {
+        "name": "Furious Fists",
+        "cards": 114,
+        "variants": 230,
+        "missing": 0
+      },
+      "after": {
+        "name": "Furious Fists",
+        "cards": 114,
+        "variants": 230,
+        "missing": 0
+      }
+    },
+    "xy12": {
+      "before": {
+        "name": "Evolutions",
+        "cards": 113,
+        "variants": 198,
+        "missing": 12
+      },
+      "after": {
+        "name": "Evolutions",
+        "cards": 113,
+        "variants": 198,
+        "missing": 2
+      }
+    },
+    "xy7": {
+      "before": {
+        "name": "Ancient Origins",
+        "cards": 101,
+        "variants": 162,
+        "missing": 0
+      },
+      "after": {
+        "name": "Ancient Origins",
+        "cards": 101,
+        "variants": 162,
+        "missing": 0
+      }
+    },
+    "xy5": {
+      "before": {
+        "name": "Primal Clash",
+        "cards": 164,
+        "variants": 305,
+        "missing": 0
+      },
+      "after": {
+        "name": "Primal Clash",
+        "cards": 164,
+        "variants": 305,
+        "missing": 0
+      }
+    },
+    "dc1": {
+      "before": {
+        "name": "Double Crisis",
+        "cards": 34,
+        "variants": 34,
+        "missing": 0
+      },
+      "after": {
+        "name": "Double Crisis",
+        "cards": 34,
+        "variants": 34,
+        "missing": 0
+      }
+    },
+    "lc": {
+      "before": {
+        "name": "Legendary Collection",
+        "cards": 110,
+        "variants": 224,
+        "missing": 107
+      },
+      "after": {
+        "name": "Legendary Collection",
+        "cards": 110,
+        "variants": 224,
+        "missing": 1
+      }
+    },
+    "bw2": {
+      "before": {
+        "name": "Emerging Powers",
+        "cards": 98,
+        "variants": 199,
+        "missing": 0
+      },
+      "after": {
+        "name": "Emerging Powers",
+        "cards": 98,
+        "variants": 199,
+        "missing": 0
+      }
+    },
+    "dv1": {
+      "before": {
+        "name": "Dragon Vault",
+        "cards": 21,
+        "variants": 21,
+        "missing": 0
+      },
+      "after": {
+        "name": "Dragon Vault",
+        "cards": 21,
+        "variants": 21,
+        "missing": 0
+      }
+    },
+    "bw7": {
+      "before": {
+        "name": "Boundaries Crossed",
+        "cards": 153,
+        "variants": 305,
+        "missing": 3
+      },
+      "after": {
+        "name": "Boundaries Crossed",
+        "cards": 153,
+        "variants": 305,
+        "missing": 3
+      }
+    },
+    "bw3": {
+      "before": {
+        "name": "Noble Victories",
+        "cards": 102,
+        "variants": 208,
+        "missing": 0
+      },
+      "after": {
+        "name": "Noble Victories",
+        "cards": 102,
+        "variants": 208,
+        "missing": 0
+      }
+    },
+    "bw4": {
+      "before": {
+        "name": "Next Destinies",
+        "cards": 103,
+        "variants": 198,
+        "missing": 2
+      },
+      "after": {
+        "name": "Next Destinies",
+        "cards": 103,
+        "variants": 198,
+        "missing": 2
+      }
+    },
+    "bw5": {
+      "before": {
+        "name": "Dark Explorers",
+        "cards": 111,
+        "variants": 226,
+        "missing": 2
+      },
+      "after": {
+        "name": "Dark Explorers",
+        "cards": 111,
+        "variants": 226,
+        "missing": 2
+      }
+    },
+    "bw9": {
+      "before": {
+        "name": "Plasma Freeze",
+        "cards": 122,
+        "variants": 235,
+        "missing": 2
+      },
+      "after": {
+        "name": "Plasma Freeze",
+        "cards": 122,
+        "variants": 235,
+        "missing": 2
+      }
+    },
+    "bw11": {
+      "before": {
+        "name": "Legendary Treasures",
+        "cards": 140,
+        "variants": 256,
+        "missing": 0
+      },
+      "after": {
+        "name": "Legendary Treasures",
+        "cards": 140,
+        "variants": 256,
+        "missing": 0
+      }
+    },
+    "bw10": {
+      "before": {
+        "name": "Plasma Blast",
+        "cards": 105,
+        "variants": 199,
+        "missing": 1
+      },
+      "after": {
+        "name": "Plasma Blast",
+        "cards": 105,
+        "variants": 199,
+        "missing": 1
+      }
+    },
+    "bw8": {
+      "before": {
+        "name": "Plasma Storm",
+        "cards": 138,
+        "variants": 270,
+        "missing": 6
+      },
+      "after": {
+        "name": "Plasma Storm",
+        "cards": 138,
+        "variants": 270,
+        "missing": 6
+      }
+    },
+    "bw1": {
+      "before": {
+        "name": "Black & White",
+        "cards": 115,
+        "variants": 250,
+        "missing": 0
+      },
+      "after": {
+        "name": "Black & White",
+        "cards": 115,
+        "variants": 250,
+        "missing": 0
+      }
+    },
+    "bw6": {
+      "before": {
+        "name": "Dragons Exalted",
+        "cards": 128,
+        "variants": 252,
+        "missing": 4
+      },
+      "after": {
+        "name": "Dragons Exalted",
+        "cards": 128,
+        "variants": 252,
+        "missing": 4
+      }
+    },
+    "sv02": {
+      "before": {
+        "name": "Paldea Evolved",
+        "cards": 279,
+        "variants": 481,
+        "missing": 1
+      },
+      "after": {
+        "name": "Paldea Evolved",
+        "cards": 279,
+        "variants": 480,
+        "missing": 0
+      }
+    },
+    "sv06": {
+      "before": {
+        "name": "Twilight Masquerade",
+        "cards": 226,
+        "variants": 397,
+        "missing": 2
+      },
+      "after": {
+        "name": "Twilight Masquerade",
+        "cards": 226,
+        "variants": 397,
+        "missing": 2
+      }
+    },
+    "ex11": {
+      "before": {
+        "name": "Delta Species",
+        "cards": 114,
+        "variants": 225,
+        "missing": 1
+      },
+      "after": {
+        "name": "Delta Species",
+        "cards": 114,
+        "variants": 225,
+        "missing": 1
+      }
+    },
+    "2016xy": {
+      "before": {
+        "name": "McDonald's Collection 2016",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      },
+      "after": {
+        "name": "McDonald's Collection 2016",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      }
+    },
+    "2014xy": {
+      "before": {
+        "name": "McDonald's Collection 2014",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      },
+      "after": {
+        "name": "McDonald's Collection 2014",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      }
+    },
+    "2023sv": {
+      "before": {
+        "name": "McDonald's Collection 2023",
+        "cards": 15,
+        "variants": 15,
+        "missing": 0
+      },
+      "after": {
+        "name": "McDonald's Collection 2023",
+        "cards": 15,
+        "variants": 15,
+        "missing": 0
+      }
+    },
+    "2015xy": {
+      "before": {
+        "name": "McDonald's Collection 2015",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      },
+      "after": {
+        "name": "McDonald's Collection 2015",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      }
+    },
+    "2021swsh": {
+      "before": {
+        "name": "McDonald's Collection 2021",
+        "cards": 25,
+        "variants": 50,
+        "missing": 3
+      },
+      "after": {
+        "name": "McDonald's Collection 2021",
+        "cards": 25,
+        "variants": 50,
+        "missing": 2
+      }
+    },
+    "2024sv": {
+      "before": {
+        "name": "McDonald's Collection 2024",
+        "cards": 15,
+        "variants": 15,
+        "missing": 0
+      },
+      "after": {
+        "name": "McDonald's Collection 2024",
+        "cards": 15,
+        "variants": 15,
+        "missing": 0
+      }
+    },
+    "2018sm": {
+      "before": {
+        "name": "McDonald's Collection 2018",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      },
+      "after": {
+        "name": "McDonald's Collection 2018",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      }
+    },
+    "2022swsh": {
+      "before": {
+        "name": "McDonald's Collection 2022",
+        "cards": 15,
+        "variants": 15,
+        "missing": 0
+      },
+      "after": {
+        "name": "McDonald's Collection 2022",
+        "cards": 15,
+        "variants": 15,
+        "missing": 0
+      }
+    },
+    "2019sm": {
+      "before": {
+        "name": "McDonald's Collection 2019",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      },
+      "after": {
+        "name": "McDonald's Collection 2019",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      }
+    },
+    "2012bw": {
+      "before": {
+        "name": "McDonald's Collection 2012",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      },
+      "after": {
+        "name": "McDonald's Collection 2012",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      }
+    },
+    "2017sm": {
+      "before": {
+        "name": "McDonald's Collection 2017",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      },
+      "after": {
+        "name": "McDonald's Collection 2017",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      }
+    },
+    "2011bw": {
+      "before": {
+        "name": "McDonald's Collection 2011",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      },
+      "after": {
+        "name": "McDonald's Collection 2011",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      }
+    },
+    "dp3": {
+      "before": {
+        "name": "Secret Wonders",
+        "cards": 132,
+        "variants": 271,
+        "missing": 0
+      },
+      "after": {
+        "name": "Secret Wonders",
+        "cards": 132,
+        "variants": 271,
+        "missing": 0
+      }
+    },
+    "dp5": {
+      "before": {
+        "name": "Majestic Dawn",
+        "cards": 100,
+        "variants": 200,
+        "missing": 0
+      },
+      "after": {
+        "name": "Majestic Dawn",
+        "cards": 100,
+        "variants": 200,
+        "missing": 0
+      }
+    },
+    "dp2": {
+      "before": {
+        "name": "Mysterious Treasures",
+        "cards": 124,
+        "variants": 246,
+        "missing": 0
+      },
+      "after": {
+        "name": "Mysterious Treasures",
+        "cards": 124,
+        "variants": 246,
+        "missing": 0
+      }
+    },
+    "dp1": {
+      "before": {
+        "name": "Diamond & Pearl",
+        "cards": 130,
+        "variants": 251,
+        "missing": 0
+      },
+      "after": {
+        "name": "Diamond & Pearl",
+        "cards": 130,
+        "variants": 251,
+        "missing": 0
+      }
+    },
+    "dp6": {
+      "before": {
+        "name": "Legends Awakened",
+        "cards": 146,
+        "variants": 294,
+        "missing": 0
+      },
+      "after": {
+        "name": "Legends Awakened",
+        "cards": 146,
+        "variants": 294,
+        "missing": 0
+      }
+    },
+    "dp7": {
+      "before": {
+        "name": "Stormfront",
+        "cards": 106,
+        "variants": 205,
+        "missing": 0
+      },
+      "after": {
+        "name": "Stormfront",
+        "cards": 106,
+        "variants": 205,
+        "missing": 0
+      }
+    },
+    "dp4": {
+      "before": {
+        "name": "Great Encounters",
+        "cards": 106,
+        "variants": 213,
+        "missing": 0
+      },
+      "after": {
+        "name": "Great Encounters",
+        "cards": 106,
+        "variants": 213,
+        "missing": 0
+      }
+    },
+    "me05": {
+      "before": {
+        "name": "Pitch Black",
+        "cards": 120,
+        "variants": 206,
+        "missing": 0
+      },
+      "after": {
+        "name": "Pitch Black",
+        "cards": 120,
+        "variants": 206,
+        "missing": 0
+      }
+    },
+    "me02": {
+      "before": {
+        "name": "Phantasmal Flames",
+        "cards": 130,
+        "variants": 235,
+        "missing": 0
+      },
+      "after": {
+        "name": "Phantasmal Flames",
+        "cards": 130,
+        "variants": 235,
+        "missing": 0
+      }
+    },
+    "me03": {
+      "before": {
+        "name": "Perfect Order",
+        "cards": 124,
+        "variants": 237,
+        "missing": 0
+      },
+      "after": {
+        "name": "Perfect Order",
+        "cards": 124,
+        "variants": 237,
+        "missing": 0
+      }
+    },
+    "me01": {
+      "before": {
+        "name": "Mega Evolution",
+        "cards": 188,
+        "variants": 360,
+        "missing": 3
+      },
+      "after": {
+        "name": "Mega Evolution",
+        "cards": 188,
+        "variants": 360,
+        "missing": 1
+      }
+    },
+    "me04": {
+      "before": {
+        "name": "Chaos Rising",
+        "cards": 122,
+        "variants": 211,
+        "missing": 0
+      },
+      "after": {
+        "name": "Chaos Rising",
+        "cards": 122,
+        "variants": 211,
+        "missing": 0
+      }
+    },
+    "me02.5": {
+      "before": {
+        "name": "Ascended Heroes",
+        "cards": 295,
+        "variants": 633,
+        "missing": 4
+      },
+      "after": {
+        "name": "Ascended Heroes",
+        "cards": 295,
+        "variants": 633,
+        "missing": 0
+      }
+    },
+    "30th": {
+      "before": {
+        "name": "30th Celebration",
+        "cards": 161,
+        "variants": 170,
+        "missing": 0
+      },
+      "after": {
+        "name": "30th Celebration",
+        "cards": 161,
+        "variants": 170,
+        "missing": 0
+      }
+    },
+    "mee": {
+      "before": {
+        "name": "Mega Evolution Energy",
+        "cards": 16,
+        "variants": 24,
+        "missing": 8
+      },
+      "after": {
+        "name": "Mega Evolution Energy",
+        "cards": 16,
+        "variants": 24,
+        "missing": 0
+      }
+    },
+    "30th-c": {
+      "before": {
+        "name": "30th Classic Collection",
+        "cards": 30,
+        "variants": 30,
+        "missing": 0
+      },
+      "after": {
+        "name": "30th Classic Collection",
+        "cards": 30,
+        "variants": 30,
+        "missing": 0
+      }
+    },
+    "mep": {
+      "before": {
+        "name": "MEP Black Star Promos",
+        "cards": 118,
+        "variants": 128,
+        "missing": 2
+      },
+      "after": {
+        "name": "MEP Black Star Promos",
+        "cards": 118,
+        "variants": 128,
+        "missing": 2
+      }
+    },
+    "bog": {
+      "before": {
+        "name": "Best of game",
+        "cards": 9,
+        "variants": 17,
+        "missing": 8
+      },
+      "after": {
+        "name": "Best of game",
+        "cards": 9,
+        "variants": 17,
+        "missing": 0
+      }
+    },
+    "ecard1": {
+      "before": {
+        "name": "Expedition Base Set",
+        "cards": 165,
+        "variants": 332,
+        "missing": 2
+      },
+      "after": {
+        "name": "Expedition Base Set",
+        "cards": 165,
+        "variants": 332,
+        "missing": 2
+      }
+    },
+    "ecard2": {
+      "before": {
+        "name": "Aquapolis",
+        "cards": 186,
+        "variants": 337,
+        "missing": 0
+      },
+      "after": {
+        "name": "Aquapolis",
+        "cards": 186,
+        "variants": 337,
+        "missing": 0
+      }
+    },
+    "base4": {
+      "before": {
+        "name": "Base Set 2",
+        "cards": 130,
+        "variants": 131,
+        "missing": 0
+      },
+      "after": {
+        "name": "Base Set 2",
+        "cards": 130,
+        "variants": 131,
+        "missing": 0
+      }
+    },
+    "fut2020": {
+      "before": {
+        "name": "Pokémon Futsal 2020",
+        "cards": 5,
+        "variants": 5,
+        "missing": 0
+      },
+      "after": {
+        "name": "Pokémon Futsal 2020",
+        "cards": 5,
+        "variants": 5,
+        "missing": 0
+      }
+    },
+    "swsh1": {
+      "before": {
+        "name": "Sword & Shield",
+        "cards": 216,
+        "variants": 380,
+        "missing": 16
+      },
+      "after": {
+        "name": "Sword & Shield",
+        "cards": 216,
+        "variants": 380,
+        "missing": 0
+      }
+    },
+    "swsh3.5": {
+      "before": {
+        "name": "Champion's Path",
+        "cards": 80,
+        "variants": 134,
+        "missing": 54
+      },
+      "after": {
+        "name": "Champion's Path",
+        "cards": 80,
+        "variants": 134,
+        "missing": 0
+      }
+    },
+    "swsh10.5": {
+      "before": {
+        "name": "Pokémon GO",
+        "cards": 88,
+        "variants": 151,
+        "missing": 4
+      },
+      "after": {
+        "name": "Pokémon GO",
+        "cards": 88,
+        "variants": 151,
+        "missing": 1
+      }
+    },
+    "swsh8": {
+      "before": {
+        "name": "Fusion Strike",
+        "cards": 284,
+        "variants": 505,
+        "missing": 0
+      },
+      "after": {
+        "name": "Fusion Strike",
+        "cards": 284,
+        "variants": 505,
+        "missing": 0
+      }
+    },
+    "swsh3": {
+      "before": {
+        "name": "Darkness Ablaze",
+        "cards": 201,
+        "variants": 363,
+        "missing": 4
+      },
+      "after": {
+        "name": "Darkness Ablaze",
+        "cards": 201,
+        "variants": 363,
+        "missing": 2
+      }
+    },
+    "swsh2": {
+      "before": {
+        "name": "Rebel Clash",
+        "cards": 209,
+        "variants": 367,
+        "missing": 5
+      },
+      "after": {
+        "name": "Rebel Clash",
+        "cards": 209,
+        "variants": 367,
+        "missing": 3
+      }
+    },
+    "swsh6": {
+      "before": {
+        "name": "Chilling Reign",
+        "cards": 233,
+        "variants": 375,
+        "missing": 0
+      },
+      "after": {
+        "name": "Chilling Reign",
+        "cards": 233,
+        "variants": 375,
+        "missing": 0
+      }
+    },
+    "swsh4.5": {
+      "before": {
+        "name": "Shining Fates",
+        "cards": 73,
+        "variants": 120,
+        "missing": 0
+      },
+      "after": {
+        "name": "Shining Fates",
+        "cards": 73,
+        "variants": 120,
+        "missing": 0
+      }
+    },
+    "swsh11": {
+      "before": {
+        "name": "Lost Origin",
+        "cards": 217,
+        "variants": 370,
+        "missing": 0
+      },
+      "after": {
+        "name": "Lost Origin",
+        "cards": 217,
+        "variants": 370,
+        "missing": 0
+      }
+    },
+    "swsh12.5": {
+      "before": {
+        "name": "Crown Zenith",
+        "cards": 160,
+        "variants": 272,
+        "missing": 0
+      },
+      "after": {
+        "name": "Crown Zenith",
+        "cards": 160,
+        "variants": 272,
+        "missing": 0
+      }
+    },
+    "swsh10": {
+      "before": {
+        "name": "Astral Radiance",
+        "cards": 216,
+        "variants": 347,
+        "missing": 0
+      },
+      "after": {
+        "name": "Astral Radiance",
+        "cards": 216,
+        "variants": 347,
+        "missing": 0
+      }
+    },
+    "swsh4": {
+      "before": {
+        "name": "Vivid Voltage",
+        "cards": 203,
+        "variants": 352,
+        "missing": 2
+      },
+      "after": {
+        "name": "Vivid Voltage",
+        "cards": 203,
+        "variants": 352,
+        "missing": 1
+      }
+    },
+    "swsh5": {
+      "before": {
+        "name": "Battle Styles",
+        "cards": 183,
+        "variants": 311,
+        "missing": 0
+      },
+      "after": {
+        "name": "Battle Styles",
+        "cards": 183,
+        "variants": 311,
+        "missing": 0
+      }
+    },
+    "swsh12": {
+      "before": {
+        "name": "Silver Tempest",
+        "cards": 215,
+        "variants": 363,
+        "missing": 0
+      },
+      "after": {
+        "name": "Silver Tempest",
+        "cards": 215,
+        "variants": 363,
+        "missing": 0
+      }
+    },
+    "swsh7": {
+      "before": {
+        "name": "Evolving Skies",
+        "cards": 237,
+        "variants": 377,
+        "missing": 1
+      },
+      "after": {
+        "name": "Evolving Skies",
+        "cards": 237,
+        "variants": 377,
+        "missing": 0
+      }
+    },
+    "swsh9": {
+      "before": {
+        "name": "Brilliant Stars",
+        "cards": 186,
+        "variants": 314,
+        "missing": 3
+      },
+      "after": {
+        "name": "Brilliant Stars",
+        "cards": 186,
+        "variants": 314,
+        "missing": 1
+      }
+    },
+    "miscp": {
+      "before": {
+        "name": "Miscellaneous Promos",
+        "cards": 1,
+        "variants": 1,
+        "missing": 0
+      },
+      "after": {
+        "name": "Miscellaneous Promos",
+        "cards": 1,
+        "variants": 1,
+        "missing": 0
+      }
+    },
+    "base3": {
+      "before": {
+        "name": "Fossil",
+        "cards": 62,
+        "variants": 130,
+        "missing": 5
+      },
+      "after": {
+        "name": "Fossil",
+        "cards": 62,
+        "variants": 130,
+        "missing": 5
+      }
+    },
+    "base1": {
+      "before": {
+        "name": "Base Set",
+        "cards": 102,
+        "variants": 309,
+        "missing": 4
+      },
+      "after": {
+        "name": "Base Set",
+        "cards": 102,
+        "variants": 309,
+        "missing": 0
+      }
+    },
+    "base2": {
+      "before": {
+        "name": "Jungle",
+        "cards": 64,
+        "variants": 133,
+        "missing": 3
+      },
+      "after": {
+        "name": "Jungle",
+        "cards": 64,
+        "variants": 133,
+        "missing": 2
+      }
+    },
+    "base5": {
+      "before": {
+        "name": "Team Rocket",
+        "cards": 83,
+        "variants": 172,
+        "missing": 6
+      },
+      "after": {
+        "name": "Team Rocket",
+        "cards": 83,
+        "variants": 172,
+        "missing": 3
+      }
+    },
+    "basep": {
+      "before": {
+        "name": "Wizards Black Star Promos",
+        "cards": 53,
+        "variants": 63,
+        "missing": 6
+      },
+      "after": {
+        "name": "Wizards Black Star Promos",
+        "cards": 53,
+        "variants": 63,
+        "missing": 6
+      }
+    },
+    "si1": {
+      "before": {
+        "name": "Southern Islands",
+        "cards": 18,
+        "variants": 18,
+        "missing": 0
+      },
+      "after": {
+        "name": "Southern Islands",
+        "cards": 18,
+        "variants": 18,
+        "missing": 0
+      }
+    },
+    "neo2": {
+      "before": {
+        "name": "Neo Discovery",
+        "cards": 75,
+        "variants": 150,
+        "missing": 0
+      },
+      "after": {
+        "name": "Neo Discovery",
+        "cards": 75,
+        "variants": 150,
+        "missing": 0
+      }
+    },
+    "neo4": {
+      "before": {
+        "name": "Neo Destiny",
+        "cards": 113,
+        "variants": 226,
+        "missing": 0
+      },
+      "after": {
+        "name": "Neo Destiny",
+        "cards": 113,
+        "variants": 226,
+        "missing": 0
+      }
+    },
+    "neo1": {
+      "before": {
+        "name": "Neo Genesis",
+        "cards": 111,
+        "variants": 222,
+        "missing": 2
+      },
+      "after": {
+        "name": "Neo Genesis",
+        "cards": 111,
+        "variants": 222,
+        "missing": 0
+      }
+    },
+    "neo3": {
+      "before": {
+        "name": "Neo Revelation",
+        "cards": 66,
+        "variants": 132,
+        "missing": 0
+      },
+      "after": {
+        "name": "Neo Revelation",
+        "cards": 66,
+        "variants": 132,
+        "missing": 0
+      }
+    },
+    "pop6": {
+      "before": {
+        "name": "POP Series 6",
+        "cards": 17,
+        "variants": 26,
+        "missing": 0
+      },
+      "after": {
+        "name": "POP Series 6",
+        "cards": 17,
+        "variants": 26,
+        "missing": 0
+      }
+    },
+    "np": {
+      "before": {
+        "name": "Nintendo Black Star Promos",
+        "cards": 40,
+        "variants": 51,
+        "missing": 16
+      },
+      "after": {
+        "name": "Nintendo Black Star Promos",
+        "cards": 40,
+        "variants": 51,
+        "missing": 10
+      }
+    },
+    "pop2": {
+      "before": {
+        "name": "POP Series 2",
+        "cards": 17,
+        "variants": 23,
+        "missing": 0
+      },
+      "after": {
+        "name": "POP Series 2",
+        "cards": 17,
+        "variants": 23,
+        "missing": 0
+      }
+    },
+    "pop5": {
+      "before": {
+        "name": "POP Series 5",
+        "cards": 17,
+        "variants": 24,
+        "missing": 3
+      },
+      "after": {
+        "name": "POP Series 5",
+        "cards": 17,
+        "variants": 24,
+        "missing": 2
+      }
+    },
+    "pop8": {
+      "before": {
+        "name": "POP Series 8",
+        "cards": 17,
+        "variants": 29,
+        "missing": 1
+      },
+      "after": {
+        "name": "POP Series 8",
+        "cards": 17,
+        "variants": 29,
+        "missing": 0
+      }
+    },
+    "pop4": {
+      "before": {
+        "name": "POP Series 4",
+        "cards": 17,
+        "variants": 24,
+        "missing": 0
+      },
+      "after": {
+        "name": "POP Series 4",
+        "cards": 17,
+        "variants": 24,
+        "missing": 0
+      }
+    },
+    "pop1": {
+      "before": {
+        "name": "POP Series 1",
+        "cards": 17,
+        "variants": 22,
+        "missing": 0
+      },
+      "after": {
+        "name": "POP Series 1",
+        "cards": 17,
+        "variants": 22,
+        "missing": 0
+      }
+    },
+    "pop9": {
+      "before": {
+        "name": "POP Series 9",
+        "cards": 17,
+        "variants": 23,
+        "missing": 2
+      },
+      "after": {
+        "name": "POP Series 9",
+        "cards": 17,
+        "variants": 23,
+        "missing": 1
+      }
+    },
+    "pop7": {
+      "before": {
+        "name": "POP Series 7",
+        "cards": 17,
+        "variants": 24,
+        "missing": 1
+      },
+      "after": {
+        "name": "POP Series 7",
+        "cards": 17,
+        "variants": 24,
+        "missing": 1
+      }
+    },
+    "pop3": {
+      "before": {
+        "name": "POP Series 3",
+        "cards": 17,
+        "variants": 23,
+        "missing": 0
+      },
+      "after": {
+        "name": "POP Series 3",
+        "cards": 17,
+        "variants": 23,
+        "missing": 0
+      }
+    },
+    "cel25": {
+      "before": {
+        "name": "Celebrations",
+        "cards": 25,
+        "variants": 25,
+        "missing": 0
+      },
+      "after": {
+        "name": "Celebrations",
+        "cards": 25,
+        "variants": 25,
+        "missing": 0
+      }
+    },
+    "ex15": {
+      "before": {
+        "name": "Dragon Frontiers",
+        "cards": 101,
+        "variants": 192,
+        "missing": 2
+      },
+      "after": {
+        "name": "Dragon Frontiers",
+        "cards": 101,
+        "variants": 192,
+        "missing": 2
+      }
+    },
+    "gym2": {
+      "before": {
+        "name": "Gym Challenge",
+        "cards": 132,
+        "variants": 265,
+        "missing": 2
+      },
+      "after": {
+        "name": "Gym Challenge",
+        "cards": 132,
+        "variants": 265,
+        "missing": 2
+      }
+    },
+    "gym1": {
+      "before": {
+        "name": "Gym Heroes",
+        "cards": 132,
+        "variants": 266,
+        "missing": 0
+      },
+      "after": {
+        "name": "Gym Heroes",
+        "cards": 132,
+        "variants": 266,
+        "missing": 0
+      }
+    },
+    "ru1": {
+      "before": {
+        "name": "Pokémon Rumble",
+        "cards": 16,
+        "variants": 16,
+        "missing": 0
+      },
+      "after": {
+        "name": "Pokémon Rumble",
+        "cards": 16,
+        "variants": 16,
+        "missing": 0
+      }
+    },
+    "pl1": {
+      "before": {
+        "name": "Platinum",
+        "cards": 133,
+        "variants": 260,
+        "missing": 0
+      },
+      "after": {
+        "name": "Platinum",
+        "cards": 133,
+        "variants": 260,
+        "missing": 0
+      }
+    },
+    "pl4": {
+      "before": {
+        "name": "Arceus",
+        "cards": 111,
+        "variants": 211,
+        "missing": 0
+      },
+      "after": {
+        "name": "Arceus",
+        "cards": 111,
+        "variants": 211,
+        "missing": 0
+      }
+    },
+    "pl2": {
+      "before": {
+        "name": "Rising Rivals",
+        "cards": 120,
+        "variants": 237,
+        "missing": 6
+      },
+      "after": {
+        "name": "Rising Rivals",
+        "cards": 120,
+        "variants": 237,
+        "missing": 2
+      }
+    },
+    "ecard3": {
+      "before": {
+        "name": "Skyridge",
+        "cards": 182,
+        "variants": 332,
+        "missing": 0
+      },
+      "after": {
+        "name": "Skyridge",
+        "cards": 182,
+        "variants": 332,
+        "missing": 0
+      }
+    },
+    "ex9": {
+      "before": {
+        "name": "Emerald",
+        "cards": 107,
+        "variants": 205,
+        "missing": 0
+      },
+      "after": {
+        "name": "Emerald",
+        "cards": 107,
+        "variants": 205,
+        "missing": 0
+      }
+    },
+    "ex4": {
+      "before": {
+        "name": "Team Magma vs Team Aqua",
+        "cards": 97,
+        "variants": 187,
+        "missing": 0
+      },
+      "after": {
+        "name": "Team Magma vs Team Aqua",
+        "cards": 97,
+        "variants": 187,
+        "missing": 0
+      }
+    },
+    "ex7": {
+      "before": {
+        "name": "Team Rocket Returns",
+        "cards": 111,
+        "variants": 211,
+        "missing": 0
+      },
+      "after": {
+        "name": "Team Rocket Returns",
+        "cards": 111,
+        "variants": 211,
+        "missing": 0
+      }
+    },
+    "ex6": {
+      "before": {
+        "name": "FireRed & LeafGreen",
+        "cards": 116,
+        "variants": 225,
+        "missing": 4
+      },
+      "after": {
+        "name": "FireRed & LeafGreen",
+        "cards": 116,
+        "variants": 225,
+        "missing": 4
+      }
+    },
+    "ex12": {
+      "before": {
+        "name": "Legend Maker",
+        "cards": 93,
+        "variants": 177,
+        "missing": 0
+      },
+      "after": {
+        "name": "Legend Maker",
+        "cards": 93,
+        "variants": 177,
+        "missing": 0
+      }
+    },
+    "ex14": {
+      "before": {
+        "name": "Crystal Guardians",
+        "cards": 100,
+        "variants": 193,
+        "missing": 0
+      },
+      "after": {
+        "name": "Crystal Guardians",
+        "cards": 100,
+        "variants": 193,
+        "missing": 0
+      }
+    },
+    "ex16": {
+      "before": {
+        "name": "Power Keepers",
+        "cards": 108,
+        "variants": 204,
+        "missing": 0
+      },
+      "after": {
+        "name": "Power Keepers",
+        "cards": 108,
+        "variants": 204,
+        "missing": 0
+      }
+    },
+    "ex10": {
+      "before": {
+        "name": "Unseen Forces",
+        "cards": 117,
+        "variants": 224,
+        "missing": 0
+      },
+      "after": {
+        "name": "Unseen Forces",
+        "cards": 117,
+        "variants": 224,
+        "missing": 0
+      }
+    },
+    "ex13": {
+      "before": {
+        "name": "Holon Phantoms",
+        "cards": 111,
+        "variants": 213,
+        "missing": 0
+      },
+      "after": {
+        "name": "Holon Phantoms",
+        "cards": 111,
+        "variants": 213,
+        "missing": 0
+      }
+    },
+    "ex8": {
+      "before": {
+        "name": "Deoxys",
+        "cards": 108,
+        "variants": 208,
+        "missing": 0
+      },
+      "after": {
+        "name": "Deoxys",
+        "cards": 108,
+        "variants": 208,
+        "missing": 0
+      }
+    },
+    "col1": {
+      "before": {
+        "name": "Call of Legends",
+        "cards": 106,
+        "variants": 201,
+        "missing": 0
+      },
+      "after": {
+        "name": "Call of Legends",
+        "cards": 106,
+        "variants": 201,
+        "missing": 0
+      }
+    },
+    "sv08.5": {
+      "before": {
+        "name": "Prismatic Evolutions",
+        "cards": 180,
+        "variants": 472,
+        "missing": 12
+      },
+      "after": {
+        "name": "Prismatic Evolutions",
+        "cards": 180,
+        "variants": 472,
+        "missing": 0
+      }
+    },
+    "ex1": {
+      "before": {
+        "name": "Ruby & Sapphire",
+        "cards": 109,
+        "variants": 223,
+        "missing": 4
+      },
+      "after": {
+        "name": "Ruby & Sapphire",
+        "cards": 109,
+        "variants": 223,
+        "missing": 3
+      }
+    },
+    "sv03": {
+      "before": {
+        "name": "Obsidian Flames",
+        "cards": 230,
+        "variants": 450,
+        "missing": 19
+      },
+      "after": {
+        "name": "Obsidian Flames",
+        "cards": 230,
+        "variants": 445,
+        "missing": 8
+      }
+    },
+    "svp": {
+      "before": {
+        "name": "SVP Black Star Promos",
+        "cards": 225,
+        "variants": 261,
+        "missing": 9
+      },
+      "after": {
+        "name": "SVP Black Star Promos",
+        "cards": 225,
+        "variants": 261,
+        "missing": 1
+      }
+    },
+    "sv03.5": {
+      "before": {
+        "name": "151",
+        "cards": 207,
+        "variants": 379,
+        "missing": 5
+      },
+      "after": {
+        "name": "151",
+        "cards": 207,
+        "variants": 379,
+        "missing": 5
+      }
+    },
+    "sv01": {
+      "before": {
+        "name": "Scarlet & Violet",
+        "cards": 258,
+        "variants": 445,
+        "missing": 3
+      },
+      "after": {
+        "name": "Scarlet & Violet",
+        "cards": 258,
+        "variants": 445,
+        "missing": 0
+      }
+    },
+    "sv05": {
+      "before": {
+        "name": "Temporal Forces",
+        "cards": 218,
+        "variants": 412,
+        "missing": 13
+      },
+      "after": {
+        "name": "Temporal Forces",
+        "cards": 218,
+        "variants": 412,
+        "missing": 6
+      }
+    },
+    "sv09": {
+      "before": {
+        "name": "Journey Together",
+        "cards": 190,
+        "variants": 385,
+        "missing": 18
+      },
+      "after": {
+        "name": "Journey Together",
+        "cards": 190,
+        "variants": 385,
+        "missing": 4
+      }
+    },
+    "sv04.5": {
+      "before": {
+        "name": "Paldean Fates",
+        "cards": 245,
+        "variants": 333,
+        "missing": 5
+      },
+      "after": {
+        "name": "Paldean Fates",
+        "cards": 245,
+        "variants": 333,
+        "missing": 4
+      }
+    },
+    "sv06.5": {
+      "before": {
+        "name": "Shrouded Fable",
+        "cards": 99,
+        "variants": 157,
+        "missing": 0
+      },
+      "after": {
+        "name": "Shrouded Fable",
+        "cards": 99,
+        "variants": 157,
+        "missing": 0
+      }
+    },
+    "sv07": {
+      "before": {
+        "name": "Stellar Crown",
+        "cards": 175,
+        "variants": 319,
+        "missing": 0
+      },
+      "after": {
+        "name": "Stellar Crown",
+        "cards": 175,
+        "variants": 319,
+        "missing": 0
+      }
+    },
+    "sve": {
+      "before": {
+        "name": "Scarlet & Violet Energy",
+        "cards": 24,
+        "variants": 82,
+        "missing": 58
+      },
+      "after": {
+        "name": "Scarlet & Violet Energy",
+        "cards": 24,
+        "variants": 80,
+        "missing": 0
+      }
+    },
+    "sv10.5w": {
+      "before": {
+        "name": "White Flare",
+        "cards": 173,
+        "variants": 411,
+        "missing": 0
+      },
+      "after": {
+        "name": "White Flare",
+        "cards": 173,
+        "variants": 411,
+        "missing": 0
+      }
+    },
+    "sv10.5b": {
+      "before": {
+        "name": "Black Bolt",
+        "cards": 172,
+        "variants": 422,
+        "missing": 9
+      },
+      "after": {
+        "name": "Black Bolt",
+        "cards": 172,
+        "variants": 422,
+        "missing": 7
+      }
+    },
+    "sv10": {
+      "before": {
+        "name": "Destined Rivals",
+        "cards": 244,
+        "variants": 428,
+        "missing": 1
+      },
+      "after": {
+        "name": "Destined Rivals",
+        "cards": 244,
+        "variants": 428,
+        "missing": 1
+      }
+    },
+    "sv08": {
+      "before": {
+        "name": "Surging Sparks",
+        "cards": 252,
+        "variants": 450,
+        "missing": 11
+      },
+      "after": {
+        "name": "Surging Sparks",
+        "cards": 252,
+        "variants": 450,
+        "missing": 3
+      }
+    },
+    "pl3": {
+      "before": {
+        "name": "Supreme Victors",
+        "cards": 153,
+        "variants": 311,
+        "missing": 0
+      },
+      "after": {
+        "name": "Supreme Victors",
+        "cards": 153,
+        "variants": 311,
+        "missing": 0
+      }
+    },
+    "xya": {
+      "before": {
+        "name": "Yellow A Alternate",
+        "cards": 6,
+        "variants": 6,
+        "missing": 0
+      },
+      "after": {
+        "name": "Yellow A Alternate",
+        "cards": 6,
+        "variants": 6,
+        "missing": 0
+      }
+    },
+    "bwp": {
+      "before": {
+        "name": "BW Black Star Promos",
+        "cards": 99,
+        "variants": 104,
+        "missing": 0
+      },
+      "after": {
+        "name": "BW Black Star Promos",
+        "cards": 99,
+        "variants": 104,
+        "missing": 0
+      }
+    },
+    "cel25cc": {
+      "before": {
+        "name": "Celebrations Classic Collection",
+        "cards": 25,
+        "variants": 25,
+        "missing": 0
+      },
+      "after": {
+        "name": "Celebrations Classic Collection",
+        "cards": 25,
+        "variants": 25,
+        "missing": 0
+      }
+    },
+    "dpp": {
+      "before": {
+        "name": "DP Black Star Promos",
+        "cards": 56,
+        "variants": 59,
+        "missing": 3
+      },
+      "after": {
+        "name": "DP Black Star Promos",
+        "cards": 56,
+        "variants": 59,
+        "missing": 3
+      }
+    },
+    "swsh12.5gg": {
+      "before": {
+        "name": "Crown Zenith Galarian Gallery",
+        "cards": 70,
+        "variants": 70,
+        "missing": 0
+      },
+      "after": {
+        "name": "Crown Zenith Galarian Gallery",
+        "cards": 70,
+        "variants": 70,
+        "missing": 0
+      }
+    },
+    "hgssp": {
+      "before": {
+        "name": "HGSS Black Star Promos",
+        "cards": 25,
+        "variants": 27,
+        "missing": 2
+      },
+      "after": {
+        "name": "HGSS Black Star Promos",
+        "cards": 25,
+        "variants": 27,
+        "missing": 0
+      }
+    },
+    "smp": {
+      "before": {
+        "name": "SM Black Star Promos",
+        "cards": 248,
+        "variants": 268,
+        "missing": 0
+      },
+      "after": {
+        "name": "SM Black Star Promos",
+        "cards": 251,
+        "variants": 271,
+        "missing": 0
+      }
+    },
+    "swsh4.5sv": {
+      "before": {
+        "name": "Shining Fates Shiny Vault",
+        "cards": 122,
+        "variants": 122,
+        "missing": 0
+      },
+      "after": {
+        "name": "Shining Fates Shiny Vault",
+        "cards": 122,
+        "variants": 122,
+        "missing": 0
+      }
+    },
+    "sma": {
+      "before": {
+        "name": "Hidden Fates Shiny Vault",
+        "cards": 94,
+        "variants": 94,
+        "missing": 0
+      },
+      "after": {
+        "name": "Hidden Fates Shiny Vault",
+        "cards": 94,
+        "variants": 94,
+        "missing": 0
+      }
+    },
+    "swshp": {
+      "before": {
+        "name": "SWSH Black Star Promos",
+        "cards": 307,
+        "variants": 328,
+        "missing": 2
+      },
+      "after": {
+        "name": "SWSH Black Star Promos",
+        "cards": 307,
+        "variants": 328,
+        "missing": 2
+      }
+    },
+    "swsh9tg": {
+      "before": {
+        "name": "Brilliant Stars Trainer Gallery",
+        "cards": 30,
+        "variants": 32,
+        "missing": 2
+      },
+      "after": {
+        "name": "Brilliant Stars Trainer Gallery",
+        "cards": 30,
+        "variants": 32,
+        "missing": 2
+      }
+    },
+    "swsh10tg": {
+      "before": {
+        "name": "Astral Radiance Trainer Gallery",
+        "cards": 30,
+        "variants": 30,
+        "missing": 0
+      },
+      "after": {
+        "name": "Astral Radiance Trainer Gallery",
+        "cards": 30,
+        "variants": 30,
+        "missing": 0
+      }
+    },
+    "swsh12tg": {
+      "before": {
+        "name": "Silver Tempest Trainer Gallery",
+        "cards": 30,
+        "variants": 30,
+        "missing": 0
+      },
+      "after": {
+        "name": "Silver Tempest Trainer Gallery",
+        "cards": 30,
+        "variants": 30,
+        "missing": 0
+      }
+    },
+    "swsh11tg": {
+      "before": {
+        "name": "Lost Origin Trainer Gallery",
+        "cards": 30,
+        "variants": 30,
+        "missing": 0
+      },
+      "after": {
+        "name": "Lost Origin Trainer Gallery",
+        "cards": 30,
+        "variants": 30,
+        "missing": 0
+      }
+    },
+    "xyp": {
+      "before": {
+        "name": "XY Black Star Promos",
+        "cards": 216,
+        "variants": 216,
+        "missing": 0
+      },
+      "after": {
+        "name": "XY Black Star Promos",
+        "cards": 216,
+        "variants": 216,
+        "missing": 0
+      }
+    },
+    "me06": {
+      "before": {
+        "name": "Delta Reign",
+        "cards": 141,
+        "variants": 233,
+        "missing": 0
+      },
+      "after": {
+        "name": "Delta Reign",
+        "cards": 141,
+        "variants": 233,
+        "missing": 0
+      }
+    },
+    "tot22": {
+      "before": {
+        "name": "Trick or Trade 2022",
+        "cards": 30,
+        "variants": 30,
+        "missing": 0
+      },
+      "after": {
+        "name": "Trick or Trade 2022",
+        "cards": 30,
+        "variants": 30,
+        "missing": 0
+      }
+    },
+    "tot23": {
+      "before": {
+        "name": "Trick or Trade 2023",
+        "cards": 30,
+        "variants": 30,
+        "missing": 0
+      },
+      "after": {
+        "name": "Trick or Trade 2023",
+        "cards": 30,
+        "variants": 30,
+        "missing": 0
+      }
+    },
+    "tot24": {
+      "before": {
+        "name": "Trick or Trade 2024",
+        "cards": 30,
+        "variants": 30,
+        "missing": 0
+      },
+      "after": {
+        "name": "Trick or Trade 2024",
+        "cards": 30,
+        "variants": 30,
+        "missing": 0
+      }
+    },
+    "hc22": {
+      "before": {
+        "name": "Holiday Calendar 2022",
+        "cards": 8,
+        "variants": 8,
+        "missing": 0
+      },
+      "after": {
+        "name": "Holiday Calendar 2022",
+        "cards": 8,
+        "variants": 8,
+        "missing": 0
+      }
+    },
+    "hc23": {
+      "before": {
+        "name": "Holiday Calendar 2023",
+        "cards": 8,
+        "variants": 8,
+        "missing": 0
+      },
+      "after": {
+        "name": "Holiday Calendar 2023",
+        "cards": 8,
+        "variants": 8,
+        "missing": 0
+      }
+    },
+    "hc24": {
+      "before": {
+        "name": "Holiday Calendar 2024",
+        "cards": 8,
+        "variants": 8,
+        "missing": 0
+      },
+      "after": {
+        "name": "Holiday Calendar 2024",
+        "cards": 8,
+        "variants": 8,
+        "missing": 0
+      }
+    },
+    "hc25": {
+      "before": {
+        "name": "Holiday Calendar 2025",
+        "cards": 8,
+        "variants": 8,
+        "missing": 0
+      },
+      "after": {
+        "name": "Holiday Calendar 2025",
+        "cards": 8,
+        "variants": 8,
+        "missing": 0
+      }
+    },
+    "bkc08": {
+      "before": {
+        "name": "Burger King Collection 2008",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      },
+      "after": {
+        "name": "Burger King Collection 2008",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      }
+    },
+    "bkc09": {
+      "before": {
+        "name": "Burger King Collection 2009",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      },
+      "after": {
+        "name": "Burger King Collection 2009",
+        "cards": 12,
+        "variants": 12,
+        "missing": 0
+      }
+    }
+  },
+  "remaining": [
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw6",
+      "set": "Dragons Exalted",
+      "card_id": "bw6-1",
+      "collector_number": "1",
+      "name": "Hoppip",
+      "version": "Reverse Holo (Pokédex Entry Error)",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw6",
+      "set": "Dragons Exalted",
+      "card_id": "bw6-1",
+      "collector_number": "1",
+      "name": "Hoppip",
+      "version": "Standard (Pokédex Entry Error)",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "base3",
+      "set": "Fossil",
+      "card_id": "base3-1",
+      "collector_number": "1",
+      "name": "Aerodactyl",
+      "version": "Cosmos Holo (Test Print)",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "base3",
+      "set": "Fossil",
+      "card_id": "base3-1",
+      "collector_number": "1",
+      "name": "Aerodactyl",
+      "version": "Cosmos Holo · Stamp (Prerelease)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "base3",
+      "set": "Fossil",
+      "card_id": "base3-1",
+      "collector_number": "1",
+      "name": "Aerodactyl",
+      "version": "Starlight Holo · Stamp (Prerelease)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "np",
+      "set": "Nintendo Black Star Promos",
+      "card_id": "np-1",
+      "collector_number": "1",
+      "name": "Kyogre ex",
+      "version": "Non Holo · No E Reader",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv03.5",
+      "set": "151",
+      "card_id": "sv03.5-001",
+      "collector_number": "001",
+      "name": "Bulbasaur",
+      "version": "Cosmos Reverse",
+      "reason": "Reliable current market or weekly average unavailable"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "basep",
+      "set": "Wizards Black Star Promos",
+      "card_id": "basep-2",
+      "collector_number": "2",
+      "name": "Electabuzz",
+      "version": "Stamp (1st Movie Inverted)",
+      "reason": "Verified printing but no usable market quote"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "np",
+      "set": "Nintendo Black Star Promos",
+      "card_id": "np-2",
+      "collector_number": "2",
+      "name": "Groudon ex",
+      "version": "Non Holo · No E Reader",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "gym2",
+      "set": "Gym Challenge",
+      "card_id": "gym2-2",
+      "collector_number": "2",
+      "name": "Blaine's Charizard",
+      "version": "Holo · Energy Symbol Error",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "hgss4",
+      "set": "Triumphant",
+      "card_id": "hgss4-3",
+      "collector_number": "3",
+      "name": "Celebi",
+      "version": "Non Holo",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "basep",
+      "set": "Wizards Black Star Promos",
+      "card_id": "basep-3",
+      "collector_number": "3",
+      "name": "Mewtwo",
+      "version": "Stamp (1st Movie Inverted)",
+      "reason": "Verified printing but no usable market quote"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "basep",
+      "set": "Wizards Black Star Promos",
+      "card_id": "basep-4",
+      "collector_number": "4",
+      "name": "Pikachu",
+      "version": "Stamp (1st Movie Inverted)",
+      "reason": "Verified printing but no usable market quote"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv03.5",
+      "set": "151",
+      "card_id": "sv03.5-004",
+      "collector_number": "004",
+      "name": "Charmander",
+      "version": "Reverse · Stamp (EB Games)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "hgss4",
+      "set": "Triumphant",
+      "card_id": "hgss4-5",
+      "collector_number": "5",
+      "name": "Mamoswine",
+      "version": "Non Holo",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "2021swsh",
+      "set": "McDonald's Collection 2021",
+      "card_id": "2021swsh-5",
+      "collector_number": "5",
+      "name": "Snivy",
+      "version": "Stamp (25th Celebration) · Non Holo",
+      "reason": "Verified printing but no usable market quote"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "base5",
+      "set": "Team Rocket",
+      "card_id": "base5-5",
+      "collector_number": "5",
+      "name": "Dark Dragonite",
+      "version": "Holo · No Holo Error",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "base5",
+      "set": "Team Rocket",
+      "card_id": "base5-5",
+      "collector_number": "5",
+      "name": "Dark Dragonite",
+      "version": "No Holo Error · Stamp (1st Edition)",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "basep",
+      "set": "Wizards Black Star Promos",
+      "card_id": "basep-5",
+      "collector_number": "5",
+      "name": "Dragonite",
+      "version": "Stamp (1st Movie Inverted)",
+      "reason": "Verified printing but no usable market quote"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "np",
+      "set": "Nintendo Black Star Promos",
+      "card_id": "np-5",
+      "collector_number": "5",
+      "name": "Mudkip",
+      "version": "Stamp (Pop Tournament)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "np",
+      "set": "Nintendo Black Star Promos",
+      "card_id": "np-7",
+      "collector_number": "7",
+      "name": "Treecko",
+      "version": "Stamp (Pop Tournament)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv03.5",
+      "set": "151",
+      "card_id": "sv03.5-007",
+      "collector_number": "007",
+      "name": "Squirtle",
+      "version": "Cosmos Reverse",
+      "reason": "Reliable current market or weekly average unavailable"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "pl2",
+      "set": "Rising Rivals",
+      "card_id": "pl2-8",
+      "collector_number": "8",
+      "name": "Lucario GL",
+      "version": "Non Holo",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "base2",
+      "set": "Jungle",
+      "card_id": "base2-9",
+      "collector_number": "9",
+      "name": "Pinsir",
+      "version": "Scratch Error (1st Edition Holo)",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "pop7",
+      "set": "POP Series 7",
+      "card_id": "pop7-9",
+      "collector_number": "9",
+      "name": "Stantler",
+      "version": "Cosmos Holo",
+      "reason": "Reliable current market or weekly average unavailable"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "xy2",
+      "set": "Flashfire",
+      "card_id": "xy2-12",
+      "collector_number": "12",
+      "name": "Charizard EX",
+      "version": "Sheen Holo (Battle Arena Deck)",
+      "reason": "Exact deck Sheen Holo quote not separately established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "np",
+      "set": "Nintendo Black Star Promos",
+      "card_id": "np-12",
+      "collector_number": "12",
+      "name": "Pikachu",
+      "version": "Stamp (10th Anniversary)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw8",
+      "set": "Plasma Storm",
+      "card_id": "bw8-14",
+      "collector_number": "14",
+      "name": "Moltres-EX",
+      "version": "Sheen Holo (Moltres Legendary Battle Deck)",
+      "reason": "Exact deck Sheen Holo quote not separately established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "base3",
+      "set": "Fossil",
+      "card_id": "base3-15",
+      "collector_number": "15",
+      "name": "Zapdos",
+      "version": "Holo (Evolution Box Error)",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "base3",
+      "set": "Fossil",
+      "card_id": "base3-15",
+      "collector_number": "15",
+      "name": "Zapdos",
+      "version": "Holo (Corrected Foil)",
+      "reason": "Verified printing but no usable market quote"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "pop9",
+      "set": "POP Series 9",
+      "card_id": "pop9-15",
+      "collector_number": "15",
+      "name": "Pikachu",
+      "version": "Stamp (Pokemon Day)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "xy6",
+      "set": "Roaring Skies",
+      "card_id": "xy6-16",
+      "collector_number": "16",
+      "name": "Articuno",
+      "version": "Cracked Ice Holo",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw10",
+      "set": "Plasma Blast",
+      "card_id": "bw10-16",
+      "collector_number": "16",
+      "name": "Blastoise",
+      "version": "Cosmos Holo (©2013 Kanto Blister)",
+      "reason": "Verified printing but no usable market quote"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "2021swsh",
+      "set": "McDonald's Collection 2021",
+      "card_id": "2021swsh-16",
+      "collector_number": "16",
+      "name": "Scorbunny",
+      "version": "Stamp (25th Celebration) · Non Holo",
+      "reason": "Verified printing but no usable market quote"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "np",
+      "set": "Nintendo Black Star Promos",
+      "card_id": "np-16",
+      "collector_number": "16",
+      "name": "Treecko",
+      "version": "Cosmos Holo",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "svp",
+      "set": "SVP Black Star Promos",
+      "card_id": "svp-016",
+      "collector_number": "016",
+      "name": "Ampharos ex",
+      "version": "Stamp (Play! Pokémon)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw5",
+      "set": "Dark Explorers",
+      "card_id": "bw5-17",
+      "collector_number": "17",
+      "name": "Blaziken",
+      "version": "Pixel Cosmos Holo (Plasma Blast Blister)",
+      "reason": "Verified printing but no usable market quote"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw9",
+      "set": "Plasma Freeze",
+      "card_id": "bw9-17",
+      "collector_number": "17",
+      "name": "Reshiram",
+      "version": "Pixel Cosmos Holo (Legendary Dragons of Unova)",
+      "reason": "Verified printing but no usable market quote"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "basep",
+      "set": "Wizards Black Star Promos",
+      "card_id": "basep-17",
+      "collector_number": "17",
+      "name": "Dark Persian",
+      "version": "Holo · Missing Hp",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "np",
+      "set": "Nintendo Black Star Promos",
+      "card_id": "np-17",
+      "collector_number": "17",
+      "name": "Torchic",
+      "version": "Cosmos Holo",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "pop5",
+      "set": "POP Series 5",
+      "card_id": "pop5-17",
+      "collector_number": "17",
+      "name": "Umbreon ★",
+      "version": "Standard",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "pop5",
+      "set": "POP Series 5",
+      "card_id": "pop5-17",
+      "collector_number": "17",
+      "name": "Umbreon ★",
+      "version": "Holo",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sm3",
+      "set": "Burning Shadows",
+      "card_id": "sm3-18",
+      "collector_number": "18",
+      "name": "Charmander",
+      "version": "Holo",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv04.5",
+      "set": "Paldean Fates",
+      "card_id": "sv04.5-018",
+      "collector_number": "018",
+      "name": "Pikachu",
+      "version": "Cosmos Reverse",
+      "reason": "Reliable current market or weekly average unavailable"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sm3",
+      "set": "Burning Shadows",
+      "card_id": "sm3-19",
+      "collector_number": "19",
+      "name": "Charmeleon",
+      "version": "Holo",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "np",
+      "set": "Nintendo Black Star Promos",
+      "card_id": "np-19",
+      "collector_number": "19",
+      "name": "Whismur",
+      "version": "Cosmos Holo",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "xy6",
+      "set": "Roaring Skies",
+      "card_id": "xy6-20",
+      "collector_number": "20",
+      "name": "Pikachu",
+      "version": "Stamp (Build-A-Bear)",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw4",
+      "set": "Next Destinies",
+      "card_id": "bw4-20",
+      "collector_number": "20",
+      "name": "Chandelure",
+      "version": "Cracked Ice Holo (Dragons Exalted Blister)",
+      "reason": "Verified printing but no usable market quote"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw6",
+      "set": "Dragons Exalted",
+      "card_id": "bw6-22",
+      "collector_number": "22",
+      "name": "Ho-Oh-EX",
+      "version": "Sheen Holo (Legendary Battle Deck)",
+      "reason": "Exact deck Sheen Holo quote not separately established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "basep",
+      "set": "Wizards Black Star Promos",
+      "card_id": "basep-22",
+      "collector_number": "22",
+      "name": "Articuno",
+      "version": "Standard · Aoki Error",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "np",
+      "set": "Nintendo Black Star Promos",
+      "card_id": "np-22",
+      "collector_number": "22",
+      "name": "Beldum",
+      "version": "Stamp (Winner)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv03",
+      "set": "Obsidian Flames",
+      "card_id": "sv03-022",
+      "collector_number": "022",
+      "name": "Toedscruel ex",
+      "version": "Stamp (Gym Challenge)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv03",
+      "set": "Obsidian Flames",
+      "card_id": "sv03-022",
+      "collector_number": "022",
+      "name": "Toedscruel ex",
+      "version": "Stamp (Play! Pokémon)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "xy6",
+      "set": "Roaring Skies",
+      "card_id": "xy6-23",
+      "collector_number": "23",
+      "name": "Zapdos",
+      "version": "Cracked Ice Holo",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv10",
+      "set": "Destined Rivals",
+      "card_id": "sv10-024",
+      "collector_number": "024",
+      "name": "Rellor",
+      "version": "Cosmos Holo",
+      "reason": "Verified printing but no usable market quote"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw8",
+      "set": "Plasma Storm",
+      "card_id": "bw8-25",
+      "collector_number": "25",
+      "name": "Articuno-EX",
+      "version": "Sheen Holo (Articuno Legendary Battle Deck)",
+      "reason": "Exact deck Sheen Holo quote not separately established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "np",
+      "set": "Nintendo Black Star Promos",
+      "card_id": "np-25",
+      "collector_number": "25",
+      "name": "Flygon",
+      "version": "Stamp (Winner)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv03.5",
+      "set": "151",
+      "card_id": "sv03.5-025",
+      "collector_number": "025",
+      "name": "Pikachu",
+      "version": "Cosmos Reverse",
+      "reason": "Reliable current market or weekly average unavailable"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv03",
+      "set": "Obsidian Flames",
+      "card_id": "sv03-026",
+      "collector_number": "026",
+      "name": "Charmander",
+      "version": "Holo",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sm3",
+      "set": "Burning Shadows",
+      "card_id": "sm3-28",
+      "collector_number": "28",
+      "name": "Alolan Ninetales",
+      "version": "Cracked Ice Holo",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv04",
+      "set": "Paradox Rift",
+      "card_id": "sv04-028",
+      "collector_number": "028",
+      "name": "Iron Moth",
+      "version": "Reverse · Stamp (EB Games)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv04",
+      "set": "Paradox Rift",
+      "card_id": "sv04-028",
+      "collector_number": "028",
+      "name": "Iron Moth",
+      "version": "Reverse · Stamp (GameStop)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "xy1",
+      "set": "XY",
+      "card_id": "xy1-29",
+      "collector_number": "29",
+      "name": "Blastoise EX",
+      "version": "Sheen Holo (Battle Arena Deck)",
+      "reason": "Exact deck Sheen Holo quote not separately established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "xy1",
+      "set": "XY",
+      "card_id": "xy1-30",
+      "collector_number": "30",
+      "name": "M Blastoise EX",
+      "version": "Sheen Holo (Battle Arena Deck)",
+      "reason": "Exact deck Sheen Holo quote not separately established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv10.5b",
+      "set": "Black Bolt",
+      "card_id": "sv10.5b-031",
+      "collector_number": "031",
+      "name": "Eelektrik",
+      "version": "Stamp (Gym Challenge)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "base2",
+      "set": "Jungle",
+      "card_id": "base2-33",
+      "collector_number": "33",
+      "name": "Butterfree",
+      "version": "Stamp (D Edition Error)",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv10.5b",
+      "set": "Black Bolt",
+      "card_id": "sv10.5b-034",
+      "collector_number": "034",
+      "name": "Zekrom ex",
+      "version": "Stamp (Play! Pokémon)",
+      "reason": "Stamp positions differ; generic stamped row cannot select the correct distinct market"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv10.5b",
+      "set": "Black Bolt",
+      "card_id": "sv10.5b-034",
+      "collector_number": "034",
+      "name": "Zekrom ex",
+      "version": "Stamp (Ultra Ball League)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "xy12",
+      "set": "Evolutions",
+      "card_id": "xy12-35",
+      "collector_number": "35",
+      "name": "Pikachu",
+      "version": "Cracked Ice Holo",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv04.5",
+      "set": "Paldean Fates",
+      "card_id": "sv04.5-038",
+      "collector_number": "038",
+      "name": "Fidough",
+      "version": "Cosmos Reverse",
+      "reason": "Reliable current market or weekly average unavailable"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw9",
+      "set": "Plasma Freeze",
+      "card_id": "bw9-39",
+      "collector_number": "39",
+      "name": "Zekrom",
+      "version": "Pixel Cosmos Holo (Legendary Dragons of Unova)",
+      "reason": "Verified printing but no usable market quote"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv04.5",
+      "set": "Paldean Fates",
+      "card_id": "sv04.5-042",
+      "collector_number": "042",
+      "name": "Greavard",
+      "version": "Cosmos Reverse",
+      "reason": "Reliable current market or weekly average unavailable"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw8",
+      "set": "Plasma Storm",
+      "card_id": "bw8-48",
+      "collector_number": "48",
+      "name": "Zapdos-EX",
+      "version": "Sheen Holo (Zapdos Legendary Battle Deck)",
+      "reason": "Exact deck Sheen Holo quote not separately established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw7",
+      "set": "Boundaries Crossed",
+      "card_id": "bw7-49",
+      "collector_number": "49",
+      "name": "Keldeo-EX",
+      "version": "Sheen Holo (Battle Arena Deck)",
+      "reason": "Exact deck Sheen Holo quote not separately established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "base5",
+      "set": "Team Rocket",
+      "card_id": "base5-50",
+      "collector_number": "50",
+      "name": "Charmander",
+      "version": "Standard · D Ink Dot Error",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "xy12",
+      "set": "Evolutions",
+      "card_id": "xy12-51",
+      "collector_number": "51",
+      "name": "Mewtwo",
+      "version": "Cracked Ice Holo",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "xy6",
+      "set": "Roaring Skies",
+      "card_id": "xy6-52",
+      "collector_number": "52",
+      "name": "Dragonite",
+      "version": "Non Holo",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "xy6",
+      "set": "Roaring Skies",
+      "card_id": "xy6-52",
+      "collector_number": "52",
+      "name": "Dragonite",
+      "version": "Cosmos Holo",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "swsh10.5",
+      "set": "Pokémon GO",
+      "card_id": "swsh10.5-052",
+      "collector_number": "052",
+      "name": "Blissey",
+      "version": "Cosmos Holo",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw4",
+      "set": "Next Destinies",
+      "card_id": "bw4-54",
+      "collector_number": "54",
+      "name": "Mewtwo-EX",
+      "version": "Sheen Holo (Battle Arena Deck)",
+      "reason": "Exact deck Sheen Holo quote not separately established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "swsh2",
+      "set": "Rebel Clash",
+      "card_id": "swsh2-54",
+      "collector_number": "54",
+      "name": "Eiscue",
+      "version": "Cosmos Holo",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "xy6",
+      "set": "Roaring Skies",
+      "card_id": "xy6-57",
+      "collector_number": "57",
+      "name": "Salamence",
+      "version": "Non Holo",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "xy6",
+      "set": "Roaring Skies",
+      "card_id": "xy6-57",
+      "collector_number": "57",
+      "name": "Salamence",
+      "version": "Cosmos Holo",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "ecard1",
+      "set": "Expedition Base Set",
+      "card_id": "ecard1-58",
+      "collector_number": "58",
+      "name": "Pichu",
+      "version": "Standard · Japanese Back",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv08",
+      "set": "Surging Sparks",
+      "card_id": "sv08-059",
+      "collector_number": "059",
+      "name": "Magneton",
+      "version": "Stamp (Gym Challenge)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv04.5",
+      "set": "Paldean Fates",
+      "card_id": "sv04.5-062",
+      "collector_number": "062",
+      "name": "Maschiff",
+      "version": "Cosmos Reverse",
+      "reason": "Reliable current market or weekly average unavailable"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw5",
+      "set": "Dark Explorers",
+      "card_id": "bw5-63",
+      "collector_number": "63",
+      "name": "Darkrai-EX",
+      "version": "Sheen Holo (Battle Arena Deck)",
+      "reason": "Exact deck Sheen Holo quote not separately established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "ex11",
+      "set": "Delta Species",
+      "card_id": "ex11-63",
+      "collector_number": "63",
+      "name": "Ditto",
+      "version": "Stamp (Comic-Con)",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "ex6",
+      "set": "FireRed & LeafGreen",
+      "card_id": "ex6-63",
+      "collector_number": "63",
+      "name": "Gastly",
+      "version": "Reverse Holo (Energy Foil · Rarity Error)",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "ex6",
+      "set": "FireRed & LeafGreen",
+      "card_id": "ex6-63",
+      "collector_number": "63",
+      "name": "Gastly",
+      "version": "Non Holo (Rarity Error)",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv03",
+      "set": "Obsidian Flames",
+      "card_id": "sv03-066",
+      "collector_number": "066",
+      "name": "Tyranitar ex",
+      "version": "Stamp (Play! Pokémon)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "xy6",
+      "set": "Roaring Skies",
+      "card_id": "xy6-67",
+      "collector_number": "67",
+      "name": "Meowth",
+      "version": "Stamp (Build-A-Bear)",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "ex6",
+      "set": "FireRed & LeafGreen",
+      "card_id": "ex6-67",
+      "collector_number": "67",
+      "name": "Magikarp",
+      "version": "Reverse Holo (Energy Foil · Rarity Error)",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "ex6",
+      "set": "FireRed & LeafGreen",
+      "card_id": "ex6-67",
+      "collector_number": "67",
+      "name": "Magikarp",
+      "version": "Non Holo (Rarity Error)",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv10.5b",
+      "set": "Black Bolt",
+      "card_id": "sv10.5b-067",
+      "collector_number": "067",
+      "name": "Genesect ex",
+      "version": "Stamp (Gym Challenge)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "xy2",
+      "set": "Flashfire",
+      "card_id": "xy2-69",
+      "collector_number": "69",
+      "name": "M Charizard EX",
+      "version": "Sheen Holo (Battle Arena Deck)",
+      "reason": "Exact deck Sheen Holo quote not separately established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "pl2",
+      "set": "Rising Rivals",
+      "card_id": "pl2-69",
+      "collector_number": "69",
+      "name": "Munchlax",
+      "version": "Stamp (Chicago 2009)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "xy6",
+      "set": "Roaring Skies",
+      "card_id": "xy6-72",
+      "collector_number": "72",
+      "name": "Swellow",
+      "version": "Non Holo",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "lc",
+      "set": "Legendary Collection",
+      "card_id": "lc-75",
+      "collector_number": "75",
+      "name": "Exeggcute",
+      "version": "Reverse · Shifted Energy Cost",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sm3",
+      "set": "Burning Shadows",
+      "card_id": "sm3-76",
+      "collector_number": "76",
+      "name": "Lycanroc",
+      "version": "Cracked Ice Holo",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv08",
+      "set": "Surging Sparks",
+      "card_id": "sv08-076",
+      "collector_number": "076",
+      "name": "Latias ex",
+      "version": "Stamp (Gym Challenge)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv10.5b",
+      "set": "Black Bolt",
+      "card_id": "sv10.5b-079",
+      "collector_number": "079",
+      "name": "Air Balloon",
+      "version": "Stamp (Great Ball League)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv10.5b",
+      "set": "Black Bolt",
+      "card_id": "sv10.5b-079",
+      "collector_number": "079",
+      "name": "Air Balloon",
+      "version": "Stamp (Gym Challenge)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw6",
+      "set": "Dragons Exalted",
+      "card_id": "bw6-85",
+      "collector_number": "85",
+      "name": "Rayquaza-EX",
+      "version": "Sheen Holo (Battle Arena Deck)",
+      "reason": "Exact deck Sheen Holo quote not separately established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv10.5b",
+      "set": "Black Bolt",
+      "card_id": "sv10.5b-085",
+      "collector_number": "085",
+      "name": "Professor's Research",
+      "version": "Reverse · Stamp (Professor Program)",
+      "reason": "Card/source identity conflict remains"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "ex1",
+      "set": "Ruby & Sapphire",
+      "card_id": "ex1-90",
+      "collector_number": "90",
+      "name": "Energy Search",
+      "version": "Non Holo (No e-Reader · Wish Maker Deck)",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "ex1",
+      "set": "Ruby & Sapphire",
+      "card_id": "ex1-91",
+      "collector_number": "91",
+      "name": "Potion",
+      "version": "Non Holo (No e-Reader · Forest Guardian Deck)",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "ex1",
+      "set": "Ruby & Sapphire",
+      "card_id": "ex1-94",
+      "collector_number": "94",
+      "name": "Metal Energy",
+      "version": "Non Holo (No e-Reader · Wish Maker Deck)",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw8",
+      "set": "Plasma Storm",
+      "card_id": "bw8-95",
+      "collector_number": "95",
+      "name": "Black Kyurem-EX",
+      "version": "Sheen Holo (Battle Arena Deck)",
+      "reason": "Exact deck Sheen Holo quote not separately established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "swsh2",
+      "set": "Rebel Clash",
+      "card_id": "swsh2-95",
+      "collector_number": "95",
+      "name": "Galarian Sirfetch'd",
+      "version": "Cosmos Holo",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw8",
+      "set": "Plasma Storm",
+      "card_id": "bw8-96",
+      "collector_number": "96",
+      "name": "White Kyurem-EX",
+      "version": "Sheen Holo (Battle Arena Deck)",
+      "reason": "Exact deck Sheen Holo quote not separately established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv09",
+      "set": "Journey Together",
+      "card_id": "sv09-098",
+      "collector_number": "098",
+      "name": "N's Zoroark ex",
+      "version": "Stamp (Master Ball League)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "ex15",
+      "set": "Dragon Frontiers",
+      "card_id": "ex15-100",
+      "collector_number": "100",
+      "name": "Charizard ☆ δ",
+      "version": "Holo",
+      "reason": "Card/source identity conflict remains"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw7",
+      "set": "Boundaries Crossed",
+      "card_id": "bw7-101",
+      "collector_number": "101",
+      "name": "Black Kyurem-EX",
+      "version": "Sheen Holo (Battle Arena Deck)",
+      "reason": "Exact deck Sheen Holo quote not separately established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "ex15",
+      "set": "Dragon Frontiers",
+      "card_id": "ex15-101",
+      "collector_number": "101",
+      "name": "Mew ☆ δ",
+      "version": "Holo",
+      "reason": "Card/source identity conflict remains"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw7",
+      "set": "Boundaries Crossed",
+      "card_id": "bw7-103",
+      "collector_number": "103",
+      "name": "White Kyurem-EX",
+      "version": "Sheen Holo (Battle Arena Deck)",
+      "reason": "Exact deck Sheen Holo quote not separately established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv06",
+      "set": "Twilight Masquerade",
+      "card_id": "sv06-106",
+      "collector_number": "106",
+      "name": "Greninja ex",
+      "version": "Metal",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv04",
+      "set": "Paradox Rift",
+      "card_id": "sv04-107",
+      "collector_number": "107",
+      "name": "Slither Wing",
+      "version": "Reverse · Stamp (Expansion Card)",
+      "reason": "Reliable current market or weekly average unavailable"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "swsh3",
+      "set": "Darkness Ablaze",
+      "card_id": "swsh3-110",
+      "collector_number": "110",
+      "name": "Hydreigon",
+      "version": "Stamp (Thank You)",
+      "reason": "Reliable current market or weekly average unavailable"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv06",
+      "set": "Twilight Masquerade",
+      "card_id": "sv06-111",
+      "collector_number": "111",
+      "name": "Okidogi",
+      "version": "Non Holo",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "ecard1",
+      "set": "Expedition Base Set",
+      "card_id": "ecard1-112",
+      "collector_number": "112",
+      "name": "Hoppip",
+      "version": "Standard · Japanese Back",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "gym2",
+      "set": "Gym Challenge",
+      "card_id": "gym2-119",
+      "collector_number": "119",
+      "name": "Rocket's Minefield Gym",
+      "version": "Standard · Text Error",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "me01",
+      "set": "Mega Evolution",
+      "card_id": "me01-132",
+      "collector_number": "132",
+      "name": "Wally's Compassion",
+      "version": "Stamp (Ultra Ball League)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "swsh9",
+      "set": "Brilliant Stars",
+      "card_id": "swsh9-132",
+      "collector_number": "132",
+      "name": "Boss's Orders",
+      "version": "Cosmos Holo",
+      "reason": "Card/source identity conflict remains"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "bw8",
+      "set": "Plasma Storm",
+      "card_id": "bw8-135",
+      "collector_number": "135",
+      "name": "Colress",
+      "version": "Full Art Holo (Missing Texture Error)",
+      "reason": "Exact error/test/alternate printing needs separate supported market evidence"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv05",
+      "set": "Temporal Forces",
+      "card_id": "sv05-142",
+      "collector_number": "142",
+      "name": "Bianca's Devotion",
+      "version": "Stamp (Professor Program)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv05",
+      "set": "Temporal Forces",
+      "card_id": "sv05-144",
+      "collector_number": "144",
+      "name": "Buddy-Buddy Poffin",
+      "version": "Player Reward Reverse",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv05",
+      "set": "Temporal Forces",
+      "card_id": "sv05-144",
+      "collector_number": "144",
+      "name": "Buddy-Buddy Poffin",
+      "version": "Stamp (Gym Challenge)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv05",
+      "set": "Temporal Forces",
+      "card_id": "sv05-144",
+      "collector_number": "144",
+      "name": "Buddy-Buddy Poffin",
+      "version": "Stamp (Judge) · Stamp (Master Ball League)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv05",
+      "set": "Temporal Forces",
+      "card_id": "sv05-144",
+      "collector_number": "144",
+      "name": "Buddy-Buddy Poffin",
+      "version": "Stamp (Master Ball League)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv09",
+      "set": "Journey Together",
+      "card_id": "sv09-149",
+      "collector_number": "149",
+      "name": "Iris's Fighting Spirit",
+      "version": "Stamp (Gym Challenge)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv09",
+      "set": "Journey Together",
+      "card_id": "sv09-149",
+      "collector_number": "149",
+      "name": "Iris's Fighting Spirit",
+      "version": "Stamp (Ultra Ball League)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv09",
+      "set": "Journey Together",
+      "card_id": "sv09-150",
+      "collector_number": "150",
+      "name": "Levincia",
+      "version": "Stamp (Gym Challenge)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv05",
+      "set": "Temporal Forces",
+      "card_id": "sv05-162",
+      "collector_number": "162",
+      "name": "Neo Upper Energy",
+      "version": "Stamp (Play! Pokémon)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv03",
+      "set": "Obsidian Flames",
+      "card_id": "sv03-164",
+      "collector_number": "164",
+      "name": "Pidgeot ex",
+      "version": "Stamp (Asia Promo)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv03",
+      "set": "Obsidian Flames",
+      "card_id": "sv03-164",
+      "collector_number": "164",
+      "name": "Pidgeot ex",
+      "version": "Stamp (Gym Challenge)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv08",
+      "set": "Surging Sparks",
+      "card_id": "sv08-169",
+      "collector_number": "169",
+      "name": "Counter Gain",
+      "version": "Stamp (Gym Challenge)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "swsh3",
+      "set": "Darkness Ablaze",
+      "card_id": "swsh3-172",
+      "collector_number": "172",
+      "name": "Turbo Patch",
+      "version": "Reverse · Stamp (Play! Pokémon) · Stamp (Thank You)",
+      "reason": "Reliable current market or weekly average unavailable"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "swsh2",
+      "set": "Rebel Clash",
+      "card_id": "swsh2-174",
+      "collector_number": "174",
+      "name": "Twin Energy",
+      "version": "Reverse · Stamp (Poke Ball League)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "swsh4",
+      "set": "Vivid Voltage",
+      "card_id": "swsh4-185",
+      "collector_number": "185",
+      "name": "Pokémon Center Lady",
+      "version": "Non Holo",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv03",
+      "set": "Obsidian Flames",
+      "card_id": "sv03-189",
+      "collector_number": "189",
+      "name": "Letter of Encouragement",
+      "version": "Stamp (Gym Challenge)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv03",
+      "set": "Obsidian Flames",
+      "card_id": "sv03-196",
+      "collector_number": "196",
+      "name": "Town Store",
+      "version": "Stamp (Play! Pokémon)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "sv03.5",
+      "set": "151",
+      "card_id": "sv03.5-205",
+      "collector_number": "205",
+      "name": "Mew ex",
+      "version": "Gold Metal",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "dpp",
+      "set": "DP Black Star Promos",
+      "card_id": "dpp-DP16",
+      "collector_number": "DP16",
+      "name": "Pikachu",
+      "version": "Stamp (Countdown Calendar)",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "dpp",
+      "set": "DP Black Star Promos",
+      "card_id": "dpp-DP24",
+      "collector_number": "DP24",
+      "name": "Darkrai",
+      "version": "Cosmos Holo",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "dpp",
+      "set": "DP Black Star Promos",
+      "card_id": "dpp-DP40",
+      "collector_number": "DP40",
+      "name": "Regigigas",
+      "version": "Cosmos Holo",
+      "reason": "No exact supported market quote established; do not borrow a different printing"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "swshp",
+      "set": "SWSH Black Star Promos",
+      "card_id": "swshp-SWSH195",
+      "collector_number": "SWSH195",
+      "name": "Leafeon VSTAR",
+      "version": "Holo (Play! Pokémon Stamp)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "swshp",
+      "set": "SWSH Black Star Promos",
+      "card_id": "swshp-SWSH197",
+      "collector_number": "SWSH197",
+      "name": "Glaceon VSTAR",
+      "version": "Holo (Play! Pokémon Stamp)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "swsh9tg",
+      "set": "Brilliant Stars Trainer Gallery",
+      "card_id": "swsh9tg-TG24",
+      "collector_number": "TG24",
+      "name": "Acerola's Premonition",
+      "version": "Reverse",
+      "reason": "Reliable current market or weekly average unavailable"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "swsh9tg",
+      "set": "Brilliant Stars Trainer Gallery",
+      "card_id": "swsh9tg-TG26",
+      "collector_number": "TG26",
+      "name": "Gloria",
+      "version": "Reverse",
+      "reason": "Reliable current market or weekly average unavailable"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "mep",
+      "set": "MEP Black Star Promos",
+      "card_id": "mep-120",
+      "collector_number": "120",
+      "name": "Celebratory Fanfare",
+      "version": "Stamp (Ace Trainer)",
+      "reason": "Exact printing identity not verified by pricing provider"
+    },
+    {
+      "scope": "shared-snapshot display",
+      "set_id": "mep",
+      "set": "MEP Black Star Promos",
+      "card_id": "mep-120",
+      "collector_number": "120",
+      "name": "Celebratory Fanfare",
+      "version": "Stamp (Game On)",
+      "reason": "UK release or exact regional-stamp market not established"
+    },
+    {
+      "scope": "manual Yellow A; outside shared snapshot",
+      "set_id": "yellow-a-alternate",
+      "set": "Yellow A Alternate",
+      "card_id": "sm3-112a",
+      "collector_number": "112A",
+      "name": "Acerola",
+      "version": "Base printing",
+      "reason": "Ambiguous event placement or non-UK release; exact market mapping pending"
+    },
+    {
+      "scope": "manual Yellow A; outside shared snapshot",
+      "set_id": "yellow-a-alternate",
+      "set": "Yellow A Alternate",
+      "card_id": "sm2-121a",
+      "collector_number": "121A",
+      "name": "Choice Band",
+      "version": "Base printing",
+      "reason": "Ambiguous event placement or non-UK release; exact market mapping pending"
+    },
+    {
+      "scope": "manual Yellow A; outside shared snapshot",
+      "set_id": "yellow-a-alternate",
+      "set": "Yellow A Alternate",
+      "card_id": "sm5-135a",
+      "collector_number": "135A",
+      "name": "Volkner",
+      "version": "Base printing",
+      "reason": "Ambiguous event placement or non-UK release; exact market mapping pending"
+    },
+    {
+      "scope": "manual Yellow A; outside shared snapshot",
+      "set_id": "yellow-a-alternate",
+      "set": "Yellow A Alternate",
+      "card_id": "sm9-152a",
+      "collector_number": "152A",
+      "name": "Pokémon Communication",
+      "version": "Base printing",
+      "reason": "Ambiguous event placement or non-UK release; exact market mapping pending"
+    },
+    {
+      "scope": "manual Yellow A; outside shared snapshot",
+      "set_id": "yellow-a-alternate",
+      "set": "Yellow A Alternate",
+      "card_id": "sm5-153a",
+      "collector_number": "153A",
+      "name": "Lusamine",
+      "version": "Base printing",
+      "reason": "Ambiguous event placement or non-UK release; exact market mapping pending"
+    },
+    {
+      "scope": "manual Yellow A; outside shared snapshot",
+      "set_id": "yellow-a-alternate",
+      "set": "Yellow A Alternate",
+      "card_id": "sm8-188a",
+      "collector_number": "188A",
+      "name": "Professor Elm's Lecture",
+      "version": "Base printing",
+      "reason": "Ambiguous event placement or non-UK release; exact market mapping pending"
+    },
+    {
+      "scope": "manual Sample; outside shared snapshot",
+      "set_id": "sp",
+      "set": "Sample Set (e-Reader Promos)",
+      "card_id": "sp-002",
+      "collector_number": "002",
+      "name": "Hoppip",
+      "version": "Standard",
+      "reason": "No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices"
+    },
+    {
+      "scope": "manual Sample; outside shared snapshot",
+      "set_id": "sp",
+      "set": "Sample Set (e-Reader Promos)",
+      "card_id": "sp-004",
+      "collector_number": "004",
+      "name": "Koffing",
+      "version": "Standard",
+      "reason": "No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices"
+    },
+    {
+      "scope": "manual Sample; outside shared snapshot",
+      "set_id": "sp",
+      "set": "Sample Set (e-Reader Promos)",
+      "card_id": "sp-016",
+      "collector_number": "016",
+      "name": "Pikachu",
+      "version": "Standard",
+      "reason": "No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices"
+    },
+    {
+      "scope": "manual Sample; outside shared snapshot",
+      "set_id": "sp",
+      "set": "Sample Set (e-Reader Promos)",
+      "card_id": "sp-019",
+      "collector_number": "019",
+      "name": "Gastly",
+      "version": "Standard",
+      "reason": "No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices"
+    },
+    {
+      "scope": "manual Sample; outside shared snapshot",
+      "set_id": "sp",
+      "set": "Sample Set (e-Reader Promos)",
+      "card_id": "sp-021",
+      "collector_number": "021",
+      "name": "Machop",
+      "version": "Standard",
+      "reason": "No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices"
+    },
+    {
+      "scope": "manual Sample; outside shared snapshot",
+      "set_id": "sp",
+      "set": "Sample Set (e-Reader Promos)",
+      "card_id": "sp-042",
+      "collector_number": "042",
+      "name": "Machoke",
+      "version": "Standard",
+      "reason": "No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices"
+    },
+    {
+      "scope": "manual Sample; outside shared snapshot",
+      "set_id": "sp",
+      "set": "Sample Set (e-Reader Promos)",
+      "card_id": "sp-048",
+      "collector_number": "048",
+      "name": "Chansey",
+      "version": "Standard",
+      "reason": "No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices"
+    },
+    {
+      "scope": "manual Sample; outside shared snapshot",
+      "set_id": "sp",
+      "set": "Sample Set (e-Reader Promos)",
+      "card_id": "sp-074",
+      "collector_number": "074",
+      "name": "Rapidash",
+      "version": "Standard",
+      "reason": "No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices"
+    },
+    {
+      "scope": "manual Sample; outside shared snapshot",
+      "set_id": "sp",
+      "set": "Sample Set (e-Reader Promos)",
+      "card_id": "sp-083",
+      "collector_number": "083",
+      "name": "Pichu",
+      "version": "Standard",
+      "reason": "No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices"
+    },
+    {
+      "scope": "manual Sample; outside shared snapshot",
+      "set_id": "sp",
+      "set": "Sample Set (e-Reader Promos)",
+      "card_id": "sp-088",
+      "collector_number": "088",
+      "name": "Machamp",
+      "version": "Standard",
+      "reason": "No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices"
+    }
+  ],
+  "before_halloween_cleanup": {
+    "source_groups": 190,
+    "source_card_records": 21121,
+    "displayed_printing_rows": 36387,
+    "priced": 36234,
+    "unpriced": 153,
+    "errors": 0
+  },
+  "halloween_cleanup": {
+    "duplicate_original_rows_removed": 6,
+    "unpriced_duplicate_rows_removed": 1,
+    "dedicated_sets_unchanged": {
+      "tot22": {
+        "name": "Trick or Trade 2022",
+        "cards": 30,
+        "variants": 30,
+        "missing": 0
+      },
+      "tot23": {
+        "name": "Trick or Trade 2023",
+        "cards": 30,
+        "variants": 30,
+        "missing": 0
+      },
+      "tot24": {
+        "name": "Trick or Trade 2024",
+        "cards": 30,
+        "variants": 30,
+        "missing": 0
+      }
+    },
+    "note": "Kept the unique 2025 Pokéween Spiritomb printing in Mega Evolution, as it has no dedicated Halloween set entry. Hidden saved original-variant ticks were not deleted."
+  },
+  "live_price_feed_verified_at": "2026-12-27T12:48:00Z",
+  "live_price_feed_generated_at": "2026-12-27T12:45:49.180Z"
+}

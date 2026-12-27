@@ -8919,6 +8919,26 @@ function isExcludedReviewedVariantPrinting(card, printing) {
   if (isReviewedFossilAerodactyl(card) && printing.type==='holo' && !printing.foil &&
       !printing.subtype && printing.stamp?.join()==='pre-release') return true;
   const tokens = [printing.subtype,...(printing.stamp||[])];
+  // Trick or Trade has its own dedicated collection sets. Suppress duplicate
+  // stamped rows on the original expansion, but leave all saved keys intact.
+  if (tokens.some(t => /^(?:trick-or-trade|halloween)(?:-(?:stamp|20\d{2}))*$/i.test(String(t||'')))) {
+    const dedicated = [card?.setId,card?.set?.id,card?.id,card?._tcgDexDetailId]
+      .some(id => /^tot\d{2}(?:-|$)/i.test(String(id||''))) ||
+      /^trick[ -]or[ -]trade(?:[ -]20\d{2})?$/i.test(String(card?.setName||card?.set?.name||'').trim());
+    // Only remove printings that are already represented by a reviewed
+    // original-set identity in a dedicated Halloween checklist. The 2025
+    // Pokéween Spiritomb promo, for example, has no separate checklist entry.
+    if (!dedicated && typeof ZOOM_REVIEWED_COLLECTION_RARITIES !== 'undefined') {
+      const normId = id => String(id||'').toLowerCase().replace(/-0+(?=\d+$)/,'-');
+      const normName = name => String(name||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
+      const ids = [card?.id,card?._tcgDexDetailId].map(normId);
+      const number = String(card?.number||card?.localId||'').split('/')[0].replace(/^0+(?=\d)/,'');
+      const existing = Object.values(ZOOM_REVIEWED_COLLECTION_RARITIES).some(row =>
+        /^tot\d{2}$/.test(row[5]) && row[8] && ids.includes(normId(row[8])) &&
+        normName(card?.name) === normName(row[0]) && number === String(row[1]).replace(/^0+(?=\d)/,''));
+      if (existing) return true;
+    }
+  }
   // The documented 2006 Gym Challenge Gengar was distributed at North
   // American qualifier events. Leave its saved keys intact in UK view.
   if (tokens.includes('gym-challenge') && card?.name==='Gengar' &&
@@ -9202,6 +9222,10 @@ function getNamedCardVariantDefinitions(card) {
   if(reviewedPrinting?.baseFinish==='holo')detailed=detailed.map(p=>p.type==='normal'&&!p.foil&&!p.subtype&&!p.stamp.length?{...p,type:'holo'}:p);
   if(!detailed.length) detailed=getAuditedStampedBasePrintings(card).map(normaliseNamedPrinting).filter(Boolean);
   detailed = detailed.filter(p => !isMissingExpansionSymbolPrinting(p) && !isUnsupportedPlainPrinting(card, p) && !(stampedBoosterReverse && isExDeltaSpeciesReverseAlias(p)));
+  // Exclude seasonal duplicates before choosing the green base so a
+  // late shared-price row cannot be mistaken for the original base printing.
+  detailed = detailed.filter(p => ![p.subtype,...p.stamp].some(t=>/^(?:trick-or-trade|halloween)(?:-(?:stamp|20\d{2}))*$/i.test(String(t||''))) ||
+    !isExcludedReviewedVariantPrinting(card,p));
   if (wStamp) detailed = detailed.filter(p => !isWStampPrinting(p));
   if (jungleNumber) detailed = detailed.filter(p => !isExcludedReviewedVariantPrinting(card,p))
     .map(p=>canonicalJungleScratchPrinting(jungleNumber,p));

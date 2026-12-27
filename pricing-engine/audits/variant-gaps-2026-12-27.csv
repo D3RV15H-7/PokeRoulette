@@ -1,0 +1,169 @@
+﻿scope,set_id,set,card_id,collector_number,name,version,reason
+shared-snapshot display,bw6,Dragons Exalted,bw6-1,1,Hoppip,Reverse Holo (Pokédex Entry Error),Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,bw6,Dragons Exalted,bw6-1,1,Hoppip,Standard (Pokédex Entry Error),Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,base3,Fossil,base3-1,1,Aerodactyl,Cosmos Holo (Test Print),Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,base3,Fossil,base3-1,1,Aerodactyl,Cosmos Holo · Stamp (Prerelease),Exact printing identity not verified by pricing provider
+shared-snapshot display,base3,Fossil,base3-1,1,Aerodactyl,Starlight Holo · Stamp (Prerelease),Exact printing identity not verified by pricing provider
+shared-snapshot display,np,Nintendo Black Star Promos,np-1,1,Kyogre ex,Non Holo · No E Reader,Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,sv03.5,151,sv03.5-001,001,Bulbasaur,Cosmos Reverse,Reliable current market or weekly average unavailable
+shared-snapshot display,basep,Wizards Black Star Promos,basep-2,2,Electabuzz,Stamp (1st Movie Inverted),Verified printing but no usable market quote
+shared-snapshot display,np,Nintendo Black Star Promos,np-2,2,Groudon ex,Non Holo · No E Reader,Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,gym2,Gym Challenge,gym2-2,2,Blaine's Charizard,Holo · Energy Symbol Error,Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,hgss4,Triumphant,hgss4-3,3,Celebi,Non Holo,Exact printing identity not verified by pricing provider
+shared-snapshot display,basep,Wizards Black Star Promos,basep-3,3,Mewtwo,Stamp (1st Movie Inverted),Verified printing but no usable market quote
+shared-snapshot display,basep,Wizards Black Star Promos,basep-4,4,Pikachu,Stamp (1st Movie Inverted),Verified printing but no usable market quote
+shared-snapshot display,sv03.5,151,sv03.5-004,004,Charmander,Reverse · Stamp (EB Games),UK release or exact regional-stamp market not established
+shared-snapshot display,hgss4,Triumphant,hgss4-5,5,Mamoswine,Non Holo,Exact printing identity not verified by pricing provider
+shared-snapshot display,2021swsh,McDonald's Collection 2021,2021swsh-5,5,Snivy,Stamp (25th Celebration) · Non Holo,Verified printing but no usable market quote
+shared-snapshot display,base5,Team Rocket,base5-5,5,Dark Dragonite,Holo · No Holo Error,Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,base5,Team Rocket,base5-5,5,Dark Dragonite,No Holo Error · Stamp (1st Edition),Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,basep,Wizards Black Star Promos,basep-5,5,Dragonite,Stamp (1st Movie Inverted),Verified printing but no usable market quote
+shared-snapshot display,np,Nintendo Black Star Promos,np-5,5,Mudkip,Stamp (Pop Tournament),Exact printing identity not verified by pricing provider
+shared-snapshot display,np,Nintendo Black Star Promos,np-7,7,Treecko,Stamp (Pop Tournament),Exact printing identity not verified by pricing provider
+shared-snapshot display,sv03.5,151,sv03.5-007,007,Squirtle,Cosmos Reverse,Reliable current market or weekly average unavailable
+shared-snapshot display,pl2,Rising Rivals,pl2-8,8,Lucario GL,Non Holo,No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,base2,Jungle,base2-9,9,Pinsir,Scratch Error (1st Edition Holo),Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,pop7,POP Series 7,pop7-9,9,Stantler,Cosmos Holo,Reliable current market or weekly average unavailable
+shared-snapshot display,xy2,Flashfire,xy2-12,12,Charizard EX,Sheen Holo (Battle Arena Deck),Exact deck Sheen Holo quote not separately established
+shared-snapshot display,np,Nintendo Black Star Promos,np-12,12,Pikachu,Stamp (10th Anniversary),Exact printing identity not verified by pricing provider
+shared-snapshot display,bw8,Plasma Storm,bw8-14,14,Moltres-EX,Sheen Holo (Moltres Legendary Battle Deck),Exact deck Sheen Holo quote not separately established
+shared-snapshot display,base3,Fossil,base3-15,15,Zapdos,Holo (Evolution Box Error),Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,base3,Fossil,base3-15,15,Zapdos,Holo (Corrected Foil),Verified printing but no usable market quote
+shared-snapshot display,pop9,POP Series 9,pop9-15,15,Pikachu,Stamp (Pokemon Day),Exact printing identity not verified by pricing provider
+shared-snapshot display,xy6,Roaring Skies,xy6-16,16,Articuno,Cracked Ice Holo,No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,bw10,Plasma Blast,bw10-16,16,Blastoise,Cosmos Holo (©2013 Kanto Blister),Verified printing but no usable market quote
+shared-snapshot display,2021swsh,McDonald's Collection 2021,2021swsh-16,16,Scorbunny,Stamp (25th Celebration) · Non Holo,Verified printing but no usable market quote
+shared-snapshot display,np,Nintendo Black Star Promos,np-16,16,Treecko,Cosmos Holo,Exact printing identity not verified by pricing provider
+shared-snapshot display,svp,SVP Black Star Promos,svp-016,016,Ampharos ex,Stamp (Play! Pokémon),Exact printing identity not verified by pricing provider
+shared-snapshot display,bw5,Dark Explorers,bw5-17,17,Blaziken,Pixel Cosmos Holo (Plasma Blast Blister),Verified printing but no usable market quote
+shared-snapshot display,bw9,Plasma Freeze,bw9-17,17,Reshiram,Pixel Cosmos Holo (Legendary Dragons of Unova),Verified printing but no usable market quote
+shared-snapshot display,basep,Wizards Black Star Promos,basep-17,17,Dark Persian,Holo · Missing Hp,Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,np,Nintendo Black Star Promos,np-17,17,Torchic,Cosmos Holo,Exact printing identity not verified by pricing provider
+shared-snapshot display,pop5,POP Series 5,pop5-17,17,Umbreon ★,Standard,Exact printing identity not verified by pricing provider
+shared-snapshot display,pop5,POP Series 5,pop5-17,17,Umbreon ★,Holo,Exact printing identity not verified by pricing provider
+shared-snapshot display,sm3,Burning Shadows,sm3-18,18,Charmander,Holo,Exact printing identity not verified by pricing provider
+shared-snapshot display,sv04.5,Paldean Fates,sv04.5-018,018,Pikachu,Cosmos Reverse,Reliable current market or weekly average unavailable
+shared-snapshot display,sm3,Burning Shadows,sm3-19,19,Charmeleon,Holo,Exact printing identity not verified by pricing provider
+shared-snapshot display,np,Nintendo Black Star Promos,np-19,19,Whismur,Cosmos Holo,Exact printing identity not verified by pricing provider
+shared-snapshot display,xy6,Roaring Skies,xy6-20,20,Pikachu,Stamp (Build-A-Bear),No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,bw4,Next Destinies,bw4-20,20,Chandelure,Cracked Ice Holo (Dragons Exalted Blister),Verified printing but no usable market quote
+shared-snapshot display,bw6,Dragons Exalted,bw6-22,22,Ho-Oh-EX,Sheen Holo (Legendary Battle Deck),Exact deck Sheen Holo quote not separately established
+shared-snapshot display,basep,Wizards Black Star Promos,basep-22,22,Articuno,Standard · Aoki Error,Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,np,Nintendo Black Star Promos,np-22,22,Beldum,Stamp (Winner),Exact printing identity not verified by pricing provider
+shared-snapshot display,sv03,Obsidian Flames,sv03-022,022,Toedscruel ex,Stamp (Gym Challenge),UK release or exact regional-stamp market not established
+shared-snapshot display,sv03,Obsidian Flames,sv03-022,022,Toedscruel ex,Stamp (Play! Pokémon),Exact printing identity not verified by pricing provider
+shared-snapshot display,xy6,Roaring Skies,xy6-23,23,Zapdos,Cracked Ice Holo,No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,sv10,Destined Rivals,sv10-024,024,Rellor,Cosmos Holo,Verified printing but no usable market quote
+shared-snapshot display,bw8,Plasma Storm,bw8-25,25,Articuno-EX,Sheen Holo (Articuno Legendary Battle Deck),Exact deck Sheen Holo quote not separately established
+shared-snapshot display,np,Nintendo Black Star Promos,np-25,25,Flygon,Stamp (Winner),Exact printing identity not verified by pricing provider
+shared-snapshot display,sv03.5,151,sv03.5-025,025,Pikachu,Cosmos Reverse,Reliable current market or weekly average unavailable
+shared-snapshot display,sv03,Obsidian Flames,sv03-026,026,Charmander,Holo,Exact printing identity not verified by pricing provider
+shared-snapshot display,sm3,Burning Shadows,sm3-28,28,Alolan Ninetales,Cracked Ice Holo,Exact printing identity not verified by pricing provider
+shared-snapshot display,sv04,Paradox Rift,sv04-028,028,Iron Moth,Reverse · Stamp (EB Games),UK release or exact regional-stamp market not established
+shared-snapshot display,sv04,Paradox Rift,sv04-028,028,Iron Moth,Reverse · Stamp (GameStop),UK release or exact regional-stamp market not established
+shared-snapshot display,xy1,XY,xy1-29,29,Blastoise EX,Sheen Holo (Battle Arena Deck),Exact deck Sheen Holo quote not separately established
+shared-snapshot display,xy1,XY,xy1-30,30,M Blastoise EX,Sheen Holo (Battle Arena Deck),Exact deck Sheen Holo quote not separately established
+shared-snapshot display,sv10.5b,Black Bolt,sv10.5b-031,031,Eelektrik,Stamp (Gym Challenge),UK release or exact regional-stamp market not established
+shared-snapshot display,base2,Jungle,base2-33,33,Butterfree,Stamp (D Edition Error),Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,sv10.5b,Black Bolt,sv10.5b-034,034,Zekrom ex,Stamp (Play! Pokémon),Stamp positions differ; generic stamped row cannot select the correct distinct market
+shared-snapshot display,sv10.5b,Black Bolt,sv10.5b-034,034,Zekrom ex,Stamp (Ultra Ball League),UK release or exact regional-stamp market not established
+shared-snapshot display,xy12,Evolutions,xy12-35,35,Pikachu,Cracked Ice Holo,No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,sv04.5,Paldean Fates,sv04.5-038,038,Fidough,Cosmos Reverse,Reliable current market or weekly average unavailable
+shared-snapshot display,bw9,Plasma Freeze,bw9-39,39,Zekrom,Pixel Cosmos Holo (Legendary Dragons of Unova),Verified printing but no usable market quote
+shared-snapshot display,sv04.5,Paldean Fates,sv04.5-042,042,Greavard,Cosmos Reverse,Reliable current market or weekly average unavailable
+shared-snapshot display,bw8,Plasma Storm,bw8-48,48,Zapdos-EX,Sheen Holo (Zapdos Legendary Battle Deck),Exact deck Sheen Holo quote not separately established
+shared-snapshot display,bw7,Boundaries Crossed,bw7-49,49,Keldeo-EX,Sheen Holo (Battle Arena Deck),Exact deck Sheen Holo quote not separately established
+shared-snapshot display,base5,Team Rocket,base5-50,50,Charmander,Standard · D Ink Dot Error,Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,xy12,Evolutions,xy12-51,51,Mewtwo,Cracked Ice Holo,Exact printing identity not verified by pricing provider
+shared-snapshot display,xy6,Roaring Skies,xy6-52,52,Dragonite,Non Holo,No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,xy6,Roaring Skies,xy6-52,52,Dragonite,Cosmos Holo,No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,swsh10.5,Pokémon GO,swsh10.5-052,052,Blissey,Cosmos Holo,Exact printing identity not verified by pricing provider
+shared-snapshot display,bw4,Next Destinies,bw4-54,54,Mewtwo-EX,Sheen Holo (Battle Arena Deck),Exact deck Sheen Holo quote not separately established
+shared-snapshot display,swsh2,Rebel Clash,swsh2-54,54,Eiscue,Cosmos Holo,Exact printing identity not verified by pricing provider
+shared-snapshot display,xy6,Roaring Skies,xy6-57,57,Salamence,Non Holo,No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,xy6,Roaring Skies,xy6-57,57,Salamence,Cosmos Holo,No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,ecard1,Expedition Base Set,ecard1-58,58,Pichu,Standard · Japanese Back,Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,sv08,Surging Sparks,sv08-059,059,Magneton,Stamp (Gym Challenge),UK release or exact regional-stamp market not established
+shared-snapshot display,sv04.5,Paldean Fates,sv04.5-062,062,Maschiff,Cosmos Reverse,Reliable current market or weekly average unavailable
+shared-snapshot display,bw5,Dark Explorers,bw5-63,63,Darkrai-EX,Sheen Holo (Battle Arena Deck),Exact deck Sheen Holo quote not separately established
+shared-snapshot display,ex11,Delta Species,ex11-63,63,Ditto,Stamp (Comic-Con),No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,ex6,FireRed & LeafGreen,ex6-63,63,Gastly,Reverse Holo (Energy Foil · Rarity Error),Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,ex6,FireRed & LeafGreen,ex6-63,63,Gastly,Non Holo (Rarity Error),Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,sv03,Obsidian Flames,sv03-066,066,Tyranitar ex,Stamp (Play! Pokémon),Exact printing identity not verified by pricing provider
+shared-snapshot display,xy6,Roaring Skies,xy6-67,67,Meowth,Stamp (Build-A-Bear),No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,ex6,FireRed & LeafGreen,ex6-67,67,Magikarp,Reverse Holo (Energy Foil · Rarity Error),Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,ex6,FireRed & LeafGreen,ex6-67,67,Magikarp,Non Holo (Rarity Error),Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,sv10.5b,Black Bolt,sv10.5b-067,067,Genesect ex,Stamp (Gym Challenge),UK release or exact regional-stamp market not established
+shared-snapshot display,xy2,Flashfire,xy2-69,69,M Charizard EX,Sheen Holo (Battle Arena Deck),Exact deck Sheen Holo quote not separately established
+shared-snapshot display,pl2,Rising Rivals,pl2-69,69,Munchlax,Stamp (Chicago 2009),Exact printing identity not verified by pricing provider
+shared-snapshot display,xy6,Roaring Skies,xy6-72,72,Swellow,Non Holo,No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,lc,Legendary Collection,lc-75,75,Exeggcute,Reverse · Shifted Energy Cost,Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,sm3,Burning Shadows,sm3-76,76,Lycanroc,Cracked Ice Holo,No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,sv08,Surging Sparks,sv08-076,076,Latias ex,Stamp (Gym Challenge),UK release or exact regional-stamp market not established
+shared-snapshot display,sv10.5b,Black Bolt,sv10.5b-079,079,Air Balloon,Stamp (Great Ball League),UK release or exact regional-stamp market not established
+shared-snapshot display,sv10.5b,Black Bolt,sv10.5b-079,079,Air Balloon,Stamp (Gym Challenge),UK release or exact regional-stamp market not established
+shared-snapshot display,bw6,Dragons Exalted,bw6-85,85,Rayquaza-EX,Sheen Holo (Battle Arena Deck),Exact deck Sheen Holo quote not separately established
+shared-snapshot display,sv10.5b,Black Bolt,sv10.5b-085,085,Professor's Research,Reverse · Stamp (Professor Program),Card/source identity conflict remains
+shared-snapshot display,ex1,Ruby & Sapphire,ex1-90,90,Energy Search,Non Holo (No e-Reader · Wish Maker Deck),Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,ex1,Ruby & Sapphire,ex1-91,91,Potion,Non Holo (No e-Reader · Forest Guardian Deck),Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,ex1,Ruby & Sapphire,ex1-94,94,Metal Energy,Non Holo (No e-Reader · Wish Maker Deck),Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,bw8,Plasma Storm,bw8-95,95,Black Kyurem-EX,Sheen Holo (Battle Arena Deck),Exact deck Sheen Holo quote not separately established
+shared-snapshot display,swsh2,Rebel Clash,swsh2-95,95,Galarian Sirfetch'd,Cosmos Holo,Exact printing identity not verified by pricing provider
+shared-snapshot display,bw8,Plasma Storm,bw8-96,96,White Kyurem-EX,Sheen Holo (Battle Arena Deck),Exact deck Sheen Holo quote not separately established
+shared-snapshot display,sv09,Journey Together,sv09-098,098,N's Zoroark ex,Stamp (Master Ball League),UK release or exact regional-stamp market not established
+shared-snapshot display,ex15,Dragon Frontiers,ex15-100,100,Charizard ☆ δ,Holo,Card/source identity conflict remains
+shared-snapshot display,bw7,Boundaries Crossed,bw7-101,101,Black Kyurem-EX,Sheen Holo (Battle Arena Deck),Exact deck Sheen Holo quote not separately established
+shared-snapshot display,ex15,Dragon Frontiers,ex15-101,101,Mew ☆ δ,Holo,Card/source identity conflict remains
+shared-snapshot display,bw7,Boundaries Crossed,bw7-103,103,White Kyurem-EX,Sheen Holo (Battle Arena Deck),Exact deck Sheen Holo quote not separately established
+shared-snapshot display,sv06,Twilight Masquerade,sv06-106,106,Greninja ex,Metal,No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,sv04,Paradox Rift,sv04-107,107,Slither Wing,Reverse · Stamp (Expansion Card),Reliable current market or weekly average unavailable
+shared-snapshot display,swsh3,Darkness Ablaze,swsh3-110,110,Hydreigon,Stamp (Thank You),Reliable current market or weekly average unavailable
+shared-snapshot display,sv06,Twilight Masquerade,sv06-111,111,Okidogi,Non Holo,Exact printing identity not verified by pricing provider
+shared-snapshot display,ecard1,Expedition Base Set,ecard1-112,112,Hoppip,Standard · Japanese Back,Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,gym2,Gym Challenge,gym2-119,119,Rocket's Minefield Gym,Standard · Text Error,Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,me01,Mega Evolution,me01-132,132,Wally's Compassion,Stamp (Ultra Ball League),UK release or exact regional-stamp market not established
+shared-snapshot display,swsh9,Brilliant Stars,swsh9-132,132,Boss's Orders,Cosmos Holo,Card/source identity conflict remains
+shared-snapshot display,bw8,Plasma Storm,bw8-135,135,Colress,Full Art Holo (Missing Texture Error),Exact error/test/alternate printing needs separate supported market evidence
+shared-snapshot display,sv05,Temporal Forces,sv05-142,142,Bianca's Devotion,Stamp (Professor Program),Exact printing identity not verified by pricing provider
+shared-snapshot display,sv05,Temporal Forces,sv05-144,144,Buddy-Buddy Poffin,Player Reward Reverse,Exact printing identity not verified by pricing provider
+shared-snapshot display,sv05,Temporal Forces,sv05-144,144,Buddy-Buddy Poffin,Stamp (Gym Challenge),UK release or exact regional-stamp market not established
+shared-snapshot display,sv05,Temporal Forces,sv05-144,144,Buddy-Buddy Poffin,Stamp (Judge) · Stamp (Master Ball League),UK release or exact regional-stamp market not established
+shared-snapshot display,sv05,Temporal Forces,sv05-144,144,Buddy-Buddy Poffin,Stamp (Master Ball League),UK release or exact regional-stamp market not established
+shared-snapshot display,sv09,Journey Together,sv09-149,149,Iris's Fighting Spirit,Stamp (Gym Challenge),UK release or exact regional-stamp market not established
+shared-snapshot display,sv09,Journey Together,sv09-149,149,Iris's Fighting Spirit,Stamp (Ultra Ball League),UK release or exact regional-stamp market not established
+shared-snapshot display,sv09,Journey Together,sv09-150,150,Levincia,Stamp (Gym Challenge),UK release or exact regional-stamp market not established
+shared-snapshot display,sv05,Temporal Forces,sv05-162,162,Neo Upper Energy,Stamp (Play! Pokémon),Exact printing identity not verified by pricing provider
+shared-snapshot display,sv03,Obsidian Flames,sv03-164,164,Pidgeot ex,Stamp (Asia Promo),UK release or exact regional-stamp market not established
+shared-snapshot display,sv03,Obsidian Flames,sv03-164,164,Pidgeot ex,Stamp (Gym Challenge),UK release or exact regional-stamp market not established
+shared-snapshot display,sv08,Surging Sparks,sv08-169,169,Counter Gain,Stamp (Gym Challenge),UK release or exact regional-stamp market not established
+shared-snapshot display,swsh3,Darkness Ablaze,swsh3-172,172,Turbo Patch,Reverse · Stamp (Play! Pokémon) · Stamp (Thank You),Reliable current market or weekly average unavailable
+shared-snapshot display,swsh2,Rebel Clash,swsh2-174,174,Twin Energy,Reverse · Stamp (Poke Ball League),UK release or exact regional-stamp market not established
+shared-snapshot display,swsh4,Vivid Voltage,swsh4-185,185,Pokémon Center Lady,Non Holo,Exact printing identity not verified by pricing provider
+shared-snapshot display,sv03,Obsidian Flames,sv03-189,189,Letter of Encouragement,Stamp (Gym Challenge),UK release or exact regional-stamp market not established
+shared-snapshot display,sv03,Obsidian Flames,sv03-196,196,Town Store,Stamp (Play! Pokémon),Exact printing identity not verified by pricing provider
+shared-snapshot display,sv03.5,151,sv03.5-205,205,Mew ex,Gold Metal,No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,dpp,DP Black Star Promos,dpp-DP16,DP16,Pikachu,Stamp (Countdown Calendar),No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,dpp,DP Black Star Promos,dpp-DP24,DP24,Darkrai,Cosmos Holo,No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,dpp,DP Black Star Promos,dpp-DP40,DP40,Regigigas,Cosmos Holo,No exact supported market quote established; do not borrow a different printing
+shared-snapshot display,swshp,SWSH Black Star Promos,swshp-SWSH195,SWSH195,Leafeon VSTAR,Holo (Play! Pokémon Stamp),Exact printing identity not verified by pricing provider
+shared-snapshot display,swshp,SWSH Black Star Promos,swshp-SWSH197,SWSH197,Glaceon VSTAR,Holo (Play! Pokémon Stamp),Exact printing identity not verified by pricing provider
+shared-snapshot display,swsh9tg,Brilliant Stars Trainer Gallery,swsh9tg-TG24,TG24,Acerola's Premonition,Reverse,Reliable current market or weekly average unavailable
+shared-snapshot display,swsh9tg,Brilliant Stars Trainer Gallery,swsh9tg-TG26,TG26,Gloria,Reverse,Reliable current market or weekly average unavailable
+shared-snapshot display,mep,MEP Black Star Promos,mep-120,120,Celebratory Fanfare,Stamp (Ace Trainer),Exact printing identity not verified by pricing provider
+shared-snapshot display,mep,MEP Black Star Promos,mep-120,120,Celebratory Fanfare,Stamp (Game On),UK release or exact regional-stamp market not established
+manual Yellow A; outside shared snapshot,yellow-a-alternate,Yellow A Alternate,sm3-112a,112A,Acerola,Base printing,Ambiguous event placement or non-UK release; exact market mapping pending
+manual Yellow A; outside shared snapshot,yellow-a-alternate,Yellow A Alternate,sm2-121a,121A,Choice Band,Base printing,Ambiguous event placement or non-UK release; exact market mapping pending
+manual Yellow A; outside shared snapshot,yellow-a-alternate,Yellow A Alternate,sm5-135a,135A,Volkner,Base printing,Ambiguous event placement or non-UK release; exact market mapping pending
+manual Yellow A; outside shared snapshot,yellow-a-alternate,Yellow A Alternate,sm9-152a,152A,Pokémon Communication,Base printing,Ambiguous event placement or non-UK release; exact market mapping pending
+manual Yellow A; outside shared snapshot,yellow-a-alternate,Yellow A Alternate,sm5-153a,153A,Lusamine,Base printing,Ambiguous event placement or non-UK release; exact market mapping pending
+manual Yellow A; outside shared snapshot,yellow-a-alternate,Yellow A Alternate,sm8-188a,188A,Professor Elm's Lecture,Base printing,Ambiguous event placement or non-UK release; exact market mapping pending
+manual Sample; outside shared snapshot,sp,Sample Set (e-Reader Promos),sp-002,002,Hoppip,Standard,No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices
+manual Sample; outside shared snapshot,sp,Sample Set (e-Reader Promos),sp-004,004,Koffing,Standard,No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices
+manual Sample; outside shared snapshot,sp,Sample Set (e-Reader Promos),sp-016,016,Pikachu,Standard,No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices
+manual Sample; outside shared snapshot,sp,Sample Set (e-Reader Promos),sp-019,019,Gastly,Standard,No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices
+manual Sample; outside shared snapshot,sp,Sample Set (e-Reader Promos),sp-021,021,Machop,Standard,No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices
+manual Sample; outside shared snapshot,sp,Sample Set (e-Reader Promos),sp-042,042,Machoke,Standard,No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices
+manual Sample; outside shared snapshot,sp,Sample Set (e-Reader Promos),sp-048,048,Chansey,Standard,No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices
+manual Sample; outside shared snapshot,sp,Sample Set (e-Reader Promos),sp-074,074,Rapidash,Standard,No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices
+manual Sample; outside shared snapshot,sp,Sample Set (e-Reader Promos),sp-083,083,Pichu,Standard,No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices
+manual Sample; outside shared snapshot,sp,Sample Set (e-Reader Promos),sp-088,088,Machamp,Standard,No current separate Cardmarket or TCGplayer raw market quote; do not borrow Expedition prices
