@@ -5776,6 +5776,7 @@ html body .modal.dock-page-leaving {
 <dialog id="illustratorBrowser" aria-labelledby="illustratorBrowserTitle" onclose="if(!this.open)artistBrowserState=null" oncancel="if(artistBrowserState?.previewRows){event.preventDefault();closeIllustratorPreview()}" onkeydown="handleIllustratorPreviewKey(event)">
   <div id="illustratorPullHandle" aria-hidden="true" title="Pull down to close"></div>
   <div class="illustrator-browser-header"><div><small>Illustrator collection · All sets</small><h2 id="illustratorBrowserTitle"></h2></div><button type="button" id="illustratorBrowserClose" aria-label="Close illustrator collection" onclick="closeIllustratorBrowser()">✕</button></div>
+  <div id="illustratorBrowserBody">
   <div id="illustratorGridPane">
     <select id="illustratorBrowserCredit" aria-label="Choose illustrator" onchange="selectIllustratorBrowserCredit()" hidden></select>
     <input id="illustratorBrowserSearch" type="search" placeholder="Search by card name, number or set" aria-label="Search illustrator cards" oninput="renderIllustratorBrowser(true)" />
@@ -5799,6 +5800,7 @@ html body .modal.dock-page-leaving {
       <button type="button" id="illustratorPreviewNext" aria-label="Next illustrator card" onclick="moveIllustratorPreview(1)">›</button>
     </div>
   </section>
+  </div>
   <div id="illustratorBrowserError" role="status"></div>
 </dialog>
 <div class="dex-cards-modal" id="dexCardsModal" onclick="closeDexCardsModal()">
@@ -22101,6 +22103,8 @@ function illustratorResultRows(record,index,sets,credit=record.artist){
 function closeIllustratorBrowser(force=false){
   const modal=document.getElementById('illustratorBrowser');
   if(!force&&artistBrowserState?.previewRows){closeIllustratorPreview();return;}
+  clearTimeout(artistBrowserState?.previewCloseTimer);
+  if(modal){delete modal.dataset.previewClosing;modal.style.removeProperty('--illustrator-preview-pull-y');}
   document.getElementById('illustratorPreviewArt')?.replaceChildren();
   artistBrowserState=null;
   if(modal?.open)modal.close();
@@ -22110,15 +22114,17 @@ function closeIllustratorBrowser(force=false){
 (function installIllustratorPullDismissal(){
   const dialog=document.getElementById('illustratorBrowser'),handle=document.getElementById('illustratorPullHandle');
   if(!dialog||!handle)return;
+  const pane=document.getElementById('illustratorGridPane');
   let gesture=null;
   const reset=()=>{
     gesture=null;
     dialog.classList.remove('illustrator-pulling');
     dialog.style.removeProperty('--illustrator-pull-y');
+    if(!dialog.dataset?.previewClosing)dialog.style.removeProperty('--illustrator-preview-pull-y');
   };
   handle.addEventListener('pointerdown',event=>{
-    if(!dialog.open||event.isPrimary===false||event.button!==0||gesture)return;
-    gesture={id:event.pointerId,x:event.clientX,y:event.clientY,dragging:false};
+    if(!dialog.open||dialog.dataset?.previewClosing||event.isPrimary===false||event.button!==0||gesture)return;
+    gesture={id:event.pointerId,x:event.clientX,y:event.clientY,dragging:false,preview:!!pane?.hidden};
     dialog.classList.add('illustrator-pulling');
     try{handle.setPointerCapture(event.pointerId);}catch(_){}
   });
@@ -22127,12 +22133,13 @@ function closeIllustratorBrowser(force=false){
     const dy=event.clientY-gesture.y,dx=event.clientX-gesture.x;
     if(!gesture.dragging&&(dy<8||dy<=Math.abs(dx)*1.2))return;
     gesture.dragging=true;
-    dialog.style.setProperty('--illustrator-pull-y',Math.max(0,dy)+'px');
+    dialog.style.setProperty(gesture.preview?'--illustrator-preview-pull-y':'--illustrator-pull-y',Math.max(0,dy)+'px');
   });
   handle.addEventListener('pointerup',event=>{
     if(!gesture||gesture.id!==event.pointerId)return;
     const dy=event.clientY-gesture.y,dx=event.clientX-gesture.x;
     const dismiss=gesture.dragging&&dy>=70&&dy>Math.abs(dx)*1.2;
+    if(dismiss&&gesture.preview){gesture=null;dialog.classList.remove('illustrator-pulling');closeIllustratorBrowser();return;}
     reset();
     // As with the X button, a full-size card returns to the gallery first.
     if(dismiss&&dialog.open)closeIllustratorBrowser();
@@ -22154,6 +22161,7 @@ function closeIllustratorBrowser(force=false){
     gesture=null;
     dialog.classList.remove('illustrator-pulling');
     dialog.style.removeProperty('--illustrator-pull-y');
+    if(!dialog.dataset?.previewClosing)dialog.style.removeProperty('--illustrator-preview-pull-y');
   };
   const cancel=()=>{
     if(!gesture)return;
@@ -22161,7 +22169,7 @@ function closeIllustratorBrowser(force=false){
     reset();
   };
   dialog.addEventListener('touchstart',event=>{
-    if(closingTimer!==null)return;
+    if(closingTimer!==null||dialog.dataset?.previewClosing)return;
     if(gesture?.dragging){cancel();return;}
     suppressClickUntil=0;
     gesture=null;
@@ -22183,7 +22191,7 @@ function closeIllustratorBrowser(force=false){
       dialog.classList.add('illustrator-pulling');
     }
     if(event.cancelable)event.preventDefault();
-    dialog.style.setProperty('--illustrator-pull-y',Math.max(0,dy)+'px');
+    dialog.style.setProperty(gesture.preview?'--illustrator-preview-pull-y':'--illustrator-pull-y',Math.max(0,dy)+'px');
   },{passive:false});
   dialog.addEventListener('touchend',event=>{
     if(!gesture)return;
@@ -22196,7 +22204,7 @@ function closeIllustratorBrowser(force=false){
     gesture=null;
     dialog.classList.remove('illustrator-pulling');
     if(dismiss){
-      if(preview){reset();closeIllustratorBrowser();return;} // Back to saved gallery, not to the underlying page.
+      if(preview){closeIllustratorBrowser();return;} // Back to saved gallery, not to the underlying page.
       if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){reset();closeIllustratorBrowser();return;}
       dialog.style.setProperty('--illustrator-pull-y','calc(100dvh + 20px)');
       closingTimer=setTimeout(()=>{
@@ -22207,7 +22215,7 @@ function closeIllustratorBrowser(force=false){
   },{passive:true});
   dialog.addEventListener('touchcancel',cancel,{passive:true});
   dialog.addEventListener('click',event=>{
-    if(closingTimer!==null||Date.now()<suppressClickUntil){
+    if(closingTimer!==null||dialog.dataset?.previewClosing||Date.now()<suppressClickUntil){
       event.preventDefault();event.stopImmediatePropagation();
       suppressClickUntil=0;
     }
@@ -22265,34 +22273,68 @@ function openIllustratorPreview(entry,tile){
   state.returnTile=tile;
   state.returnScroll=document.querySelector('#illustratorGridPane .illustrator-browser-scroll').scrollTop;
   state.previewRows=rows.slice();state.previewIndex=index;state.swipe=null;
-  document.getElementById('illustratorGridPane').hidden=true;
-  document.getElementById('illustratorPreview').hidden=false;
+  const pane=document.getElementById('illustratorGridPane'),preview=document.getElementById('illustratorPreview');
+  pane.hidden=true;pane.inert=true;pane.setAttribute('aria-hidden','true');
+  preview.hidden=false;preview.inert=false;
   document.getElementById('illustratorBrowserClose').setAttribute('aria-label','Back to illustrator cards');
   document.getElementById('illustratorBrowserError').textContent='';
   renderIllustratorPreview();
   document.getElementById('illustratorPreviewBack').focus({preventScroll:true});
 }
 function closeIllustratorPreview(){
-  const state=artistBrowserState;if(!state?.previewRows)return;
-  // A late set fetch must not navigate if the user has returned to the list.
-  state.navigationToken=(state.navigationToken||0)+1;state.pending=false;
+  const state=artistBrowserState;if(!state?.previewRows||state.previewClosing)return;
+  const dialog=document.getElementById('illustratorBrowser'),pane=document.getElementById('illustratorGridPane'),preview=document.getElementById('illustratorPreview');
+  // Cancel any pending Go to set navigation as soon as dismissal begins.
+  state.navigationToken=(state.navigationToken||0)+1;state.pending=false;state.previewClosing=true;
+  state.swipe=null;dialog.dataset.previewClosing='1';preview.inert=true;
   const tile=state.returnTile,scroll=state.returnScroll;
-  state.previewRows=null;state.previewIndex=-1;state.swipe=null;
-  document.getElementById('illustratorPreviewArt').replaceChildren();
-  document.getElementById('illustratorPreview').hidden=true;
-  document.getElementById('illustratorGridPane').hidden=false;
-  document.getElementById('illustratorBrowserClose').setAttribute('aria-label','Close illustrator collection');
-  document.getElementById('illustratorBrowserError').textContent='';
   const scroller=document.querySelector('#illustratorGridPane .illustrator-browser-scroll');
-  scroller.scrollTop=scroll;
-  tile?.focus({preventScroll:true});
-  requestAnimationFrame(()=>{if(artistBrowserState===state&&!state.previewRows)scroller.scrollTop=scroll;});
+  scroller.scrollTop=scroll; // Previous gallery is already positioned behind the preview.
+  const finish=()=>{
+    if(artistBrowserState!==state)return;
+    state.previewRows=null;state.previewIndex=-1;state.previewClosing=false;
+    preview.hidden=true;preview.inert=false;
+    document.getElementById('illustratorPreviewArt').replaceChildren();
+    delete dialog.dataset.previewClosing;
+    dialog.style.removeProperty('--illustrator-preview-pull-y');
+    pane.hidden=false;pane.inert=false;pane.removeAttribute('aria-hidden');
+    document.getElementById('illustratorBrowserClose').setAttribute('aria-label','Close illustrator collection');
+    document.getElementById('illustratorBrowserError').textContent='';
+    scroller.scrollTop=scroll;
+    tile?.focus({preventScroll:true});
+    requestAnimationFrame(()=>{if(artistBrowserState===state&&!state.previewRows)scroller.scrollTop=scroll;});
+  };
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return;}
+  dialog.classList.remove('illustrator-pulling');
+  dialog.style.setProperty('--illustrator-preview-pull-y','calc(100% + 20px)');
+  state.previewCloseTimer=setTimeout(finish,220);
+}
+function paintIllustratorPreviewRarity(state,entry,number){
+  if(artistBrowserState!==state||state.previewRows?.[state.previewIndex]!==entry||state.previewClosing||!number.isConnected)return;
+  const card=entry.card;
+  // Some artist IDs are provider aliases: use exact source set + printed
+  // number + name verification, never a rarity borrowed from another card.
+  let exactCard=card;
+  if(!resolvePublishedCardRarity(card)){
+    for(const id of [card.artworkTcgDexSetId,card.artworkPokemonSetId].filter(Boolean)){
+      const exact={...card,_tcgDexDetailId:id+'-'+(card.localId||card.number)};
+      if(resolvePublishedCardRarity(exact)){exactCard=exact;break;}
+    }
+  }
+  const mark=renderZoomRarityMark(exactCard);
+  number.querySelector('.tcg-rarity-guide-symbol')?.remove();
+  if(mark)number.append(mark);
 }
 function renderIllustratorPreview(){
   const state=artistBrowserState,entry=state?.previewRows?.[state.previewIndex];if(!entry)return;
   const {row,set,card}=entry;
   document.getElementById('illustratorPreviewName').textContent=getCardDisplayTitle(card);
-  document.getElementById('illustratorPreviewSet').textContent=set.name+' · #'+getCardDisplayNumber(card,set);
+  const caption=document.getElementById('illustratorPreviewSet');
+  const number=document.createElement('span');number.className='illustrator-preview-number';
+  number.textContent='#'+getCardDisplayNumber(card,set);
+  caption.replaceChildren(document.createTextNode(set.name+' · '),number);
+  if(publishedRarityIndex)paintIllustratorPreviewRarity(state,entry,number);
+  else loadPublishedCardRarities().then(()=>paintIllustratorPreviewRarity(state,entry,number)).catch(()=>paintIllustratorPreviewRarity(state,entry,number));
   document.getElementById('illustratorPreviewCounter').textContent=(state.previewIndex+1).toLocaleString('en-GB')+' / '+state.previewRows.length.toLocaleString('en-GB');
   const art=document.getElementById('illustratorPreviewArt'),status=document.getElementById('illustratorPreviewStatus');
   const img=document.createElement('img');img.alt=card.name+' card artwork';img.decoding='async';img.draggable=false;
@@ -22308,7 +22350,7 @@ function renderIllustratorPreview(){
   syncIllustratorPreviewControls();
 }
 function moveIllustratorPreview(direction){
-  const state=artistBrowserState;if(!state?.previewRows||state.pending)return;
+  const state=artistBrowserState;if(!state?.previewRows||state.pending||state.previewClosing)return;
   const next=state.previewIndex+direction;
   if(next<0||next>=state.previewRows.length)return;
   state.previewIndex=next;renderIllustratorPreview();
@@ -22320,7 +22362,7 @@ function handleIllustratorPreviewKey(event){
   }
 }
 function beginIllustratorPreviewSwipe(event){
-  if(!artistBrowserState?.previewRows||artistBrowserState.pending||event.isPrimary===false)return;
+  if(!artistBrowserState?.previewRows||artistBrowserState.pending||artistBrowserState.previewClosing||event.isPrimary===false)return;
   artistBrowserState.swipe={id:event.pointerId,x:event.clientX,y:event.clientY};
   try{event.currentTarget.setPointerCapture(event.pointerId);}catch(_){}
 }
@@ -22331,7 +22373,7 @@ function endIllustratorPreviewSwipe(event){
   if(Math.abs(dx)>45&&Math.abs(dx)>1.35*Math.abs(dy))moveIllustratorPreview(dx<0?1:-1);
 }
 function goToIllustratorPreviewSet(){
-  const state=artistBrowserState,entry=state?.previewRows?.[state.previewIndex];if(entry)openIllustratorResult(entry);
+  const state=artistBrowserState,entry=state?.previewRows?.[state.previewIndex];if(entry&&!state.previewClosing)openIllustratorResult(entry);
 }
 // Artist result tiles are read-only previews. Reuse the existing exact
 // front-artwork resolver but do not start pricing/ownership detail hydration for
@@ -22397,8 +22439,9 @@ async function openIllustratorBrowser(event){
   document.getElementById('illustratorBrowserSearch').value='';
   document.getElementById('illustratorBrowserError').textContent='';
   document.getElementById('illustratorPreviewArt').replaceChildren();
-  document.getElementById('illustratorPreview').hidden=true;
-  document.getElementById('illustratorGridPane').hidden=false;
+  const pane=document.getElementById('illustratorGridPane'),preview=document.getElementById('illustratorPreview');
+  preview.hidden=true;preview.inert=false;pane.hidden=false;pane.inert=false;pane.removeAttribute('aria-hidden');
+  delete modal.dataset.previewClosing;modal.style.removeProperty('--illustrator-preview-pull-y');
   document.getElementById('illustratorBrowserClose').setAttribute('aria-label','Close illustrator collection');
   modal.showModal();renderIllustratorBrowser(true);
 }
@@ -28236,7 +28279,14 @@ async function battleStart(){
 #illustratorBrowserSort{flex:0 0 auto;max-width:51%;min-height:28px;box-sizing:border-box;background:#252c40;color:#f1f4fc;border:1px solid #465675;border-radius:8px;padding:4px 5px;font:700 .69rem/1.2 system-ui,sans-serif;cursor:pointer;outline-offset:2px;}
 #illustratorBrowserError:empty{display:none;}
 #illustratorGridPane,#illustratorPreview{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;}
-#illustratorGridPane[hidden],#illustratorPreview[hidden]{display:none!important;}
+#illustratorBrowserBody{position:relative;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);flex:1;min-height:0;min-width:0;overflow:hidden;}
+#illustratorBrowserBody>#illustratorGridPane,#illustratorBrowserBody>#illustratorPreview{grid-area:1/1;min-width:0;}
+/* Keep the real, scrolled gallery painted under the preview, but inert. */
+#illustratorGridPane[hidden]{display:flex!important;pointer-events:none;}
+#illustratorPreview[hidden]{display:none!important;}
+#illustratorPreview{position:relative;z-index:1;background:#121b2d;transform:translateY(var(--illustrator-preview-pull-y,0px));transition:transform 220ms ease-out;}
+#illustratorBrowser.illustrator-pulling #illustratorPreview{transition:none;}
+@media(prefers-reduced-motion:reduce){#illustratorPreview{transition:none;}}
 .illustrator-browser-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;}
 .illustrator-preview-top,.illustrator-preview-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;}
 .illustrator-preview-top{font-size:.72rem;color:var(--sub);}
@@ -28250,7 +28300,10 @@ async function battleStart(){
 #illustratorPreviewStatus:empty{display:none;}
 .illustrator-preview-caption{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;line-height:1.15;}
 .illustrator-preview-caption strong{font-size:.85rem;overflow-wrap:anywhere;}
-.illustrator-preview-caption small{font-size:.68rem;color:var(--sub);}
+.illustrator-preview-caption small{font-size:.68rem;color:var(--sub);max-width:100%;overflow-wrap:anywhere;}
+.illustrator-preview-number{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;vertical-align:middle;}
+.illustrator-preview-number .tcg-rarity-guide-symbol svg{height:.90rem;width:auto;}
+.illustrator-preview-number .tcg-rarity-promo-logo{height:.90rem;width:auto;}
 @media(orientation:landscape) and (max-height:430px){
   #illustratorPreview{gap:4px;}
   .illustrator-preview-top button,.illustrator-preview-actions button{min-height:28px;padding-block:4px;}

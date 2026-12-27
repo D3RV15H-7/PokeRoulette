@@ -150,5 +150,24 @@ test('gallery pulls at scroll top and preview pulls return back; taps and horizo
  events.touchstart(ev(50,100));events.touchend(ev(50,100));const tap=prevented;events.click(ev(50,100));assert.equal(prevented,tap);
  events.touchstart(ev(50,100));events.touchmove(ev(50,210));events.touchcancel();assert.equal(style.size,0);assert.equal(closes,0);
  events.touchstart(ev(50,100));events.touchmove(ev(50,210));events.touchend(ev(50,210));assert.equal(style.get('--illustrator-pull-y'),'calc(100dvh + 20px)');assert.equal(closes,0);timer();assert.equal(closes,1);assert.equal(style.size,0);
- dialog.open=true;pane.hidden=true;events.touchstart(ev(50,100));events.touchmove(ev(50,210));events.touchend(ev(50,210));assert.equal(closes,2);assert.equal(style.size,0);
+ dialog.open=true;pane.hidden=true;events.touchstart(ev(50,100));events.touchmove(ev(50,210));assert.equal(style.get('--illustrator-preview-pull-y'),'110px');assert.equal(style.has('--illustrator-pull-y'),false);events.touchend(ev(50,210));assert.equal(closes,2); // Preview close owns the offset until its return animation finishes.
+});
+
+test('preview retains actual gallery underneath, marks it inert and returns to its saved scroll',()=>{
+ assert.match(source,/id="illustratorBrowserBody"[\s\S]*?id="illustratorGridPane"[\s\S]*?id="illustratorPreview"/);
+ assert.match(source,/#illustratorGridPane\[hidden\]\{display:flex!important;pointer-events:none;\}/);
+ assert.match(extractPreviewHelper('openIllustratorPreview'),/pane.hidden=true;pane.inert=true/);
+ const close=extractPreviewHelper('closeIllustratorPreview');
+ assert.match(close,/scroller.scrollTop=scroll/);
+ assert.match(close,/--illustrator-preview-pull-y','calc\(100% \+ 20px\)'/);
+ assert.match(close,/pane.hidden=false;pane.inert=false/);
+});
+test('artist preview rarity uses exact shared mark, discards late results and resolves verified source aliases',()=>{
+ const entry={card:{id:'alias-95',name:'Oricorio GX',number:'95',artworkTcgDexSetId:'sm12'}};
+ const state={previewRows:[entry],previewIndex:0},mark={className:'tcg-rarity-guide-symbol silver'};
+ const number={isConnected:true,children:[],querySelector:()=>null,append(m){this.children.push(m);}};
+ const ctx={artistBrowserState:state,resolvePublishedCardRarity:c=>c._tcgDexDetailId==='sm12-95'?{rarity:'Ultra Rare'}:null,renderZoomRarityMark:c=>c._tcgDexDetailId==='sm12-95'?mark:null};
+ vm.createContext(ctx);vm.runInContext(extractPreviewHelper('paintIllustratorPreviewRarity'),ctx);
+ ctx.paintIllustratorPreviewRarity(state,entry,number);assert.deepEqual(number.children,[mark]);
+ state.previewIndex=1;ctx.paintIllustratorPreviewRarity(state,entry,number);assert.equal(number.children.length,1);
 });
