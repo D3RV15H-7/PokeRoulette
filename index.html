@@ -25822,7 +25822,7 @@ function handleSearch(val) {
     })
     .slice(0, 8);
   // Offer Smart Search suggestions alongside ordinary Pokémon autocomplete.
-  // Prefix matching makes supported categories discoverable as the user types.
+  // Partial rarity matching makes all matching categories discoverable as the user types.
   const smartTerms=['Alolan','Galarian','Hisuian','Paldean','Grass','Fire','Water',
     'Lightning','Psychic','Fighting','Darkness','Metal','Dragon','Fairy','Colorless',
     'Normal','Ice','Ground','Flying','Poison','Bug','Rock','Ghost',
@@ -25868,7 +25868,7 @@ function handleSearch(val) {
     label.textContent='SmartSearch';
     const value=document.createElement('span');
     value.className='smart-autocomplete-term';
-    value.textContent=term;
+    value.textContent=term===query&&smartPartialRarityKeys(query).length>1?term+' (all matching rarities)':term;
     li.append(label,value);
     li.onclick=()=>{
       const input=document.getElementById('sInput');
@@ -26079,7 +26079,8 @@ function smartScheduleRender(){
   requestAnimationFrame(()=>{smartSearchRenderPending=false;smartSearchRender();});
 }
 // Rarity search uses the same exact classification as the card's rarity key.
-// Do not use substring matching: Rare, Ultra Rare, IR and SIR are distinct.
+// Exact names and abbreviations select one rarity; partial queries select every
+// matching verified label, never a match against the card's name or foil finish.
 function smartRarityKey(value) {
   const key=String(value||'').toLowerCase().replace(/\s*\((?:ir|sir)\)\s*$/,'').replace(/[-_]/g,' ').replace(/\s+/g,' ').trim();
   const aliases={ir:'illustration rare',sir:'special illustration rare',ur:'ultra rare',hr:'hyper rare',
@@ -26100,28 +26101,46 @@ function smartRarityQuery(query) {
   if(!smartRarityKeyCache)smartRarityKeyCache=new Set(smartRarityLabels().map(smartRarityKey));
   return smartRarityKeyCache.has(key)?key:null;
 }
+function smartPartialRarityKeys(query) {
+  const q=String(query||'').toLowerCase().replace(/[-_]/g,' ').trim().replace(/\s+/g,' ');
+  // Existing SmartSearch categories (e.g. Holo, Gold, GX) remain distinct
+  // from rarities; short ambiguous fragments don't override name searches.
+  if(q.length<3||smartRarityQuery(q)||SMART_SEARCH_TERMS.test(q))return [];
+  return [...smartRarityKeyCache].filter(key=>key.includes(q));
+}
+let smartRarityMatchCache={query:null,keys:null};
+function smartRarityMatchKeys(query) {
+  if(smartRarityMatchCache.query===query)return smartRarityMatchCache.keys;
+  const exact=smartRarityQuery(query);
+  const partial=exact?[exact]:smartPartialRarityKeys(query);
+  const keys=partial.length?new Set(partial):null;
+  smartRarityMatchCache={query,keys};
+  return keys;
+}
 function smartSearchSuggestions(terms,query) {
-  const q=String(query||'').toLowerCase().trim(),rarity=smartRarityQuery(q);
-  return [...new Set(terms)].filter(term=>
+  const q=String(query||'').toLowerCase().trim(),rarity=smartRarityQuery(q),partial=smartPartialRarityKeys(q),keys=new Set(partial);
+  const matches=[...new Set(terms)].filter(term=>
     (term.toLowerCase().startsWith(q)&&(q.length>=2||term.toLowerCase()===q)) ||
-    (rarity&&smartRarityKey(term)===rarity)
+    (rarity&&smartRarityKey(term)===rarity) || keys.has(smartRarityKey(term))
   ).sort((a,b)=>Number(b.toLowerCase()===q)-Number(a.toLowerCase()===q)||
-    Number(!!rarity&&smartRarityKey(b)===rarity)-Number(!!rarity&&smartRarityKey(a)===rarity)).slice(0,5);
+    Number(!!rarity&&smartRarityKey(b)===rarity)-Number(!!rarity&&smartRarityKey(a)===rarity));
+  // Allow one tap to search every matching rarity, not just a single suggestion.
+  return (partial.length>1?[q,...matches.filter(term=>term.toLowerCase()!==q)]:matches).slice(0,5);
 }
 function smartSearchRarityMatches(card,query) {
-  const key=smartRarityQuery(query);
-  if(!key)return false;
+  const keys=smartRarityMatchKeys(query);
+  if(!keys)return false;
   const row=resolveZoomRarityGuideRow(card);
-  return !!row&&smartRarityKey(row[0])===key;
+  return !!row&&keys.has(smartRarityKey(row[0]));
 }
 function smartSearchTerm(query) {
-  return SMART_SEARCH_TERMS.test(String(query||'').trim())||!!smartRarityQuery(query);
+  return SMART_SEARCH_TERMS.test(String(query||'').trim())||!!smartRarityMatchKeys(query);
 }
 function smartSearchText(value) { return typeof value === 'string' ? value : (value?.name || ''); }
 function smartSearchCardMatches(card, query) {
   const q = query.toLowerCase().trim();
   const name = String(card.name || '').toLowerCase();
-  if(smartRarityQuery(q)) return smartSearchRarityMatches(card,q);
+  if(smartRarityMatchKeys(q)) return smartSearchRarityMatches(card,q);
   const rarity = smartSearchText(card.rarity || card.rarityName).toLowerCase();
   const cardTypes = [card.types, card.type, card.energyType, card.energyTypes, card.category, card.supertype]
     .flatMap(v => Array.isArray(v) ? v : [v]).map(smartSearchText).map(v => String(v).toLowerCase());
@@ -26300,7 +26319,7 @@ async function openSmartSearch(query) {
   });
   document.getElementById('sList')?.style && (document.getElementById('sList').style.display='none');
   try {
-    if(smartRarityQuery(query)){
+    if(smartRarityMatchKeys(query)){
       overlay.querySelector('#smartSearchStatus').textContent='Loading verified rarities…';
       await loadPublishedCardRarities();
       if(session!==smartSearchSession)return;
@@ -26342,7 +26361,7 @@ function submitSearch() {
   if (!input) return;
   const query = input.value .trim() .toLowerCase();
   if (!query) return;
-  if (smartSearchTerm(query)) { input.blur(); openSmartSearch(query); return; }
+  if (SMART_SEARCH_TERMS.test(query)||smartRarityQuery(query)) { input.blur(); openSmartSearch(query); return; }
   // Search directly by National Dex number
   if (/^\d+$/.test(query)) {
     const id = parseInt(query, 10);
@@ -26357,6 +26376,7 @@ function submitSearch() {
     loadPoke(exact.id, true);
     return;
   }
+  if (smartSearchTerm(query)) { input.blur(); openSmartSearch(query); return; }
   // Partial name match
   const partial = dir.find(p => { const name = String( p.cleanName || p.name || '' ).toLowerCase(); return name.includes(query); });
   if (partial) {
