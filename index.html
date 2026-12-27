@@ -2511,6 +2511,8 @@ html.is-standalone body.has-active #pokeCard { --encounter-card-size: 112px; }
 #profileUnpricedDetails li { margin:.4rem 0; }
 #profileSetsValueSummary{color:#93c5fd;}
 .profile-value-details:not([hidden]){margin-top:.45rem;padding-top:.4rem;border-top:1px solid rgba(148,163,184,.20);}
+.profile-value-panel{display:flow-root;min-width:0;}
+.profile-value-panel[data-sliding]{overflow:hidden;overflow-anchor:none;}
 .profile-value-card-list{list-style:none;padding:0;margin:.3rem 0;min-width:0;}
 .profile-value-card-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto;column-gap:8px;row-gap:5px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(148,163,184,.12);min-width:0;}
 .profile-value-thumbnail,.profile-value-large-preview{display:block;padding:0;border:0;border-radius:4px;background:#111a29;color:var(--sub);cursor:pointer;overflow:hidden;touch-action:manipulation;}
@@ -5971,7 +5973,7 @@ html body .modal.dock-page-leaving {
             <div class="profile-mini-stat"><dt>Cards collected</dt><dd id="profileStatDex" class="profile-stat-loading" aria-busy="true" aria-label="Loading statistic"></dd></div>
             <div class="profile-mini-stat"><dt>Pokémon represented</dt><dd id="profileStatDexPokemon">0 / 1,025</dd></div>
           </dl>
-          <details id="profileDexValueDetails" class="profile-value-details" hidden><summary id="profileDexValueSummary">Cards included in Dex value</summary><ol id="profileDexValueCards" class="profile-value-card-list"></ol><button type="button" class="profile-value-more" hidden>Show more cards</button></details>
+          <details id="profileDexValueDetails" class="profile-value-details" hidden><summary id="profileDexValueSummary">Cards included in Dex value</summary><div class="profile-value-panel"><ol id="profileDexValueCards" class="profile-value-card-list"></ol><button type="button" class="profile-value-more" hidden>Show more cards</button></div></details>
         </article>
         <article class="profile-stat-card profile-card-sets" aria-labelledby="profileSetsHeading">
           <div class="profile-card-header">
@@ -5984,7 +5986,7 @@ html body .modal.dock-page-leaving {
             <div class="profile-mini-stat"><dt>Sets with cards</dt><dd id="profileStatSets" class="profile-stat-loading" aria-busy="true" aria-label="Loading statistic"></dd></div>
             <div class="profile-mini-stat"><dt>Completed sets (100%)</dt><dd id="profileStatComplete" class="profile-stat-loading" aria-busy="true" aria-label="Loading statistic"></dd></div>
           </dl>
-          <details id="profileSetsValueDetails" class="profile-value-details" hidden><summary id="profileSetsValueSummary">Cards included in Sets value</summary><ol id="profileSetsValueCards" class="profile-value-card-list"></ol><button type="button" class="profile-value-more" hidden>Show more cards</button></details>
+          <details id="profileSetsValueDetails" class="profile-value-details" hidden><summary id="profileSetsValueSummary">Cards included in Sets value</summary><div class="profile-value-panel"><ol id="profileSetsValueCards" class="profile-value-card-list"></ol><button type="button" class="profile-value-more" hidden>Show more cards</button></div></details>
         </article>
         <article class="profile-stat-card profile-card-wheel" aria-labelledby="profileWheelHeading">
           <div class="profile-card-heading"><span class="profile-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h6m6 0h6"/><circle cx="12" cy="12" r="3"/></svg></span><h5 id="profileWheelHeading">Wheel spins</h5></div>
@@ -19055,11 +19057,54 @@ function sortProfileValueSelections(cards){
   return [...(cards||[])].sort((a,b)=>(Number(a.pence===null)-Number(b.pence===null))||(b.pence??0)-(a.pence??0)||String(a.name).localeCompare(String(b.name))||String(a.setName).localeCompare(String(b.setName))||String(a.number).localeCompare(String(b.number),undefined,{numeric:true})||String(a.cardId).localeCompare(String(b.cardId)));
 }
 const profileValueListStates=new WeakMap();
+const profileValueSlides=new WeakMap();
+function stopProfileValueSlide(details){
+  const slide=profileValueSlides.get(details);
+  if(!slide)return;
+  profileValueSlides.delete(details);
+  slide.animation.cancel();
+  slide.panel.removeAttribute('data-sliding');
+  slide.panel.inert=false;
+}
+function toggleProfileValueSlide(details,prepare){
+  const panel=details.querySelector('.profile-value-panel');
+  const summary=details.querySelector('summary');
+  const previous=profileValueSlides.get(details);
+  const opening=previous?!previous.opening:!details.open;
+  const from=details.open?panel.getBoundingClientRect().height:0;
+  stopProfileValueSlide(details);
+  if(opening){
+    details.open=true;
+    prepare(); // Render the first page before measuring, not after the slide starts.
+  }else if(panel.contains(document.activeElement)){
+    summary.focus({preventScroll:true});
+  }
+  const to=opening?panel.getBoundingClientRect().height:0;
+  if(!panel.animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches||Math.abs(from-to)<1){
+    details.open=opening;
+    return;
+  }
+  // Keep native details open during the closing animation so the cards stay visible.
+  // A second tap reverses from the actual in-flight height.
+  panel.setAttribute('data-sliding','');
+  panel.inert=!opening;
+  const animation=panel.animate([{height:from+'px'},{height:to+'px'}],{
+    duration:320,easing:'cubic-bezier(.25,.8,.25,1)',fill:'both'
+  });
+  const slide={panel,animation,opening};
+  profileValueSlides.set(details,slide);
+  animation.onfinish=()=>{
+    if(profileValueSlides.get(details)!==slide)return;
+    details.open=opening;
+    stopProfileValueSlide(details); // Return to natural height for previews and paging.
+  };
+}
 function clearProfileValueSelections(section){
   const details=document.getElementById('profile'+section+'ValueDetails'),list=document.getElementById('profile'+section+'ValueCards');
   if(!details||!list)return;
   const state=profileValueListStates.get(list);if(state)closeProfileValuePreview(state);
-  profileValueListStates.delete(list);list.replaceChildren();details.ontoggle=null;details.hidden=true;details.open=false;
+  stopProfileValueSlide(details);
+  profileValueListStates.delete(list);list.replaceChildren();details.ontoggle=null;details.querySelector('summary').onclick=null;details.hidden=true;details.open=false;
   const more=details.querySelector('.profile-value-more');more.onclick=null;more.hidden=true;
 }
 function profileValueRowArtwork(entry){
@@ -19139,10 +19184,17 @@ function paintProfileValueSelections(section,value){
   const state={section,details,list,rows,signature,more,shown:0,preview:null};
   profileValueListStates.set(list,state);
   more.onclick=()=>appendProfileValueRows(state);
+  const prepare=()=>{
+    if(profileValueListStates.get(list)===state&&!state.shown)appendProfileValueRows(state,shown);
+  };
+  summary.onclick=event=>{
+    event.preventDefault();
+    toggleProfileValueSlide(details,prepare);
+  };
   details.ontoggle=()=>{
     if(profileValueListStates.get(list)!==state)return;
-    if(details.open&&!state.shown)appendProfileValueRows(state,shown);
-    if(!details.open)closeProfileValuePreview(state);
+    if(details.open)prepare();
+    else closeProfileValuePreview(state);
   };
   if(details.open){
     appendProfileValueRows(state,shown);
