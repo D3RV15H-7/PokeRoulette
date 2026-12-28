@@ -7,12 +7,12 @@ function extract(name){const start=html.indexOf('function '+name+'(');assert.ok(
 function fixture(){
  const c={resolveZoomRarityGuideRow:card=>card.reviewed?[card.reviewed,'★','ink','verified']:null,
   smartKnownTypes:card=>card.types||[],smartSearchTypeIndex:null,smartTypeKey:c=>c.id,smartWheelType:()=>null,
-  getAvailableSetCardVariants:card=>card.variants||[]};
+  getAvailableSetCardVariants:card=>card.variants||[],smartCardCategoryMatches:()=>false};
  vm.createContext(c);
  vm.runInContext(html.slice(html.indexOf('const ZOOM_RARITY_ORDER='),html.indexOf('function zoomRarityOrder(')),c);
  vm.runInContext(html.match(/const SMART_SEARCH_TERMS = [^\n]+/)[0],c);
  vm.runInContext('let smartRarityLabelCache=null,smartRarityKeyCache=null;let smartRarityMatchCache={query:null,keys:null};',c);
- for(const fn of ['smartRarityKey','smartRarityLabels','smartRarityQuery','smartPartialRarityKeys','smartRarityMatchKeys','smartSearchSuggestions','smartSearchRarityMatches','smartSearchTerm','smartSearchText','smartSearchCardMatches'])vm.runInContext(extract(fn),c);
+ for(const fn of ['smartCardNameKey','smartCardNameMatches','smartCardCategoryQuery','smartRarityKey','smartRarityLabels','smartRarityQuery','smartPartialRarityKeys','smartRarityMatchKeys','smartSearchSuggestions','smartSearchRarityMatches','smartSearchTerm','smartSearchText','smartSearchCardMatches'])vm.runInContext(extract(fn),c);
  return c;
 }
 test('rarity autocomplete and exact queries include modern, legacy and special checklist labels',()=>{

@@ -13675,6 +13675,7 @@ function pumpVisibleCardDetails() {
       try {
         if (card._tcgDexDetailId) {
           const detail = await getTcgDexCardDetail(card._tcgDexDetailId, Date.now() + 7000, refreshPrice);
+          card.category=detail.category||card.category;card.trainerType=detail.trainerType||card.trainerType;
           card.rarity = detail.rarity || card.rarity;
           card.rarityScore = getRarityScore(card.rarity);
           const fused = mergePhysicalVariantEvidence({ ...card.variants, baseFinish: card.baseFinish }, getTcgDexFinishEvidence(detail), detail);
@@ -16023,7 +16024,7 @@ async function loadCardsForSet(setId, forceRefresh = false) {
         const sourceVariantEvidence = card._previousVariants || inferSetCardVariantsFromPokemonTcg(card);
         const artwork = getCardArtworkSources({ ...card, artworkPokemonSetId: card.set?.id });
         const formattedCard = {
-        types:card.types, supertype:card.supertype, category:card.category,
+        types:card.types, supertype:card.supertype, category:card.category, trainerType:card.trainerType, subtypes:card.subtypes,
         id: card.id,
         localId: card.localId || card.number,
         printedNumber: card.printedNumber || (String(card.number || '').includes('/') ? card.number : undefined),
@@ -25970,12 +25971,13 @@ function handleSearch(val) {
     'Lightning','Psychic','Fighting','Darkness','Metal','Dragon','Fairy','Colorless',
     'Normal','Ice','Ground','Flying','Poison','Bug','Rock','Ghost',
     'V','VMAX','VSTAR','V-Union','GX','ex','BREAK','Holo','Non Holo','Reverse','Reverse Holo',
-    'Cosmos Holo','Stamped','Gold',...smartRarityLabels()];
+    'Cosmos Holo','Stamped','Gold','Trainer','Supporter','Item','Stadium','Pokémon Tool','Energy','Technical Machine',"Rocket's Secret Machine",...smartRarityLabels()];
   const smartSuggestions=smartSearchSuggestions(smartTerms,query);
-  if(count){const total=m.length+smartSuggestions.length;count.textContent=total+' '+(total===1?'result':'results');}
+  const cardNameOption=smartCanSearchCardName(query)&&!smartCardCategoryQuery(query)&&!smartRarityQuery(query)&&!SMART_SEARCH_TERMS.test(query)&&query!=='full art';
+  if(count){const total=m.length+smartSuggestions.length+Number(cardNameOption);count.textContent=total+' '+(total===1?'result':'results');}
   l.scrollTop=0;
   // Nothing found
-  if (!m.length && !smartSuggestions.length) {
+  if (!m.length && !smartSuggestions.length && !cardNameOption) {
     l.innerHTML = `
       <li style="color:var(--sub);cursor:default;">
         No matching results
@@ -26029,6 +26031,17 @@ function handleSearch(val) {
     li.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();li.click();}});
     frag.appendChild(li);
   });
+  // Offer explicit title search alongside Pokémon suggestions. Exact Dex
+  // lookups still work as before, including a Pokémon whose name is a card title.
+  if(cardNameOption){
+    const li=document.createElement('li');li.className='smart-autocomplete-option';
+    const label=document.createElement('strong');label.className='smart-autocomplete-label';label.textContent='SmartSearch';
+    const value=document.createElement('span');value.className='smart-autocomplete-term';value.textContent='Card names: '+query;
+    li.append(label,value);li.tabIndex=0;
+    li.onclick=()=>{document.getElementById('sInput')?.blur();l.style.display='none';openSmartSearch(query,true);};
+    li.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();li.click();}});
+    frag.appendChild(li);
+  }
   frag.appendChild(pokemonOptions);
   l.innerHTML = '';
   l.appendChild(frag);
@@ -26272,11 +26285,78 @@ function smartRarityMatchKeys(query) {
   smartRarityMatchCache={query,keys};
   return keys;
 }
+// Trainer categories come from exact printed metadata, not the card title.
+function smartCardNameKey(value){
+  return String(value??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+    .replace(/['’‘]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+}
+function smartCanSearchCardName(query){return /\p{L}/u.test(smartCardNameKey(query));}
+function smartCardNameMatches(card,query){
+  const q=smartCardNameKey(query);if(!q)return false;
+  const names=[card?.name,typeof getCardDisplayTitle==='function'?getCardDisplayTitle(card):''].map(smartCardNameKey);
+  return names.some(name=>q.length===1?name.split(' ').includes(q):name.includes(q));
+}
+function smartCardCategoryQuery(query){
+  const key=smartCardNameKey(query);
+  return ({trainer:'trainer',trainers:'trainer','trainer card':'trainer','trainer cards':'trainer',
+    supporter:'supporter',supporters:'supporter',item:'item',items:'item',stadium:'stadium',stadiums:'stadium','stadium card':'stadium',
+    tool:'pokemon tool',tools:'pokemon tool','pokemon tool':'pokemon tool','pokemon tools':'pokemon tool',
+    energy:'energy',energies:'energy','energy card':'energy','energy cards':'energy',
+    'technical machine':'technical machine','technical machines':'technical machine',
+    'rockets secret machine':'rockets secret machine'})[key]||null;
+}
+let smartCardCategoryIndex=null,smartCardCategoryRequest=null;
+function smartCardCategoryIdentity(id,name,number){
+  const raw=String(id||'').toLowerCase(),sep=raw.lastIndexOf('-');
+  const source=sep<0?raw:raw.slice(0,sep);
+  const n=String(number??'').split('/')[0].trim().toLowerCase().replace(/^([a-z]*)0+(?=\d)/,'$1');
+  return [verifiedCatalogueSetIdentity(source),n,smartCardNameKey(name)].join('|');
+}
+function makeSmartCardCategoryIndex(data){
+  if(data?.schemaVersion!==1||!data.cards||typeof data.cards!=='object')throw Error('Invalid card category catalogue');
+  const index=new Map(),ambiguous=new Set();
+  for(const [id,row] of Object.entries(data.cards)){
+    if(!Array.isArray(row)||row.length!==5||!row[0]||!row[1]||!['Trainer','Energy'].includes(row[2]))continue;
+    const category=smartCardCategoryQuery(row[2]),subtype=smartCardCategoryQuery(row[3]);
+    for(const alias of [id,row[4]].filter(Boolean)){
+      const key=smartCardCategoryIdentity(alias,row[0],row[1]),previous=index.get(key);
+      if(previous&&(previous.category!==category||previous.subtype!==subtype)){ambiguous.add(key);continue;}
+      index.set(key,{category,subtype});
+    }
+  }
+  for(const key of ambiguous)index.delete(key);
+  if(!index.size)throw Error('Empty card category catalogue');
+  return index;
+}
+async function smartLoadCardCategories(){
+  if(smartCardCategoryIndex)return smartCardCategoryIndex;
+  if(!smartCardCategoryRequest)smartCardCategoryRequest=(async()=>{
+    const data=await fetchJsonWithRetry('./data/smart-card-categories-v1.json',{timeoutMs:10000,deadline:Date.now()+15000},1);
+    return smartCardCategoryIndex=makeSmartCardCategoryIndex(data);
+  })().finally(()=>{smartCardCategoryRequest=null;});
+  return smartCardCategoryRequest;
+}
+function smartCardCategoryRecord(card){
+  const category=smartCardCategoryQuery(smartSearchText(card?.supertype||card?.category));
+  const subtype=[card?.trainerType,...(Array.isArray(card?.subtypes)?card.subtypes:[])].map(smartSearchText).map(smartCardCategoryQuery)
+    .find(t=>t&&t!=='trainer'&&t!=='energy');
+  const number=smartCardNumber(card),name=card?.name;
+  const exact=[card?.id,card?._tcgDexDetailId].filter(Boolean).map(id=>smartCardCategoryIndex?.get(smartCardCategoryIdentity(id,name,number))).find(Boolean);
+  // An exact print record supplies subtype even when the cached card only
+  // knows that it is a Trainer. New cards can use explicit live metadata.
+  return exact||{category:category||(subtype?'trainer':null),subtype:subtype||null};
+}
+function smartCardCategoryMatches(card,query){
+  const category=smartCardCategoryQuery(query);
+  if(!category)return false;
+  const record=smartCardCategoryRecord(card);
+  return category==='trainer'||category==='energy'?record.category===category:record.category==='trainer'&&record.subtype===category;
+}
 function smartSearchSuggestions(terms,query) {
-  const q=String(query||'').toLowerCase().trim(),rarity=smartRarityQuery(q),partial=smartPartialRarityKeys(q),keys=new Set(partial);
+  const q=String(query||'').toLowerCase().trim(),rarity=smartRarityQuery(q),partial=smartPartialRarityKeys(q),keys=new Set(partial),category=smartCardCategoryQuery(q);
   const matches=[...new Set(terms)].filter(term=>
     (term.toLowerCase().startsWith(q)&&(q.length>=2||term.toLowerCase()===q)) ||
-    (rarity&&smartRarityKey(term)===rarity) || keys.has(smartRarityKey(term))
+    (rarity&&smartRarityKey(term)===rarity) || keys.has(smartRarityKey(term)) || (category&&smartCardCategoryQuery(term)===category)
   ).sort((a,b)=>Number(b.toLowerCase()===q)-Number(a.toLowerCase()===q)||
     Number(!!rarity&&smartRarityKey(b)===rarity)-Number(!!rarity&&smartRarityKey(a)===rarity));
   // Allow one tap to search every matching rarity, not just a single suggestion.
@@ -26289,11 +26369,13 @@ function smartSearchRarityMatches(card,query) {
   return !!row&&keys.has(smartRarityKey(row[0]));
 }
 function smartSearchTerm(query) {
-  return SMART_SEARCH_TERMS.test(String(query||'').trim())||!!smartRarityMatchKeys(query);
+  return SMART_SEARCH_TERMS.test(String(query||'').trim())||!!smartCardCategoryQuery(query)||!!smartRarityMatchKeys(query);
 }
 function smartSearchText(value) { return typeof value === 'string' ? value : (value?.name || ''); }
-function smartSearchCardMatches(card, query) {
+function smartSearchCardMatches(card, query, cardNameOnly=false) {
   const q = query.toLowerCase().trim();
+  if(cardNameOnly)return smartCardNameMatches(card,q);
+  if(smartCardCategoryQuery(q))return smartCardCategoryMatches(card,q);
   const name = String(card.name || '').toLowerCase();
   if(smartRarityMatchKeys(q)) return smartSearchRarityMatches(card,q);
   const rarity = smartSearchText(card.rarity || card.rarityName).toLowerCase();
@@ -26325,7 +26407,8 @@ function smartSearchCardMatches(card, query) {
       || new RegExp('(?:^|[^a-z])'+region.replace(/n$/,'')+'(?:[^a-z]|$)','i').test(name);
   }
   const suffix = q === 'vunion' ? 'v-union' : q;
-  return new RegExp('(?:^|\\s)' + suffix.replace('-', '[ -]?') + '$','i').test(name);
+  if(['v','vmax','vstar','v-union','gx','ex','break'].includes(suffix))return new RegExp('(?:^|\\s)' + suffix.replace('-', '[ -]?') + '$','i').test(name);
+  return smartCardNameMatches(card,q);
 }
 function smartSetPreviewUnderlay(overlay,active){
   document.body.classList.toggle('smart-search-preview-active',active);
@@ -26451,7 +26534,7 @@ function smartRestoreResults(){
   if(!overlay)return;
   smartSearchRender(true,position);
 }
-async function openSmartSearch(query) {
+async function openSmartSearch(query,cardNameOnly=false) {
   closeMainSearchDropdowns();
   document.getElementById('sInput')?.blur();
   smartSearchClose();
@@ -26546,17 +26629,23 @@ async function openSmartSearch(query) {
   });
   document.getElementById('sList')?.style && (document.getElementById('sList').style.display='none');
   try {
-    if(smartRarityMatchKeys(query)){
+    if(!cardNameOnly&&smartRarityMatchKeys(query)&&!smartCardCategoryQuery(query)){
       overlay.querySelector('#smartSearchStatus').textContent='Loading verified rarities…';
       await loadPublishedCardRarities();
+      if(session!==smartSearchSession)return;
+    }
+    let categoryFailed=false;
+    if(!cardNameOnly&&smartCardCategoryQuery(query)){
+      overlay.querySelector('#smartSearchStatus').textContent='Loading verified card categories…';
+      try{await smartLoadCardCategories();}catch(e){categoryFailed=true;console.warn('Card category catalogue unavailable',e);}
       if(session!==smartSearchSession)return;
     }
     const sets=dedupeVerifiedSetOverview(normalize30thCatalogueSets(await fetchPhysicalTcgSets()));
     if(session!==smartSearchSession)return;
     const status=overlay.querySelector('#smartSearchStatus');
-    let cursor=0,done=0,failed=0,typeFailed=false,typePending=!!(smartType(query)||smartWheelType(query));
+    let cursor=0,done=0,failed=0,typeFailed=false,typePending=!cardNameOnly&&!!(smartType(query)||smartWheelType(query));
     const scanned=[];const added=new Set();
-    const collect=(card,set)=>{const key=smartResultIdentity(card,set);if(!added.has(key)&&smartSearchCardMatches(card,query)){added.add(key);smartSearchMatches.push({card,set});}};
+    const collect=(card,set)=>{const key=smartResultIdentity(card,set);if(!added.has(key)&&smartSearchCardMatches(card,query,cardNameOnly)){added.add(key);smartSearchMatches.push({card,set});}};
     const updateStatus=()=>{status.textContent=`Searching sets: ${done} / ${sets.length}${failed?` · ${failed} unavailable`:''}${typePending?' · Checking Pokémon types…':''}`;};
     const typeTask=typePending?(smartWheelType(query)?smartLoadWheelSpecies(smartWheelType(query),()=>{if(session!==smartSearchSession)return;for(const {card,set} of scanned)collect(card,set);smartScheduleRender();},()=>session===smartSearchSession):smartLoadTypeIndex(smartType(query),()=>{if(session!==smartSearchSession)return;for(const {card,set} of scanned)collect(card,set);smartScheduleRender();},()=>session===smartSearchSession)).catch(()=>{typeFailed=true;}).finally(()=>{typePending=false;if(session===smartSearchSession)updateStatus();}):Promise.resolve();
     const worker=async()=>{
@@ -26566,9 +26655,9 @@ async function openSmartSearch(query) {
           let cards=smartSearchIndex.get(set.id);
           if(!cards){cards=await fetchCardsForSet(set.id);if(cards?.length)smartSearchIndex.set(set.id,cards);}
           if(session!==smartSearchSession)return;
-          for(const card of cards||[]){if(smartType(query))scanned.push({card,set});collect(card,set);}
+          for(const card of cards||[]){if(!cardNameOnly&&smartType(query))scanned.push({card,set});collect(card,set);}
           if(!cards?.length)failed++;
-          if(smartType(query)&&cards?.some(c=>!smartTypeResolved(c))){
+          if(!cardNameOnly&&smartType(query)&&cards?.some(c=>!smartTypeResolved(c))){
             if(session===smartSearchSession){smartScheduleRender();await new Promise(resolve=>setTimeout(resolve,0));}
             await smartRecoverSetTypes(cards,()=>session===smartSearchSession);
             if(session!==smartSearchSession)return;
@@ -26580,7 +26669,7 @@ async function openSmartSearch(query) {
       }
     };
     await Promise.all([...Array.from({length:3},worker),typeTask]);
-    if(session===smartSearchSession){const unresolved=smartType(query)?scanned.filter(({card})=>!smartTypeResolved(card)).length:0;status.textContent=`Search complete · ${done} sets checked${failed ? ` · ${failed} unavailable` : ''}${unresolved?` · ${unresolved} cards without verified type`:''}${typeFailed?' · Type lookup unavailable; results may be incomplete':''}`;smartSearchRender();}
+    if(session===smartSearchSession){const unresolved=!cardNameOnly&&smartType(query)?scanned.filter(({card})=>!smartTypeResolved(card)).length:0;status.textContent=`Search complete · ${done} sets checked${failed ? ` · ${failed} unavailable` : ''}${unresolved?` · ${unresolved} cards without verified type`:''} ${typeFailed?' · Type lookup unavailable; results may be incomplete':''}${categoryFailed?' · Card category lookup unavailable; results may be incomplete':''}`;smartSearchRender();}
   }catch(err){if(session===smartSearchSession)overlay.querySelector('#smartSearchStatus').textContent='Unable to load card catalogue. Close and try again.';console.warn('Smart Search',err);}
 }
 function submitSearch() {
@@ -26588,7 +26677,7 @@ function submitSearch() {
   if (!input) return;
   const query = input.value .trim() .toLowerCase();
   if (!query) return;
-  if (SMART_SEARCH_TERMS.test(query)||smartRarityQuery(query)) { input.blur(); openSmartSearch(query); return; }
+  if (SMART_SEARCH_TERMS.test(query)||smartRarityQuery(query)||smartCardCategoryQuery(query)) { input.blur(); openSmartSearch(query); return; }
   // Search directly by National Dex number
   if (/^\d+$/.test(query)) {
     const id = parseInt(query, 10);
@@ -26610,10 +26699,8 @@ function submitSearch() {
     loadPoke(partial.id, true);
     return;
   }
-  showToast(
-    "Pokémon not found.",
-    "error"
-  );
+  if(smartCanSearchCardName(query)){input.blur();openSmartSearch(query,true);return;}
+  showToast("No matching Pokémon or card name.","error");
 }
 
 let pokemonLoadRequestId = 0;

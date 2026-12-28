@@ -74,6 +74,7 @@ jobs:
       - name: Prepare independently sourced compatibility catalogue
         run: |
           python3 pricing-engine/scripts/prepare-independent-catalogue.py pricing-engine/audits/independent-catalogue/candidate.json.gz _app/data/independent-catalogue-v1.json
+          cp pricing-engine/scripts/smart-card-categories-v1.json _app/data/smart-card-categories-v1.json
           rm -f _app/data/legacy-catalogue-v1.json
       - name: Refresh early-set artwork catalogue
         working-directory: _app
