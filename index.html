@@ -5264,8 +5264,22 @@ body.smart-search-preview-active .hub-outer-wrap{visibility:hidden!important;poi
 #smartSearchStatus{color:#9facc5;font-size:12px;padding:0 18px 12px}#smartSearchResults{overflow:auto;overscroll-behavior:contain;padding:0 12px 18px;flex:1}
 .smart-search-card{display:flex;align-items:center;gap:14px;flex-direction:row;text-align:left;width:100%;padding:13px 12px;margin:5px 0;border:1px solid #354361;border-radius:13px;background:#17223b;color:white}.smart-search-card strong{font-size:15px}.smart-search-card small{color:#a9b7d0;margin-top:4px}
 .smart-search-card img{width:85px;aspect-ratio:63/88;object-fit:contain;flex:none;border-radius:5px}.smart-search-card .smart-search-info{display:flex;flex-direction:column;min-width:0}.smart-search-header .zoom-preview-close-icon{width:30px;height:30px;padding:0;font-size:16px;background:#334155;line-height:1}.smart-search-more{color:#cbd5e1;background:#17223b;border:1px solid #465574;border-radius:12px;padding:12px;width:100%}.smart-search-panel [hidden]{display:none!important}
-#sInput{min-width:0;padding-inline:clamp(8px,2.5vw,16px)}
-#sInput::placeholder{font-size:clamp(10px,3.05vw,13px);letter-spacing:-.15px}
+#sInput{min-width:0;padding-inline:clamp(8px,1.8vw,12px)}
+#sInput::placeholder{font-size:clamp(9px,2.8vw,12px);letter-spacing:-.15px}
+@media(orientation:landscape){body:not(.main-search-focused) #sInput::placeholder{font-size:9px}}
+@supports(font-size:1cqi){
+  .search-box > .pr-search-field{container-type:inline-size}
+  #sInput::placeholder{font-size:clamp(9px,4.25cqi,13px)}
+}
+/* The smallest landscape wheel has a particularly narrow left column. */
+@media(orientation:landscape) and (max-width:700px){
+  body:not(.main-search-focused) .search-box{gap:4px}
+  body:not(.main-search-focused) .search-box > button[type=submit]{padding-inline:5px;font-size:10px}
+  body:not(.main-search-focused) #sInput{padding-inline:5px}
+  body:not(.main-search-focused) #sInput::placeholder{font-size:9px}
+}
+/* The clear control has its own space only when a query is entered. */
+#sInput:not(:placeholder-shown){padding-right:2.55rem}
 #smartSearchResults{overflow-anchor:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:9px 7px;min-height:0}
 .smart-search-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:5px 3px 7px;margin:0;text-align:center;min-width:0;align-self:start}
 .smart-search-card img{width:100%;height:auto;aspect-ratio:63/88;object-fit:contain}
@@ -5527,7 +5541,7 @@ body:has(#smartSearchOverlay)  #appMusicControls{visibility:hidden;pointer-event
     <input
       type="text"
       id="sInput"
-      placeholder="Pokémon, Dex #, Type or Rarity"
+      placeholder="Pokémon, Dex #, Card Name, Type or Rarity"
       autocomplete="off"
       oninput="handleSearch(this.value)"
     />

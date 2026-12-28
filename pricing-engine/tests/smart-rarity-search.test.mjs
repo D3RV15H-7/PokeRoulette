@@ -23,7 +23,7 @@ test('rarity autocomplete and exact queries include modern, legacy and special c
  }
  assert.ok(c.smartSearchTerm('Fire'));assert.ok(c.smartSearchTerm('VMAX'));assert.equal(c.smartSearchTerm('Bulbasaur'),false);
  assert.equal(c.smartRarityQuery('Gold Star Rare'),null);
- assert.match(html,/placeholder="Pokémon, Dex #, Type or Rarity"/);
+ assert.match(html,/placeholder="Pokémon, Dex #, Card Name, Type or Rarity"/);
 });
 test('exact visible rarity is authoritative; no generic name or unknown guesses',()=>{
  const c=fixture();
