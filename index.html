@@ -18067,6 +18067,25 @@ function fitSetOverviewTitles(root) {
   requestAnimationFrame(fit);
 }
 
+// The audited provider IDs identify the same English release, unlike a
+// display name (which may gain "Base Set" or differ by provider).
+function verifiedCatalogueSetIdentity(value) {
+  const id=String(value||'').trim().toLowerCase();
+  return AUDITED_ARTWORK_SET_ALIASES[id]||({me6:'me06',me55c:'30th-c'})[id]||id;
+}
+function preferredCatalogueListing(set,other) {
+  // Prefer the independent catalogue's stable original ID where available.
+  // Do not rewrite either card IDs or saved collection fingerprints.
+  const stable=id=>typeof independentCatalogue!=='undefined' && !!independentCatalogue?.sets?.has(id);
+  const a=String(set?.id||'').toLowerCase(),b=String(other?.id||'').toLowerCase();
+  if(stable(a)!==stable(b))return stable(a)?set:other;
+  // Stable MEG identity also wins before the independent snapshot loads.
+  if(verifiedCatalogueSetIdentity(a)==='me01')return a==='me1'?set:b==='me1'?other:set;
+  return a===verifiedCatalogueSetIdentity(a)?set:b===verifiedCatalogueSetIdentity(b)?other:set;
+}
+function verifiedCatalogueDisplayName(id,name) {
+  return verifiedCatalogueSetIdentity(id)==='me01'?'Mega Evolution':name;
+}
 // v316: Only collapse verified alternate *listings* of the same release.
 // Preserve original subset card identities when combining collector views.
 // This operates on overview rows only: no card IDs, ownership or prices change.
@@ -18081,11 +18100,13 @@ function dedupeVerifiedSetOverview(sets) {
   const norm = value => String(value || '').normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^a-z0-9]+/g, ' ').trim();
-  for (const set of sets) {
+  for (let set of sets) {
     const name = norm(set.name);
-    const canonical = targets.get(name);
+    const explicit = targets.get(name);
+    const canonical = explicit || verifiedCatalogueSetIdentity(set.id);
     if (!canonical) { result.push(set); continue; }
     const key = canonical;
+    if (canonical==='me01') set={...set,name:verifiedCatalogueDisplayName(set.id,set.name)};
     if (!positions.has(key)) {
       positions.set(key, result.length);
       result.push(set);
@@ -18096,7 +18117,7 @@ function dedupeVerifiedSetOverview(sets) {
     // set continues to use its original card-fetching and collection keys.
     const a = String(previous.id || '').toLowerCase() === canonical;
     const b = String(set.id || '').toLowerCase() === canonical;
-    const preferred = b && !a ? set : previous;
+    const preferred = explicit ? (b && !a ? set : previous) : preferredCatalogueListing(previous,set);
     const other = preferred === set ? previous : set;
     result[index] = {
       ...preferred,
@@ -18167,7 +18188,7 @@ function collectorDisplaySetName(card) {
   const id=String(card?.setId||card?.set?.id||'').toLowerCase() || Object.keys(COLLECTOR_SUBSET_PARENTS).find(child=>String(card?.id||'').toLowerCase().startsWith(child+'-')) || '';
   const original=String(card?.setName||card?.set?.name||'');
   const named=COLLECTOR_CHILD_NAME_TO_PARENT[original.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()];
-  return ({svp:'SVP Black Star Promos',mep:'MEP Black Star Promos'})[id] || collectorParentSetName(id||named) || original;
+  return verifiedCatalogueDisplayName(id,({svp:'SVP Black Star Promos',mep:'MEP Black Star Promos'})[id] || collectorParentSetName(id||named) || original);
 }
 async function fetchPhysicalTcgSets(forceRefresh = false) {
   const original=await fetchPhysicalTcgSetsOriginal(forceRefresh);
@@ -24134,6 +24155,8 @@ function findSetForPreviewCard(card, sets) {
   }
   const exact = byId(rawId);
   if (exact && !isMergedCollectorChild(exact)) return exact;
+  const verifiedAlias=list.find(set=>verifiedCatalogueSetIdentity(set.id)===verifiedCatalogueSetIdentity(rawId));
+  if(rawId&&verifiedAlias&&!isMergedCollectorChild(verifiedAlias))return verifiedAlias;
   const named = normalizedName ? byName(rawName) : null;
   if (named && !isMergedCollectorChild(named)) return named;
   const mcDonalds = getMcDonaldsSetInfo(rawId || cardId.split('-')[0]);
@@ -26116,14 +26139,15 @@ function smartCanonicalText(value){
 function smartCardNumber(card){
   return String(card?.number??card?.localId??card?.numberLabel??'').trim();
 }
-function smartCardSetName(entry){return String(entry?.card?.setName||entry?.set?.name||'').trim();}
+function smartCardSetName(entry){return String(verifiedCatalogueDisplayName(entry?.card?.setId||entry?.card?.set?.id||entry?.set?.id,entry?.card?.setName||entry?.set?.name||'')).trim();}
 function smartResultIdentity(card,set){
-  // Match the exact identifiers actually printed in search results. Provider
-  // record IDs can vary between alternate artwork / variant records.
-  const setName=smartCanonicalText(card?.setName||set?.name||set?.id);
-  const number=smartCanonicalText(smartCardNumber(card)).replace(/^0+(?=\d)/,'');
+  // Compare the exact printing's verified source set, number and name.
+  // Never merge separate sets just because their names or artwork match.
+  const source=card?.setId||card?.set?.id||set?.id;
+  const setKey=verifiedCatalogueSetIdentity(source)||smartCanonicalText(card?.setName||set?.name);
+  const number=smartCanonicalText(smartCardNumber(card)).replace(/^([a-z]*)0+(?=\d)/,'$1');
   const name=smartCanonicalText(card?.name);
-  return setName+'|'+number+'|'+name;
+  return setKey+'|'+number+'|'+name;
 }
 function smartUniqueResults(entries){
   const seen=new Set();
@@ -26399,9 +26423,9 @@ function smartSearchRender(reset=false,restoredPosition=null) {
     const artwork=getCardArtworkSources(card);const sources=[...new Set([card.resolvedSmallImg,...artwork.small,...artwork.large].filter(url=>url && !isRetiredCardArtworkSource(url)))];
     let next=0;img.onerror=()=>{if(next<sources.length)img.src=sources[next++];else{img.onerror=null;img.src=TCG_CARD_ARTWORK_UNAVAILABLE;}};img.onerror();
     const info=document.createElement('span');info.className='smart-search-info';
-    row.setAttribute('aria-label',`${card.name||'Card'}, ${card.setName||set.name}, number ${getCardDisplayNumber(card,set)}`);
+    row.setAttribute('aria-label',`${card.name||'Card'}, ${smartCardSetName(entry)}, number ${getCardDisplayNumber(card,set)}`);
     img.alt=card.name||'Card artwork';
-    const meta=document.createElement('small');const setLabel=document.createElement('span');setLabel.textContent=card.setName||set.name;const numberLabel=document.createElement('span');numberLabel.textContent=`#${getCardDisplayNumber(card,set)}`;meta.append(setLabel,numberLabel);
+    const meta=document.createElement('small');const setLabel=document.createElement('span');setLabel.textContent=smartCardSetName(entry);const numberLabel=document.createElement('span');numberLabel.textContent=`#${getCardDisplayNumber(card,set)}`;meta.append(setLabel,numberLabel);
     info.append(meta);row.append(img,info);
     row.onclick=()=>{
       if(smartSearchReturn)return;
