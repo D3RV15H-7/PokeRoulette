@@ -5253,6 +5253,11 @@ body.has-active #wheelWrap {
 </style>
 <style id="smartSearchStyles">
 #smartSearchOverlay{position:fixed;inset:0;z-index:10000;background:rgba(4,9,20,.88);display:flex;align-items:center;justify-content:center;padding:12px;color:#f2f6ff}
+/* The originating search grid stays painted beneath the full card preview.
+   The set is opened only to supply its prices, versions and carousel data. */
+#smartSearchOverlay.is-card-underlay{z-index:299}
+body.smart-search-preview-active #setsModal,
+body.smart-search-preview-active .hub-outer-wrap{visibility:hidden!important;pointer-events:none!important}
 .smart-search-panel{background:#101a32;border:1px solid #465574;border-radius:24px;width:min(680px,100%);height:min(92dvh,850px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 16px 60px #0008}
 .smart-search-header{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 12px;gap:12px}.smart-search-header strong{display:block;font-size:19px}.smart-search-header small{display:block;color:#a9b7d0;margin-top:5px}.smart-search-header button{border:0;background:#30405b;color:white;border-radius:50%;width:38px;height:38px;font-size:26px;flex-shrink:0}
 .smart-search-filters{display:flex;gap:8px;padding:0 18px 12px}.smart-search-filters button{border:1px solid #566582;border-radius:20px;background:transparent;color:#e2e8f0;padding:8px 15px;font-weight:700}.smart-search-filters button.active{background:#247e67;border-color:#36b58b;color:white}
@@ -5808,7 +5813,7 @@ body.main-search-focused #sList .suggestion-pokemon-sprite{width:32px;height:32p
       <select id="illustratorBrowserSort" aria-label="Sort illustrator cards" onchange="changeIllustratorBrowserSort()">
         <option value="oldest">Oldest first</option>
         <option value="newest">Newest first</option>
-        <option value="rarity">Rarity / full art</option>
+        <option value="rarity">Rarity / Full Art</option>
       </select>
     </div>
     <div class="illustrator-browser-scroll"><div id="illustratorBrowserGrid"></div><button id="illustratorBrowserMore" type="button" onclick="renderIllustratorBrowser()" hidden>Show more cards</button></div>
@@ -24491,6 +24496,12 @@ function findVisibleZoomThumbnail(cardId) {
 // active in the full-size preview. The target rectangle is measured AFTER the
 // strip moves, so the closing image finishes at the thumbnail's exact size.
 function getZoomReturnThumbnailRect() {
+  // Return to the original search tile, never to a temporary set thumbnail.
+  // This also supplies the target throughout an interactive pull-down.
+  if(smartSearchReturn){
+    const thumb=smartSearchCardNodes.get(smartSearchReturnPosition?.key)?.querySelector('img');
+    return zoomMotionRect(thumb)||zoomCardMotion.rect;
+  }
   const card=currentCardsList[currentZoomIndex];
   if (!card) return null;
   if (!openedFromDexModal) {
@@ -26243,9 +26254,20 @@ function smartSearchCardMatches(card, query) {
   const suffix = q === 'vunion' ? 'v-union' : q;
   return new RegExp('(?:^|\\s)' + suffix.replace('-', '[ -]?') + '$','i').test(name);
 }
+function smartSetPreviewUnderlay(overlay,active){
+  document.body.classList.toggle('smart-search-preview-active',active);
+  if(!overlay)return;
+  overlay.classList.toggle('is-card-underlay',active);
+  const panel=overlay.querySelector('.smart-search-panel');
+  if(panel)panel.inert=active;
+  if(active)overlay.setAttribute('aria-hidden','true');
+  else overlay.removeAttribute('aria-hidden');
+}
 function smartSearchClose() {
   ++smartSearchSession;smartSearchReturn=false;smartSearchReturnPosition=null;
-  document.getElementById('smartSearchOverlay')?.remove();
+  const overlay=document.getElementById('smartSearchOverlay');
+  smartSetPreviewUnderlay(overlay,false);
+  overlay?.remove();
 }
 function smartCaptureResultsPosition(list,preferredKey=null) {
   if(!list)return null;
@@ -26302,14 +26324,17 @@ function smartSearchRender(reset=false,restoredPosition=null) {
       if(smartSearchReturn)return;
       const overlay=document.getElementById('smartSearchOverlay');if(!overlay)return;
       smartSearchReturnPosition=smartCaptureResultsPosition(list,key);
-      smartSearchReturn=true;overlay.style.display='none';
+      smartSearchReturn=true;
+      const session=smartSearchSession;
+      smartSetPreviewUnderlay(overlay,true);
       document.getElementById('sInput')?.blur();
       try{
         openModal('setsModal',true);await openTcgSet(set);
+        if(session!==smartSearchSession||!smartSearchReturn)return;
         const index=currentCardsList.findIndex(c=>String(c.id)===String(card.id));
         if(index<0)throw Error('Card not found in set');
-        openTcgZoom(index);
-      }catch(err){console.warn('Smart Search card navigation',err);smartRestoreResults();showToast('Unable to open this card.','error');}
+        openTcgZoom(index,false,img);
+      }catch(err){if(session!==smartSearchSession)return;console.warn('Smart Search card navigation',err);smartRestoreResults();showToast('Unable to open this card.','error');}
     };
     smartSearchCardNodes.set(key,row);
     frag.append(row);
@@ -26323,8 +26348,10 @@ function smartRestoreResults(){
   const position=smartSearchReturnPosition;
   smartSearchReturn=false;smartSearchReturnPosition=null;
   closeModal(null,'setsModal',true);
-  const overlay=document.getElementById('smartSearchOverlay');if(!overlay)return;
-  overlay.style.display='flex';smartSearchRender(true,position);
+  const overlay=document.getElementById('smartSearchOverlay');
+  smartSetPreviewUnderlay(overlay,false);
+  if(!overlay)return;
+  smartSearchRender(true,position);
 }
 async function openSmartSearch(query) {
   closeMainSearchDropdowns();
@@ -26412,7 +26439,7 @@ async function openSmartSearch(query) {
     e.preventDefault();e.stopImmediatePropagation();
   },true);
   overlay.querySelector('#smartSearchExit').onclick=smartSearchClose;
-  overlay.addEventListener('click',e=>{if(e.target===overlay)smartSearchClose();});
+  overlay.addEventListener('click',e=>{if(e.target===overlay&&!smartSearchReturn)smartSearchClose();});
   smartUpdateSortButtons(overlay);
   overlay.querySelectorAll('[data-smart]').forEach(btn=>btn.onclick=()=>{const mode=btn.dataset.smart,firstDirection=mode==='rarity'?-1:1;if(smartSearchMode!==mode){smartSearchMode=mode;smartSearchDirection=firstDirection;}else if(smartSearchDirection===firstDirection){smartSearchDirection=-firstDirection;}else{smartSearchMode=null;smartSearchDirection=1;}smartSearchLimit=100;smartUpdateSortButtons(overlay);smartSearchRender(true);document.getElementById('smartSearchResults').scrollTop=0;
     if(smartSearchMode==='rarity'&&!publishedRarityIndex)loadPublishedCardRarities().then(()=>{
