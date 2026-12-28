@@ -6018,8 +6018,8 @@ body:has(#smartSearchOverlay)  #appMusicControls{visibility:hidden;pointer-event
     <div class="tcg-expanding-search opens-right">
     <div id="tcgSetSearchPanel" class="tcg-set-search-wrap tcg-set-search-panel" aria-hidden="false">
       <input id="tcgSetSearchInput" class="tcg-set-search-input" type="search"
-        placeholder="Search by Set or Series" autocomplete="off" spellcheck="false"
-        aria-label="Search Pokémon TCG sets or series" aria-controls="setsGrid">
+        placeholder="Set, Series or Code" autocomplete="off" spellcheck="false"
+        aria-label="Search Pokémon TCG sets, series or set codes" aria-controls="setsGrid">
     </div>
 
     </div>
@@ -18534,7 +18534,8 @@ async function renderTcgSets(forceRefresh = false, fromDock = false) {
   const item = document.createElement('div');
   item.className = 'tcg-set-item';
   if (['mcd22','2022swsh','mcd23','2023sv'].includes(String(set.id).toLowerCase())) item.dataset.mcdLogoYear = /23/.test(String(set.id)) ? '2023' : '2022';
-  item.dataset.searchText = `${set.name} ${set.id} ${group.name} Series`.toLowerCase();
+  // Index the exact same printed letter code used by the set symbol.
+  item.dataset.searchText = `${set.name} ${set.id} ${group.name} Series ${unifiedLetterSetCode(set)}`.trim().toLowerCase();
   // Ownership is known even before card records are loaded on this device.
   const { total: totalCount, collected: collectedCount, completionLevel } =
     calculateOverviewSetProgress(set, savedProgressIndex);
