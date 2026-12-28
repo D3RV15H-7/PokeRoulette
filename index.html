@@ -5450,6 +5450,37 @@ body.main-search-focused .suggestions,body.main-search-focused .search-recents{
 body.main-search-focused #sList li{min-height:44px;padding:5px 12px}
 body.main-search-focused #sList .suggestion-pokemon-sprite{width:32px;height:32px;flex-basis:32px}
 </style>
+<style id="app-background-music">
+/* Small transparent control travels with the floating dock, not the page. */
+.hub{position:relative}
+#appMusicToggle{
+  position:absolute;right:2px;bottom:calc(100% + 8px);width:40px;height:40px;
+  display:grid;place-items:center;border-radius:50%;border:1px solid rgba(180,195,215,.38);
+  background:rgba(22,30,47,.34);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  color:#aab8cc;cursor:pointer;padding:0;pointer-events:auto;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+#appMusicToggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#appMusicToggle .app-music-waves{display:none}
+#appMusicToggle[aria-pressed="true"]{color:#4ade80;border-color:rgba(74,222,128,.58);background:rgba(22,30,47,.52)}
+#appMusicToggle[aria-pressed="true"] .app-music-waves{display:block}
+#appMusicToggle[aria-pressed="true"] .app-music-slash{display:none}
+#appMusicToggle:active{transform:scale(.94)}
+#appMusicToggle:focus-visible{outline:2px solid #4ade80;outline-offset:3px}
+/* Leave keyboard search, nested previews and card selection sheets unobstructed. */
+body.main-search-focused #appMusicToggle,body.account-auth-focused #appMusicToggle,
+body.smart-search-preview-active #appMusicToggle,
+body:has(#tcgZoomModal[style*="display: flex"]) #appMusicToggle,
+body:has(#dexCardsModal[style*="display: flex"]) #appMusicToggle,
+body:has(#battleModal.battle-editing) #appMusicToggle,
+body:has(#battleOwnedOverlay:not([hidden])) #appMusicToggle,
+body:has(#smartSearchOverlay) #appMusicToggle{visibility:hidden;pointer-events:none}
+@media (orientation:landscape) and (min-width:600px){
+ #appMusicToggle{right:calc(100% + 7px);bottom:0;width:36px;height:36px}
+ #appMusicToggle svg{width:19px;height:19px}
+}
+@media(prefers-reduced-motion:reduce){#appMusicToggle{transition:none}}
+</style>
 <link rel="stylesheet" href="assets/variant-artwork/zoom-variant-artwork.css?v=57">
 </head>
 <body data-app-build="v413"><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><filter id="dockArtworkAlpha433" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.8 2.8 2.8 0 -1.25" result="maskRaw"/><feComposite in="SourceGraphic" in2="maskRaw" operator="in"/></filter><clipPath id="navCropV234_dex" clipPathUnits="userSpaceOnUse"><rect x="67" y="145" width="157" height="242"/></clipPath><clipPath id="navCropV234_sets" clipPathUnits="userSpaceOnUse"><rect x="236" y="145" width="187" height="242"/></clipPath><clipPath id="navCropV234_battle" clipPathUnits="userSpaceOnUse"><rect x="424" y="171" width="182" height="202"/></clipPath><clipPath id="navCropV234_account" clipPathUnits="userSpaceOnUse"><rect x="608" y="145" width="184" height="242"/></clipPath><clipPath id="navCropV234_info" clipPathUnits="userSpaceOnUse"><rect x="790" y="145" width="194" height="242"/></clipPath><g id="navArtworkSheetV233"><image href="assets/embedded_images/286d38e5ecedb249.png" width="1024" height="572"/></g></defs></svg>
@@ -5605,6 +5636,9 @@ body.main-search-focused #sList .suggestion-pokemon-sprite{width:32px;height:32p
  <div class="hub-outer-wrap">
   <div class="hub">
     <span class="dock-selection-highlight" aria-hidden="true"></span>
+    <button type="button" id="appMusicToggle" aria-pressed="false" aria-label="Turn background music on" title="Turn background music on">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="app-music-waves" d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/><path class="app-music-slash" d="m4 3 16 18"/></svg>
+    </button>
 
     <div class="hub-item-wrap">
       <button class="btn-hub" data-hub-modal="accountModal" onclick="navigateHub('accountModal')" title="Account" id="btnAccount">
@@ -6074,6 +6108,7 @@ body.main-search-focused #sList .suggestion-pokemon-sprite{width:32px;height:32p
       <details class="info-accordion-card info-card-0">
         <summary class="info-accordion-summary"><span class="info-accordion-icon" aria-hidden="true">◉</span><span class="info-accordion-heading"><strong>PokéRoulette Wheel</strong><small>Spin, search and discover Pokémon.</small></span><span class="info-accordion-chevron" aria-hidden="true"></span></summary>
         <div class="info-accordion-detail"><p>Tap the Poké Ball or swipe to spin. Search by Pokémon name, Pokédex number, type or rarity using SmartSearch. Explore evolutions, card artwork, previews and sharing.</p>
+        <p>Tap the floating sound icon to play or pause the original 8-bit background theme. Music starts only when enabled; Battle sound effects have their own control.</p>
         <p><strong style="color:#22c55e !important;">Green counts:</strong> loaded / saved.<br><strong style="color:#facc15 !important;">Yellow counts:</strong> partial / loading.</p>
         <p>Pokémon data:<br>&nbsp;&nbsp;&nbsp;<strong style="color:#ef4444 !important;">PokéAPI</strong> = Pokémon data and sprites.<br>&nbsp;&nbsp;&nbsp;<strong style="color:#ef4444 !important;">TCGdex</strong> = live card catalogue and imagery.<br>&nbsp;&nbsp;&nbsp;<strong style="color:#ef4444 !important;">CardCorpus</strong> = historical card catalogue and printing scans for alternate/promos.</p></div>
       </details>
@@ -29765,6 +29800,186 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 }
 </style>
 
+
+<script id="app-background-music-script">
+// Meadow Wander — original 16-bar composition, built locally with pulse,
+// triangle and quiet noise voices. No recording or external audio source.
+function buildAdventureThemeBuffer(ctx) {
+  const rate=22050, beat=60/112, eighth=beat/2, bars=16;
+  const frames=Math.round(bars*8*eighth*rate),buffer=ctx.createBuffer(2,frames,rate);
+  const left=buffer.getChannelData(0),right=buffer.getChannelData(1);
+  // Independent original melodic phrases, expressed as [MIDI pitch,eighths].
+  const melody=[
+    [[66,1.5],[69,.5],[71,1],[69,1],[64,1],[66,1],[62,2]],
+    [[71,1],[74,1],[73,2],[69,1],[66,1],[64,2]],
+    [[67,2],[66,1],[64,1],[62,1],[67,1],[71,2]],
+    [[73,1],[71,1],[69,1.5],[64,.5],[66,1],[64,1],[69,2]],
+    [[64,1],[67,1],[71,2],[69,1],[67,1],[66,2]],
+    [[66,1.5],[69,.5],[74,1],[73,1],[71,1],[69,1],[66,2]],
+    [[67,1],[71,1],[74,1],[76,1],[74,2],[71,1],[69,1]],
+    [[69,2],[64,1],[66,1],[67,1],[66,1],[64,2]],
+    [[69,1],[73,1],[76,2],[73,1],[71,1],[69,2]],
+    [[71,1],[74,1],[78,1.5],[76,.5],[74,2],[71,2]],
+    [[67,1.5],[71,.5],[76,1],[74,1],[71,2],[67,2]],
+    [[69,1],[73,2],[71,1],[69,1],[64,1],[66,2]],
+    [[74,2],[71,1],[67,1],[69,1],[71,1],[74,2]],
+    [[76,1],[74,1],[71,2],[67,1],[66,1],[64,2]],
+    [[69,1],[71,1],[73,1],[76,1],[74,1],[73,1],[69,2]],
+    [[66,2],[69,1],[71,1],[69,1],[64,1],[62,1.5],[null,.5]]
+  ];
+  // D6, Bm7, Gmaj7, Aadd9, Em7, D/F#, G, A; second phrase resolves to D6.
+  const harmony=[
+    [38,[62,66,69,71]],[35,[59,62,66,69]],[43,[59,62,66,67]],[45,[61,64,69,71]],
+    [40,[59,62,64,67]],[42,[62,66,69,74]],[43,[59,62,67,71]],[45,[61,64,69,73]],
+    [42,[57,61,64,66]],[35,[59,62,66,69]],[40,[59,62,64,67]],[45,[61,64,67,69]],
+    [43,[59,62,66,67]],[40,[59,62,64,67]],[45,[61,64,67,69]],[38,[62,66,69,71]]
+  ];
+  const size=1024;
+  function table(duty,triangle=false){
+    const out=new Float32Array(size);
+    for(let i=0;i<size;i++){
+      let sum=0,x=2*Math.PI*i/size;
+      for(let h=1;h<=7;h++){
+        if(triangle){if(h%2)sum+=((h%4===1?1:-1)/(h*h))*Math.sin(h*x);}
+        else sum+=(Math.sin(Math.PI*h*duty)/Math.pow(h,1.17))*Math.cos(h*x-Math.PI*h*duty);
+      }
+      out[i]=sum;
+    }
+    const peak=out.reduce((v,x)=>Math.max(v,Math.abs(x)),0)||1;
+    for(let i=0;i<size;i++)out[i]/=peak;
+    return out;
+  }
+  const lead=table(.30),answer=table(.18),bass=table(.5,true);
+  function note(pitch,start,length,wave,level,pan,gate=.88){
+    if(pitch===null)return;
+    const begin=Math.round(start*eighth*rate);
+    const n=Math.max(1,Math.min(frames-begin,Math.round(length*eighth*gate*rate)));
+    const frequency=440*Math.pow(2,(pitch-69)/12),step=frequency*size/rate;
+    const attack=Math.max(1,Math.round(rate*.008)),release=Math.max(1,Math.round(rate*.043));
+    const lg=Math.sqrt((1-pan)/2)*level,rg=Math.sqrt((1+pan)/2)*level;
+    let phase=0;
+    for(let i=0;i<n;i++){
+      const fade=Math.min(1,i/attack,(n-1-i)/release);
+      const envelope=Math.max(0,fade)*(.72+.28*Math.exp(-i/(rate*.15)));
+      const at=phase|0,frac=phase-at;
+      const sample=(wave[at]+(wave[(at+1)%size]-wave[at])*frac)*envelope;
+      left[begin+i]+=sample*lg;right[begin+i]+=sample*rg;
+      phase=(phase+step)%size;
+    }
+  }
+  let seed=0x31415926;
+  function drum(start,kind){
+    const begin=Math.round(start*eighth*rate),n=Math.min(frames-begin,Math.round(rate*(kind==='kick'?.10:.055)));
+    let phase=0,previous=0;
+    for(let i=0;i<n;i++){
+      const t=i/rate,fade=Math.min(1,i/(rate*.003),(n-1-i)/(rate*.007));
+      let value;
+      if(kind==='kick'){
+        phase+=2*Math.PI*(57+76*Math.exp(-t*44))/rate;
+        value=Math.sin(phase)*Math.exp(-t*33)*.062;
+      }else{
+        seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+        const noise=(seed/4294967296)*2-1;
+        value=(noise-previous*.65)*Math.exp(-t*65)*(kind==='snare'?.026:.012);previous=noise;
+      }
+      left[begin+i]+=value*fade*.7;right[begin+i]+=value*fade*.7;
+    }
+  }
+  harmony.forEach(([root,chord],bar)=>{
+    const at=bar*8;
+    let slot=at;
+    for(const [pitch,length] of melody[bar]){note(pitch,slot,length,lead,.30,-.10);slot+=length;}
+    // Alternating triangle bass, staggered pulse arpeggios, sparse noise taps.
+    for(const [pos,pitch,len] of [[0,root,1.8],[2,root+12,1.4],[4,root+7,1.8],[6,root+12,1.35]])note(pitch,at+pos,len,bass,.19,0,.91);
+    const arp=[chord[0],chord[1],chord[2],chord[1],chord[3],chord[2],chord[1],chord[2]];
+    arp.forEach((pitch,i)=>note(pitch,at+i+.12,.63,answer,i%2?.075:.047,.48,.88));
+    [0,4].forEach(i=>drum(at+i,'kick'));[2,6].forEach(i=>drum(at+i,'snare'));[1,3,5,7].forEach(i=>drum(at+i,'hat'));
+  });
+  // Leave the loop endpoints at zero and use a conservative peak.
+  const edge=Math.round(rate*.013);
+  let peak=0;
+  for(let i=0;i<frames;i++){
+    const ramp=Math.min(1,i/edge,(frames-1-i)/edge);
+    left[i]*=ramp;right[i]*=ramp;
+    peak=Math.max(peak,Math.abs(left[i]),Math.abs(right[i]));
+  }
+  const scale=peak>0?.72/peak:1;
+  for(let i=0;i<frames;i++){left[i]*=scale;right[i]*=scale;}
+  return buffer;
+}
+const appMusic={enabled:false,context:null,buffer:null,source:null,gain:null,offset:0,startedAt:0,request:0};
+function paintAppMusicToggle(){
+  const button=document.getElementById('appMusicToggle');if(!button)return;
+  button.setAttribute('aria-pressed',String(appMusic.enabled));
+  const label=appMusic.enabled?'Turn background music off':'Turn background music on';
+  button.setAttribute('aria-label',label);button.title=label;
+}
+function appMusicVolume(){
+  // Soften the theme in Battle without affecting the separate battle SFX switch.
+  return document.getElementById('battleModal')?.style.display==='flex' ? .095 : .23;
+}
+function syncAppMusicVolume(){
+  if(appMusic.enabled&&appMusic.gain&&appMusic.context){
+    const now=appMusic.context.currentTime;
+    appMusic.gain.gain.cancelScheduledValues(now);
+    appMusic.gain.gain.setTargetAtTime(appMusicVolume(),now,.08);
+  }
+}
+function stopAppMusic(){
+  appMusic.enabled=false;++appMusic.request;
+  const ctx=appMusic.context,source=appMusic.source,gain=appMusic.gain;
+  if(ctx&&source&&gain){
+    const now=ctx.currentTime;
+    appMusic.offset=(appMusic.offset+Math.max(0,now-appMusic.startedAt))%appMusic.buffer.duration;
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setTargetAtTime(0,now,.025);
+    try{source.stop(now+.14);}catch(_){}
+  }
+  appMusic.source=null;appMusic.gain=null;paintAppMusicToggle();
+  if(ctx)setTimeout(()=>{if(!appMusic.enabled&&ctx.state==='running')ctx.suspend().catch(()=>{});},180);
+}
+async function toggleAppMusic(){
+  if(appMusic.enabled){stopAppMusic();return;}
+  const request=++appMusic.request;
+  appMusic.enabled=true;paintAppMusicToggle();
+  try{
+    const AudioCtor=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtor)throw Error('Audio not supported');
+    if(!appMusic.context||appMusic.context.state==='closed'){
+      appMusic.context=new AudioCtor();appMusic.buffer=null;appMusic.offset=0;
+    }
+    const ctx=appMusic.context;
+    // Unmute/resume synchronously in the user's tap, including iOS Home Screen.
+    const resumed=ctx.state==='running'?Promise.resolve():ctx.resume();
+    if(!appMusic.buffer)appMusic.buffer=buildAdventureThemeBuffer(ctx);
+    await resumed;
+    if(!appMusic.enabled||appMusic.request!==request)return;
+    const source=ctx.createBufferSource(),gain=ctx.createGain();
+    source.buffer=appMusic.buffer;source.loop=true;
+    gain.gain.setValueAtTime(0,ctx.currentTime);
+    gain.gain.setTargetAtTime(appMusicVolume(),ctx.currentTime,.07);
+    source.connect(gain);gain.connect(ctx.destination);
+    source.onended=()=>{try{source.disconnect();gain.disconnect();}catch(_){}};
+    appMusic.source=source;appMusic.gain=gain;appMusic.startedAt=ctx.currentTime;
+    source.start(0,appMusic.offset);
+    if(document.hidden)ctx.suspend().catch(()=>{});
+  }catch(error){
+    if(request===appMusic.request){stopAppMusic();showToast('Unable to start music. Tap the sound icon to retry.','warning');}
+  }
+}
+document.getElementById('appMusicToggle')?.addEventListener('click',toggleAppMusic);
+const appMusicBattle=document.getElementById('battleModal');
+if(appMusicBattle&&typeof MutationObserver==='function'){
+  new MutationObserver(syncAppMusicVolume).observe(appMusicBattle,{attributes:true,attributeFilter:['style']});
+}
+document.addEventListener('visibilitychange',()=>{
+  const ctx=appMusic.context;if(!appMusic.enabled||!ctx)return;
+  if(document.hidden)ctx.suspend().catch(()=>{});
+  else ctx.resume().catch(()=>{});
+});
+window.addEventListener('pagehide',()=>{if(appMusic.enabled)stopAppMusic();});
+paintAppMusicToggle();
+</script>
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=13"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
