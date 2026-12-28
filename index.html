@@ -9155,6 +9155,18 @@ function isExcludedReviewedVariantPrinting(card, printing) {
   if(tokens.includes('gym-challenge')&&
      (/^(?:sv10\.5b|zsv10pt5)-0*31$/.test(exactId)&&/^0*31$/.test(num)&&card?.name==='Eelektrik'||
       /^(?:sv10\.5b|zsv10pt5)-0*79$/.test(exactId)&&/^0*79$/.test(num)&&card?.name==='Air Balloon'))return true;
+  // JTG 149/150: the English Card Gym Present Pack stamps were distributed
+  // in Malaysia, Singapore and the Philippines, not the UK.
+  // DRI 024: plain Cosmos Holo has no verified UK physical printing.
+  // Match numbered identities across original and TCGdex IDs; leave Play!
+  // Pokémon stamps, base/reverse printings and saved ownership keys intact.
+  const reviewedIds=[card?.id,card?._tcgDexDetailId].map(id=>String(id||'').toLowerCase());
+  const reviewedName=String(card?.name||'').replace(/’/g,"'").toLowerCase();
+  if(tokens.includes('gym-challenge')&&
+     (reviewedIds.some(id=>/^sv0?9-0*149$/.test(id))&&/^0*149$/.test(num)&&reviewedName==="iris's fighting spirit"||
+      reviewedIds.some(id=>/^sv0?9-0*150$/.test(id))&&/^0*150$/.test(num)&&reviewedName==='levincia'))return true;
+  if(reviewedIds.some(id=>/^sv10-0*24$/.test(id))&&/^0*24$/.test(num)&&reviewedName==='rellor'&&
+     printing.type==='holo'&&printing.foil==='cosmos'&&!printing.subtype&&!printing.stamp?.length)return true;
   if(tokens.includes('game-on')&&exactId==='mep-120'&&num==='120'&&card?.name==='Celebratory Fanfare')return true;
   // A generic saved Play! stamp does not identify left versus right.
   // Retain that saved key but never assign it to a guessed exact printing.
