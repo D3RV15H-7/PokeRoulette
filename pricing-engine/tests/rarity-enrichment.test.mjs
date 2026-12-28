@@ -705,3 +705,23 @@ test('independent classification evidence preserves the exact GX/EX tiers and th
  assert.equal(sandbox.resolveZoomRarityRecord(record.cards['sm6-36'])[0],'Holo Rare');
  assert.doesNotMatch(JSON.stringify(record),/https?:\/\/(?:images|api)\.pokemontcg\.io|github\.com\/PokemonTCG\/pokemon-tcg-data/i);
 });
+
+test('EX and POP 5 Gold Stars resolve all 27 exact numbered identities under provider title aliases',async()=>{
+ await sandbox.loadPublishedCardRarities();
+ const archive=JSON.parse(readFileSync('data/independent-catalogue-v1.json','utf8'));
+ const gold=Object.values(archive.cardsBySet).flat().filter(c=>c.rarity==='Gold Star');
+ assert.equal(gold.length,27);
+ for(const card of gold){
+  const row=record.cards[card.tcgdexId||card.id];assert.ok(row,card.id);
+  for(const name of [card.name,card.name.replace(/☆|★/,'★'),card.name.replace(/☆|★/,'Star'),card.name.replace(/☆|★/,'Gold Star')]){
+   const example={id:card.id,_tcgDexDetailId:card.tcgdexId,name,number:card.number};
+   assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow(example)),['Gold Star Rare','★','gold','gold star rare'],card.id+' '+name);
+   assert.equal(sandbox.resolveZoomRarityGuideRow({...example,number:'999999'}),null);
+   assert.equal(sandbox.resolveZoomRarityGuideRow({...example,name:'Different printing'}),null);
+   const rows=sandbox.getZoomSetRarityRows(example,sandbox.resolveZoomRarityGuideRow(example));
+   assert.equal(rows.filter(r=>r[0]==='Gold Star Rare').length,1);
+  }
+ }
+ const original=record.cards['ex10-112'];
+ assert.notEqual(sandbox.resolveZoomRarityGuideRow({id:'ex10-112',name:original.name,number:original.number})[0],'Gold Star Rare');
+});

@@ -21639,7 +21639,10 @@ function resolvePublishedCardRarity(card){
   if(!card||!publishedRarityIndex?.cards)return null;
   const ecard=typeof reviewedEcardHoloAlias==='function'&&reviewedEcardHoloAlias(card);
   const ids=[card._tcgDexDetailId,ecard?.providerId,card.id];
-  const rarityName=value=>normalizeRarityIdentity(value).replace(/-(ex|gx)\b/g,' $1').replace(/\s*([♀♂δ])\s*/g,'$1');
+  // The same printed Gold Star can be transcribed as ☆, ★ or "Star".
+  // This only normalizes the title; exact source ID and number still match below.
+  const rarityName=value=>normalizeRarityIdentity(value).replace(/-(ex|gx)\b/g,' $1')
+    .replace(/\s+(?:[★☆]|(?:gold )?star)(?=\s*δ?$)/,' ☆').replace(/\s*([♀♂δ])\s*/g,'$1');
   const ownName=rarityName(card.name);
   const ownNumber=normalizeRarityIdentity(card.number||card.localId);
   for(const idValue of ids){
@@ -22248,6 +22251,26 @@ function resolveZoomRarityRecord(record){
   // Southern Islands is a fixed 18-card release; the English prints have no mark.
   // Proof: https://img.cardcorpus.com/s1/960/b572a492773dca1c622da12286771ef4.avif (and all other set scans).
   if(record?.setId==='si1')return null;
+  // Original English Gold Stars, verified against the numbered set checklists
+  // (EX-era and POP 5); modern Classic Collection and promo reprints keep
+  // their own categories. Some providers call the original prints only Rare.
+  // https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_gold_star_(TCG)
+  const goldStars={
+    'ex7-107':'mudkip','ex7-108':'torchic','ex7-109':'treecko',
+    'ex8-105':'latias','ex8-106':'latios','ex8-107':'rayquaza',
+    'ex10-113':'entei','ex10-114':'raikou','ex10-115':'suicune',
+    'ex11-111':'groudon','ex11-112':'kyogre','ex11-113':'metagross',
+    'ex12-90':'regice','ex12-91':'regirock','ex12-92':'registeel',
+    'ex13-102':'gyarados','ex13-103':'mewtwo','ex13-104':'pikachu',
+    'ex14-99':'alakazam','ex14-100':'celebi',
+    'ex15-100':'charizard','ex15-101':'mew',
+    'ex16-100':'flareon','ex16-101':'jolteon','ex16-102':'vaporeon',
+    'pop5-16':'espeon','pop5-17':'umbreon'
+  };
+  const goldStarIdentity=String(record.setId||'').toLowerCase()+'-'+String(record.number||'').replace(/^0+(?=\d)/,'');
+  const goldStarName=normalizeRarityIdentity(record.name).replace(/\s+(?:[★☆]|(?:gold )?star)(?=\s*δ?$)/,'').replace(/\s*δ$/,'');
+  if(goldStars[goldStarIdentity]===goldStarName)return ['Gold Star Rare','★','gold','gold star rare'];
+
   const key=normalizeRarityIdentity(record?.classifiedRarity||record?.rarity).replace(/[-_]/g,' ').replace(/\s+/g,' ');
   // Prefer the symbol verified from an exact scan over a generic rarity tier.
   // Distinct legacy rarities can have the same printed symbol.
