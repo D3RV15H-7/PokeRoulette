@@ -5403,6 +5403,48 @@ html body .modal.dock-page-leaving {
   }
 }
 </style>
+<style id="main-search-expanded">
+.main-search-heading{display:none}
+html body.main-search-focused{
+  height:var(--main-search-viewport-height,100dvh)!important;
+  grid-template: minmax(0,1fr) / minmax(0,1fr)!important;
+  overflow:hidden!important;
+}
+html body.main-search-focused .viewport,
+html.is-standalone body.main-search-focused .viewport{
+  display:flex!important; flex-direction:column!important; align-items:stretch!important;
+  grid-column:1!important; grid-row:1!important;
+  width:min(100%,720px)!important; max-width:720px!important;
+  height:100%!important; min-height:0!important;
+  padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important;
+  overflow:hidden!important; gap:0!important;
+}
+body.main-search-focused .viewport > :not(.search-wrap){display:none!important}
+html body.main-search-focused .hub-outer-wrap{visibility:hidden!important;pointer-events:none!important}
+html body.main-search-focused .viewport > .search-wrap{
+  display:flex!important; flex:1 1 0!important; flex-direction:column;
+  height:100%; min-height:0; width:100%; max-width:none!important; gap:8px;
+}
+body.main-search-focused .main-search-heading{
+  display:flex; align-items:center; justify-content:space-between; gap:8px; flex:none;
+}
+.main-search-heading h2{font-size:1rem;line-height:1.3;font-weight:800}
+#mainSearchCount{font-size:.74rem;font-weight:650;color:var(--sub);margin-left:auto;text-align:right}
+#mainSearchClose{
+  border:1px solid #334155;border-radius:99px;background:var(--card);color:var(--text);
+  font-size:.78rem;font-weight:750;padding:7px 12px;cursor:pointer;flex:none;min-height:32px;
+}
+body.main-search-focused .search-box{flex:none;min-height:42px}
+body.main-search-focused #sInput{font-size:16px;min-width:0}
+body.main-search-focused .suggestions,body.main-search-focused .search-recents{
+  position:static; inset:auto; max-height:none; min-height:0;
+  flex:0 1 auto; width:100%; overflow-y:auto; overflow-x:hidden;
+  overscroll-behavior-y:contain; -webkit-overflow-scrolling:touch;
+  touch-action:pan-y; box-shadow:none;
+}
+body.main-search-focused #sList li{min-height:44px;padding:5px 12px}
+body.main-search-focused #sList .suggestion-pokemon-sprite{width:32px;height:32px;flex-basis:32px}
+</style>
 <link rel="stylesheet" href="assets/variant-artwork/zoom-variant-artwork.css?v=57">
 </head>
 <body data-app-build="v413"><svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><filter id="dockArtworkAlpha433" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.8 2.8 2.8 0 -1.25" result="maskRaw"/><feComposite in="SourceGraphic" in2="maskRaw" operator="in"/></filter><clipPath id="navCropV234_dex" clipPathUnits="userSpaceOnUse"><rect x="67" y="145" width="157" height="242"/></clipPath><clipPath id="navCropV234_sets" clipPathUnits="userSpaceOnUse"><rect x="236" y="145" width="187" height="242"/></clipPath><clipPath id="navCropV234_battle" clipPathUnits="userSpaceOnUse"><rect x="424" y="171" width="182" height="202"/></clipPath><clipPath id="navCropV234_account" clipPathUnits="userSpaceOnUse"><rect x="608" y="145" width="184" height="242"/></clipPath><clipPath id="navCropV234_info" clipPathUnits="userSpaceOnUse"><rect x="790" y="145" width="194" height="242"/></clipPath><g id="navArtworkSheetV233"><image href="assets/embedded_images/286d38e5ecedb249.png" width="1024" height="572"/></g></defs></svg>
@@ -5427,7 +5469,11 @@ html body .modal.dock-page-leaving {
   </header>
 
 <div class="search-wrap">
-
+  <div class="main-search-heading">
+    <h2>Search</h2>
+    <span id="mainSearchCount" role="status" aria-live="polite"></span>
+    <button type="button" id="mainSearchClose" aria-label="Close search">Close</button>
+  </div>
   <form class="search-box" onsubmit="event.preventDefault(); submitSearch();">
     <input
       type="text"
@@ -23004,6 +23050,7 @@ function closeMainSearchDropdowns() {
   const suggestions = document.getElementById('sList');
   if (recents) recents.style.display = 'none';
   if (suggestions) suggestions.style.display = 'none';
+  if (document.body.classList.contains('main-search-focused')) setMainSearchFocused(false);
 }
 // Capture outside taps before a child control can stop propagation. Allow the
 // original tap to continue so wheel, dock and card buttons still work normally.
@@ -23013,7 +23060,6 @@ function dismissMainSearchOnOutsideInteraction(event) {
   closeMainSearchDropdowns();
   const input = document.getElementById('sInput');
   if (document.activeElement === input) input.blur();
-  if (document.body.classList.contains('main-search-focused')) setMainSearchFocused(false);
 }
 document.addEventListener('click', dismissMainSearchOnOutsideInteraction, true);
 if (window.PointerEvent) {
@@ -25759,25 +25805,40 @@ function setMainSearchFocused(isFocused) {
       '--main-search-viewport-height'
     );
     window.scrollTo(0, 0);
+    syncAppViewportLayout();
   }
 }
 
 const mainSearchInput = document.getElementById('sInput');
 if (mainSearchInput) {
   mainSearchInput.addEventListener('focus', () => {
-    setMainSearchFocused(true);
+    if (!document.body.classList.contains('main-search-focused')) {
+      setMainSearchFocused(true);
+      handleSearch(mainSearchInput.value);
+    }
   });
   mainSearchInput.addEventListener('blur', () => {
     window.setTimeout(() => {
-      if (document.activeElement === mainSearchInput) return;
-      setMainSearchFocused(false);
-      // Keep an option available while focus moves to it; its own click handler
-      // chooses the Pokémon. Keyboard dismissal and outside focus close the list.
-      const searchWrap = document.querySelector('.search-wrap');
-      if (!searchWrap?.contains(document.activeElement)) closeMainSearchDropdowns();
+      // Dismissing the keyboard must not close or reset the results.
+      // A selection, explicit Close, Escape or outside tap exits search.
+      if (document.body.classList.contains('main-search-focused')) syncMainSearchViewportHeight();
     }, 100);
   });
 }
+function exitMainSearch(){
+  if (mainSearchInput) {
+    mainSearchInput.value='';
+    mainSearchInput._prUpdateClear?.();
+    mainSearchInput.blur();
+  }
+  closeMainSearchDropdowns();
+}
+document.getElementById('mainSearchClose')?.addEventListener('click',exitMainSearch);
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&document.body.classList.contains('main-search-focused')){
+    event.preventDefault();exitMainSearch();
+  }
+});
 if (window.visualViewport) {
   window.visualViewport.addEventListener(
     'resize',
@@ -25794,7 +25855,9 @@ function handleSearch(val) {
   const l = document.getElementById('sList');
   if (!l) return;
   const query = String(val || '') .trim() .toLowerCase();
+  const count=document.getElementById('mainSearchCount');
   // Empty search = show Recents
+  if(count)count.textContent=query?'':'Type to search';
   if (!query) {
     l.style.display = 'none';
     l.innerHTML = '';
@@ -25819,8 +25882,7 @@ function handleSearch(val) {
         name.includes(query) ||
         id.startsWith(query)
       );
-    })
-    .slice(0, 8);
+    });
   // Offer Smart Search suggestions alongside ordinary Pokémon autocomplete.
   // Partial rarity matching makes all matching categories discoverable as the user types.
   const smartTerms=['Alolan','Galarian','Hisuian','Paldean','Grass','Fire','Water',
@@ -25829,11 +25891,13 @@ function handleSearch(val) {
     'V','VMAX','VSTAR','V-Union','GX','ex','BREAK','Holo','Non Holo','Reverse','Reverse Holo',
     'Cosmos Holo','Stamped','Gold',...smartRarityLabels()];
   const smartSuggestions=smartSearchSuggestions(smartTerms,query);
+  if(count){const total=m.length+smartSuggestions.length;count.textContent=total+' '+(total===1?'result':'results');}
+  l.scrollTop=0;
   // Nothing found
   if (!m.length && !smartSuggestions.length) {
     l.innerHTML = `
       <li style="color:var(--sub);cursor:default;">
-        No Pokémon found
+        No matching results
       </li>
     `;
     l.style.display = 'block';
@@ -25841,6 +25905,7 @@ function handleSearch(val) {
   }
   // Build suggestions
   const frag = document.createDocumentFragment();
+  const pokemonOptions = document.createDocumentFragment();
   m.forEach(p => {
     const li = document.createElement('li');
     li.innerHTML = `
@@ -25858,7 +25923,9 @@ function handleSearch(val) {
     li.onclick = () => {
       loadPoke(p.id, true);
     };
-    frag.appendChild(li);
+    li.tabIndex=0;
+    li.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();li.click();}});
+    pokemonOptions.appendChild(li);
   });
   smartSuggestions.forEach(term=>{
     const li=document.createElement('li');
@@ -25877,8 +25944,11 @@ function handleSearch(val) {
       l.style.display='none';
       openSmartSearch(term.toLowerCase());
     };
+    li.tabIndex=0;
+    li.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();li.click();}});
     frag.appendChild(li);
   });
+  frag.appendChild(pokemonOptions);
   l.innerHTML = '';
   l.appendChild(frag);
   l.style.display = 'block';
@@ -26257,6 +26327,8 @@ function smartRestoreResults(){
   overlay.style.display='flex';smartSearchRender(true,position);
 }
 async function openSmartSearch(query) {
+  closeMainSearchDropdowns();
+  document.getElementById('sInput')?.blur();
   smartSearchClose();
   const session = ++smartSearchSession;
   smartSearchMatches=[];smartSearchMode='name';smartSearchDirection=1;smartSearchLimit=100;smartSearchRendered=[];smartSearchCardNodes=new Map();smartSearchRenderPending=false;smartSearchTypeIndex=new Map();smartTypeVerified=new Set();smartWheelSpecies=new Set();
@@ -26432,7 +26504,8 @@ async function loadPoke(id, log = false, swipeDirection = 0) {
   const sList = document.getElementById('sList');
   if (sList) sList.style.display = 'none';
   const input = document.getElementById('sInput');
-  if (input) { input.value = ''; input.blur(); }
+  if (input) { input.value = ''; input._prUpdateClear?.(); input.blur(); }
+  closeMainSearchDropdowns();
   try {
     const data = await getPokemonSwipeData(id);
     if (requestId !== pokemonLoadRequestId || isSpinning) return;
