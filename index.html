@@ -9115,6 +9115,11 @@ function isExcludedReviewedVariantPrinting(card, printing) {
   if (isReviewedFossilAerodactyl(card) && printing.type==='holo' && !printing.foil &&
       !printing.subtype && printing.stamp?.join()==='pre-release') return true;
   const tokens = [printing.subtype,...(printing.stamp||[])];
+  // Ultra Ball League is part of the Asia Championship Series, not UK Play!
+  // Pokémon. Keep historical ownership keys while excluding this exact stamp.
+  // Verified Wally's Compassion MEG 132, Zekrom ex BLK 034, Iris's
+  // Fighting Spirit JTG 149. Ordinary Ultra Ball cards and UK League remain.
+  if (tokens.includes('ultra-ball-league')) return true;
   // Trick or Trade has its own dedicated collection sets. Suppress duplicate
   // stamped rows on the original expansion, but leave all saved keys intact.
   if (tokens.some(t => /^(?:trick-or-trade|halloween)(?:-(?:stamp|20\d{2}))*$/i.test(String(t||'')))) {
@@ -9420,7 +9425,7 @@ function getNamedCardVariantDefinitions(card) {
   detailed = detailed.filter(p => !isMissingExpansionSymbolPrinting(p) && !isUnsupportedPlainPrinting(card, p) && !(stampedBoosterReverse && isExDeltaSpeciesReverseAlias(p)));
   // Exclude seasonal duplicates before choosing the green base so a
   // late shared-price row cannot be mistaken for the original base printing.
-  detailed = detailed.filter(p => ![p.subtype,...p.stamp].some(t=>/^(?:trick-or-trade|halloween)(?:-(?:stamp|20\d{2}))*$/i.test(String(t||''))) ||
+  detailed = detailed.filter(p => ![p.subtype,...p.stamp].some(t=>/^(?:trick-or-trade|halloween)(?:-(?:stamp|20\d{2}))*$/i.test(String(t||'')) || t==='ultra-ball-league') ||
     !isExcludedReviewedVariantPrinting(card,p));
   if (wStamp) detailed = detailed.filter(p => !isWStampPrinting(p));
   if (jungleNumber) detailed = detailed.filter(p => !isExcludedReviewedVariantPrinting(card,p))
@@ -16362,7 +16367,7 @@ const totalCount = getDisplayedSetCardTotal(set, currentCardsList);
 
       <div class="tcg-set-identity">
         <div class="tcg-set-identity-text">
-          <div class="tcg-set-detail-title">${set.name}</div>
+          <div class="tcg-set-detail-title">${verifiedCatalogueDisplayName(set.id,set.name)}</div>
           <div class="tcg-set-detail-meta">${formatTcgSetDisplayDate(set.releaseDate, set.id)} · ${totalCount} cards</div>
         </div>
         ${getSetBinderControlsMarkup()}
@@ -18169,7 +18174,10 @@ function preferredCatalogueListing(set,other) {
   return a===verifiedCatalogueSetIdentity(a)?set:b===verifiedCatalogueSetIdentity(b)?other:set;
 }
 function verifiedCatalogueDisplayName(id,name) {
-  return verifiedCatalogueSetIdentity(id)==='me01'?'Mega Evolution':name;
+  // Some cached cards carry the CardCorpus title but not the provider set ID.
+  // This is a display alias only; never rewrite source or ownership identity.
+  const legacyName=/^mega evolution base set$/i.test(String(name||'').trim());
+  return verifiedCatalogueSetIdentity(id)==='me01'||legacyName?'Mega Evolution':name;
 }
 // v316: Only collapse verified alternate *listings* of the same release.
 // Preserve original subset card identities when combining collector views.
@@ -24313,7 +24321,7 @@ async function toggleZoomSetDetails(event){
   const state=zoomSetDetailsState={card,set};
   variants.setAttribute('data-set-details-open','');variants.setAttribute('inert','');guide.hidden=false;guide.scrollTop=0;
   document.getElementById('zoomSetSymbol')?.setAttribute('aria-expanded','true');
-  document.getElementById('zoomSetDetailsTitle').textContent=set.name||'Set details';
+  document.getElementById('zoomSetDetailsTitle').textContent=verifiedCatalogueDisplayName(set.id,set.name)||'Set details';
   const series=typeof set.series==='string'&&set.series!==set.name?set.series:'';
   document.getElementById('zoomSetDetailsRelease').textContent=[series,formatTcgSetDisplayDate(set.releaseDate,set.id)].filter(Boolean).join(' · ')||'Release date unavailable';
   attachSetLogo(document.getElementById('zoomSetDetailsLogo'),set,true);
@@ -24402,17 +24410,18 @@ function renderZoomSetShortcut(button, card) {
     findSetForPreviewCard(card, BUNDLED_TCG_CATALOGUE_V115);
   const sourceId = card?.setId || card?.set?.id || String(card?.id || '').replace(/-[^-]+$/, '');
   const set = destination || {id:parentCollectorSetId(sourceId), name};
+  const displayName=verifiedCatalogueDisplayName(set.id,name||set.name)||'Set';
   const key = set.id + '|' + set.name;
   if (slot && slot.dataset.setSymbolKey !== key) {
     slot.dataset.setSymbolKey = key;
     attachSetSymbol(slot, set);
   }
   if (zoomSetTooltipCard && zoomSetTooltipCard !== card.id) closeZoomSetTooltip();
-  document.getElementById('zoomSetSymbol')?.setAttribute('aria-label',(set.name||name||'Set')+'; show set details');
-  button.textContent = name || set.name || 'Set';
-  button.setAttribute('aria-label', (name || set.name || 'Set') + '; set options');
+  document.getElementById('zoomSetSymbol')?.setAttribute('aria-label',displayName+'; show set details');
+  button.textContent = displayName;
+  button.setAttribute('aria-label', displayName + '; set options');
   const go = document.getElementById('zoomGoToSetBtn');
-  if (go) go.title = `Find ${card.name} in ${name || set.name || 'its set'}`;
+  if (go) go.title = `Find ${card.name} in ${displayName}`;
 }
 
 function scrollToPreviewCardInSet(card, set, viewRequestId) {
