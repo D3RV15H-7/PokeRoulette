@@ -29956,19 +29956,22 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 // changing pitch. The AudioBuffer loops without a network player or ads.
 const APP_MAIN_THEME_URL='assets/audio/main-theme.mp3?v=1';
 const appMusic={enabled:false,context:null,buffer:null,bufferPromise:null,source:null,gain:null,offset:0,startedAt:0,request:0,loopStart:0};
-// Blend the supplied track's ending into its own intro over 1.5 seconds.
-// The intro is heard normally on first play. Later loops start just after
-// the overlapped intro, so there is no gap, duplicate phrase or volume jump.
-function crossfadeMainThemeLoop(buffer,seconds=1.5){
+// Overlap the supplied track's ending with its own intro. At 90% tempo
+// the previous 1.5s loop point landed in a nearly silent rest in the intro.
+// 0.95s lands on continuous audio, and equal-power gains avoid a midpoint
+// loudness dip. The final blended sample is the intro's adjacent sample;
+// a single native looping AudioBufferSourceNode never stops or restarts.
+function crossfadeMainThemeLoop(buffer,seconds=.95){
   const fadeFrames=Math.min(Math.round(seconds*buffer.sampleRate),Math.floor(buffer.length/3));
   if(fadeFrames<2)return 0;
-  const tail=buffer.length-fadeFrames;
+  const tail=buffer.length-fadeFrames,last=fadeFrames-1;
   for(let channel=0;channel<buffer.numberOfChannels;channel++){
     const samples=buffer.getChannelData(channel);
-    for(let i=0;i<fadeFrames;i++){
-      const incoming=.5-.5*Math.cos(Math.PI*i/(fadeFrames-1));
-      samples[tail+i]=samples[tail+i]*(1-incoming)+samples[i]*incoming;
+    for(let i=1;i<last;i++){
+      const phase=(Math.PI/2)*i/last;
+      samples[tail+i]=samples[tail+i]*Math.cos(phase)+samples[i]*Math.sin(phase);
     }
+    samples[buffer.length-1]=samples[last];
   }
   return fadeFrames/buffer.sampleRate;
 }
