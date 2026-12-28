@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import {readFileSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 function extract(name){const start=html.indexOf('function '+name+'(');assert.ok(start>=0,name);return html.slice(start,html.indexOf('\n}',start)+2);}
 test('main theme lazily decodes the bundled user-supplied audio once and supports retry',async()=>{
@@ -13,7 +13,8 @@ test('main theme lazily decodes the bundled user-supplied audio once and support
  const [a,b]=await Promise.all([c.loadMainThemeBuffer(ctx),c.loadMainThemeBuffer(ctx)]);
  assert.equal(a,b);assert.equal(c.appMusic.buffer,a);assert.equal(calls,2);
  await c.loadMainThemeBuffer(ctx);assert.equal(calls,2);
- const asset=readFileSync(new URL('../assets/audio/main-theme.mp3',import.meta.url));assert.ok(asset.length>100000);
+ const staged=new URL('../assets/audio/main-theme.mp3',import.meta.url);
+ const asset=readFileSync(existsSync(staged)?staged:new URL('../../assets/audio/main-theme.mp3',import.meta.url));assert.ok(asset.length>100000);
  assert.ok(asset.subarray(0,3).toString()==='ID3'||asset[0]===0xff);
 });
 test('music is opt in, resumes only from the toggle, loops and separates battle effects',()=>{
