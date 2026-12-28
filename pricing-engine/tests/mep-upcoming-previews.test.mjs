@@ -29,3 +29,7 @@ test('early provider entries are not collectible ahead of the confirmed release'
  assert.equal(c.isUnreleasedMepNumberedRecord({id:'mep-119',name:'Currently Unannounced'}),true);
  assert.equal(c.isUnreleasedMepNumberedRecord({id:'svp-118'}),false);
 });
+test('grid caption for the unannounced preview is short without changing its full notice',()=>{
+ assert.match(extract('renderCurrentSetCards'),/card\._mepUpcomingPreview===true && card\.number==='119' \? 'Unannounced'/);
+ assert.match(extract('withMepUpcomingPreviews'),/\['119','Currently Unannounced',unknownFront,'Currently Unannounced'\]/);
+});

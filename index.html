@@ -17424,7 +17424,7 @@ function renderCurrentSetCards() {
 
       <div class="tcg-set-card-name"></div>
     `;
-    renderCardName(item.querySelector('.tcg-set-card-name'), getCardDisplayTitle(card));
+    renderCardName(item.querySelector('.tcg-set-card-name'), card._mepUpcomingPreview===true && card.number==='119' ? 'Unannounced' : getCardDisplayTitle(card));
     if(card._mepUpcomingPreview===true && card.number==='118'){
       const notice=document.createElement('div');
       notice.className='tcg-set-card-number';
