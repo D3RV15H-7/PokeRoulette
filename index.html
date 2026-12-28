@@ -29844,7 +29844,29 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 // The supplied main theme is a local MP3, edited to 90% tempo without
 // changing pitch. The AudioBuffer loops without a network player or ads.
 const APP_MAIN_THEME_URL='assets/audio/main-theme.mp3?v=1';
-const appMusic={enabled:false,context:null,buffer:null,bufferPromise:null,source:null,gain:null,offset:0,startedAt:0,request:0};
+const appMusic={enabled:false,context:null,buffer:null,bufferPromise:null,source:null,gain:null,offset:0,startedAt:0,request:0,loopStart:0};
+// Blend the supplied track's ending into its own intro over 1.5 seconds.
+// The intro is heard normally on first play. Later loops start just after
+// the overlapped intro, so there is no gap, duplicate phrase or volume jump.
+function crossfadeMainThemeLoop(buffer,seconds=1.5){
+  const fadeFrames=Math.min(Math.round(seconds*buffer.sampleRate),Math.floor(buffer.length/3));
+  if(fadeFrames<2)return 0;
+  const tail=buffer.length-fadeFrames;
+  for(let channel=0;channel<buffer.numberOfChannels;channel++){
+    const samples=buffer.getChannelData(channel);
+    for(let i=0;i<fadeFrames;i++){
+      const incoming=.5-.5*Math.cos(Math.PI*i/(fadeFrames-1));
+      samples[tail+i]=samples[tail+i]*(1-incoming)+samples[i]*incoming;
+    }
+  }
+  return fadeFrames/buffer.sampleRate;
+}
+function mainThemePlaybackOffset(offset,elapsed,duration,loopStart){
+  const position=offset+Math.max(0,elapsed);
+  if(position<duration)return position;
+  const loopLength=duration-loopStart;
+  return loopLength>0?loopStart+(position-duration)%loopLength:0;
+}
 function loadMainThemeBuffer(ctx){
   if(appMusic.buffer)return Promise.resolve(appMusic.buffer);
   if(appMusic.bufferPromise)return appMusic.bufferPromise;
@@ -29852,7 +29874,7 @@ function loadMainThemeBuffer(ctx){
     if(!response.ok)throw Error('Theme audio unavailable');
     return response.arrayBuffer();
   }).then(bytes=>new Promise((resolve,reject)=>ctx.decodeAudioData(bytes,resolve,reject))).then(buffer=>{
-    if(appMusic.context===ctx)appMusic.buffer=buffer;
+    if(appMusic.context===ctx){appMusic.loopStart=crossfadeMainThemeLoop(buffer);appMusic.buffer=buffer;}
     return buffer;
   }).finally(()=>{if(appMusic.bufferPromise===pending)appMusic.bufferPromise=null;});
   appMusic.bufferPromise=pending;
@@ -29880,7 +29902,7 @@ function stopAppMusic(){
   const ctx=appMusic.context,source=appMusic.source,gain=appMusic.gain;
   if(ctx&&source&&gain){
     const now=ctx.currentTime;
-    appMusic.offset=(appMusic.offset+Math.max(0,now-appMusic.startedAt))%appMusic.buffer.duration;
+    appMusic.offset=mainThemePlaybackOffset(appMusic.offset,now-appMusic.startedAt,appMusic.buffer.duration,appMusic.loopStart);
     gain.gain.cancelScheduledValues(now);
     gain.gain.setTargetAtTime(0,now,.025);
     try{source.stop(now+.14);}catch(_){}
@@ -29896,7 +29918,7 @@ async function toggleAppMusic(){
     const AudioCtor=window.AudioContext||window.webkitAudioContext;
     if(!AudioCtor)throw Error('Audio not supported');
     if(!appMusic.context||appMusic.context.state==='closed'){
-      appMusic.context=new AudioCtor();appMusic.buffer=null;appMusic.bufferPromise=null;appMusic.offset=0;
+      appMusic.context=new AudioCtor();appMusic.buffer=null;appMusic.bufferPromise=null;appMusic.offset=0;appMusic.loopStart=0;
     }
     const ctx=appMusic.context;
     // Unmute/resume synchronously in the user's tap, including iOS Home Screen.
@@ -29904,7 +29926,7 @@ async function toggleAppMusic(){
     const [,buffer]=await Promise.all([resumed,loadMainThemeBuffer(ctx)]);
     if(!appMusic.enabled||appMusic.request!==request||appMusic.context!==ctx)return;
     const source=ctx.createBufferSource(),gain=ctx.createGain();
-    source.buffer=buffer;source.loop=true;
+    source.buffer=buffer;source.loop=true;source.loopStart=appMusic.loopStart;source.loopEnd=buffer.duration;
     gain.gain.setValueAtTime(0,ctx.currentTime);
     gain.gain.setTargetAtTime(appMusicVolume(),ctx.currentTime,.07);
     source.connect(gain);gain.connect(ctx.destination);
