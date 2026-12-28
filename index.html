@@ -6253,6 +6253,47 @@ function independentCollectionIdentity(card, natural) {
       !row[0].some(n=>normalizePokemonCardName(n)===normalizePokemonCardName(card.name))) return null;
   return row;
 }
+// Both English e-Card checklists use H1–H9 on the cards and H01–H09
+// in TCGdex. Match only the 18 explicitly checked numbered holo identities;
+// regular numbers, Aquapolis a/b cards and unrelated prefixes stay distinct.
+function reviewedEcardHoloAlias(card){
+  const match=/^(ecard[23])-h0?([1-9])$/i.exec(String(card?.id||'').trim());
+  if(!match)return null;
+  const setId=match[1].toLowerCase(),n=Number(match[2]);
+  const source=String(card?.setId||card?.set?.id||card?.artworkPokemonSetId||card?.artworkTcgDexSetId||setId).toLowerCase();
+  if(source!==setId || (card.language&&!/^en(?:glish|[-_]|$)/i.test(card.language)))return null;
+  const number=String(card.number||card.localId||'').split('/')[0].trim().toUpperCase();
+  if(number!=='H'+n&&number!=='H0'+n)return null;
+  const names={ecard2:['Ampharos','Arcanine','Ariados','Azumarill','Bellossom','Blissey','Electrode','Entei','Espeon'],
+    ecard3:['Alakazam','Arcanine','Articuno','Beedrill','Crobat','Dewgong','Flareon','Forretress','Gengar']};
+  if(String(card.name||'').trim().toLowerCase()!==names[setId][n-1].toLowerCase())return null;
+  const fp='fp_'+(setId==='ecard2'?'aquapolis':'skyridge')+'_h';
+  const canonicalId=setId+'-H'+n,providerId=setId+'-H0'+n;
+  return {setId,number:'H'+n,providerNumber:'H0'+n,canonicalId,providerId,
+    fingerprint:fp+n,fingerprints:[fp+n,fp+'0'+n],rawIds:[canonicalId,providerId,canonicalId.toLowerCase(),providerId.toLowerCase()]};
+}
+function collapseReviewedEcardHoloCards(cards){
+  const result=[],positions=new Map();
+  for(const card of cards||[]){
+    const alias=reviewedEcardHoloAlias(card);
+    if(!alias){result.push(card);continue;}
+    if(!positions.has(alias.canonicalId)){
+      positions.set(alias.canonicalId,result.length);
+      // Repair the exact provider detail lookup even for a cold, older cache.
+      result.push(card._tcgDexDetailId===alias.providerId?card:{...card,_tcgDexDetailId:alias.providerId});
+      continue;
+    }
+    const i=positions.get(alias.canonicalId),previous=result[i];
+    const currentIsStable=String(card.id).toUpperCase()===alias.canonicalId.toUpperCase();
+    const previousIsStable=String(previous.id).toUpperCase()===alias.canonicalId.toUpperCase();
+    const preferred=currentIsStable&&!previousIsStable?card:previous,secondary=preferred===card?previous:card;
+    const knownRarity=value=>value&&!/^(?:unknown|none)$/i.test(value);
+    result[i]={...secondary,...preferred,_tcgDexDetailId:alias.providerId,
+      rarity:knownRarity(preferred.rarity)?preferred.rarity:secondary.rarity||preferred.rarity,
+      priceGBP:preferred.priceGBP??secondary.priceGBP};
+  }
+  return result;
+}
 function getCardFingerprint(card, all = false) {
   const finish=natural=>{
     if(!natural)return all?[]:'';
@@ -6262,10 +6303,12 @@ function getCardFingerprint(card, all = false) {
     if (['zsv10pt5-60','sv10.5b-060','sv10.5b-60'].includes(id)) canonical='fp_blackbolt_60_id_escavalier';
     const compatibility=typeof independentCollectionIdentity==='function'?independentCollectionIdentity(card,natural):null;
     if (compatibility?.[2]) canonical=compatibility[2];
+    const ecard=typeof reviewedEcardHoloAlias==='function'&&reviewedEcardHoloAlias(card);
+    if(ecard)canonical=ecard.fingerprint;
     if(!all)return canonical;
     const letter=typeof reviewedUnseenUnownSymbol==='function' && reviewedUnseenUnownSymbol(card);
     const earlier=letter && /^[A-Z]$/i.test(letter)?['fp_unseenforces_'+letter.toLowerCase(),'fp_exunseenforces_'+letter.toLowerCase()]:[];
-    return [...new Set([canonical,natural,...(compatibility?.[3]||[]),...earlier])]
+    return [...new Set([canonical,natural,...(compatibility?.[3]||[]),...(ecard?.fingerprints||[]),...earlier])]
       .filter(key=>key&&(typeof isAmbiguousLegacyOwnershipKey!=='function'||!isAmbiguousLegacyOwnershipKey(key)));
   };
   if (!card) return finish('');
@@ -6288,7 +6331,8 @@ function getCardFingerprint(card, all = false) {
 function getCardOwnershipKeys(card) {
   if (!card) return [];
   const id = String(card.id || '').trim();
-  const keys = [id, id.toLowerCase(), ...[].concat(getCardFingerprint(card,true))];
+  const ecard=typeof reviewedEcardHoloAlias==='function'&&reviewedEcardHoloAlias(card);
+  const keys = [id, id.toLowerCase(), ...(ecard?.rawIds||[]), ...[].concat(getCardFingerprint(card,true))];
   const symbol=typeof reviewedUnseenUnownSymbol==='function' && reviewedUnseenUnownSymbol(card);
   if(symbol) {
     keys.push('ex10-'+symbol,'ex10-'+symbol.toLowerCase());
@@ -10150,9 +10194,11 @@ function migrateLegacySetCardOwnership(cards) {
     const rawId = String(card.id || '').toLowerCase().trim();
     const originalId = String(card.id || '');
     const fingerprint = getCardFingerprint(card);
+    const ecard=typeof reviewedEcardHoloAlias==='function'&&reviewedEcardHoloAlias(card);
     const legacyOwned = Boolean(
       (rawId && memSetCardCol.has(rawId)) ||
       (originalId && memSetCardCol.has(originalId)) ||
+      (ecard?.rawIds||[]).some(key=>memSetCardCol.has(key)) ||
       [].concat(getCardFingerprint(card,true)).some(key=>memSetCardCol.has(key))
     );
     if (!legacyOwned) return;
@@ -10167,6 +10213,7 @@ function migrateLegacySetCardOwnership(cards) {
     }
     if (rawId && memSetCardCol.delete(rawId)) changed = true;
     if (originalId && memSetCardCol.delete(originalId)) changed = true;
+    for(const key of ecard?.rawIds||[])if(memSetCardCol.delete(key))changed=true;
     for (const key of [].concat(getCardFingerprint(card,true))) if (memSetCardCol.delete(key)) changed = true;
   });
   if (changed) {
@@ -10192,7 +10239,8 @@ function isSetCardCollected(card) {
     return true;
   }
 
-  return [].concat(getCardFingerprint(card,true)).some(fingerprint=>memSetCardCol.has(fingerprint));
+  const ecard=typeof reviewedEcardHoloAlias==='function'&&reviewedEcardHoloAlias(card);
+  return (ecard?.rawIds||[]).some(key=>memSetCardCol.has(key))||[].concat(getCardFingerprint(card,true)).some(fingerprint=>memSetCardCol.has(fingerprint));
 }  
 
 function readStoredCollection(key) {
@@ -10637,7 +10685,8 @@ function isExcludedCollectorCard(card) {
     isDigitalOnlyCard(card) || isExcludedDeckProductSet(card?.set) || isJumboOnlyCard(card);
 }
 function filterCollectorCards(cards) {
-  return (Array.isArray(cards) ? cards : []).filter(card => !isExcludedCollectorCard(card));
+  const eligible=(Array.isArray(cards)?cards:[]).filter(card=>!isExcludedCollectorCard(card));
+  return typeof collapseReviewedEcardHoloCards==='function'?collapseReviewedEcardHoloCards(eligible):eligible;
 }
 // Card catalogues and optional artwork/prices have separate loading lifecycles.
 const tcgDataRequests = new Map();
@@ -13581,14 +13630,19 @@ function mergeIndependentAndLiveSetCards(archive,live) {
   if(!archive.length)return live;
   if(!live.length)return archive;
   const byNumber = new Map();
+  const mergeNumber=card=>{
+    const ecard=typeof reviewedEcardHoloAlias==='function'&&reviewedEcardHoloAlias(card);
+    if(ecard)return ecard.number;
+    const n=normalizeCardNumber(card.number||card.localId);return n==='%3F'?'?':n;
+  };
   for(const card of archive){
-    const number=normalizeCardNumber(card.number||card.localId)==='%3F'?'?':normalizeCardNumber(card.number||card.localId);
+    const number=mergeNumber(card);
     if(!byNumber.has(number))byNumber.set(number,[]);
     byNumber.get(number).push(card);
   }
   const result=archive.map(card=>({...card}));
   for(const card of live){
-    const number=normalizeCardNumber(card.number||card.localId)==='%3F'?'?':normalizeCardNumber(card.number||card.localId);
+    const number=mergeNumber(card);
     const candidates=byNumber.get(number)||[];
     const exact=candidates.filter(item=>normalizePokemonCardName(item.name)===normalizePokemonCardName(card.name));
     if(exact.length===1){
@@ -13972,8 +14026,12 @@ async function fetchIndependentCardDetail(setId, number, name, deadline) {
   const archive=await loadIndependentCatalogue(deadline);
   const sourceId=archive.cardsBySet.has(setId)?setId:POKEMON_TCG_SET_ALIASES[setId];
   const cards=archive.cardsBySet.get(sourceId)||[];
-  const matches = cards.filter(card=>normalizeCardNumber(card.number)===normalizeCardNumber(number) &&
-    normalizePokemonCardName(card.name)===normalizePokemonCardName(name));
+  const matches = cards.filter(card=>{
+    const alias=typeof reviewedEcardHoloAlias==='function'&&reviewedEcardHoloAlias(card);
+    const equal=normalizeCardNumber(card.number)===normalizeCardNumber(number)||
+      (alias&&[alias.number,alias.providerNumber].includes(String(number||'').toUpperCase()));
+    return equal&&normalizePokemonCardName(card.name)===normalizePokemonCardName(name);
+  });
   if(matches.length!==1) throw Error('Historical artwork identity unavailable');
   return matches[0];
 }
@@ -16070,7 +16128,7 @@ baseFinish:
     // variant menus where the release defines them as separate cards.
     formatted = isolateNumberedSetVariants(
       setId,
-      formatted
+      filterCollectorCards(formatted)
     );
     // Correct card-number ordering
     formatted.sort((a, b) => {
@@ -17632,7 +17690,11 @@ function savedSetCardCount(set, index) {
   const remember = number => {
     if (String(set.id).toLowerCase()==='dpp' && /^(?:dp)?0*5[45]$/i.test(String(number))) return;
     if (String(set.id).toLowerCase()==='30th' && /^[rgb](?:rgb|\/rgb)?$/i.test(String(number))) return;
-    if (!bw) { owned.add(String(number).replace(/^0+(?=\d)/,'')); return; }
+    if (!bw) { 
+      const n=String(number).toLowerCase();
+      owned.add(/^ecard[23]$/i.test(String(set.id))&&/^h0?[1-9]$/.test(n)?n.replace(/^h0/,'h'):n.replace(/^0+(?=\d)/,''));
+      return;
+    }
     if (bwPromoReferenceNumber(number)) return;
     const match = /^(?:bw)?0*(\d+)$/i.exec(String(number));
     if (match) owned.add(String(Number(match[1])));
@@ -21437,7 +21499,8 @@ const PUBLISHED_RARITY_NAME_ALIASES={
 };
 function resolvePublishedCardRarity(card){
   if(!card||!publishedRarityIndex?.cards)return null;
-  const ids=[card._tcgDexDetailId,card.id];
+  const ecard=typeof reviewedEcardHoloAlias==='function'&&reviewedEcardHoloAlias(card);
+  const ids=[card._tcgDexDetailId,ecard?.providerId,card.id];
   const rarityName=value=>normalizeRarityIdentity(value).replace(/-(ex|gx)\b/g,' $1').replace(/\s*([♀♂δ])\s*/g,'$1');
   const ownName=rarityName(card.name);
   const ownNumber=normalizeRarityIdentity(card.number||card.localId);
@@ -21459,7 +21522,9 @@ function resolvePublishedCardRarity(card){
     const publishedName=rarityName(row.name);
     const aliases=PUBLISHED_RARITY_NAME_ALIASES[id];
     if(publishedName!==ownName&&!(aliases?.includes(publishedName)&&aliases.includes(ownName)))continue;
-    if(normalizeRarityNumber(row.number)!==normalizeRarityNumber(ownNumber))continue;
+    const exactNumber=normalizeRarityNumber(row.number)===normalizeRarityNumber(ownNumber);
+    const ecardNumber=ecard&&id===ecard.providerId.toLowerCase()&&normalizeRarityNumber(row.number)===ecard.providerNumber&&String(row.setId).toLowerCase()===ecard.setId;
+    if(!exactNumber&&!ecardNumber)continue;
     // Identity includes the source set id, not just the card name and number.
     if(!id.startsWith(String(row.setId).toLowerCase()+'-'))continue;
     return row;
