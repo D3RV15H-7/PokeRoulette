@@ -3,65 +3,68 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {existsSync,readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
-function extract(name){const start=html.indexOf('function '+name+'(');assert.ok(start>=0,name);return html.slice(start,html.indexOf('\n}',start)+2);}
-test('main theme lazily decodes the bundled user-supplied audio once and supports retry',async()=>{
- const ctx={decodeAudioData:(bytes,ok)=>ok({duration:33.3,sampleRate:100,length:3330,numberOfChannels:1,getChannelData:()=>new Float32Array(3330)})};let calls=0,fail=true;
- const c={appMusic:{context:ctx,buffer:null,bufferPromise:null},APP_MAIN_THEME_URL:'assets/audio/main-theme.mp3?v=1',fetch:async url=>{assert.equal(url,c.APP_MAIN_THEME_URL);calls++;return {ok:!fail,arrayBuffer:async()=>new ArrayBuffer(16)}}};
- vm.createContext(c);vm.runInContext(extract('crossfadeMainThemeLoop'),c);vm.runInContext(extract('loadMainThemeBuffer'),c);
- await assert.rejects(c.loadMainThemeBuffer(ctx),/Theme audio unavailable/);assert.equal(c.appMusic.bufferPromise,null);
- fail=false;
- const [a,b]=await Promise.all([c.loadMainThemeBuffer(ctx),c.loadMainThemeBuffer(ctx)]);
- assert.equal(a,b);assert.equal(c.appMusic.buffer,a);assert.equal(c.appMusic.loopStart,.95);assert.equal(calls,2);
- await c.loadMainThemeBuffer(ctx);assert.equal(calls,2);
- const staged=new URL('../assets/audio/main-theme.mp3',import.meta.url);
- const asset=readFileSync(existsSync(staged)?staged:new URL('../../assets/audio/main-theme.mp3',import.meta.url));assert.ok(asset.length>100000);
- assert.ok(asset.subarray(0,3).toString()==='ID3'||asset[0]===0xff);
-});
-test('music is opt in, resumes only from the toggle, loops and separates battle effects',()=>{
- const script=html.match(/<script id="app-background-music-script">([\s\S]*?)<\/script>/)[1];
- assert.match(html,/<button type="button" id="appMusicToggle" aria-pressed="false"/);
- assert.match(script,/const appMusic=\{enabled:false,context:null,buffer:null,bufferPromise:null,source:null/);
- assert.match(script,/const resumed=ctx.state==='running'\?Promise.resolve\(\):ctx.resume\(\)/);
- assert.match(script,/source.buffer=buffer;source.loop=true/);
- assert.match(script,/source.start\(0,appMusic.offset\)/);
- assert.match(script,/if\(appMusic.enabled\)\{stopAppMusic\(\);return;\}/);
- assert.match(script,/battleModal'\)\?\.style.display==='flex' \? .095 : .23/);
- assert.match(script,/APP_MAIN_THEME_URL='assets\/audio\/main-theme.mp3\?v=1'/);
- assert.doesNotMatch(script,/https?:\/\//);
- assert.match(html,/#appMusicToggle\{[\s\S]*?width:32px;height:32px/);
-});
-
-test('crossfade blends only the original tail and intro, leaving a continuous loop seam',()=>{
- const c=vm.createContext({});vm.runInContext(extract('crossfadeMainThemeLoop'),c);
- const rate=100,length=1000,fade=95;
- const l=Float32Array.from({length},(_,i)=>.6*Math.sin(i/9)),r=Float32Array.from({length},(_,i)=>.55*Math.cos(i/11));
- const before=[new Float32Array(l),new Float32Array(r)];
- const buffer={sampleRate:rate,length,numberOfChannels:2,getChannelData:i=>[l,r][i]};
- assert.equal(c.crossfadeMainThemeLoop(buffer),.95);
- for(let channel=0;channel<2;channel++){
-  const out=[l,r][channel],old=before[channel];
-  assert.deepEqual(out.slice(0,length-fade),old.slice(0,length-fade));
-  assert.equal(out[length-fade],old[length-fade]);
-  assert.equal(out[length-1],old[fade-1]);
-  assert.equal(out[fade]-out[length-1],old[fade]-old[fade-1]);
-  const i=47,phase=Math.PI/2*i/(fade-1);
-  assert.ok(Math.abs(out[length-fade+i]-(old[length-fade+i]*Math.cos(phase)+old[i]*Math.sin(phase)))<1e-6);
-  assert.ok(out.every(x=>Math.abs(x)<=.85));
+const script=html.match(/<script id="app-background-music-script">([\s\S]*?)<\/script>/)[1];
+function makeHarness(){
+ const requests=[],nodes=[],values=new Map(),events=new Map();
+ const stub={setAttribute(){},addEventListener(){},querySelectorAll(){return []},hidden:true,style:{}};
+ let delay=null;
+ const ctx={state:'running',currentTime:1,destination:{},resume:async()=>{ctx.state='running'},suspend:async()=>{ctx.state='suspended'},decodeAudioData:(bytes,ok)=>ok({duration:40,sampleRate:100,length:4000,numberOfChannels:1,getChannelData:()=>new Float32Array(4000)}),createBufferSource(){const node={connect(){},disconnect(){},start(_,offset){this.offset=offset},stop(){this.stopped=true}};nodes.push(node);return node},createGain(){return {connect(){},disconnect(){},gain:{setValueAtTime(){},setTargetAtTime(){},cancelScheduledValues(){}}}}};
+ const c=vm.createContext({AbortController,window:{AudioContext:function(){return ctx},addEventListener(){}},localStorage:{getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)},document:{getElementById:()=>stub,addEventListener:(k,v)=>events.set(k,v),querySelectorAll:()=>[],hidden:false},fetch:async url=>{requests.push(url);if(delay)await delay;return {ok:true,arrayBuffer:async()=>new ArrayBuffer(16)}},setTimeout:()=>{},showToast:()=>{}});
+ vm.runInContext(script,c);return {c,ctx,requests,nodes,values,get music(){return vm.runInContext('appMusic',c)},run:s=>vm.runInContext(s,c),hold(p){delay=p}};
+}
+test('three exact user-supplied repo assets are present and no network request before opt-in',()=>{
+ const h=makeHarness(),tracks=h.run('APP_MUSIC_TRACKS');
+ assert.equal(h.requests.length,0);assert.equal(h.music.enabled,false);
+ assert.deepEqual(Array.from(tracks,t=>t.label),['Horizon','Sunlight','Leagues North']);
+ for(const track of tracks){
+  const path=decodeURIComponent(track.url.split('?')[0]);
+  const staged=new URL('../'+path,import.meta.url);
+  const asset=readFileSync(existsSync(staged)?staged:new URL('../../'+path,import.meta.url));
+  assert.ok(asset.length>100000);assert.ok(asset.subarray(0,3).toString()==='ID3'||asset[0]===0xff);
  }
 });
-test('pause and resume retain the correct position even after overlapping multiple loops',()=>{
- const c=vm.createContext({});vm.runInContext(extract('mainThemePlaybackOffset'),c);
- assert.equal(c.mainThemePlaybackOffset(0,.5,33.3,.95),.5);
- assert.ok(Math.abs(c.mainThemePlaybackOffset(32.8,1,33.3,.95)-1.45)<1e-9);
- assert.ok(Math.abs(c.mainThemePlaybackOffset(32.8,33.35,33.3,.95)-1.45)<1e-9);
- assert.match(html,/source.loopStart=appMusic.loopStart;source.loopEnd=buffer.duration/);
+test('muted selection persists without downloading, playing, or changing mute',async()=>{
+ const h=makeHarness();h.run("selectAppMusicTrack('sunlight')");
+ assert.equal(h.music.track.id,'sunlight');assert.equal(h.music.enabled,false);assert.equal(h.requests.length,0);
+ assert.equal(h.values.get('pokeroulette.music.track.v1'),'sunlight');
+ assert.equal(h.run('savedAppMusicTrack().id'),'sunlight');
+ await h.run('toggleAppMusic()');assert.equal(h.requests[0],'assets/audio/Sunlight.mp3?v=1');
+ assert.equal(h.music.source.loop,true);assert.ok(h.music.source.loopEnd<h.music.buffer.duration);
+ h.run('stopAppMusic()');await h.run('toggleAppMusic()');assert.equal(h.requests.length,1);
 });
-
- test('equal-power overlap keeps a constant combined gain for independent audio layers',()=>{
- const c=vm.createContext({});vm.runInContext(extract('crossfadeMainThemeLoop'),c);
- const rate=100,length=1000,fade=95,a=new Float32Array(length),b=new Float32Array(length);
- a.fill(.5,length-fade);b.fill(.5,0,fade);
- const buffer={sampleRate:rate,length,numberOfChannels:2,getChannelData:i=>[a,b][i]};
- c.crossfadeMainThemeLoop(buffer);
- for(let i=length-fade;i<length;i++)assert.ok(Math.abs(a[i]**2+b[i]**2-.25)<1e-6);
- });
+test('playing track switch stops previous source and only the latest selection may start',async()=>{
+ const h=makeHarness();await h.run('toggleAppMusic()');const first=h.music.source;
+ let release;h.hold(new Promise(r=>release=r));
+ h.run("selectAppMusicTrack('sunlight')");h.run("selectAppMusicTrack('leagues-north')");
+ assert.ok(first.stopped);assert.equal(h.music.track.id,'leagues-north');
+ release();await new Promise(r=>setImmediate(r));
+ assert.equal(h.music.loadedTrack,'leagues-north');assert.equal(h.nodes.length,2);assert.equal(h.music.source,h.nodes[1]);
+ assert.equal(h.requests.at(-1),'assets/audio/Leagues%20North.mp3?v=1');
+ h.run('stopAppMusic()');assert.equal(h.music.enabled,false);
+});
+test('music retries a failed request and does not autoplay after reload',async()=>{
+ const h=makeHarness();h.run("fetch=async()=>({ok:false})");await h.run('toggleAppMusic()');
+ assert.equal(h.music.enabled,false);assert.equal(h.music.bufferPromise,null);
+ h.run("fetch=async()=>({ok:true,arrayBuffer:async()=>new ArrayBuffer(16)})");await h.run('toggleAppMusic()');
+ assert.ok(h.music.source);assert.equal(makeHarness().music.enabled,false);
+});
+test('crossfade joins exact adjacent sample and excludes trimmed original quiet outro',()=>{
+ const h=makeHarness(),rate=100,length=1000,head=10,end=900,fade=120;
+ const l=Float32Array.from({length},(_,i)=>.6*Math.sin(i/9)),old=new Float32Array(l);
+ h.c.buffer={sampleRate:rate,length,numberOfChannels:1,getChannelData:()=>l};
+ assert.equal(h.run('crossfadeMainThemeLoop(buffer,1.2,.1,9)'),1.3);
+ assert.deepEqual(l.slice(0,end-fade),old.slice(0,end-fade));
+ assert.deepEqual(l.slice(end),old.slice(end));
+ assert.equal(l[end-1],old[head+fade-1]);assert.equal(l[head+fade]-l[end-1],old[head+fade]-old[head+fade-1]);
+ const i=50,phase=Math.PI/2*i/(fade-1);
+ assert.ok(Math.abs(l[end-fade+i]-(old[end-fade+i]*Math.cos(phase)+old[head+i]*Math.sin(phase)))<1e-6);
+});
+test('loop offset and dock controls preserve independent battle sound',()=>{
+ const h=makeHarness();
+ assert.ok(Math.abs(h.run('mainThemePlaybackOffset(32.8,1,33.3,.95)')-1.45)<1e-9);
+ assert.match(html,/<button type="button" id="appMusicToggle" aria-pressed="false"/);
+ assert.match(html,/<button type="button" id="appMusicSelect"/);
+ assert.match(script,/source.loopStart=appMusic.loopStart;source.loopEnd=appMusic.loopEnd/);
+ assert.match(script,/battleModal'\)\?\.style.display==='flex' \? .095 : .23/);
+ assert.doesNotMatch(script,/https?:\/\//);
+});

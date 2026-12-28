@@ -5451,10 +5451,22 @@ body.main-search-focused #sList li{min-height:44px;padding:5px 12px}
 body.main-search-focused #sList .suggestion-pokemon-sprite{width:32px;height:32px;flex-basis:32px}
 </style>
 <style id="app-background-music">
-/* Small transparent control travels with the floating dock, not the page. */
+/* Floating controls travel with the dock, not the page. */
+#appMusicControls{position:absolute;right:3px;bottom:calc(100% + 8px);display:flex;align-items:center;gap:4px;pointer-events:auto;z-index:3}
+#appMusicSelect{display:grid;place-items:center;width:24px;height:30px;border-radius:14px;border:1px solid rgba(180,195,215,.26);background:rgba(22,30,47,.25);color:#aab8cc;padding:0;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#appMusicSelect svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#appMusicSelect[aria-expanded="true"]{color:#4ade80;border-color:rgba(74,222,128,.58)}
+#appMusicSelect:focus-visible,#appMusicMenu button:focus-visible{outline:2px solid #4ade80;outline-offset:2px}
+#appMusicMenu{position:absolute;right:0;bottom:calc(100% + 7px);width:156px;padding:6px;border-radius:13px;border:1px solid rgba(180,195,215,.28);background:rgba(19,26,40,.94);box-shadow:0 5px 18px #0005;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#d7e0ec}
+#appMusicMenu[hidden]{display:none!important}
+#appMusicMenu .music-menu-title{padding:4px 8px;font-size:10px;text-align:center;color:#aab8cc;letter-spacing:.035em}
+#appMusicMenu [data-music-track]{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;min-height:32px;background:transparent;border:0;color:inherit;font:inherit;font-size:12px;padding:6px 8px;border-radius:7px;text-align:left;cursor:pointer;white-space:nowrap}
+#appMusicMenu [aria-checked="true"]{background:rgba(74,222,128,.12);color:#4ade80}
+#appMusicMenu .music-track-check{visibility:hidden;font-size:15px}
+#appMusicMenu [aria-checked="true"] .music-track-check{visibility:visible}
 .hub{position:relative}
 #appMusicToggle{
-  position:absolute;right:3px;bottom:calc(100% + 8px);width:32px;height:32px;
+  width:32px;height:32px;flex:0 0 32px;
   display:grid;place-items:center;border-radius:50%;border:1px solid rgba(180,195,215,.26);
   background:rgba(22,30,47,.19);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
   color:#aab8cc;cursor:pointer;padding:0;pointer-events:auto;
@@ -5468,16 +5480,17 @@ body.main-search-focused #sList .suggestion-pokemon-sprite{width:32px;height:32p
 #appMusicToggle:active{transform:scale(.94)}
 #appMusicToggle:focus-visible{outline:2px solid #4ade80;outline-offset:3px}
 /* Leave keyboard search, nested previews and card selection sheets unobstructed. */
-body.main-search-focused #appMusicToggle,body.account-auth-focused #appMusicToggle,
-body.smart-search-preview-active #appMusicToggle,
-body:has(#tcgZoomModal[style*="display: flex"]) #appMusicToggle,
-body:has(#dexCardsModal[style*="display: flex"]) #appMusicToggle,
-body:has(#battleModal.battle-editing) #appMusicToggle,
-body:has(#battleOwnedOverlay:not([hidden])) #appMusicToggle,
-body:has(#smartSearchOverlay) #appMusicToggle{visibility:hidden;pointer-events:none}
+body.main-search-focused  #appMusicControls,body.account-auth-focused  #appMusicControls,
+body.smart-search-preview-active  #appMusicControls,
+body:has(#tcgZoomModal[style*="display: flex"])  #appMusicControls,
+body:has(#dexCardsModal[style*="display: flex"])  #appMusicControls,
+body:has(#battleModal.battle-editing)  #appMusicControls,
+body:has(#battleOwnedOverlay:not([hidden]))  #appMusicControls,
+body:has(#smartSearchOverlay)  #appMusicControls{visibility:hidden;pointer-events:none}
 @media (orientation:landscape) and (min-width:600px){
- #appMusicToggle{right:calc(100% + 7px);bottom:0;width:30px;height:30px}
- #appMusicToggle svg{width:15px;height:15px}
+  #appMusicControls{right:calc(100% + 7px);bottom:0}
+ #appMusicToggle{width:30px;height:30px;flex-basis:30px}
+  #appMusicToggle svg{width:15px;height:15px}
 }
 @media(prefers-reduced-motion:reduce){#appMusicToggle{transition:none}}
 </style>
@@ -5636,9 +5649,18 @@ body:has(#smartSearchOverlay) #appMusicToggle{visibility:hidden;pointer-events:n
  <div class="hub-outer-wrap">
   <div class="hub">
     <span class="dock-selection-highlight" aria-hidden="true"></span>
+    <div id="appMusicControls">
+      <button type="button" id="appMusicSelect" aria-label="Choose soundtrack" aria-expanded="false" aria-controls="appMusicMenu" title="Choose soundtrack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
     <button type="button" id="appMusicToggle" aria-pressed="false" aria-label="Turn background music on" title="Turn background music on">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="app-music-waves" d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/><path class="app-music-slash" d="m4 3 16 18"/></svg>
     </button>
+      <div id="appMusicMenu" role="menu" aria-label="Soundtrack" hidden>
+        <div class="music-menu-title" aria-hidden="true">Soundtrack</div>
+        <button type="button" role="menuitemradio" aria-checked="true" data-music-track="horizon">Horizon<span class="music-track-check" aria-hidden="true">✓</span></button>
+        <button type="button" role="menuitemradio" aria-checked="false" data-music-track="sunlight">Sunlight<span class="music-track-check" aria-hidden="true">✓</span></button>
+        <button type="button" role="menuitemradio" aria-checked="false" data-music-track="leagues-north">Leagues North<span class="music-track-check" aria-hidden="true">✓</span></button>
+      </div>
+    </div>
 
     <div class="hub-item-wrap">
       <button class="btn-hub" data-hub-modal="accountModal" onclick="navigateHub('accountModal')" title="Account" id="btnAccount">
@@ -30017,28 +30039,37 @@ html body #battleOwnedOverlay .battle-roster-scroll-wrap { padding-left:0!import
 
 
 <script id="app-background-music-script">
-// The supplied main theme is a local MP3, edited to 90% tempo without
-// changing pitch. The AudioBuffer loops without a network player or ads.
-const APP_MAIN_THEME_URL='assets/audio/main-theme.mp3?v=1';
-const appMusic={enabled:false,context:null,buffer:null,bufferPromise:null,source:null,gain:null,offset:0,startedAt:0,request:0,loopStart:0};
-// Overlap the supplied track's ending with its own intro. At 90% tempo
-// the previous 1.5s loop point landed in a nearly silent rest in the intro.
-// 0.95s lands on continuous audio, and equal-power gains avoid a midpoint
-// loudness dip. The final blended sample is the intro's adjacent sample;
-// a single native looping AudioBufferSourceNode never stops or restarts.
-function crossfadeMainThemeLoop(buffer,seconds=.95){
-  const fadeFrames=Math.min(Math.round(seconds*buffer.sampleRate),Math.floor(buffer.length/3));
-  if(fadeFrames<2)return 0;
-  const tail=buffer.length-fadeFrames,last=fadeFrames-1;
+// Exact user-uploaded audio; only the selected recording is downloaded/decoded.
+// Trim the quiet lead-ins/outros and overlap each track's own intro and tail.
+const APP_MUSIC_TRACKS=Object.freeze([
+  {id:'horizon',label:'Horizon',url:'assets/audio/Horizon.mp3?v=1',start:0,trim:2.8,fade:2},
+  {id:'sunlight',label:'Sunlight',url:'assets/audio/Sunlight.mp3?v=1',start:.08,trim:2.74,fade:1},
+  {id:'leagues-north',label:'Leagues North',url:'assets/audio/Leagues%20North.mp3?v=1',start:.12,trim:2.6,fade:3.95}
+]);
+const APP_MUSIC_TRACK_KEY='pokeroulette.music.track.v1';
+function savedAppMusicTrack(){
+  try{return APP_MUSIC_TRACKS.find(t=>t.id===localStorage.getItem(APP_MUSIC_TRACK_KEY))||APP_MUSIC_TRACKS[0];}
+  catch(_){return APP_MUSIC_TRACKS[0];}
+}
+const appMusic={enabled:false,context:null,buffer:null,bufferPromise:null,source:null,gain:null,offset:0,startedAt:0,request:0,loopStart:0,loopEnd:0,track:savedAppMusicTrack(),loadedTrack:null,controller:null};
+appMusic.offset=appMusic.track.start;
+// Equal-power overlap, with an exact adjacent sample at the wrap. A single
+// native looping buffer source eliminates the network/player restart gap.
+function crossfadeMainThemeLoop(buffer,seconds=.95,startSeconds=0,endSeconds=buffer.length/buffer.sampleRate){
+  const rate=buffer.sampleRate,head=Math.max(0,Math.min(buffer.length-2,Math.round(startSeconds*rate)));
+  const end=Math.max(head+2,Math.min(buffer.length,Math.round(endSeconds*rate)));
+  const fadeFrames=Math.min(Math.round(seconds*rate),Math.floor((end-head)/3));
+  if(fadeFrames<2)return head/rate;
+  const tail=end-fadeFrames,last=fadeFrames-1;
   for(let channel=0;channel<buffer.numberOfChannels;channel++){
     const samples=buffer.getChannelData(channel);
     for(let i=1;i<last;i++){
       const phase=(Math.PI/2)*i/last;
-      samples[tail+i]=samples[tail+i]*Math.cos(phase)+samples[i]*Math.sin(phase);
+      samples[tail+i]=samples[tail+i]*Math.cos(phase)+samples[head+i]*Math.sin(phase);
     }
-    samples[buffer.length-1]=samples[last];
+    samples[end-1]=samples[head+last];
   }
-  return fadeFrames/buffer.sampleRate;
+  return (head+fadeFrames)/rate;
 }
 function mainThemePlaybackOffset(offset,elapsed,duration,loopStart){
   const position=offset+Math.max(0,elapsed);
@@ -30046,14 +30077,27 @@ function mainThemePlaybackOffset(offset,elapsed,duration,loopStart){
   const loopLength=duration-loopStart;
   return loopLength>0?loopStart+(position-duration)%loopLength:0;
 }
-function loadMainThemeBuffer(ctx){
-  if(appMusic.buffer)return Promise.resolve(appMusic.buffer);
-  if(appMusic.bufferPromise)return appMusic.bufferPromise;
-  const pending=fetch(APP_MAIN_THEME_URL,{cache:'force-cache'}).then(response=>{
+function resetAppMusicBuffer(){
+  appMusic.controller?.abort();appMusic.controller=null;
+  appMusic.buffer=null;appMusic.bufferPromise=null;appMusic.loadedTrack=null;
+  appMusic.offset=appMusic.track.start;appMusic.loopStart=0;appMusic.loopEnd=0;
+}
+function loadMainThemeBuffer(ctx,track=appMusic.track){
+  if(appMusic.buffer&&appMusic.loadedTrack===track.id)return Promise.resolve(appMusic.buffer);
+  if(appMusic.bufferPromise&&appMusic.loadedTrack===track.id)return appMusic.bufferPromise;
+  appMusic.controller?.abort();
+  const controller=new AbortController();
+  appMusic.controller=controller;appMusic.loadedTrack=track.id;
+  const pending=fetch(track.url,{cache:'force-cache',signal:controller.signal}).then(response=>{
     if(!response.ok)throw Error('Theme audio unavailable');
     return response.arrayBuffer();
   }).then(bytes=>new Promise((resolve,reject)=>ctx.decodeAudioData(bytes,resolve,reject))).then(buffer=>{
-    if(appMusic.context===ctx){appMusic.loopStart=crossfadeMainThemeLoop(buffer);appMusic.buffer=buffer;}
+    if(appMusic.context===ctx&&appMusic.track.id===track.id&&appMusic.controller===controller){
+      const endFrames=Math.max(2,buffer.length-Math.round(track.trim*buffer.sampleRate));
+      appMusic.loopEnd=endFrames/buffer.sampleRate;
+      appMusic.loopStart=crossfadeMainThemeLoop(buffer,track.fade,track.start,appMusic.loopEnd);
+      appMusic.buffer=buffer;
+    }
     return buffer;
   }).finally(()=>{if(appMusic.bufferPromise===pending)appMusic.bufferPromise=null;});
   appMusic.bufferPromise=pending;
@@ -30062,11 +30106,21 @@ function loadMainThemeBuffer(ctx){
 function paintAppMusicToggle(){
   const button=document.getElementById('appMusicToggle');if(!button)return;
   button.setAttribute('aria-pressed',String(appMusic.enabled));
-  const label=appMusic.enabled?'Turn background music off':'Turn background music on';
+  const label=(appMusic.enabled?'Mute ':'Play ')+appMusic.track.label;
   button.setAttribute('aria-label',label);button.title=label;
+  const selector=document.getElementById('appMusicSelect');
+  if(selector){selector.setAttribute('aria-label','Choose soundtrack: '+appMusic.track.label);selector.title='Choose soundtrack: '+appMusic.track.label;}
+  document.querySelectorAll('#appMusicMenu [data-music-track]').forEach(row=>{
+    const selected=row.dataset.musicTrack===appMusic.track.id;
+    row.setAttribute('aria-checked',String(selected));
+  });
+}
+function setAppMusicMenu(open){
+  const menu=document.getElementById('appMusicMenu'),selector=document.getElementById('appMusicSelect');
+  if(!menu||!selector)return;
+  menu.hidden=!open;selector.setAttribute('aria-expanded',String(open));
 }
 function appMusicVolume(){
-  // Soften the theme in Battle without affecting the separate battle SFX switch.
   return document.getElementById('battleModal')?.style.display==='flex' ? .095 : .23;
 }
 function syncAppMusicVolume(){
@@ -30076,36 +30130,37 @@ function syncAppMusicVolume(){
     appMusic.gain.gain.setTargetAtTime(appMusicVolume(),now,.08);
   }
 }
-function stopAppMusic(){
+function stopAppMusic(suspend=true){
   appMusic.enabled=false;++appMusic.request;
   const ctx=appMusic.context,source=appMusic.source,gain=appMusic.gain;
   if(ctx&&source&&gain){
     const now=ctx.currentTime;
-    appMusic.offset=mainThemePlaybackOffset(appMusic.offset,now-appMusic.startedAt,appMusic.buffer.duration,appMusic.loopStart);
+    appMusic.offset=mainThemePlaybackOffset(appMusic.offset,now-appMusic.startedAt,appMusic.loopEnd,appMusic.loopStart);
     gain.gain.cancelScheduledValues(now);
     gain.gain.setTargetAtTime(0,now,.025);
     try{source.stop(now+.14);}catch(_){}
   }
   appMusic.source=null;appMusic.gain=null;paintAppMusicToggle();
-  if(ctx)setTimeout(()=>{if(!appMusic.enabled&&ctx.state==='running')ctx.suspend().catch(()=>{});},180);
+  if(suspend&&ctx)setTimeout(()=>{if(!appMusic.enabled&&ctx.state==='running')ctx.suspend().catch(()=>{});},180);
 }
 async function toggleAppMusic(){
+  setAppMusicMenu(false);
   if(appMusic.enabled){stopAppMusic();return;}
-  const request=++appMusic.request;
+  const request=++appMusic.request,track=appMusic.track;
   appMusic.enabled=true;paintAppMusicToggle();
   try{
     const AudioCtor=window.AudioContext||window.webkitAudioContext;
     if(!AudioCtor)throw Error('Audio not supported');
     if(!appMusic.context||appMusic.context.state==='closed'){
-      appMusic.context=new AudioCtor();appMusic.buffer=null;appMusic.bufferPromise=null;appMusic.offset=0;appMusic.loopStart=0;
+      appMusic.context=new AudioCtor();resetAppMusicBuffer();
     }
     const ctx=appMusic.context;
-    // Unmute/resume synchronously in the user's tap, including iOS Home Screen.
+    // Resume synchronously from the user's tap (including iOS Home Screen).
     const resumed=ctx.state==='running'?Promise.resolve():ctx.resume();
-    const [,buffer]=await Promise.all([resumed,loadMainThemeBuffer(ctx)]);
-    if(!appMusic.enabled||appMusic.request!==request||appMusic.context!==ctx)return;
+    const [,buffer]=await Promise.all([resumed,loadMainThemeBuffer(ctx,track)]);
+    if(!appMusic.enabled||appMusic.request!==request||appMusic.context!==ctx||appMusic.track.id!==track.id)return;
     const source=ctx.createBufferSource(),gain=ctx.createGain();
-    source.buffer=buffer;source.loop=true;source.loopStart=appMusic.loopStart;source.loopEnd=buffer.duration;
+    source.buffer=buffer;source.loop=true;source.loopStart=appMusic.loopStart;source.loopEnd=appMusic.loopEnd;
     gain.gain.setValueAtTime(0,ctx.currentTime);
     gain.gain.setTargetAtTime(appMusicVolume(),ctx.currentTime,.07);
     source.connect(gain);gain.connect(ctx.destination);
@@ -30117,14 +30172,32 @@ async function toggleAppMusic(){
     if(request===appMusic.request){stopAppMusic();showToast('Unable to start music. Tap the sound icon to retry.','warning');}
   }
 }
+function selectAppMusicTrack(id){
+  const track=APP_MUSIC_TRACKS.find(t=>t.id===id);
+  setAppMusicMenu(false);
+  if(!track||track.id===appMusic.track.id)return;
+  const wasEnabled=appMusic.enabled;
+  if(wasEnabled)stopAppMusic(false);
+  appMusic.track=track;resetAppMusicBuffer();
+  try{localStorage.setItem(APP_MUSIC_TRACK_KEY,track.id);}catch(_){}
+  paintAppMusicToggle();
+  // Changing the selection while muted never starts playback.
+  if(wasEnabled)toggleAppMusic();
+}
 document.getElementById('appMusicToggle')?.addEventListener('click',toggleAppMusic);
+document.getElementById('appMusicSelect')?.addEventListener('click',()=>setAppMusicMenu(document.getElementById('appMusicMenu').hidden));
+document.getElementById('appMusicMenu')?.addEventListener('click',event=>{
+  const row=event.target.closest('[data-music-track]');if(row)selectAppMusicTrack(row.dataset.musicTrack);
+});
+document.addEventListener('pointerdown',event=>{if(!event.target.closest('#appMusicControls'))setAppMusicMenu(false);});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!document.getElementById('appMusicMenu')?.hidden){setAppMusicMenu(false);document.getElementById('appMusicSelect')?.focus();}});
 const appMusicBattle=document.getElementById('battleModal');
 if(appMusicBattle&&typeof MutationObserver==='function'){
   new MutationObserver(syncAppMusicVolume).observe(appMusicBattle,{attributes:true,attributeFilter:['style']});
 }
 document.addEventListener('visibilitychange',()=>{
   const ctx=appMusic.context;if(!appMusic.enabled||!ctx)return;
-  if(document.hidden)ctx.suspend().catch(()=>{});
+  if(document.hidden){setAppMusicMenu(false);ctx.suspend().catch(()=>{});}
   else ctx.resume().catch(()=>{});
 });
 window.addEventListener('pagehide',()=>{if(appMusic.enabled)stopAppMusic();});
