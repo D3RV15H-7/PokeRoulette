@@ -9109,6 +9109,23 @@ function isAerodactylGalaxyBaseAlias(card,p) {
   return isReviewedFossilAerodactyl(card) && p?.type === 'holo' && p.foil === 'galaxy' &&
     !p.stamp?.length && !p.subtype && p.size === 'standard';
 }
+// Both printed English Play! Pokémon stamps are independent physical
+// printings: Series Eight left, Nine right (TCGplayer 671743 and 704471).
+function isReviewedBlackBoltZekrom34(card) {
+  const id=String(card?._tcgDexDetailId||card?.id||'').toLowerCase();
+  const n=String(card?.number||card?.localId||'').split('/')[0];
+  return /^(?:sv10\.5b|zsv10pt5)-0*34$/.test(id)&&/^0*34$/.test(n)&&card?.name==='Zekrom ex'&&
+    (!card.language||/^en(?:glish|[-_]|$)/i.test(card.language));
+}
+function reviewedBlackBoltZekromOptions(card) {
+  if(!isReviewedBlackBoltZekrom34(card))return null;
+  const base=normaliseNamedPrinting({type:'holo'}),exp=normaliseNamedPrinting({type:'holo',stamp:['set-logo']});
+  const stamps=['left-stamp','right-stamp'].map((subtype,i)=>{
+    const printing=normaliseNamedPrinting({type:'holo',subtype,stamp:['player-rewards-program']});
+    return {key:namedVariantKey(printing),label:'Stamp (Play! Pokémon) · '+(i?'Right':'Left'),printing};
+  });
+  return [{key:'standard',label:'Holo',printing:base},{key:namedVariantKey(exp),label:'Stamp (Expansion Card)',printing:exp},...stamps];
+}
 function isExcludedReviewedVariantPrinting(card, printing) {
   if (!printing) return false;
   const n = reviewedJungleVariantNumber(card);
@@ -9119,7 +9136,18 @@ function isExcludedReviewedVariantPrinting(card, printing) {
   // Pokémon. Keep historical ownership keys while excluding this exact stamp.
   // Verified Wally's Compassion MEG 132, Zekrom ex BLK 034, Iris's
   // Fighting Spirit JTG 149. Ordinary Ultra Ball cards and UK League remain.
-  if (tokens.includes('ultra-ball-league')) return true;
+  if (tokens.includes('ultra-ball-league') || tokens.includes('great-ball-league')) return true;
+  // The two numbered 2025 Black Bolt Card Gym event prints and 2026 MEP
+  // Game On reward are Asia-exclusive. Do not suppress older UK Gym stamps.
+  const exactId=String(card?._tcgDexDetailId||card?.id||'').toLowerCase();
+  const num=String(card?.number||card?.localId||'').split('/')[0];
+  if(tokens.includes('gym-challenge')&&
+     (/^(?:sv10\.5b|zsv10pt5)-0*31$/.test(exactId)&&/^0*31$/.test(num)&&card?.name==='Eelektrik'||
+      /^(?:sv10\.5b|zsv10pt5)-0*79$/.test(exactId)&&/^0*79$/.test(num)&&card?.name==='Air Balloon'))return true;
+  if(tokens.includes('game-on')&&exactId==='mep-120'&&num==='120'&&card?.name==='Celebratory Fanfare')return true;
+  // A generic saved Play! stamp does not identify left versus right.
+  // Retain that saved key but never assign it to a guessed exact printing.
+  if(typeof isReviewedBlackBoltZekrom34==='function'&&isReviewedBlackBoltZekrom34(card)&&printing.stamp?.join()==='player-rewards-program'&&!printing.subtype)return true;
   // Trick or Trade has its own dedicated collection sets. Suppress duplicate
   // stamped rows on the original expansion, but leave all saved keys intact.
   if (tokens.some(t => /^(?:trick-or-trade|halloween)(?:-(?:stamp|20\d{2}))*$/i.test(String(t||'')))) {
@@ -9228,6 +9256,7 @@ function reviewedGenerationsOptions(card){
 function getNamedCardVariantDefinitions(card) {
   const generations=typeof reviewedGenerationsOptions==='function' && reviewedGenerationsOptions(card); if(generations)return generations;
   if (!card) return [];
+  const zekrom=typeof reviewedBlackBoltZekromOptions==='function'&&reviewedBlackBoltZekromOptions(card);if(zekrom)return zekrom;
   const reviewedOptions = getReviewedWizardsPrintingOptions(card) || getReviewedFossilAerodactylOptions(card) || getReviewedFossilZapdosOptions(card);
   if (reviewedOptions) return reviewedOptions;
   const lateBlackWhiteOptions=typeof getReviewedLateBlackWhiteOptions==='function' && getReviewedLateBlackWhiteOptions(card);
@@ -9309,12 +9338,10 @@ function getNamedCardVariantDefinitions(card) {
     printing:normaliseNamedPrinting({type:'holo'}),requiresExactBaseQuote:true}];
 
   // The default photo has always represented the Ace Trainer reward.
-  // The Asian Game On release is distinct; a plain Holo isn't documented.
+  // The Asian Game On release is outside the UK checklist; no plain Holo is documented.
   if (typeof isMepCelebratoryFanfare120 === 'function' && isMepCelebratoryFanfare120(card)) {
     const ace = normaliseNamedPrinting({type:'holo',stamp:['ace-trainer']});
-    const game = normaliseNamedPrinting({type:'holo',stamp:['game-on']});
-    return [{key:'standard',label:'Stamp (Ace Trainer)',printing:ace,requiresExactBaseQuote:true},
-      {key:namedVariantKey(game),label:'Stamp (Game On)',printing:game}];
+    return [{key:'standard',label:'Stamp (Ace Trainer)',printing:ace,requiresExactBaseQuote:true}];
   }
   const exactMepId = String(card._tcgDexDetailId || card.id || '').toLowerCase();
   if (exactMepId === 'mep-093' && /^0*93$/.test(String(card.number || card.localId || '')) &&
@@ -9425,7 +9452,7 @@ function getNamedCardVariantDefinitions(card) {
   detailed = detailed.filter(p => !isMissingExpansionSymbolPrinting(p) && !isUnsupportedPlainPrinting(card, p) && !(stampedBoosterReverse && isExDeltaSpeciesReverseAlias(p)));
   // Exclude seasonal duplicates before choosing the green base so a
   // late shared-price row cannot be mistaken for the original base printing.
-  detailed = detailed.filter(p => ![p.subtype,...p.stamp].some(t=>/^(?:trick-or-trade|halloween)(?:-(?:stamp|20\d{2}))*$/i.test(String(t||'')) || t==='ultra-ball-league') ||
+  detailed = detailed.filter(p => ![p.subtype,...p.stamp].some(t=>/^(?:trick-or-trade|halloween)(?:-(?:stamp|20\d{2}))*$/i.test(String(t||'')) || ['ultra-ball-league','great-ball-league','gym-challenge','game-on'].includes(t)) ||
     !isExcludedReviewedVariantPrinting(card,p));
   if (wStamp) detailed = detailed.filter(p => !isWStampPrinting(p));
   if (jungleNumber) detailed = detailed.filter(p => !isExcludedReviewedVariantPrinting(card,p))
@@ -9594,6 +9621,7 @@ function getAvailableSetCardVariants(card) {
   let definitions = getNamedCardVariantDefinitions(card).filter(option =>
     !isExcludedJumboVariantOption(option) && !isMissingSymbolSetVariant(option) &&
     !isExcludedReviewedVariantPrinting(card, option.printing || decodeNamedVariantKey(option.key)));
+  if (typeof reviewedBlackBoltZekromOptions==='function' && reviewedBlackBoltZekromOptions(card)) return definitions;
   if (typeof reviewedGenerationsOptions==='function' && reviewedGenerationsOptions(card)) return definitions;
   if (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) return definitions;
   if (typeof reviewedRocketReturnsNumber==='function' && reviewedRocketReturnsNumber(card)) return definitions;
@@ -30215,7 +30243,7 @@ paintAppMusicToggle();
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=13"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=58"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=59"></script>
 </body>
 </html>
 

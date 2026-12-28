@@ -294,6 +294,8 @@
     // Only visually verified catalogue fronts for exact promo printings.
     if (typeof value === 'string' &&
         /^https:\/\/tcgplayer-cdn\.tcgplayer\.com\/product\/(?:163858|126198|716202|92415|92416|93183|123630|174489|232764|232767|475984|475992|476009|476015|489300|489306|278705|246275|268709|168212|168213|168246|168247|219066|219067|219106|219107|140165|161463|161464|161465|161466|190940|188320|188321|188322|123183|123185|123187|126176|236076|189838|138127)_in_1000x1000\.jpg$/.test(value)) return value;
+    // Exact BLK 034 left/right Play! Pokémon prize pack fronts.
+    if (typeof value==='string' && /^https:\/\/tcgplayer-cdn\.tcgplayer\.com\/product\/(?:671743|704471)_400w\.jpg$/.test(value)) return value;
     // Exact numbered Black & White booster and deck images.
     if (typeof value === 'string' &&
         /^https:\/\/tcgplayer-cdn\.tcgplayer\.com\/product\/(?:88101_400w|90749_200w|235686_400w|210205_400w)\.jpg$/.test(value)) return value;
@@ -501,6 +503,11 @@
     const lookupKey = String(lookupId).toLowerCase() + ':' + key;
     const jungleEdition = typeof getReviewedJungleEditionPair === 'function' && getReviewedJungleEditionPair(card);
     const p = option.printing || decodeNamedVariantKey(key);
+    if (typeof isReviewedBlackBoltZekrom34==='function' && isReviewedBlackBoltZekrom34(card) &&
+        p?.type==='holo' && !p.foil && p.size==='standard' && p.stamp?.join()==='player-rewards-program') {
+      const product={'left-stamp':671743,'right-stamp':704471}[p.subtype];
+      if(product)return approvedImageUrl('https://tcgplayer-cdn.tcgplayer.com/product/'+product+'_400w.jpg');
+    }
     const pitchDeck=reviewedPitchBlackDeckArtwork(card,p);
     if(pitchDeck)return pitchDeck;
     const jungleScan = jungleEdition && p?.type === 'normal' && p.stamp?.join() === '1st-edition' &&

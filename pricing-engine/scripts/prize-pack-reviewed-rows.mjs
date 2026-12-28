@@ -3,6 +3,10 @@
 // The printed number, pack product ID and finish are verified independently.
 // Keep existing app selection keys; this file does not contain price values.
 export const prizePackReviewedRows = [
+ // BLK 034: visibly distinct left/right Play! stamp scans and exact Series Eight/Nine products.
+ {"id":"sv10.5b-034","set":"sv10.5b","number":"034","printed":"034/086","name":"Zekrom ex","group":22880,"productId":671743,"bucket":"Holofoil","title":"Zekrom ex - 034/086 (Left Stamp)","cm":[864406,6425,"Zekrom ex [Slash | Voltage Burst]",""],"printing":{"type":"holo","foil":"","subtype":"left-stamp","size":"standard","stamp":["player-rewards-program"]}},
+ {"id":"sv10.5b-034","set":"sv10.5b","number":"034","printed":"034/086","name":"Zekrom ex","group":22880,"productId":704471,"bucket":"Holofoil","title":"Zekrom ex - 034/086 (Right Stamp)","cm":[894193,6616,"Zekrom ex [Slash | Voltage Burst]",""],"printing":{"type":"holo","foil":"","subtype":"right-stamp","size":"standard","stamp":["player-rewards-program"]}},
+
  {"id":"me03-012","set":"me03","number":"012","printed":"012/088","name":"Decidueye ex","group":22880,"productId":704410,"bucket":"Holofoil","title":"Decidueye ex - 012/088","cm":[894124,6616,"Decidueye ex [Sniper's Eye | Crushing Arrow]"],"printing":{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["player-rewards-program"]}},
  {"id":"swsh7-16","set":"swsh7","number":"016","printed":"016/203","name":"Eldegoss","group":22880,"productId":475978,"bucket":"Normal","title":"Eldegoss - 016/203","cm":[697069,5204,"Eldegoss [Cotton Lift | Cotton Guard]"],"printing":{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["player-rewards-program"]}},
  {"id":"me03-019","set":"me03","number":"019","printed":"019/088","name":"Dewgong","group":22880,"productId":704411,"bucket":"Normal","title":"Dewgong - 019/088","cm":[894126,6616,"Dewgong [Wash Out | Wave Splash]"],"printing":{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["player-rewards-program"]}},

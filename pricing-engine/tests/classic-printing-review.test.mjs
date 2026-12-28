@@ -150,7 +150,7 @@ test('Fossil Zapdos prices only the UK first edition and the exact Tempest print
  assert.deepEqual(doc.cards['base3-15'].printingQuotes.map(r=>r.quote),[null,null,null,null]);
 });
 
-test('MEP Pikachu keeps Worlds and Winner, hides Game On, and leaves other cards alone',()=>{
+test('MEP Pikachu keeps Worlds and Winner; both verified Asia-only Game On stamps are hidden',()=>{
  const holo={...normal,type:'holo'};
  const worlds=row({...holo,stamp:['world-championships']},{amount:9.77});
  const winner=row({...holo,stamp:['winner']},{amount:78.94});
@@ -163,13 +163,14 @@ test('MEP Pikachu keeps Worlds and Winner, hides Game On, and leaves other cards
  assert.equal(doc.cards[pika.id].quote,worlds.quote);
  assert.deepEqual(doc.cards[fanfare.id].printingQuotes,[game]);
  const range=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b));
- const ctx=vm.createContext({isExcludedCardPrinting:()=>false,normaliseVariantToken:x=>String(x||'')});
+ const ctx=vm.createContext({isExcludedCardPrinting:()=>false,normaliseVariantToken:x=>String(x||''),isMepCelebratoryFanfare120:c=>c?.id==='mep-120'&&c?.name==='Celebratory Fanfare'});
  vm.runInContext(range('function normaliseNamedPrinting(','function variantDisplayName(')+
   range('function exactReviewedClassicNumber(','  const reviewedPromo =')+'\n}',ctx);
  const key=ctx.namedVariantKey(game.printing);
  const saved=new Set([key]);
  assert.equal(ctx.isExcludedReviewedVariantKey(pika,key),true);
- assert.equal(ctx.isExcludedReviewedVariantKey(fanfare,key),false);
+ assert.equal(ctx.isExcludedReviewedVariantKey(fanfare,key),true);
+ assert.deepEqual(Array.from(ctx.getNamedCardVariantDefinitions(fanfare),v=>v.label),['Stamp (Ace Trainer)']);
  assert.deepEqual(Array.from(ctx.getNamedCardVariantDefinitions(pika),v=>v.label),
   ['Stamp (World Championships)','Stamp (Winner)']);
  assert.equal(saved.has(key),true);
