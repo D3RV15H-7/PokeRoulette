@@ -8953,6 +8953,16 @@ function getReviewedSunMoonPrintings(card) {
     return {base:'holo',reverse:false,holoOnly:true,promo:true,baseStamp:'pre-release',labelOnly:true};
   return null;
 }
+function isMep118Preview(card) {
+  return card?._mepUpcomingPreview===true && card.id==='mep-upcoming-118' &&
+    String(card.number)==='118' && card.name==='Mega Rayquaza ex';
+}
+function mepAceTrainerWaitingNotice(card,price,now=Date.now()) {
+  if(!isMepCelebratoryFanfare120(card) || price!=='N/A')return '';
+  return now<Date.parse('2027-02-01T00:00:00Z')
+    ? 'Ace Trainer rewards · Shipping by 31 Jan 2027'
+    : 'Ace Trainer · Price not yet available';
+}
 function isMepCelebratoryFanfare120(card) {
   const id = String(card?._tcgDexDetailId || card?.id || '').toLowerCase();
   const n = String(card?.number || card?.localId || '').split('/')[0].trim();
@@ -10127,6 +10137,9 @@ function zoomDisplayedPrintingPrice(card,key,count){
     Number.isFinite(Number(legacyPrice)) && Number(legacyPrice)>=0 ? '£'+Number(legacyPrice).toFixed(2) : 'N/A');
 }
 function getSetVariantOptionsMarkup(card, zoom = false, options = getAvailableSetCardVariants(card), readOnly = false, links = null, dexView = false) {
+  const waiting=zoom&&typeof mepAceTrainerWaitingNotice==='function'&&
+    mepAceTrainerWaitingNotice(card,zoomDisplayedPrintingPrice(card,'standard',options.length));
+  if(waiting)return '<span class="zoom-variant-notice">'+waiting+'</span>';
   if (isUnreleasedEnglishPromo(card)) {
     const notice = card._mepUpcomingPreview===true ? card._mepUpcomingNotice : isBwPromoArtworkReference(card) ? 'Artwork only · Unreleased' : 'Artwork only · No physical English release';
     return '<span class="zoom-variant-notice">' + notice + '</span>';
@@ -22654,18 +22667,21 @@ async function toggleZoomIllustratorGuide(event){
   stopZoomAutoplay();closeZoomRarityGuide();closeZoomSetTooltip();closeZoomSetDetails();
   zoomIllustratorCard=card;
   variants.setAttribute('data-illustrator-open','');variants.setAttribute('inert','');
-  guide.hidden=false;name.textContent='Loading illustrator…';source.textContent='';source.hidden=true;button.hidden=true;
+  const knownPreview=typeof isMep118Preview==='function'&&isMep118Preview(card)
+    ? {id:'mep-118',setId:'mep',number:'118',name:'Mega Rayquaza ex',artist:'5ban Graphics',source:'verified-promo-preview'} : null;
+  guide.hidden=false;name.textContent=knownPreview?.artist||'Loading illustrator…';source.textContent='';source.hidden=true;button.hidden=true;
   document.getElementById('tcgZoomMeta')?.setAttribute('aria-expanded','true');
   try{
     const index=await loadPublishedCardIllustrators();
     if(zoomIllustratorCard!==card||currentCardsList[currentZoomIndex]!==card)return;
-    const row=resolvePublishedCardIllustrator(card,index);
+    const row=knownPreview||resolvePublishedCardIllustrator(card,index);
     zoomIllustratorRecord=row;
     name.textContent=row?.artist||'Illustrator credit not available';
     source.textContent='';source.hidden=true; // Credits remain in the backing references, not this panel.
     button.hidden=!row;
   }catch(_){
     if(zoomIllustratorCard!==card||currentCardsList[currentZoomIndex]!==card)return;
+    if(knownPreview){name.textContent=knownPreview.artist;source.textContent='';source.hidden=true;return;}
     name.textContent='Illustrator data unavailable';source.textContent='Tap the card number again to retry.';source.hidden=false;
   }
 }
@@ -23086,7 +23102,7 @@ function renderZoomCardMeta(container,card,rarityAction){
   if(!container)return;
   const number=document.createElement('span');
   number.className='tcg-zoom-meta-number';
-  const unreleased=isUnreleasedEnglishPromo(card);
+  const unreleased=isUnreleasedEnglishPromo(card)&&!(typeof isMep118Preview==='function'&&isMep118Preview(card));
   number.textContent=`#${getCardDisplayNumber(card)}${unreleased?' · Unreleased':''}`;
   container.replaceChildren(number);
   if(typeof zoomIllustratorCard!=='undefined'&&zoomIllustratorCard&&zoomIllustratorCard!==card)closeZoomIllustratorGuide();
