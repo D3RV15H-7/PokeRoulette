@@ -21,14 +21,16 @@ test('restore the exact prior viewport before returning from a hidden SmartSearc
  ctx.smartSearchCardNodes.clear();ctx.smartApplyResultsPosition(list,state);assert.equal(list.scrollTop,647);
 });
 test('return state is saved before staging the preview and restored without hiding search',()=>{
- const render=extract('smartSearchRender'),restore=extract('smartRestoreResults'),close=extract('smartSearchClose');
- assert.match(render,/smartSearchReturnPosition=smartCaptureResultsPosition\(list,key\);\s*smartSearchReturn=true;[\s\S]*?smartSetPreviewUnderlay\(overlay,true\)/);
+ const render=extract('smartSearchRender'),restore=extract('smartRestoreResults'),close=extract('smartSearchClose'),open=extract('smartOpenGallery');
+ assert.match(open,/smartSearchReturnPosition=smartCaptureResultsPosition\(list,key\);[\s\S]*?smartSearchReturn=true;[\s\S]*?smartSetPreviewUnderlay\(overlay,true\)/);
  assert.doesNotMatch(render,/overlay.style.display='none'/);
- assert.match(render,/openTcgZoom\(index,false,img\)/);
+ assert.match(open,/openTcgZoom\(index,false,img\)/);
+ assert.doesNotMatch(open,/openModal\(|openTcgSet\(/);
  assert.match(render,/if \(!list\|\|smartSearchReturn\) return/);
  assert.match(render,/if\(index>=smartSearchLimit\)smartSearchLimit=Math.ceil/);
  assert.match(restore,/const position=smartSearchReturnPosition/);
- assert.match(restore,/closeModal\(null,'setsModal',true\);[\s\S]*smartSetPreviewUnderlay\(overlay,false\);[\s\S]*smartSearchRender\(true,position\)/);
+ assert.match(restore,/smartRestoreGallerySource\(\);[\s\S]*smartSetPreviewUnderlay\(overlay,false\);[\s\S]*smartSearchRender\(true,position\)/);
+ assert.doesNotMatch(restore,/closeModal\(/);
  assert.doesNotMatch(restore,/scrollTop/);
  assert.match(close,/smartSearchReturnPosition=null/);
 });
@@ -41,7 +43,23 @@ test('card viewer contracts to the search tile and never reveals its staging set
  assert.match(html,/#smartSearchOverlay.is-card-underlay\{z-index:299\}/);
  assert.match(html,/body.smart-search-preview-active #setsModal,\s*body.smart-search-preview-active \.hub-outer-wrap\{visibility:hidden!important;pointer-events:none!important\}/);
  assert.match(html,/<option value="rarity">Rarity \/ Full Art<\/option>/);
- const c={smartSearchReturn:true,smartSearchReturnPosition:{key:'original'},smartSearchCardNodes:new Map([['original',{querySelector:()=>({id:'search-thumb'})}]]),zoomMotionRect:thumb=>thumb,zoomCardMotion:{rect:null}};
+ const c={smartSearchReturn:true,smartSearchPreviewState:null,currentZoomIndex:0,document:{getElementById:()=>null},smartSearchReturnPosition:{key:'original'},smartSearchCardNodes:new Map([['original',{querySelector:()=>({id:'search-thumb'})}]]),zoomMotionRect:thumb=>thumb,zoomCardMotion:{rect:null}};
  vm.createContext(c);vm.runInContext(target,c);
  assert.equal(c.getZoomReturnThumbnailRect().id,'search-thumb');
+});
+
+test('gallery opens the whole sorted search snapshot rather than its displayed page or a set checklist',()=>{
+ const original=[{id:'wheel-card'}],entries=Array.from({length:150},(_,i)=>({card:{id:'card-'+i,set:{id:'set-'+i%5,name:'Set '+i%5}},set:{id:'parent-'+i%5,name:'Parent '+i%5}}));
+ const c={smartSearchOrdered:entries,currentCardsList:original,currentZoomIndex:0,activeTcgSet:null,openedFromDexModal:false,zoomBrowseScope:null,
+ smartSearchReturnPosition:null,smartSearchPreviewState:null,smartSearchReturn:false,smartResultIdentity:card=>card.id,
+ smartCaptureResultsPosition:()=>({top:800,key:'card-99'}),smartSetPreviewUnderlay(){},document:{getElementById:()=>null},
+ openTcgZoom:(index)=>{c.currentZoomIndex=index;}};
+ vm.createContext(c);
+ for(const fn of ['smartOpenGallery','smartRestoreGallerySource'])vm.runInContext(extract(fn),c);
+ assert.ok(c.smartOpenGallery('card-99',null,null,null));
+ assert.equal(c.currentZoomIndex,99);assert.equal(c.currentCardsList.length,150);
+ assert.equal(c.currentCardsList[98].id,'card-98');assert.equal(c.currentCardsList[100].id,'card-100');
+ assert.equal(c.currentCardsList[99].setId,'set-4');assert.equal(c.activeTcgSet,null);
+ c.smartSearchOrdered=[...entries].reverse();assert.equal(c.currentCardsList[99].id,'card-99');
+ c.smartRestoreGallerySource();assert.equal(c.currentCardsList,original);assert.equal(c.currentZoomIndex,0);
 });

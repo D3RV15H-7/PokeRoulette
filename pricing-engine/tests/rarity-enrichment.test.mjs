@@ -451,7 +451,7 @@ test('30th Celebration resolves all 161 main and RGB cards to eight real rarity 
 });
 
 test('Every Dex carousel slot carries its own compact collection button and state',()=>{
-  assert.match(source,/zoomContainer\?\.toggleAttribute\('data-dex-view', !activeTcgSet\)/);
+  assert.match(source,/zoomContainer\?\.toggleAttribute\('data-dex-view', !isSetCardPreviewContext\(\)\)/);
   const panel = source.slice(source.indexOf('id="zoomViewArea"'),source.indexOf('<div class="tcg-zoom-jump-row">',source.indexOf('id="zoomViewArea"')));
   assert.equal((panel.match(/class="zoom-dex-action-row" hidden/g)||[]).length,5);
   assert.match(source,/#zoomViewArea \.zoom-dex-action-row\{[^}]*bottom:5px;right:5px;/);

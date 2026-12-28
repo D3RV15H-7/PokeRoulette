@@ -156,6 +156,9 @@ jobs:
           cp -R assets/embedded_images/. _app/_site/assets/embedded_images/
           mkdir -p _app/_site/assets/variant-artwork
           cp -R assets/variant-artwork/. _app/_site/assets/variant-artwork/
+          mkdir -p _app/_site/assets/audio
+          cp assets/audio/main-theme.mp3 _app/_site/assets/audio/main-theme.mp3
+          test -s _app/_site/assets/audio/main-theme.mp3
           # Keep cached HTML paired with the exact viewer and styles it was built with.
           python3 tools/bundle_variant_viewer.py _app/_site/index.html assets/variant-artwork
       - name: Include catalogue audit report
