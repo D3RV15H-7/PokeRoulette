@@ -22269,7 +22269,11 @@ function resolveZoomRarityRecord(record){
   };
   const goldStarIdentity=String(record.setId||'').toLowerCase()+'-'+String(record.number||'').replace(/^0+(?=\d)/,'');
   const goldStarName=normalizeRarityIdentity(record.name).replace(/\s+(?:[★☆]|(?:gold )?star)(?=\s*δ?$)/,'').replace(/\s*δ$/,'');
-  if(goldStars[goldStarIdentity]===goldStarName)return ['Gold Star Rare','★','gold','gold star rare'];
+  // Original checklists designate the EX Star cards Rare Holo. POP 5
+  // explicitly describes its Stars as Rare Holo ☆ (non-foil); that rarity
+  // classification does not change the actual non-Holo printing.
+  // Use the same representative black star as other legacy Holo Rares.
+  if(goldStars[goldStarIdentity]===goldStarName)return ['Holo Rare','★','ink','legacy holo rare'];
 
   const key=normalizeRarityIdentity(record?.classifiedRarity||record?.rarity).replace(/[-_]/g,' ').replace(/\s+/g,' ');
   // Prefer the symbol verified from an exact scan over a generic rarity tier.
@@ -22330,7 +22334,7 @@ function resolveZoomRarityRecord(record){
     if(/^SH\d+$/i.test(record.number))return ['Rare','★','ink','rare'];
     return ['Rare Holo Lv.X','★','silver','legacy silver star'];
   }
-  if(key==='gold star rare'&&/^ex\d+$/i.test(record.setId))return ['Gold Star Rare','★','gold','gold star rare'];
+  if(key==='gold star rare'&&/^ex\d+$/i.test(record.setId))return ['Holo Rare','★','ink','legacy holo rare'];
   if(key==='shining rare'&&/^neo[34]$/i.test(record.setId))return ['Shining Rare',record.setId==='neo4'?'★★★':'★','ink','shining rare'];
   if(key==='ace spec rare'&&/^bw\d+$/i.test(record.setId))return ['ACE SPEC Rare','★','silver','legacy ace spec'];
   if(key==='shiny rare gx'&&record.setId==='sma')return ['Shiny Rare GX','★','silver','legacy shiny gx'];
@@ -22472,7 +22476,7 @@ const ZOOM_RARITY_ORDER=[
   'holo rare v','holo rare vmax','holo rare vstar','rare holo v','rare holo vmax','rare holo vstar',
   'ultra rare','illustration rare (ir)','special illustration rare (sir)',
   'shiny rare','shiny rare gx','shiny rare v','shiny rare vmax','shiny ultra rare',
-  'shining rare','gold star rare','mega attack rare','hyper rare','mega hyper rare','black white rare',
+  'shining rare','mega attack rare','hyper rare','mega hyper rare','black white rare',
   'pikachu rare','futuristic rare','rgb rare','rainbow rare','secret rare','classic collection','promo'
 ];
 function zoomRarityOrder(row){

@@ -560,7 +560,7 @@ test('cross-era rarity refinements use precise English identities and preserve t
  for(const [id,label,mark,colour] of [
   ['base1-4','Holo Rare','★','ink'],['ex12-83','Rare Holo ex','★','silver'],
   ['xy1-1','Rare Holo EX','★','silver'],['bw4-5','Rare Holo EX','★','silver'],
-  ['ex12-90','Gold Star Rare','★','gold'],['neo4-107','Shining Rare','★★★','ink'],
+  ['ex12-90','Holo Rare','★','ink'],['neo4-107','Shining Rare','★★★','ink'],
   ['dp1-121','Rare Holo Lv.X','★','silver'],['dp7-sh1','Rare','★','ink'],
   ['hgss1-105','Rare Prime','★','silver'],['hgss1-111','LEGEND','★','gold'],
   ['sma-sv1','Shiny Rare','★','ink'],['sma-sv47','Shiny Rare GX','★','silver'],
@@ -706,7 +706,7 @@ test('independent classification evidence preserves the exact GX/EX tiers and th
  assert.doesNotMatch(JSON.stringify(record),/https?:\/\/(?:images|api)\.pokemontcg\.io|github\.com\/PokemonTCG\/pokemon-tcg-data/i);
 });
 
-test('EX and POP 5 Gold Stars resolve all 27 exact numbered identities under provider title aliases',async()=>{
+test('EX and POP 5 Stars match official Holo Rare classification, retaining all 27 exact identity aliases',async()=>{
  await sandbox.loadPublishedCardRarities();
  const archive=JSON.parse(readFileSync('data/independent-catalogue-v1.json','utf8'));
  const gold=Object.values(archive.cardsBySet).flat().filter(c=>c.rarity==='Gold Star');
@@ -715,13 +715,14 @@ test('EX and POP 5 Gold Stars resolve all 27 exact numbered identities under pro
   const row=record.cards[card.tcgdexId||card.id];assert.ok(row,card.id);
   for(const name of [card.name,card.name.replace(/☆|★/,'★'),card.name.replace(/☆|★/,'Star'),card.name.replace(/☆|★/,'Gold Star')]){
    const example={id:card.id,_tcgDexDetailId:card.tcgdexId,name,number:card.number};
-   assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow(example)),['Gold Star Rare','★','gold','gold star rare'],card.id+' '+name);
+   assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow(example)),['Holo Rare','★','ink','legacy holo rare'],card.id+' '+name);
    assert.equal(sandbox.resolveZoomRarityGuideRow({...example,number:'999999'}),null);
    assert.equal(sandbox.resolveZoomRarityGuideRow({...example,name:'Different printing'}),null);
    const rows=sandbox.getZoomSetRarityRows(example,sandbox.resolveZoomRarityGuideRow(example));
-   assert.equal(rows.filter(r=>r[0]==='Gold Star Rare').length,1);
+   assert.equal(rows.filter(r=>r[0]==='Holo Rare').length,1);
+   assert(!rows.some(r=>r[0]==='Gold Star Rare'));
   }
  }
  const original=record.cards['ex10-112'];
- assert.notEqual(sandbox.resolveZoomRarityGuideRow({id:'ex10-112',name:original.name,number:original.number})[0],'Gold Star Rare');
+ assert.notEqual(sandbox.resolveZoomRarityGuideRow({id:'ex10-112',name:original.name,number:original.number})[0],'Holo Rare');
 });

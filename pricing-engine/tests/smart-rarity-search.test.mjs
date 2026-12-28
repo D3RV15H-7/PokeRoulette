@@ -17,11 +17,12 @@ function fixture(){
 }
 test('rarity autocomplete and exact queries include modern, legacy and special checklist labels',()=>{
  const c=fixture(),labels=c.smartRarityLabels();
- for(const term of ['Common','Uncommon','Rare','Double Rare','Ultra Rare','Illustration Rare','Special Illustration Rare','Hyper Rare','Mega Hyper Rare','Rare Holo GX','Holo Rare V','BREAK Rare','Classic Collection','ACE SPEC Rare','Promo','RGB Rare','Futuristic Rare','Gold Star Rare','Shiny Rare','LEGEND'])assert.ok(c.smartSearchTerm(term),term);
+ for(const term of ['Common','Uncommon','Rare','Double Rare','Ultra Rare','Illustration Rare','Special Illustration Rare','Hyper Rare','Mega Hyper Rare','Rare Holo GX','Holo Rare V','BREAK Rare','Classic Collection','ACE SPEC Rare','Promo','RGB Rare','Futuristic Rare','Shiny Rare','LEGEND'])assert.ok(c.smartSearchTerm(term),term);
  for(const [input,expected] of [['ir','Illustration Rare'],['SIR','Special Illustration Rare'],['rare','Rare'],['ill','ill'],['ultra','ultra'],['black star promo','Promo']]){
   assert.equal(c.smartSearchSuggestions(labels,input)[0],expected,input);
  }
  assert.ok(c.smartSearchTerm('Fire'));assert.ok(c.smartSearchTerm('VMAX'));assert.equal(c.smartSearchTerm('Bulbasaur'),false);
+ assert.equal(c.smartRarityQuery('Gold Star Rare'),null);
  assert.match(html,/placeholder="Pokémon, Dex #, Type or Rarity"/);
 });
 test('exact visible rarity is authoritative; no generic name or unknown guesses',()=>{
