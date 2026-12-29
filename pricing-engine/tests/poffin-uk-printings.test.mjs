@@ -10,9 +10,9 @@ const helpers=['normaliseVariantToken','isExcludedCardPrinting','normaliseNamedP
 const api=runInNewContext(helpers.map(extract).join('\n')+'\n;({reviewedPoffinOptions,getSetVariantCategory})',{isRegularExpansionReverse:()=>false});
 const card={id:'sv5-144',_tcgDexDetailId:'sv05-144',setId:'sv05',name:'Buddy-Buddy Poffin',number:'144'};
 const rows=JSON.parse(JSON.stringify(api.reviewedPoffinOptions(card)));
-test('exact TEF 144 has eight UK options (six blue); no staff or foreign or cached extra rows',()=>{
- assert.equal(rows.length,8);
- assert.deepEqual(rows.map(o=>api.getSetVariantCategory(card,o.key,o.label,rows)),['base','reverse','alternative','alternative','alternative','alternative','alternative','alternative']);
+test('exact TEF 144 has five established options (three blue); no championship or foreign rows',()=>{
+ assert.equal(rows.length,5);
+ assert.deepEqual(rows.map(o=>api.getSetVariantCategory(card,o.key,o.label,rows)),['base','reverse','alternative','alternative','alternative']);
  assert.equal(rows[2].printing.foil,'player-reward');
  assert.equal(rows[3].printing.stamp[0],'player-rewards-program');
  assert.equal(rows[4].printing.foil,'cosmos');
@@ -20,22 +20,20 @@ test('exact TEF 144 has eight UK options (six blue); no staff or foreign or cach
  assert.match(html,/isReviewedPoffinCard\(card\)\)return definitions/);
  assert.match(html,/migrateNamedSetCardVariants\(card\) \{\s*if\(typeof isReviewedPoffinCard==='function'&&isReviewedPoffinCard\(card\)\)return false/);
 });
-test('new EUIC rows do not use borrowed price; correct future quote updates only the competitor',()=>{
- const now='2026-12-29T12:00:00Z', s=reviewedGapPriceRows.find(s=>s.productId===658744);
- const original=rows.slice(0,5).map((o,i)=>({printing:o.printing,quote:{amount:i+1,source:'Cardmarket trend'}}));
- const foreign=['gym-challenge','master-ball-league','international-championship-latin-america','international-championship-europe'].map(stamp=>({printing:{...rows[0].printing,stamp:[stamp]},quote:null}));
- const mk=()=>({cards:{'sv05-144':{...card,printingQuotes:[...original,...foreign]}},sets:{}});
- const f={1539:{updated:now,products:[{productId:658744,groupId:1539,categoryId:3,name:s.title,extendedData:[{name:'Number',value:'144/162'}]}],prices:[{productId:658744,subTypeName:'Holofoil',marketPrice:null,lowPrice:25}]}};
- const initial=mk();applyCatalogueGapPrices(initial,null,f,null,now);
- assert.equal(initial.cards['sv05-144'].printingQuotes.length,8);
- assert.deepEqual(initial.cards['sv05-144'].printingQuotes.slice(0,5),original);
- assert.deepEqual(initial.cards['sv05-144'].printingQuotes.slice(5).map(r=>r.quote),[null,null,null]);
- f[1539].prices[0].marketPrice=25;
- applyCatalogueGapPrices(initial,null,f,null,now);
- assert.equal(initial.cards['sv05-144'].printingQuotes[5].quote.productId,658744);
- assert.deepEqual(initial.cards['sv05-144'].printingQuotes.slice(6).map(r=>r.quote),[null,null]);
- const bad=mk();f[1539].products[0].name+=' (Staff)';applyCatalogueGapPrices(bad,null,f,null,now);
- assert.deepEqual(bad.cards['sv05-144'].printingQuotes.slice(5).map(r=>r.quote),[null,null,null]);
+test('EUIC and other excluded rows are removed without changing established quotes',()=>{
+ const now='2026-12-29T12:00:00Z';
+ assert.ok(!reviewedGapPriceRows.some(s=>s.productId===658744));
+ const original=rows.map((o,i)=>({printing:o.printing,quote:{amount:i+1,source:'Cardmarket trend'}}));
+ const excluded=['gym-challenge','master-ball-league','international-championship-latin-america','international-championship-europe','euic-2025-competitor','euic-2025-top-eight','euic-2025-champion'].map(stamp=>({printing:{...rows[0].printing,stamp:[stamp]},quote:{amount:25}}));
+ const initial={cards:{'sv05-144':{...card,printingQuotes:[...original,...excluded]}},sets:{}};
+ applyCatalogueGapPrices(initial,null,{},null,now);
+ assert.deepEqual(initial.cards['sv05-144'].printingQuotes,original);
+ applyCatalogueGapPrices(initial,null,{},null,now);
+ assert.deepEqual(initial.cards['sv05-144'].printingQuotes,original);
+ const different={cards:{'sv05-144':{...card,name:'Other',printingQuotes:[...original,...excluded]}},sets:{}};
+ applyCatalogueGapPrices(different,null,{},null,now);
+ assert.deepEqual(different.cards['sv05-144'].printingQuotes,[...original,...excluded]);
+ assert.match(html,/tokens\.some\(t=>\/\^euic-2025-\/\.test\(t\)\|\|\[/);
 });
 test('only dedicated exact scan hashes are used, never the provider base scan for EUIC',()=>{
  const repoAsset=new URL('../../assets/variant-artwork/zoom-variant-artwork.js',import.meta.url);
