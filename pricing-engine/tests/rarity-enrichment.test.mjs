@@ -672,6 +672,17 @@ test('reference rarity icons use staggered pairs, white outlines and distinct sp
  assert.equal(white.attributes.fill,'#ffffff');assert.equal(white.attributes.stroke,'#171a20');
  const gold=icon(['Illustration Rare','★','gold','illustration rare']).children[0].children[0];
  assert.equal(gold.attributes.fill,'#ffbe29');assert.equal(gold.attributes.stroke,'#fff');
+ const megaAttack=icon(['Mega Attack Rare','☆☆','mega-attack','mega attack rare']);
+ assert.equal(megaAttack.children.length,2);
+ for(const group of megaAttack.children){
+   const path=group.children[0];
+   assert.equal(path.attributes.fill,'currentColor');
+   assert.equal(path.attributes.stroke,'currentColor');
+   assert.equal(path.attributes['fill-opacity'],'0.36');
+ }
+ const shiny=icon(['Shiny Rare','☆','shiny-gold','shiny rare']).children[0].children[0];
+ assert.equal(shiny.attributes.fill,'none');
+ assert.equal(shiny.attributes['fill-opacity'],undefined);
  const mega=icon(['Mega Hyper Rare','✧','gold','mega hyper rare']).children[0];
  assert.equal(mega.children.length,2);assert.ok(mega.children.every(p=>p.attributes.stroke==='#ffc32f'));
  const pikachu=icon(['Pikachu Rare','P','pikachu-rare','pikachu rare']).children[0];

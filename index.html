@@ -22453,8 +22453,9 @@ function createZoomRarityGuideSymbol(row){
         fill='url(#'+id+')';
       }
       if(glyph==='☆'){fill='none';stroke='currentColor';}
-      if(kind==='mega-attack'){fill='none';stroke='currentColor';}
-      make(shape,'path',{d:star,fill,stroke,'stroke-width':glyph==='☆'?1.35:1.05,'stroke-linejoin':'round'});
+      // Give each Mega Attack star a translucent fill in its own outline colour.
+      if(kind==='mega-attack'){fill='currentColor';stroke='currentColor';}
+      make(shape,'path',{d:star,fill,stroke,...(kind==='mega-attack'?{'fill-opacity':.36}:{}),'stroke-width':glyph==='☆'?1.35:1.05,'stroke-linejoin':'round'});
     }
     else if(glyph==='✧'){
       // Mega Hyper Rare: two concentric, four-pointed gold sparkles.
