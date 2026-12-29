@@ -10167,6 +10167,13 @@ function mepAnniversaryPromoNumber(card) {
 }
 function getSetVariantDisplayLabel(card, option, options) {
   let label = option.label;
+  // The named retailer-stamp printings are Holo; keep the display wording
+  // consistent across sets without changing the exact printing/ownership key.
+  if (/^(?:Holo\s*[·-]\s*)?Stamp \(What['’]s Your Favou?rite\?\)$/i.test(label)) {
+    const printing = option.printing || decodeNamedVariantKey(option.key);
+    if (printing?.type === 'holo' && printing.stamp?.join() === 'whats-your-favourite')
+      label = 'Holo - Stamp (What’s Your Favourite?)';
+  }
   const anniversaryPromo=typeof mepAnniversaryPromoNumber==='function'&&mepAnniversaryPromoNumber(card);
   if(anniversaryPromo&&!/30th Anniversary/i.test(label)){
     // The standard key and price bucket remain unchanged. Nidorina's genuine
@@ -30808,7 +30815,7 @@ paintAppMusicToggle();
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=13"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=62"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=63"></script>
 </body>
 </html>
 

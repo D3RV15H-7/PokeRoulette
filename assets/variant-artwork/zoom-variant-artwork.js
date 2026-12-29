@@ -298,6 +298,8 @@
     if (typeof value==='string' && /^https:\/\/tcgplayer-cdn\.tcgplayer\.com\/product\/(?:671743|704471)_400w\.jpg$/.test(value)) return value;
     // Four exact MEE 30th Celebration deck-stamped English fronts.
     if (typeof value==='string' && /^https:\/\/tcgplayer-cdn\.tcgplayer\.com\/product\/(?:729815|729816|729817|729818)_400w\.jpg$/.test(value)) return value;
+    // Verified exact English What’s Your Favourite? retailer-stamped fronts.
+    if (typeof value==='string' && /^https:\/\/tcgplayer-cdn\.tcgplayer\.com\/product\/(?:728528|728590|728534|705526|705527|705528|717729)_400w\.jpg$/.test(value)) return value;
     // Exact numbered Black & White booster and deck images.
     if (typeof value === 'string' &&
         /^https:\/\/tcgplayer-cdn\.tcgplayer\.com\/product\/(?:88101_400w|90749_200w|235686_400w|210205_400w)\.jpg$/.test(value)) return value;
@@ -526,6 +528,23 @@
     if(meeDeck&&p?.type==='reverse'&&!p.foil&&!p.subtype&&p.size==='standard'&&p.stamp?.join()==='30th-anniversary'){
       const product={2:729817,4:729816,5:729818,7:729815}[meeDeck];
       return approvedImageUrl('https://tcgplayer-cdn.tcgplayer.com/product/'+product+'_400w.jpg');
+    }
+    // Seven exact TCGplayer fronts visibly show the actual retailer stamp.
+    // Verify the set, collector number, name and printing; never substitute
+    // an ordinary Holo scan or a similarly named card in another expansion.
+    if(p?.type==='holo'&&!p.foil&&!p.subtype&&p.size==='standard'&&p.stamp?.join()==='whats-your-favourite'){
+      const deltaNumber=typeof getVerifiedDeltaReignVariantNumber==='function'&&getVerifiedDeltaReignVariantNumber(card);
+      const sid=String(card.setId||card.set?.id||'').toLowerCase();
+      const setName=String(card.setName||card.set?.name||'').toLowerCase().trim();
+      const number=Number(String(card.number||card.localId||'').split('/')[0]);
+      const name=String(card.name||'').toLowerCase().trim();
+      let product={26:728528,45:728590,53:728534}[deltaNumber];
+      if(!product&&['me05','me5'].includes(sid)&&(!setName||setName==='pitch black'||setName==='mega evolution: pitch black')){
+        const known={12:['armarouge',705528],20:['primarina',705526],56:['zarude',705527]}[number];
+        if(known&&known[0]===name)product=known[1];
+      }
+      if(!product&&['30th','me55','me6'].includes(sid)&&setName==='30th celebration'&&number===63&&name==='mewtwo')product=717729;
+      if(product)return approvedImageUrl('https://tcgplayer-cdn.tcgplayer.com/product/'+product+'_400w.jpg');
     }
     const pitchDeck=reviewedPitchBlackDeckArtwork(card,p);
     if(pitchDeck)return pitchDeck;
