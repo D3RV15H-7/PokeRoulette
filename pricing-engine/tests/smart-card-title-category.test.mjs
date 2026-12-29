@@ -47,10 +47,10 @@ test('verified snapshot covers archived English Trainers and all Acerola printin
 });
 test('main search exposes card-title selection, category loading and preserves exact Dex lookup',()=>{
  const submit=extract('submitSearch'),open=extract('openSmartSearch');
- assert.ok(submit.indexOf('const exact = dir.find')<submit.indexOf('openSmartSearch(query,true)'));
+ assert.ok(submit.indexOf('const exact = dir.find')<submit.lastIndexOf('openSmartSearch(query)'));
  assert.match(submit,/smartCardCategoryQuery\(query\)/);
  assert.match(html,/Card names: '\+query/);
  assert.match(open,/await smartLoadCardCategories\(\)/);
- assert.match(open,/smartSearchCardMatches\(card,query,cardNameOnly\)/);
- assert.match(html,/function smartResultIdentity\(card,set\)/);
+ assert.match(open,/smartSearchEntriesForCard\(card,set,query,cardNameOnly,variantOnly\)/);
+ assert.match(html,/function smartResultIdentity\(card,set,variantKey=null\)/);
 });

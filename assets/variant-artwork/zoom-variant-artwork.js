@@ -687,7 +687,7 @@
     // Reserve the same space for all cards, even single-print cards.
     if (artworkNote) artworkNote.hidden = !enabled;
   }
-  function rows(card, container, options, readOnly) {
+  function rows(card, container, options, readOnly, preferredKey = null) {
     syncArtworkNote(card);
     const printings = options.filter(option => option.key !== 'other');
     const slot = front()?.closest('.tcg-carousel-card');
@@ -699,7 +699,7 @@
     const changed = ctx?.signature !== signature;
     if (!ctx || changed) ctx={card,options:printings,container,defaultKey,signature,artwork:new Map()};
     else Object.assign(ctx,{card,options:printings,container,defaultKey});
-    selected = Math.max(0, printings.findIndex(p => p.key === (existingKey || defaultKey)));
+    selected = Math.max(0, printings.findIndex(p => p.key === (existingKey || (printings.some(p=>p.key===preferredKey)?preferredKey:defaultKey))));
     if (!panel) {
       panel = document.createElement('div');
       panel.className = 'variant-artwork-layer';
@@ -785,6 +785,7 @@
   });
   window.zoomVariantArtwork = {
     clear, rows, ownsTarget, syncDefault, defaultSourceFor,
+    thumbnailFor: (card,option,options) => alternateArtworkUrl({card,options},option),
     selectedKeyFor: card => ctx?.card.id === card?.id ? ctx.options[selected]?.key : null,
     shareBlockedFor: card => !!(ctx && ctx.card.id === card?.id &&
       ctx.options[selected]?.key !== ctx.defaultKey && ctx.options[selected]?.key !== paintedKey),

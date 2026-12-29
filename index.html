@@ -5296,6 +5296,10 @@ body.smart-search-preview-active .hub-outer-wrap{visibility:hidden!important;poi
 .smart-search-filters .smart-search-sort-detail{display:block;font-size:10px;font-weight:650;white-space:nowrap;opacity:.9}
 .smart-search-filters .smart-search-sort-detail[hidden]{display:none}
 .smart-search-card img{background:#131d33}
+.smart-search-card .smart-search-printing{font-weight:700;color:#78dfb1;line-height:1.2}
+.smart-search-card .smart-search-printing[data-variant-kind="reverse"]{color:#edcb64}
+.smart-search-card .smart-search-printing[data-variant-kind="alternative"]{color:#63c9f8}
+.smart-search-card .smart-search-printing-note{font-size:9px;color:#a9b7d0;line-height:1.15}
 /* v398: fixed-height sort buttons and compact Pokémon autocomplete */
 .smart-search-filters button{height:49px;min-height:49px;max-height:49px;box-sizing:border-box;flex:1 1 0;overflow:hidden}
 .smart-search-filters .smart-search-sort-detail[hidden]{display:block;visibility:hidden}
@@ -10277,7 +10281,7 @@ function fitSetVariantLabels(container) {
     }
   });
 }
-function renderZoomSetVariants(container, card, options = getAvailableSetCardVariants(card), readOnly = false) {
+function renderZoomSetVariants(container, card, options = getAvailableSetCardVariants(card), readOnly = false, preferredKey = null) {
   const sameCard = container._variantPreviewCardId === card.id;
   const focused = sameCard && container.contains(document.activeElement) ? document.activeElement : null;
   const focusAttr = ['ebayVariant','artworkPreview','variant'].find(attr => focused?.dataset[attr] != null);
@@ -10292,7 +10296,7 @@ function renderZoomSetVariants(container, card, options = getAvailableSetCardVar
     const label = getSetVariantDisplayLabel(card, option, options);
     return label === option.label ? option : {...option,label};
   });
-  globalThis.zoomVariantArtwork?.rows(card,container,artworkOptions,false);
+  globalThis.zoomVariantArtwork?.rows(card,container,artworkOptions,false,preferredKey);
   fitSetVariantLabels(container);
   requestAnimationFrame(() => fitSetVariantLabels(container));
   container.scrollTop = scrollTop;
@@ -24880,7 +24884,7 @@ function getZoomReturnThumbnailRect() {
   // This also supplies the target throughout an interactive pull-down.
   if(smartSearchReturn){
     const entry=smartSearchPreviewState?.entries[currentZoomIndex];
-    const key=entry?smartResultIdentity(entry.card,entry.set):null;
+    const key=entry?smartResultIdentity(entry.card,entry.set,entry.variantKey):null;
     const list=document.getElementById('smartSearchResults');
     const current=smartSearchCardNodes.get(key)?.querySelector('img');
     const bounds=list?.getBoundingClientRect(),rect=current?.getBoundingClientRect();
@@ -25076,7 +25080,12 @@ function paintZoomInDexStamp(card,options=null){
 function renderZoomVariantLinks(card) {
   const options = getAvailableSetCardVariants(card);
   const variants = document.getElementById('tcgZoomVariants');
-  if (variants) renderZoomSetVariants(variants,card,options,!isSetCardPreviewContext());
+  const preferredKey=smartSearchReturn?smartSearchPreviewState?.entries[currentZoomIndex]?.variantKey:null;
+  if(preferredKey&&smartSearchPreviewState.variantIndex!==currentZoomIndex){
+    smartSearchPreviewState.variantIndex=currentZoomIndex;
+    globalThis.zoomVariantArtwork?.clear();
+  }
+  if (variants) renderZoomSetVariants(variants,card,options,!isSetCardPreviewContext(),preferredKey);
   paintZoomInDexStamp(card,options);
 }
 // A painted thumbnail remains visible while an HD scan downloads/decodes.
@@ -26292,10 +26301,11 @@ function handleSearch(val) {
     'Lightning','Psychic','Fighting','Darkness','Metal','Dragon','Fairy','Colorless',
     'Normal','Ice','Ground','Flying','Poison','Bug','Rock','Ghost',
     'V','VMAX','VSTAR','V-Union','GX','ex','BREAK','Holo','Non Holo','Reverse','Reverse Holo',
-    'Cosmos Holo','Stamped','Gold','Trainer','Supporter','Item','Stadium','Pokémon Tool','Energy','Technical Machine',"Rocket's Secret Machine",...smartRarityLabels()];
+    'Cosmos Holo','Stamped','Gold','Trainer','Supporter','Item','Stadium','Pokémon Tool','Energy','Technical Machine',"Rocket's Secret Machine",...smartRarityLabels(),...SMART_VARIANT_SUGGESTIONS];
   const smartSuggestions=smartSearchSuggestions(smartTerms,query);
-  const cardNameOption=smartCanSearchCardName(query)&&!smartCardCategoryQuery(query)&&!smartRarityQuery(query)&&!SMART_SEARCH_TERMS.test(query)&&query!=='full art';
-  if(count){const total=m.length+smartSuggestions.length+Number(cardNameOption);count.textContent=total+' '+(total===1?'result':'results');}
+  const cardNameOption=smartCanSearchCardName(query)&&!smartCardCategoryQuery(query)&&!smartRarityQuery(query)&&!SMART_SEARCH_TERMS.test(query)&&!smartExplicitVariantQuery(query)&&query!=='full art';
+  const variantOption=(cardNameOption&&!smartPartialRarityKeys(query).length)||(!smartCardCategoryQuery(query)&&!smartRarityMatchKeys(query)&&smartExplicitVariantQuery(query)&&!smartSuggestions.some(term=>smartVariantText(term)===smartVariantText(query)));
+  if(count){const total=m.length+smartSuggestions.length+Number(cardNameOption)+Number(variantOption);count.textContent=total+' '+(total===1?'result':'results');}
   l.scrollTop=0;
   // Nothing found
   if (!m.length && !smartSuggestions.length && !cardNameOption) {
@@ -26360,6 +26370,15 @@ function handleSearch(val) {
     const value=document.createElement('span');value.className='smart-autocomplete-term';value.textContent='Card names: '+query;
     li.append(label,value);li.tabIndex=0;
     li.onclick=()=>{document.getElementById('sInput')?.blur();l.style.display='none';openSmartSearch(query,true);};
+    li.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();li.click();}});
+    frag.appendChild(li);
+  }
+  if(variantOption){
+    const li=document.createElement('li');li.className='smart-autocomplete-option';
+    const label=document.createElement('strong');label.className='smart-autocomplete-label';label.textContent='SmartSearch';
+    const value=document.createElement('span');value.className='smart-autocomplete-term';value.textContent='Card variants: '+query;
+    li.append(label,value);li.tabIndex=0;
+    li.onclick=()=>{document.getElementById('sInput')?.blur();l.style.display='none';openSmartSearch(query,false,true);};
     li.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();li.click();}});
     frag.appendChild(li);
   }
@@ -26474,19 +26493,19 @@ function smartCardNumber(card){
   return String(card?.number??card?.localId??card?.numberLabel??'').trim();
 }
 function smartCardSetName(entry){return String(verifiedCatalogueDisplayName(entry?.card?.setId||entry?.card?.set?.id||entry?.set?.id,entry?.card?.setName||entry?.set?.name||'')).trim();}
-function smartResultIdentity(card,set){
+function smartResultIdentity(card,set,variantKey=null){
   // Compare the exact printing's verified source set, number and name.
   // Never merge separate sets just because their names or artwork match.
   const source=card?.setId||card?.set?.id||set?.id;
   const setKey=verifiedCatalogueSetIdentity(source)||smartCanonicalText(card?.setName||set?.name);
   const number=smartCanonicalText(smartCardNumber(card)).replace(/^([a-z]*)0+(?=\d)/,'$1');
   const name=smartCanonicalText(card?.name);
-  return setKey+'|'+number+'|'+name;
+  return setKey+'|'+number+'|'+name+(variantKey?'|printing:'+variantKey:'');
 }
 function smartUniqueResults(entries){
   const seen=new Set();
   return entries.filter(entry=>{
-    const key=smartResultIdentity(entry.card,entry.set);
+    const key=smartResultIdentity(entry.card,entry.set,entry.variantKey);
     if(seen.has(key))return false;
     seen.add(key);return true;
   });
@@ -26523,7 +26542,7 @@ function smartSortEntries(entries,mode,direction){
     const card=e.card||{};
     // Reuse the catalogue's established GBP price resolution rather than
     // estimating from rarity or a separate currency feed.
-    const raw=card.priceGBP ?? extractCardPriceGBP(card);
+    const raw=e.variantKey ? zoomDisplayedPrintingPrice(card,e.variantKey,getAvailableSetCardVariants(card).length) : (card.priceGBP ?? extractCardPriceGBP(card));
     const value=Number(String(raw??'').replace(/[£,]/g,''));
     return Number.isFinite(value)&&value>0?value:null;
   };
@@ -26693,6 +26712,46 @@ function smartSearchTerm(query) {
   return SMART_SEARCH_TERMS.test(String(query||'').trim())||!!smartCardCategoryQuery(query)||!!smartRarityMatchKeys(query);
 }
 function smartSearchText(value) { return typeof value === 'string' ? value : (value?.name || ''); }
+// A printing search reads the exact options exposed by the collection viewer.
+const SMART_VARIANT_SUGGESTIONS=['30th Anniversary','25th Anniversary','20th Anniversary','1st Edition','Stamp','Pokémon League','Play! Pokémon','Prerelease','Expansion Card','Cosmos Holo','Galaxy Holo','Water Web Holo','Sheen Holo','Cracked Ice Holo','Pixel Cosmos Holo','Poké Ball Reverse','Master Ball Reverse','Friend Ball Reverse','Love Ball Reverse','Energy Symbol Reverse','Non Holo','Reverse Holo'];
+function smartVariantText(value){
+  return smartCardNameKey(value).replace(/\bstamped\b/g,'stamp').replace(/\bholofoil\b/g,'holo').replace(/\bnonholo\b/g,'non holo').replace(/\b(\d+)\s*(st|nd|rd|th)\b/g,'$1$2');
+}
+function smartExplicitVariantQuery(query){
+  const q=smartVariantText(query);
+  return ['holo','non holo','reverse','reverse holo','cosmos holo','stamp','standard'].includes(q)
+    || SMART_VARIANT_SUGGESTIONS.some(v=>smartVariantText(v)===q)
+    || /\b(?:stamp|anniversary|prerelease|edition|reverse|holo|deck)\b/.test(q);
+}
+function smartMatchingVariants(card,query){
+  if(isUnreleasedEnglishPromo(card))return [];
+  const q=smartVariantText(query);
+  if(!q||q.length<3)return [];
+  const options=getAvailableSetCardVariants(card);
+  return options.filter(option=>{
+    if(option.key==='other')return false;
+    const label=smartVariantText(getSetVariantDisplayLabel(card,option,options));
+    // Words must match the printing label; no broad set-name or card-name match.
+    // A plain Holo query must not match the explicitly Non Holo finish.
+    if(q==='holo'&&/\bnon holo\b/.test(label))return false;
+    return label.includes(q) || (q.split(' ').length>1 && q.split(' ').every(word=>label.split(' ').includes(word)));
+  }).map(option=>({variantKey:option.key,variantLabel:getSetVariantDisplayLabel(card,option,options),
+     variantKind:getSetVariantCategory(card,option.key,option.label,options),variantOption:option,
+     variantOptions:options,variantDefaultKey:(options.find(o=>o.primary)||options.find(o=>o.key==='standard')||options[0])?.key}));
+}
+function smartSearchEntriesForCard(card,set,query,cardNameOnly=false,variantOnly=false){
+  if(cardNameOnly)return smartCardNameMatches(card,query)?[{card,set}]:[];
+  // Exact rarity, type and category searches retain their existing semantics.
+  if(!variantOnly&&(smartRarityMatchKeys(query)||smartCardCategoryQuery(query)||smartType(query)||smartWheelType(query)))
+    return smartSearchCardMatches(card,query)?[{card,set}]:[];
+  if(variantOnly||smartExplicitVariantQuery(query))return smartMatchingVariants(card,query).map(v=>({card,set,...v}));
+  if(smartSearchCardMatches(card,query))return [{card,set}];
+  // Free-text printing names that are absent from the suggestion dictionary
+  // still work (e.g. a retailer stamp or a new foil pattern).
+  if(!SMART_SEARCH_TERMS.test(query)&&smartCanSearchCardName(query)&&query!=='full art')
+    return smartMatchingVariants(card,query).map(v=>({card,set,...v}));
+  return [];
+}
 function smartSearchCardMatches(card, query, cardNameOnly=false) {
   const q = query.toLowerCase().trim();
   if(cardNameOnly)return smartCardNameMatches(card,q);
@@ -26754,7 +26813,7 @@ function smartOpenGallery(key,list,overlay,img){
   // Use the exact sorted snapshot that produced the visible search tiles.
   // Includes matches beyond the currently rendered page without loading their images.
   const entries=smartSearchOrdered;
-  const index=entries.findIndex(entry=>smartResultIdentity(entry.card,entry.set)===key);
+  const index=entries.findIndex(entry=>smartResultIdentity(entry.card,entry.set,entry.variantKey)===key);
   if(index<0)return false;
   smartSearchReturnPosition=smartCaptureResultsPosition(list,key);
   smartSearchPreviewState={cards:currentCardsList,index:currentZoomIndex,activeSet:activeTcgSet,
@@ -26774,6 +26833,7 @@ function smartOpenGallery(key,list,overlay,img){
 }
 function smartSearchClose() {
   smartRestoreGallerySource();
+  for(const node of smartSearchCardNodes.values())node._printingObserver?.disconnect();
   ++smartSearchSession;smartSearchReturn=false;smartSearchReturnPosition=null;
   const overlay=document.getElementById('smartSearchOverlay');
   smartSetPreviewUnderlay(overlay,false);
@@ -26808,9 +26868,9 @@ function smartSearchRender(reset=false,restoredPosition=null) {
   const position=restoredPosition||(!reset&&list.scrollTop>0?smartCaptureResultsPosition(list):null);
   const matches = smartSortEntries(smartSearchMatches,smartSearchMode,smartSearchDirection);
   smartSearchOrdered=matches;
-  document.getElementById('smartSearchCount').textContent = `${matches.length} matching cards`;
+  document.getElementById('smartSearchCount').textContent = `${matches.length} matching ${matches.some(e=>e.variantKey)?'versions':'cards'}`;
   if(position?.key){
-    const index=matches.findIndex(entry=>smartResultIdentity(entry.card,entry.set)===position.key);
+    const index=matches.findIndex(entry=>smartResultIdentity(entry.card,entry.set,entry.variantKey)===position.key);
     if(index>=smartSearchLimit)smartSearchLimit=Math.ceil((index+1)/100)*100;
   }
   const shown=matches.slice(0,smartSearchLimit);
@@ -26818,7 +26878,7 @@ function smartSearchRender(reset=false,restoredPosition=null) {
   // existing node does not restart its image request or cause a visual flash.
   const frag=document.createDocumentFragment();
   shown.forEach(entry => {
-    const key=smartResultIdentity(entry.card,entry.set);
+    const key=smartResultIdentity(entry.card,entry.set,entry.variantKey);
     const cached=smartSearchCardNodes.get(key);
     if(cached){frag.append(cached);return;}
     const {card,set}=entry;
@@ -26827,10 +26887,35 @@ function smartSearchRender(reset=false,restoredPosition=null) {
     const artwork=getCardArtworkSources(card);const sources=[...new Set([card.resolvedSmallImg,...artwork.small,...artwork.large].filter(url=>url && !isRetiredCardArtworkSource(url)))];
     let next=0;img.onerror=()=>{if(next<sources.length)img.src=sources[next++];else{img.onerror=null;img.src=TCG_CARD_ARTWORK_UNAVAILABLE;}};img.onerror();
     const info=document.createElement('span');info.className='smart-search-info';
-    row.setAttribute('aria-label',`${card.name||'Card'}, ${smartCardSetName(entry)}, number ${getCardDisplayNumber(card,set)}`);
+    row.setAttribute('aria-label',`${card.name||'Card'}, ${smartCardSetName(entry)}, number ${getCardDisplayNumber(card,set)}${entry.variantLabel?', '+entry.variantLabel:''}`);
     img.alt=card.name||'Card artwork';
     const meta=document.createElement('small');const setLabel=document.createElement('span');setLabel.textContent=smartCardSetName(entry);const numberLabel=document.createElement('span');numberLabel.textContent=`#${getCardDisplayNumber(card,set)}`;meta.append(setLabel,numberLabel);
-    info.append(meta);row.append(img,info);
+    info.append(meta);
+    if(entry.variantKey){
+      const variant=document.createElement('small');variant.className='smart-search-printing';variant.dataset.variantKind=entry.variantKind;variant.textContent=entry.variantLabel;
+      info.append(variant);
+      if(entry.variantKey!==entry.variantDefaultKey){
+        const note=document.createElement('small');note.className='smart-search-printing-note';note.textContent='Checking version artwork…';info.append(note);
+        // Keep the base front only as a clearly marked fallback until the exact scan resolves.
+        const load=async()=>{
+          try{
+            const exact=await window.zoomVariantArtwork?.thumbnailFor(card,entry.variantOption,entry.variantOptions);
+            if(exact){
+              const probe=new Image();probe.src=exact;
+              await probe.decode();
+              if(probe.naturalWidth>=10){img.onerror=null;img.src=exact;img.alt=card.name+' · '+entry.variantLabel;note.hidden=true;return;}
+            }
+          }catch(_){}
+          note.textContent='Version artwork not available';
+        };
+        if('IntersectionObserver' in window){
+          const observer=new IntersectionObserver(items=>{if(items.some(i=>i.isIntersecting)){observer.disconnect();void load();}},{root:list,rootMargin:'100px'});
+          observer.observe(row);
+          row._printingObserver=observer;
+        } else void load();
+      }
+    }
+    row.append(img,info);
     row.onclick=()=>{
       if(smartSearchReturn)return;
       const overlay=document.getElementById('smartSearchOverlay');if(!overlay)return;
@@ -26855,7 +26940,7 @@ function smartRestoreResults(){
   if(!overlay)return;
   smartSearchRender(true,position);
 }
-async function openSmartSearch(query,cardNameOnly=false) {
+async function openSmartSearch(query,cardNameOnly=false,variantOnly=false) {
   closeMainSearchDropdowns();
   document.getElementById('sInput')?.blur();
   smartSearchClose();
@@ -26950,23 +27035,34 @@ async function openSmartSearch(query,cardNameOnly=false) {
   });
   document.getElementById('sList')?.style && (document.getElementById('sList').style.display='none');
   try {
-    if(!cardNameOnly&&smartRarityMatchKeys(query)&&!smartCardCategoryQuery(query)){
+    if(!cardNameOnly&&!variantOnly&&smartRarityMatchKeys(query)&&!smartCardCategoryQuery(query)){
       overlay.querySelector('#smartSearchStatus').textContent='Loading verified rarities…';
       await loadPublishedCardRarities();
       if(session!==smartSearchSession)return;
     }
     let categoryFailed=false;
-    if(!cardNameOnly&&smartCardCategoryQuery(query)){
+    if(!cardNameOnly&&!variantOnly&&smartCardCategoryQuery(query)){
       overlay.querySelector('#smartSearchStatus').textContent='Loading verified card categories…';
       try{await smartLoadCardCategories();}catch(e){categoryFailed=true;console.warn('Card category catalogue unavailable',e);}
       if(session!==smartSearchSession)return;
     }
-    const sets=dedupeVerifiedSetOverview(normalize30thCatalogueSets(await fetchPhysicalTcgSets()));
+    // A cold set cache can lack alternate-print evidence that the normal viewer
+    // hydrates on demand. Load the same price/printing snapshot once before
+    // matching variant labels, then use only exact numbered identities.
+    const printingSearch=!cardNameOnly&&(variantOnly||(!smartRarityMatchKeys(query)&&!smartCardCategoryQuery(query)&&!smartType(query)&&!smartWheelType(query)&&(smartExplicitVariantQuery(query)||!SMART_SEARCH_TERMS.test(query))));
+    if(printingSearch)overlay.querySelector('#smartSearchStatus').textContent='Loading verified card versions…';
+    const [rawSets,printingData]=await Promise.all([fetchPhysicalTcgSets(),printingSearch?loadSharedPrices().catch(()=>null):Promise.resolve(null)]);
+    const sets=dedupeVerifiedSetOverview(normalize30thCatalogueSets(rawSets));
     if(session!==smartSearchSession)return;
     const status=overlay.querySelector('#smartSearchStatus');
-    let cursor=0,done=0,failed=0,typeFailed=false,typePending=!cardNameOnly&&!!(smartType(query)||smartWheelType(query));
+    let cursor=0,done=0,failed=0,typeFailed=false,typePending=!cardNameOnly&&!variantOnly&&!!(smartType(query)||smartWheelType(query));
     const scanned=[];const added=new Set();
-    const collect=(card,set)=>{const key=smartResultIdentity(card,set);if(!added.has(key)&&smartSearchCardMatches(card,query,cardNameOnly)){added.add(key);smartSearchMatches.push({card,set});}};
+    const collect=(card,set)=>{
+      if(printingData){
+        const exact=sharedPriceRecordForCard(card,printingData);
+        if(exact)card=sharedPricePatch(card,exact.record,exact.id);
+      }
+      for(const entry of smartSearchEntriesForCard(card,set,query,cardNameOnly,variantOnly)){const key=smartResultIdentity(card,set,entry.variantKey);if(!added.has(key)){added.add(key);smartSearchMatches.push(entry);}}};
     const updateStatus=()=>{status.textContent=`Searching sets: ${done} / ${sets.length}${failed?` · ${failed} unavailable`:''}${typePending?' · Checking Pokémon types…':''}`;};
     const typeTask=typePending?(smartWheelType(query)?smartLoadWheelSpecies(smartWheelType(query),()=>{if(session!==smartSearchSession)return;for(const {card,set} of scanned)collect(card,set);smartScheduleRender();},()=>session===smartSearchSession):smartLoadTypeIndex(smartType(query),()=>{if(session!==smartSearchSession)return;for(const {card,set} of scanned)collect(card,set);smartScheduleRender();},()=>session===smartSearchSession)).catch(()=>{typeFailed=true;}).finally(()=>{typePending=false;if(session===smartSearchSession)updateStatus();}):Promise.resolve();
     const worker=async()=>{
@@ -26976,9 +27072,9 @@ async function openSmartSearch(query,cardNameOnly=false) {
           let cards=smartSearchIndex.get(set.id);
           if(!cards){cards=await fetchCardsForSet(set.id);if(cards?.length)smartSearchIndex.set(set.id,cards);}
           if(session!==smartSearchSession)return;
-          for(const card of cards||[]){if(!cardNameOnly&&smartType(query))scanned.push({card,set});collect(card,set);}
+          for(const card of cards||[]){if(!cardNameOnly&&!variantOnly&&smartType(query))scanned.push({card,set});collect(card,set);}
           if(!cards?.length)failed++;
-          if(!cardNameOnly&&smartType(query)&&cards?.some(c=>!smartTypeResolved(c))){
+          if(!cardNameOnly&&!variantOnly&&smartType(query)&&cards?.some(c=>!smartTypeResolved(c))){
             if(session===smartSearchSession){smartScheduleRender();await new Promise(resolve=>setTimeout(resolve,0));}
             await smartRecoverSetTypes(cards,()=>session===smartSearchSession);
             if(session!==smartSearchSession)return;
@@ -26990,7 +27086,7 @@ async function openSmartSearch(query,cardNameOnly=false) {
       }
     };
     await Promise.all([...Array.from({length:3},worker),typeTask]);
-    if(session===smartSearchSession){const unresolved=!cardNameOnly&&smartType(query)?scanned.filter(({card})=>!smartTypeResolved(card)).length:0;status.textContent=`Search complete · ${done} sets checked${failed ? ` · ${failed} unavailable` : ''}${unresolved?` · ${unresolved} cards without verified type`:''} ${typeFailed?' · Type lookup unavailable; results may be incomplete':''}${categoryFailed?' · Card category lookup unavailable; results may be incomplete':''}`;smartSearchRender();}
+    if(session===smartSearchSession){const unresolved=!cardNameOnly&&!variantOnly&&smartType(query)?scanned.filter(({card})=>!smartTypeResolved(card)).length:0;status.textContent=`Search complete · ${done} sets checked${failed ? ` · ${failed} unavailable` : ''}${unresolved?` · ${unresolved} cards without verified type`:''} ${typeFailed?' · Type lookup unavailable; results may be incomplete':''}${categoryFailed?' · Card category lookup unavailable; results may be incomplete':''}${printingSearch&&!printingData?' · Printing data unavailable; results may be incomplete':''}`;smartSearchRender();}
   }catch(err){if(session===smartSearchSession)overlay.querySelector('#smartSearchStatus').textContent='Unable to load card catalogue. Close and try again.';console.warn('Smart Search',err);}
 }
 function submitSearch() {
@@ -26998,7 +27094,7 @@ function submitSearch() {
   if (!input) return;
   const query = input.value .trim() .toLowerCase();
   if (!query) return;
-  if (SMART_SEARCH_TERMS.test(query)||smartRarityQuery(query)||smartCardCategoryQuery(query)) { input.blur(); openSmartSearch(query); return; }
+  if (SMART_SEARCH_TERMS.test(query)||smartRarityQuery(query)||smartCardCategoryQuery(query)||smartExplicitVariantQuery(query)) { input.blur(); openSmartSearch(query); return; }
   // Search directly by National Dex number
   if (/^\d+$/.test(query)) {
     const id = parseInt(query, 10);
@@ -27020,7 +27116,7 @@ function submitSearch() {
     loadPoke(partial.id, true);
     return;
   }
-  if(smartCanSearchCardName(query)){input.blur();openSmartSearch(query,true);return;}
+  if(smartCanSearchCardName(query)){input.blur();openSmartSearch(query);return;}
   showToast("No matching Pokémon or card name.","error");
 }
 
@@ -30440,7 +30536,7 @@ paintAppMusicToggle();
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=13"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=59"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=60"></script>
 </body>
 </html>
 
