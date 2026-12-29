@@ -22340,8 +22340,14 @@ function resolveZoomRarityRecord(record){
   }
   // Exact numbered English checklist classifications refine generic Rare and
   // Ultra Rare labels; scan-confirmed marks above always take precedence.
-  if(key==='rare holo ex'&&/^(?:ex\d+|bw\d+|xy\d+|g1$|dc1$)/i.test(record.setId)){
-    return [/^ex\d/.test(record.setId)?'Rare Holo ex':'Rare Holo EX','★','silver','legacy silver star'];
+  // Original 2003–07 lowercase ex cards use the printed checklist's
+  // black star convention (★ ex), not the later BW/XY white-star icon.
+  // https://assets.pokemon.com/assets/cms/pdf/tcg/checklists/teamrocket_checklist.pdf
+  if(key==='rare holo ex'&&/^ex\d+$/i.test(record.setId)){
+    return ['Rare Holo ex','★','ink','legacy holo ex'];
+  }
+  if(key==='rare holo ex'&&/^(?:bw\d+|xy\d+|g1$|dc1$)/i.test(record.setId)){
+    return ['Rare Holo EX','★','silver','legacy silver star'];
   }
   if(key==='rare holo lv.x'&&/^(?:dp|pl)\d$/i.test(record.setId)){
     // SH-numbered shiny parallels are not LV.X despite some provider labels.

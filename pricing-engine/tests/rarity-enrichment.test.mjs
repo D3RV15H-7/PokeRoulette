@@ -558,7 +558,7 @@ test('rarity key places ordinary EX, GX and V Holo Rare categories before Ultra 
 test('cross-era rarity refinements use precise English identities and preserve the known scan exceptions',async()=>{
  await sandbox.loadPublishedCardRarities();
  for(const [id,label,mark,colour] of [
-  ['base1-4','Holo Rare','★','ink'],['ex12-83','Rare Holo ex','★','silver'],
+  ['base1-4','Holo Rare','★','ink'],['ex12-83','Rare Holo ex','★','ink'],
   ['xy1-1','Rare Holo EX','★','silver'],['bw4-5','Rare Holo EX','★','silver'],
   ['ex12-90','Holo Rare','★','ink'],['neo4-107','Shining Rare','★★★','ink'],
   ['dp1-121','Rare Holo Lv.X','★','silver'],['dp7-sh1','Rare','★','ink'],
@@ -725,4 +725,26 @@ test('EX and POP 5 Stars match official Holo Rare classification, retaining all 
  }
  const original=record.cards['ex10-112'];
  assert.notEqual(sandbox.resolveZoomRarityGuideRow({id:'ex10-112',name:original.name,number:original.number})[0],'Holo Rare');
+});
+
+test('all 133 original EX-era Rare Holo ex cards use the black star, later EX stays white',async()=>{
+ await sandbox.loadPublishedCardRarities();
+ const original=Object.entries(record.cards).filter(([,r])=>/^ex\d+$/.test(r.setId)&&String(r.classifiedRarity||r.printedRarity||r.rarity).toLowerCase()==='rare holo ex');
+ assert.equal(original.length,133);
+ for(const [id,row] of original){
+  assert(!row.printedSymbol,'exact scan overrides must take precedence');
+  const card={id,name:row.name,number:row.number};
+  assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow(card)),['Rare Holo ex','★','ink','legacy holo ex'],id);
+  assert.equal(sandbox.resolveZoomRarityGuideRow({...card,name:'Incorrect identity'}),null);
+  const key=Array.from(sandbox.getZoomSetRarityRows(card,sandbox.resolveZoomRarityGuideRow(card)));
+  assert.equal(key.filter(r=>r[0]==='Rare Holo ex').length,1);
+  assert.equal(key.find(r=>r[0]==='Rare Holo ex')[2],'ink');
+ }
+ for(const id of ['bw4-5','xy1-1']){
+  const row=record.cards[id];
+  assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})).slice(0,3),['Rare Holo EX','★','silver']);
+ }
+ for(const id of ['ex8-108','ex6-114','ex10-116']){
+  const row=record.cards[id];assert.deepEqual(Array.from(sandbox.resolveZoomRarityGuideRow({id,name:row.name,number:row.number})).slice(0,3),['Secret Rare','★','ink']);
+ }
 });
