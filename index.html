@@ -19482,7 +19482,14 @@ function sharedPriceRecordForCard(card,data=sharedPriceDocument){
   if(!validSharedPriceDocument(data))return null;
   const lookup=sharedPriceLookup(data);
   const direct=card._tcgDexDetailId;
-  let id=direct&&data.cards[direct]?direct:null;
+  // Bundled Yellow A uses the original set and exact suffixed number, not
+  // the virtual collection's ambiguous name/number aliases.
+  const yellowId=String(card.id||'').toLowerCase();
+  const yellowRecord=card._bundledYellowA&&YELLOW_A_CARD_ID_SET.has(yellowId)&&data.cards[yellowId];
+  const yellowExact=yellowRecord&&yellowRecord.setId===card.artworkPokemonSetId&&
+    yellowId===yellowRecord.setId+'-'+sharedPriceCanonicalNumber(yellowRecord.number)&&
+    sharedPriceCanonicalNumber(card.number)===sharedPriceCanonicalNumber(yellowRecord.number);
+  let id=yellowExact?yellowId:direct&&data.cards[direct]?direct:null;
   if(!id){
     const sourceSet=String(card.artworkTcgDexSetId||AUDITED_ARTWORK_SET_ALIASES[card.artworkPokemonSetId]||card.artworkPokemonSetId||'');
     const keys=[card.id,...getCardOwnershipKeys(card),...(card._valueOwnershipKeys||[]),...sharedPriceNumberAliases(card.number).map(n=>sourceSet+'-'+n)];
@@ -19491,7 +19498,16 @@ function sharedPriceRecordForCard(card,data=sharedPriceDocument){
   }
   const record=data.cards[id];
   // Even a known ID must not silently match the wrong artwork/printing name.
-  if(card.name&&card.name!=='Unknown'&&![record.name,...(record.nameAliases||[])].some(name=>normalizePokemonCardName(card.name)===normalizePokemonCardName(name)))return null;
+  const goldStarName=({'ex11-111':'Groudon','ex11-112':'Kyogre','ex11-113':'Metagross',
+    'ex13-103':'Mewtwo','ex13-104':'Pikachu'})[id];
+  // Five exact historical Gold Stars have different star glyphs / 'Star'
+  // spelling in the independent catalogue and shared price source.
+  const goldStarExact=goldStarName&&[card.id,direct].includes(id)&&
+    record.setId===id.split('-')[0]&&sharedPriceCanonicalNumber(card.number)===id.split('-')[1]&&
+    sharedPriceCanonicalNumber(record.number)===id.split('-')[1]&&
+    [goldStarName+' ★',goldStarName+' ☆',goldStarName+' Star'].includes(card.name)&&
+    [goldStarName+' ★',goldStarName+' ☆',goldStarName+' Star'].includes(record.name);
+  if(card.name&&card.name!=='Unknown'&&!goldStarExact&&![record.name,...(record.nameAliases||[])].some(name=>normalizePokemonCardName(card.name)===normalizePokemonCardName(name)))return null;
   const cardNumber=sharedPriceCanonicalNumber(card.number||card.localId),
     recordNumber=sharedPriceCanonicalNumber(record.number);
   if(cardNumber&&recordNumber&&cardNumber!==recordNumber){
