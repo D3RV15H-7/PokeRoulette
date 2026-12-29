@@ -22286,8 +22286,10 @@ function resolveZoomRarityRecord(record){
   // Original checklists designate the EX Star cards Rare Holo. POP 5
   // explicitly describes its Stars as Rare Holo ☆ (non-foil); that rarity
   // classification does not change the actual non-Holo printing.
-  // Use the same representative black star as other legacy Holo Rares.
-  if(goldStars[goldStarIdentity]===goldStarName)return ['Holo Rare','★','ink','legacy holo rare'];
+  // All 27 exact original English scans (including non-foil POP 5)
+  // show a metallic gold rarity star beside the number. Keep the Holo Rare
+  // classification, but render the printed colour, not the checklist glyph.
+  if(goldStars[goldStarIdentity]===goldStarName)return ['Holo Rare','★','gold','legacy gold star'];
 
   const key=normalizeRarityIdentity(record?.classifiedRarity||record?.rarity).replace(/[-_]/g,' ').replace(/\s+/g,' ');
   // Prefer the symbol verified from an exact scan over a generic rarity tier.
