@@ -58,3 +58,18 @@ test('live preview matches exact variant labels on partial multiword queries and
  assert.match(extract('buildMainSmartPreview'),/smartSearchIndex\.get\(set\.id\)/);
  assert.match(extract('paintMainSmartPreview'),/No matching cards or versions/);
 });
+test('live preview has a full-height scrolling result list and aligned thumbnail/detail columns',()=>{
+ const row=extract('createMainSmartPreviewRow'),paint=extract('paintMainSmartPreview');
+ assert.match(html,/body\.main-search-focused #sList\{flex:1 1 0!important;max-height:none!important;min-height:0!important/);
+ assert.match(html,/\.smart-live-preview-result\{display:grid;grid-template-columns:38px minmax\(0,1fr\)/);
+ assert.match(html,/\.smart-live-preview-details\{display:grid;grid-template-columns:minmax\(0,1fr\) 4em/);
+ assert.match(row,/getCardArtworkSources\(card\)/);
+ assert.match(row,/thumbnailFor\(card,entry\.variantOption,entry\.variantOptions\)/);
+ assert.match(row,/note\.textContent='Base artwork'/);
+ assert.match(row,/img\.loading='lazy'/);
+ assert.match(paint,/entries\.slice\(0,node\._limit\)/);
+ assert.match(paint,/node\._limit\+=60/);
+ assert.match(paint,/node\._rowCache\.get\(key\)/);
+ assert.match(paint,/outer\.scrollTop=oldScroll/);
+ assert.doesNotMatch(paint,/entries\.slice\(0,4\)/);
+});
