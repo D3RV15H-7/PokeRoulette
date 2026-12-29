@@ -12,7 +12,7 @@ const c={verifiedCatalogueSetIdentity:id=>id==='me5'?'me05':id,smartRarityMatchK
 vm.createContext(c);
 vm.runInContext(html.match(/const SMART_SEARCH_TERMS = [^\n]+/)[0],c);
 vm.runInContext(html.match(/const SMART_VARIANT_SUGGESTIONS=[^\n]+/)[0],c);
-for(const f of ['smartCanonicalText','smartCardNumber','smartResultIdentity','smartUniqueResults','smartCardNameKey','smartCanSearchCardName','smartCardNameMatches','smartVariantText','smartExplicitVariantQuery','smartMatchingVariants','smartSearchEntriesForCard'])vm.runInContext(extract(f),c);
+for(const f of ['smartCanonicalText','smartCardNumber','smartResultIdentity','smartUniqueResults','smartCardNameKey','smartCanSearchCardName','smartCardNameMatches','smartVariantText','smartExplicitVariantQuery','smartVariantLabelMatches','smartVariantCandidates','smartMatchingVariants','smartSearchEntriesForCard'])vm.runInContext(extract(f),c);
 const card={id:'me05-059',number:'059',name:'Chi-Yu',setId:'me05',rarity:'rare',type:'fire',options:[
  {key:'standard',label:'Holo',primary:true},{key:'reverseHolo',label:'Reverse Holo'},
  {key:'stamp-a',label:'Reverse Holo · Stamp (30th Anniversary)'},{key:'stamp-b',label:'Holo · Stamp (30th Anniversary)'},
@@ -23,6 +23,7 @@ test('exact anniversary label yields only matching physical printings, excluding
  assert.deepEqual(search('30th anniversary'),['stamp-a','stamp-b']);
  assert.deepEqual(search('30TH ANNIVERSARY'.toLowerCase()),['stamp-a','stamp-b']);
  assert.deepEqual(search('reverse stamp 30th anniversary'),['stamp-a']);
+ assert.deepEqual(search('reverse 30th ann'),['stamp-a']);
  assert.deepEqual(search('anniversary'),['stamp-a','stamp-b']);
  assert.deepEqual(search('30th anniversary',false,false,{...card,unreleased:true}),[]);
  assert.deepEqual(search('30th anniversary',false,false,{...card,options:[{key:'standard',label:'Holo'}]}),[]);
@@ -45,4 +46,15 @@ test('preview uses matching key, prices use exact printing, and no source cards 
  assert.match(html,/zoomDisplayedPrintingPrice\(card,e\.variantKey,getAvailableSetCardVariants\(card\)\.length\)/);
  assert.match(html,/thumbnailFor\(card,entry\.variantOption,entry\.variantOptions\)/);
  assert.match(html,/note\.textContent='Version artwork not available'/);
+});
+test('live preview matches exact variant labels on partial multiword queries and distinguishes zero matches',()=>{
+ c.mainSmartPreview={groups:new Map([['me05',[{card,set,variants:c.smartVariantCandidates(card)}]]])};
+ vm.runInContext(extract('mainSmartPreviewMatches'),c);
+ assert.deepEqual(Array.from(c.mainSmartPreviewMatches('reverse 30th ann'),e=>e.variantKey),['stamp-a']);
+ assert.deepEqual(Array.from(c.mainSmartPreviewMatches('30th anniversary'),e=>e.variantKey),['stamp-a','stamp-b']);
+ assert.equal(c.mainSmartPreviewMatches('nonexistent xyz').length,0);
+ assert.equal(c.mainSmartPreviewMatches('rare').length,1);
+ assert.match(extract('handleSearch'),/queueMainSmartPreview\(query,l\)/);
+ assert.match(extract('buildMainSmartPreview'),/smartSearchIndex\.get\(set\.id\)/);
+ assert.match(extract('paintMainSmartPreview'),/No matching cards or versions/);
 });
