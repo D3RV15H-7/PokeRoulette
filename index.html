@@ -10145,8 +10145,36 @@ function getSetVariantCategory(card, key, label, options = getAvailableSetCardVa
   // All non-base printings (including secondary Holo) are alternatives.
   return 'alternative';
 }
+// Verified 30th Anniversary logo on the base promos from First Partner
+// Illustration Collections 1–3 and the 30th Celebration product range.
+// https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_30th_Anniversary#Promotional_cards
+// The logo is intrinsic to each numbered promo; it is not an extra printing.
+// Keep exact name/number/set identity and leave price/artwork/ownership untouched.
+const MEP_ANNIVERSARY_PROMO_NAMES = Object.freeze({
+  37:'Bulbasaur',38:'Charmander',39:'Squirtle',40:'Turtwig',41:'Chimchar',42:'Piplup',43:'Rowlet',44:'Litten',45:'Popplio',
+  46:'Chikorita',47:'Cyndaquil',48:'Totodile',49:'Snivy',50:'Tepig',51:'Oshawott',52:'Grookey',53:'Scorbunny',54:'Sobble',
+  55:'Treecko',56:'Torchic',57:'Mudkip',58:'Chespin',59:'Fennekin',60:'Froakie',61:'Sprigatito',62:'Fuecoco',63:'Quaxly',
+  94:'Alolan Exeggutor',95:'Lucario',96:'Moltres',97:'Articuno',98:'Zapdos',99:'Greninja ex',100:'Sylveon ex',101:'Nidorina',
+  102:'Victini',103:'Zeraora',104:'Mewtwo',105:'Mew',106:'Ditto',107:'Pikachu ex',108:'Espeon ex',109:'Pikachu ex',110:'Umbreon ex'
+});
+function mepAnniversaryPromoNumber(card) {
+  const rawSet=String(card?.setId||card?.set?.id||card?.artworkTcgDexSetId||card?.artworkPokemonSetId||'').trim().toLowerCase();
+  const sourceId=String(card?._tcgDexDetailId||card?.id||'').trim().toLowerCase();
+  if(rawSet ? rawSet!=='mep' : !/^mep-0*\d+$/.test(sourceId))return 0;
+  const n=Number(String(card?.number||card?.localId||sourceId.split('-').pop()||'').split('/')[0]);
+  const expected=MEP_ANNIVERSARY_PROMO_NAMES[n];
+  return expected&&expected.toLowerCase()===String(card?.name||'').trim().toLowerCase()?n:0;
+}
 function getSetVariantDisplayLabel(card, option, options) {
-  const label = option.label;
+  let label = option.label;
+  const anniversaryPromo=typeof mepAnniversaryPromoNumber==='function'&&mepAnniversaryPromoNumber(card);
+  if(anniversaryPromo&&!/30th Anniversary/i.test(label)){
+    // The standard key and price bucket remain unchanged. Nidorina's genuine
+    // additional Pokémon Center stamp also bears the intrinsic 30th logo.
+    if(option.key==='standard')label += ' · Stamp (30th Anniversary)';
+    else if(anniversaryPromo===101&&/Stamp \(Pok[eé]mon Center\)/i.test(label))
+      label = 'Holo · Stamp (30th Anniversary) · Stamp (Pokémon Center)';
+  }
   // Reorder explicit finishes on blue rows without changing the printing key,
   // the saved label used by catalogue rules, or any stamp-only name.
   const parts = /^(Stamp \([^)]+\)(?: · Stamp \([^)]+\))*) · ((?:(?:[\w-]+ )*Holo(?:foil)?)(?: \([^)]+\))?)(?= · |$)/i.exec(label);
