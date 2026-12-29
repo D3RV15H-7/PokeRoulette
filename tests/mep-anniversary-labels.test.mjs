@@ -33,7 +33,7 @@ test('only the 44 verified numbered MEP promos gain an intrinsic anniversary lab
 test('Nidorina retains its separate Pokémon Center printing and both search labels',()=>{
  const card={id:'mep-101',number:'101',name:'Nidorina'};
  const choices=[base,center],candidates=c.smartVariantCandidates(card,choices);
- assert.equal(candidates[1].variantLabel,'Holo · Stamp (30th Anniversary) · Stamp (Pokémon Center)');
+ assert.equal(candidates[1].variantLabel,'Holo - Stamp (30th Anniversary - Pokémon Center)');
  assert.equal(candidates[1].variantKind,'alternative');
  assert.equal(candidates[1].variantOption,center);
  assert.deepEqual(Array.from(c.smartMatchingVariants(card,'pokemon center',candidates),v=>v.variantKey),['pokemon-center']);
