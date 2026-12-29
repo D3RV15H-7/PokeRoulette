@@ -18,10 +18,12 @@ test('two physical stamp positions and the two original rows, no generic or fore
  assert.equal(ctx.reviewedBlackBoltZekromOptions({...card,name:'Reshiram ex'}),null);
  assert.equal(ctx.reviewedBlackBoltZekromOptions({...card,number:'158'}),null);
 });
-test('Asia-only four gaps filtered without affecting Play! Pokémon and historic UK Gym stamps',()=>{
- for(const [c,stamp] of [[{id:'mep-120',number:'120',name:'Celebratory Fanfare'},'game-on'],[{id:'zsv10pt5-31',number:'031',name:'Eelektrik'},'gym-challenge'],[{id:'sv10.5b-079',number:'079',name:'Air Balloon'},'gym-challenge'],[{id:'sv10.5b-079',number:'079',name:'Air Balloon'},'great-ball-league']]){
-  assert.equal(ctx.isExcludedReviewedVariantPrinting(c,{type:'holo',stamp:[stamp]}),true);
-  assert.equal(ctx.isExcludedReviewedVariantPrinting(c,{type:'holo',stamp:['player-rewards-program']}),false);
+test('Reviewed overseas English stamps are restored without changing Play! Pokémon rows',()=>{
+ vm.runInContext(html.match(/^const GLOBAL_ENGLISH_PRINTINGS = .*;$/m)[0]+'\n'+html.match(/^const GLOBAL_ENGLISH_PRINTING_INDEX = .*;$/m)[0],ctx);
+ for(const f of ['globalEnglishPrintingRows','isGlobalEnglishPrinting'])vm.runInContext(extract(f),ctx);
+ for(const [c,p] of [[{id:'mep-120',number:'120',name:'Celebratory Fanfare'},{type:'holo',stamp:['game-on']}],[{id:'zsv10pt5-31',number:'031',name:'Eelektrik'},{type:'normal',stamp:['gym-challenge']}],[{id:'sv10.5b-079',number:'079',name:'Air Balloon'},{type:'normal',stamp:['gym-challenge']}],[{id:'sv10.5b-079',number:'079',name:'Air Balloon'},{type:'holo',foil:'cosmos',stamp:['great-ball-league']}]]) {
+   assert.equal(ctx.isGlobalEnglishPrinting(c,p),true);
+   assert.equal(ctx.isExcludedReviewedVariantPrinting(c,p),false);
  }
  assert.equal(ctx.isExcludedReviewedVariantPrinting({id:'basep-25',number:'25',name:'Pikachu'},{type:'normal',stamp:['gym-challenge']}),false);
 });

@@ -81,7 +81,7 @@ test('Wizards uses upright stamp for the numbered quote; foreign tails and ambig
  assert.ok(snapshot.cards['base3-1'].printingQuotes.every(r=>!r.quote));
 });
 
-test('UK scope hides Gold Tail across sets and retains originals and saved regional key meanings',()=>{
+test('English Gold Tail #24 and Japanese-market English Ivy prints retain exact identities',()=>{
  const tail=row({...normal,stamp:['pikachu-tail']});
  const first=row({...normal,stamp:['1st-edition-error']});
  const grey=row({...normal,stamp:['grey-star']});
@@ -90,8 +90,8 @@ test('UK scope hides Gold Tail across sets and retains originals and saved regio
  const doc={cards:{'basep-1':card('basep',1,'Pikachu',[row(normal),tail,first,grey]),'basep-2':card('basep',2,'Electabuzz',[missing]),
    'basep-24':card('basep',24,"Birthday Pikachu",[row(normal),tail]),'base2-60':card('base2',60,'Pikachu',[tail,genuine])}};
  applyClassicPrintingReview(doc);
- assert.deepEqual(doc.cards['basep-1'].printingQuotes,[row(normal)]);
- assert.deepEqual(doc.cards['basep-24'].printingQuotes,[row(normal)]);
+ assert.deepEqual(doc.cards['basep-1'].printingQuotes,[row(normal),first,grey]);
+ assert.deepEqual(doc.cards['basep-24'].printingQuotes,[row(normal),tail]);
  assert.deepEqual(doc.cards['base2-60'].printingQuotes,[genuine]);
  assert.equal(doc.cards['basep-2'].printingQuotes.length,2);
  assert.match(html,/label:'Standard',printing:normal/);
@@ -102,7 +102,7 @@ test('UK scope hides Gold Tail across sets and retains originals and saved regio
  assert.equal(c.isExcludedReviewedVariantPrinting({id:'base2-60'},genuine.printing),false);
 });
 
-test('UK promo review leaves exact League quotes and removes Japan-only rows',()=>{
+test('Global promo review preserves English Japan-market variants and exact League quotes',()=>{
  const normal={type:'normal',foil:'',subtype:'',size:'standard',stamp:[]};
  const cosmos={...normal,type:'holo',foil:'cosmos'};
  const exact={productId:85074,source:'TCGplayer market',finishBucket:'Holofoil',amount:62,currency:'USD'};
@@ -113,8 +113,8 @@ test('UK promo review leaves exact League quotes and removes Japan-only rows',()
   'other-11':card('other',11,'Eevee',[row({...normal,stamp:['jr-stamp-rally']})])
  }};
  applyClassicPrintingReview(doc);
- assert.deepEqual(doc.cards['basep-8'].printingQuotes,[row(normal)]);
- assert.deepEqual(doc.cards['basep-11'].printingQuotes,[{printing:cosmos,quote:exact,reason:null}]);
+ assert.deepEqual(doc.cards['basep-8'].printingQuotes,[row(normal),row({...normal,subtype:'glossy'})]);
+ assert.deepEqual(doc.cards['basep-11'].printingQuotes,[{printing:cosmos,quote:exact,reason:null},row({...normal,stamp:['jr-stamp-rally']})]);
  assert.deepEqual(doc.cards['basep-12'].printingQuotes,[row(normal)]);
  assert.equal(doc.cards['other-11'].printingQuotes.length,1);
 });
@@ -150,7 +150,7 @@ test('Fossil Zapdos prices only the UK first edition and the exact Tempest print
  assert.deepEqual(doc.cards['base3-15'].printingQuotes.map(r=>r.quote),[null,null,null,null]);
 });
 
-test('MEP Pikachu keeps Worlds and Winner; both verified Asia-only Game On stamps are hidden',()=>{
+test('MEP Pikachu keeps Worlds and Winner; English Game On stamps are restored',()=>{
  const holo={...normal,type:'holo'};
  const worlds=row({...holo,stamp:['world-championships']},{amount:9.77});
  const winner=row({...holo,stamp:['winner']},{amount:78.94});
@@ -159,7 +159,7 @@ test('MEP Pikachu keeps Worlds and Winner; both verified Asia-only Game On stamp
  const fanfare=card('mep','120','Celebratory Fanfare',[game]);
  const doc={cards:{[pika.id]:pika,[fanfare.id]:fanfare}};
  applyClassicPrintingReview(doc);
- assert.deepEqual(doc.cards[pika.id].printingQuotes,[worlds,winner]);
+ assert.deepEqual(doc.cards[pika.id].printingQuotes,[worlds,game,winner]);
  assert.equal(doc.cards[pika.id].quote,worlds.quote);
  assert.deepEqual(doc.cards[fanfare.id].printingQuotes,[game]);
  const range=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b));
@@ -168,15 +168,15 @@ test('MEP Pikachu keeps Worlds and Winner; both verified Asia-only Game On stamp
   range('function exactReviewedClassicNumber(','  const reviewedPromo =')+'\n}',ctx);
  const key=ctx.namedVariantKey(game.printing);
  const saved=new Set([key]);
- assert.equal(ctx.isExcludedReviewedVariantKey(pika,key),true);
- assert.equal(ctx.isExcludedReviewedVariantKey(fanfare,key),true);
+ assert.equal(ctx.isExcludedReviewedVariantKey(pika,key),false);
+ assert.equal(ctx.isExcludedReviewedVariantKey(fanfare,key),false);
  assert.deepEqual(Array.from(ctx.getNamedCardVariantDefinitions(fanfare),v=>v.label),['Stamp (Ace Trainer)']);
  assert.deepEqual(Array.from(ctx.getNamedCardVariantDefinitions(pika),v=>v.label),
   ['Stamp (World Championships)','Stamp (Winner)']);
  assert.equal(saved.has(key),true);
 });
 
-test('Destined Rivals UK catalogue hides only the reviewed overseas retailer promos',()=>{
+test('Destined Rivals global catalogue retains exact overseas retailer promo quotes',()=>{
  const holo={...normal,type:'holo'};
  const expansion=row({...holo,stamp:['set-logo']},{productId:827836});
  const eb=row({...holo,foil:'cosmos',stamp:['eb-games']},{productId:848308});
@@ -190,8 +190,8 @@ test('Destined Rivals UK catalogue hides only the reviewed overseas retailer pro
  const list=[zap,art,...controls,near];
  const doc={cards:Object.fromEntries(list.map(c=>[c.id,c]))};
  applyClassicPrintingReview(doc);
- assert.deepEqual(doc.cards[zap.id].printingQuotes,[row(reverse),base,cosmos]);
- assert.deepEqual(doc.cards[art.id].printingQuotes,[row(reverse),base,cosmos,deck]);
+ assert.deepEqual(doc.cards[zap.id].printingQuotes,[row(reverse),base,expansion,eb,cosmos]);
+ assert.deepEqual(doc.cards[art.id].printingQuotes,[row(reverse),base,expansion,cosmos,deck]);
  for(const c of controls.concat(near))assert.deepEqual(doc.cards[c.id],c);
  assert.equal(doc.cards[zap.id].quote,base.quote);
  assert.equal(doc.cards[art.id].quote,base.quote);
@@ -202,11 +202,11 @@ test('Destined Rivals UK catalogue hides only the reviewed overseas retailer pro
  const key=r=>ctx.namedVariantKey(r.printing);
  const saved=new Set([key(eb),key(expansion)]);
  for(const c of [zap,art]){
-  assert.equal(ctx.isExcludedReviewedVariantKey(c,key(expansion)),true);
+  assert.equal(ctx.isExcludedReviewedVariantKey(c,key(expansion)),false);
   assert.equal(ctx.isExcludedReviewedVariantKey(c,key(cosmos)),false);
   assert.equal(ctx.isExcludedReviewedVariantKey(c,'reverseHolo'),false);
  }
- assert.equal(ctx.isExcludedReviewedVariantKey(zap,key(eb)),true);
+ assert.equal(ctx.isExcludedReviewedVariantKey(zap,key(eb)),false);
  assert.equal(ctx.isExcludedReviewedVariantKey(art,key(deck)),false);
  assert.ok(saved.has(key(eb))&&saved.has(key(expansion)));
  for(const c of controls)assert.equal(ctx.isExcludedReviewedVariantKey(c,key(expansion)),false);

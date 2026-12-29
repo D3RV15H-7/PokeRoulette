@@ -14,11 +14,11 @@ test('official Mega Evolution name applies to both provider IDs and cached title
  assert.match(extract('renderZoomSetShortcut'),/displayName=verifiedCatalogueDisplayName/);
  assert.match(extract('toggleZoomSetDetails'),/verifiedCatalogueDisplayName\(set.id,set.name\)/);
 });
-test('Asia-only Ultra Ball League stamps hidden, never normal UK Play! Pokemon or ordinary ball finish',()=>{
+test('English overseas Ultra Ball League stamps eligible, ordinary variants unchanged',()=>{
  for(const card of [{id:'me1-132',name:"Wally's Compassion"},{id:'me01-132',name:"Wally's Compassion"},{id:'sv10.5b-034',name:'Zekrom ex'},{id:'sv9-149',name:"Iris's Fighting Spirit"}]){
-   for(const p of [{type:'holo',stamp:['ultra-ball-league'],foil:'cosmos'},{type:'normal',stamp:['ultra-ball-league']}])assert.equal(ctx.isExcludedReviewedVariantPrinting(card,p),true);
+   for(const p of [{type:'holo',stamp:['ultra-ball-league'],foil:'cosmos'},{type:'normal',stamp:['ultra-ball-league']}])assert.equal(ctx.isExcludedReviewedVariantPrinting(card,p),false);
    for(const p of [{type:'holo',stamp:['player-rewards-program'],foil:'cosmos'},{type:'normal',stamp:[]},{type:'reverse',foil:'ultraball',stamp:[]}])assert.equal(ctx.isExcludedReviewedVariantPrinting(card,p),false);
-   assert.equal(ctx.isExcludedReviewedVariantKey(card,'saved-ultra-ball-league'),true);
+   assert.equal(ctx.isExcludedReviewedVariantKey(card,'saved-ultra-ball-league'),false);
  }
  assert.match(extract('getOwnedSetCardVariants'),/!isExcludedReviewedVariantKey\(card,key\)/);
  assert.doesNotMatch(extract('getOwnedSetCardVariants'),/memSetCardVariants\.delete/);

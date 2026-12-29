@@ -6207,7 +6207,7 @@ body:has(#smartSearchOverlay)  #appMusicControls{visibility:hidden;pointer-event
       </details>
       <details class="info-accordion-card info-card-4">
         <summary class="info-accordion-summary"><span class="info-accordion-icon" aria-hidden="true">ⓘ</span><span class="info-accordion-heading"><strong>Legal &amp; App Details</strong><small>Credits, licensing and app information.</small></span><span class="info-accordion-chevron" aria-hidden="true"></span></summary>
-        <div class="info-accordion-detail"><p>Unofficial, free, non-commercial fan app; not endorsed by Nintendo or The Pokémon Company. Pokémon names, artwork and trademarks belong to their respective rights holders. Prices are estimates, not guaranteed sale values.</p><p>Catalogue data includes adapted records from CardCorpus (CC BY 4.0) and TCGdex. Rarities are checked against official Pokémon checklists and card scans. Selected alternate and promo card scans are sourced from TCGplayer.</p><p>App created by D3RV15H (with the help of ChatGPT, Gemini and Grok)</p><details class="info-source-licences"><summary>Source licences &amp; references</summary><div class="info-source-licence-links"><a href="https://github.com/tcgdex/cards-database" target="_blank" rel="noopener noreferrer">TCGdex</a><a href="https://www.cardcorpus.com/docs/images" target="_blank" rel="noopener noreferrer">CardCorpus</a><a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a><a href="https://www.tcgplayer.com/" target="_blank" rel="noopener noreferrer">TCGplayer</a></div></details></div>
+        <div class="info-accordion-detail"><p>Unofficial, free, non-commercial fan app; not endorsed by Nintendo or The Pokémon Company. Pokémon names, artwork and trademarks belong to their respective rights holders. Prices are estimates, not guaranteed sale values.</p><p>Catalogue covers verified English-language releases worldwide. Catalogue data includes adapted records from CardCorpus (CC BY 4.0) and TCGdex. Rarities are checked against official Pokémon checklists and card scans. Selected alternate and promo card scans are sourced from TCGplayer.</p><p>App created by D3RV15H (with the help of ChatGPT, Gemini and Grok)</p><details class="info-source-licences"><summary>Source licences &amp; references</summary><div class="info-source-licence-links"><a href="https://github.com/tcgdex/cards-database" target="_blank" rel="noopener noreferrer">TCGdex</a><a href="https://www.cardcorpus.com/docs/images" target="_blank" rel="noopener noreferrer">CardCorpus</a><a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener noreferrer" target="_blank">CC BY 4.0</a><a href="https://www.tcgplayer.com/" target="_blank" rel="noopener noreferrer">TCGplayer</a></div></details></div>
       </details>
     </div>
   </div>
@@ -6809,7 +6809,7 @@ function isExcludedCardPrinting(value) {
     ...(Array.isArray(stamps) ? stamps : [stamps])].map(normaliseVariantToken).filter(Boolean);
   // Collector preference: exclude Australian 1999–2000 copyright printings
   // from the selectable catalogue, without removing 1st Edition printings.
-  if (tokens.some(token => /(?:^|-)1999-2000(?:-copyright)?(?:-|$)/.test(token))) return true;
+  // Copyright printings are adjudicated against the exact numbered English card below.
   // Staff versions are excluded, including combined expansion/staff stamps.
   // Prize Pack and ordinary league stamps remain collectible.
   if (value.staff === true || value.isStaff === true || tokens.some(token => /(?:^|-)staff(?:-|$)/.test(token))) return true;
@@ -6823,7 +6823,7 @@ function isExcludedCardPrinting(value) {
     'christopher-kan','igor-costa','zachary-bokhari','shuto-itagaki','chase-moloney',
     'jesse-parker','gabriel-fernandez','sakuya-ota','shao-tong-yen','jose-cruz-galindo-resendiz'
   ]);
-  return tokens.some(token => /(?:^|-)(?:championships?|worlds)(?:-|$)/.test(token) ||
+  return tokens.some(token => (token !== 'state-championships' && /(?:^|-)(?:championships?|worlds)(?:-|$)/.test(token)) ||
     /^(?:champion|finalist|quarter-finalist|semi-finalist|top-eight|top-sixteen|top-thirty-two)$/.test(token) || signatures.has(token));
 }
 function normaliseNamedPrinting(value) {
@@ -9250,20 +9250,77 @@ function reviewedPoffinOptions(card) {
     row('holo','cosmos',['player-rewards-program'],'Cosmos Holo · Stamp (Play! Pokémon)')
   ];
 }
+// English-language catalogue: worldwide release is eligible. These exact
+// previously region-excluded physical printings are verified against the
+// published English metadata and individual English product/checklist entries.
+// Retain the separate staff, signed World Championship deck, oversized and
+// unreleased exclusions. Do not infer language from distribution country.
+// References: Bulbapedia's English set/promo checklists (Fossil, EX Sandstorm,
+// EX Dragon, EX Team Magma vs Team Aqua, Call of Legends, Generations,
+// Wizards Black Star Promos, MEP Black Star Promos, Destined Rivals).
+const GLOBAL_ENGLISH_PRINTINGS = [["basep","1","Pikachu",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["1st-edition-error"]},"Stamp (1st Edition)"],[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["grey-star"]},"Grey Star"]]],["basep","11","Eevee",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["jr-stamp-rally"]},"Non Holo (JR Stamp Rally)"]]],["ex8","16","Deoxys",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["destiny-deoxys"]},"Stamp (Destiny Deoxys)"],[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["stadium-challenge"]},"Stamp (Stadium Challenge)"]]],["ex8","22","Rayquaza",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["gym-challenge"]},"Stamp (Gym Challenge)"]]],["ex8","91","Space Center",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["10th-anniversary"]},"Stamp (10th Anniversary)"]]],["ex9","35","Loudred",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["state-championships"]},"Stamp (State Championships)"]]],["ex9","56","Mudkip",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["wizard-world-philadelphia"]},"Stamp (Wizard World Philadelphia)"]]],["ex9","59","Pichu",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["nintendo-world"]},"Stamp (Nintendo World)"]]],["ex9","60","Pikachu",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["comic-con"]},"Stamp (Comic Con)"]]],["ex9","69","Torchic",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["wizard-world-chicago"]},"Stamp (Wizard World Chicago)"]]],["ex9","70","Treecko",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["gen-con"]},"Stamp (Gen Con)"]]],["ex12","5","Gengar",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["gym-challenge"]},"Holo - Stamp (Gym Challenge)"]]],["ex10","29","Lugia",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["pokemon-rocks-america"]},"Stamp (Pokémon Rocks America)"]]],["mep","093","Pikachu",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["game-on"]},"Holo - Stamp (Game On!)"]]],["mep","120","Celebratory Fanfare",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["game-on"]},"Holo - Stamp (Game On!)"]]],["sv10.5b","031","Eelektrik",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["gym-challenge"]},"Stamp (Gym Challenge)"]]],["sv10.5b","079","Air Balloon",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["gym-challenge"]},"Stamp (Gym Challenge)"],[{"type":"holo","foil":"cosmos","subtype":"","size":"standard","stamp":["great-ball-league"]},"Cosmos Holo - Stamp (Great Ball League)"]]],["sv10.5b","034","Zekrom ex",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["ultra-ball-league"]},"Holo - Stamp (Ultra Ball League)"]]],["me01","132","Wally's Compassion",[[{"type":"holo","foil":"cosmos","subtype":"","size":"standard","stamp":["ultra-ball-league"]},"Cosmos Holo - Stamp (Ultra Ball League)"]]],["sv09","149","Iris's Fighting Spirit",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["gym-challenge"]},"Stamp (Gym Challenge)"],[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["ultra-ball-league"]},"Holo - Stamp (Ultra Ball League)"]]],["sv09","150","Levincia",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["gym-challenge"]},"Stamp (Gym Challenge)"]]],["sv05","144","Buddy-Buddy Poffin",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["gym-challenge"]},"Stamp (Gym Challenge)"],[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["master-ball-league"]},"Stamp (Master Ball League)"],[{"type":"reverse","foil":"","subtype":"","size":"standard","stamp":["euic-2025-competitor"]},"Reverse Holo - Stamp (Europe Internationals)"]]],["sv10","051","Team Rocket's Articuno",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["set-logo"]},"Cosmos Holo - Stamp (Expansion Card)"]]],["sv10","070","Team Rocket's Zapdos",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["set-logo"]},"Cosmos Holo - Stamp (Expansion Card)"],[{"type":"holo","foil":"cosmos","subtype":"","size":"standard","stamp":["eb-games"]},"Cosmos Holo - Stamp (EB Games)"],[{"type":"holo","foil":"cosmos","subtype":"","size":"standard","stamp":["gamestop"]},"Cosmos Holo - Stamp (GameStop)"]]],["ex2","1","Armaldo",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["pre-release"]},"Holo - Stamp (Prerelease)"]]],["ex3","32","Gyarados",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["pre-release"]},"Stamp (Prerelease)"]]],["ex3","50","Bagon",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["gen-con"]},"Stamp (Gen Con)"],[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["scrye"]},"Stamp (Scrye)"],[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["inquest-gamer"]},"Stamp (InQuest Gamer)"]]],["ex4","24","Team Aqua's Cacnea",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["pre-release"]},"Stamp (Prerelease)"]]],["basep","8","Mew",[[{"type":"normal","foil":"","subtype":"glossy","size":"standard","stamp":[]},"Non Holo (Glossy)"]]],["basep","24","___________'s Pikachu",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["pikachu-tail"]},"Stamp (Gold Tail)"]]],["g1","26","Pikachu",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["toys-r-us"]},"Holo - Stamp (Toys R Us)"]]],["g1","50","Clefairy",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["toys-r-us"]},"Holo - Stamp (Toys R Us)"]]],["g1","RC6","Flareon EX",[[{"type":"holo","foil":"sheen","subtype":"","size":"standard","stamp":[]},"Sheen Holo"]]],["ex2","93","Multi Energy",[[{"type":"holo","foil":"cosmos","subtype":"","size":"standard","stamp":[]},"Cosmos Holo"],[{"type":"holo","foil":"cosmos","subtype":"","size":"standard","stamp":["winner"]},"Cosmos Holo - Stamp (Winner)"]]],["ex3","15","Flygon",[[{"type":"holo","foil":"cosmos","subtype":"","size":"standard","stamp":[]},"Cosmos Holo"],[{"type":"holo","foil":"cosmos","subtype":"","size":"standard","stamp":["winner"]},"Cosmos Holo - Stamp (Winner)"]]],["ex3","19","Salamence",[[{"type":"holo","foil":"cosmos","subtype":"","size":"standard","stamp":[]},"Cosmos Holo"],[{"type":"holo","foil":"cosmos","subtype":"","size":"standard","stamp":["winner"]},"Cosmos Holo - Stamp (Winner)"]]],["col1","88","Grass Energy",[[{"type":"holo","foil":"crosshatch","subtype":"","size":"standard","stamp":["player-rewards-program"]},"Crosshatch Holo - Stamp (Player Rewards)"]]],["col1","89","Fire Energy",[[{"type":"holo","foil":"crosshatch","subtype":"","size":"standard","stamp":["player-rewards-program"]},"Crosshatch Holo - Stamp (Player Rewards)"]]],["col1","90","Water Energy",[[{"type":"holo","foil":"crosshatch","subtype":"","size":"standard","stamp":["player-rewards-program"]},"Crosshatch Holo - Stamp (Player Rewards)"]]],["col1","91","Lightning Energy",[[{"type":"holo","foil":"crosshatch","subtype":"","size":"standard","stamp":["player-rewards-program"]},"Crosshatch Holo - Stamp (Player Rewards)"]]],["col1","92","Psychic Energy",[[{"type":"holo","foil":"crosshatch","subtype":"","size":"standard","stamp":["player-rewards-program"]},"Crosshatch Holo - Stamp (Player Rewards)"]]],["col1","93","Fighting Energy",[[{"type":"holo","foil":"crosshatch","subtype":"","size":"standard","stamp":["player-rewards-program"]},"Crosshatch Holo - Stamp (Player Rewards)"]]],["col1","94","Darkness Energy",[[{"type":"holo","foil":"crosshatch","subtype":"","size":"standard","stamp":["player-rewards-program"]},"Crosshatch Holo - Stamp (Player Rewards)"]]],["col1","95","Metal Energy",[[{"type":"holo","foil":"crosshatch","subtype":"","size":"standard","stamp":["player-rewards-program"]},"Crosshatch Holo - Stamp (Player Rewards)"]]],["base3","16","Aerodactyl",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","17","Articuno",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","18","Ditto",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","19","Dragonite",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","20","Gengar",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","21","Haunter",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","22","Hitmonlee",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","23","Hypno",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","24","Kabutops",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","25","Lapras",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","26","Magneton",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","27","Moltres",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","28","Muk",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","29","Raichu",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","30","Zapdos",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","31","Arbok",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","32","Cloyster",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","33","Gastly",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","34","Golbat",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","35","Golduck",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","36","Golem",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","37","Graveler",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","38","Kingler",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","39","Magmar",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","40","Omastar",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","41","Sandslash",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","42","Seadra",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","43","Slowbro",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","44","Tentacruel",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","45","Weezing",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","46","Ekans",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","47","Geodude",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","48","Grimer",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","49","Horsea",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","50","Kabuto",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","51","Krabby",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","52","Omanyte",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","53","Psyduck",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","54","Shellder",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","55","Slowpoke",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","56","Tentacool",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","57","Zubat",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","58","Mr. Fuji",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","59","Energy Search",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","60","Gambler",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","61","Recycle",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["base3","62","Mysterious Fossil",[[{"type":"normal","foil":"","subtype":"1999-2000-copyright","size":"standard","stamp":[]},"1999–2000 Copyright"]]],["dp1","52","Luxio",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["state-championships"]},"Stamp (State Championships)"]]],["dp6","52","Dragonair",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["state-championships"]},"Stamp (State Championships)"]]],["ex14","42","Wartortle",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["state-championships"]},"Stamp (State Championships)"]]],["ex5","41","Machoke",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["state-championships"]},"Stamp (State Championships)"]]],["bw5","4","Scyther",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["3rd-place","poke-ball-league"]},"Stamp (3rd Place) · Stamp (Poke Ball League)"],[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["2nd-place","poke-ball-league"]},"Stamp (2nd Place) · Stamp (Poke Ball League)"],[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["1st-place","poke-ball-league"]},"Stamp (1st Place) · Stamp (Poke Ball League)"],[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["4th-place","poke-ball-league"]},"Stamp (4th Place) · Stamp (Poke Ball League)"]]],["ex5","29","Beldum",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["gym-challenge"]},"Stamp (Gym Challenge)"]]],["bw7","38","Delibird",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["3rd-place","poke-ball-league"]},"Stamp (3rd Place) · Stamp (Poke Ball League)"],[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["2nd-place","poke-ball-league"]},"Stamp (2nd Place) · Stamp (Poke Ball League)"],[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["1st-place","poke-ball-league"]},"Stamp (1st Place) · Stamp (Poke Ball League)"],[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["4th-place","poke-ball-league"]},"Stamp (4th Place) · Stamp (Poke Ball League)"]]],["hgss2","43","Aipom",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["comic-con"]},"Stamp (Comic Con)"]]],["ex11","63","Ditto",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["comic-con"]},"Stamp (Comic Con)"]]],["pl1","91","Riolu",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["comic-con"]},"Stamp (Comic Con)"]]],["bw5","94","Enhanced Hammer",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["poke-ball-league"]},"Stamp (Poke Ball League)"]]],["bw1","105","Grass Energy",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["poke-ball-league"]},"Stamp (Poke Ball League)"]]],["bw1","106","Fire Energy",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["poke-ball-league"]},"Stamp (Poke Ball League)"]]],["bw1","107","Water Energy",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["poke-ball-league"]},"Stamp (Poke Ball League)"]]],["dp3","107","Shellos West Sea",[[{"type":"normal","foil":"","subtype":"","size":"standard","stamp":["comic-con"]},"Stamp (Comic Con)"]]],["bw1","108","Lightning Energy",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["poke-ball-league"]},"Stamp (Poke Ball League)"]]],["bw1","109","Psychic Energy",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["poke-ball-league"]},"Stamp (Poke Ball League)"]]],["bw1","110","Fighting Energy",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["poke-ball-league"]},"Stamp (Poke Ball League)"]]],["bw1","111","Darkness Energy",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["poke-ball-league"]},"Stamp (Poke Ball League)"]]],["bw1","112","Metal Energy",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["poke-ball-league"]},"Stamp (Poke Ball League)"]]],["bw7","134","Skyla",[[{"type":"holo","foil":"","subtype":"","size":"standard","stamp":["poke-ball-league"]},"Stamp (Poke Ball League)"]]]];
+const GLOBAL_ENGLISH_PRINTING_INDEX = new Map(GLOBAL_ENGLISH_PRINTINGS.map(row=>[row[0]+':'+String(row[1]).replace(/^0+(?=\d)/,''),row]));
+function globalEnglishPrintingRows(card) {
+  if(!card||card.language&&!/^en(?:glish|[-_]|$)/i.test(card.language))return [];
+  if(Array.isArray(card.languages)&&card.languages.length&&!card.languages.some(l=>/^en(?:glish|[-_]|$)/i.test(l)))return [];
+  const rawSet=String(card.originalSetId||card.setId||card.set?.id||'').toLowerCase();
+  const id=String(card._tcgDexDetailId||card.id||'').toLowerCase();
+  const sourceSet=id.slice(0,id.lastIndexOf('-'));
+  const canonical=id=>({me1:'me01',sv5:'sv05',sv9:'sv09',zsv10pt5:'sv10.5b',sm35:'sm3.5'}[id]||id);
+  const sid=canonical(sourceSet||rawSet);
+  if(rawSet&&canonical(rawSet)!==sid)return [];
+  const n=String(card.printedNumber||card.number||card.localId||id.split('-').pop()||'').split('/')[0].replace(/^0+(?=\d)/,'').toUpperCase();
+  const row=GLOBAL_ENGLISH_PRINTING_INDEX.get(sid+':'+n);
+  const name=x=>String(x||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g,'');
+  if(!row||name(card.name)!==name(row[2]))return [];
+  return row[3];
+}
+function isGlobalEnglishPrinting(card,p) {
+  if(!p||Array.isArray(p.languages)&&p.languages.length&&!p.languages.some(l=>/^en(?:glish|[-_]|$)/i.test(l)))return false;
+  return globalEnglishPrintingRows(card).some(([raw])=>raw.type===p.type&&raw.foil===(p.foil||'')&&raw.subtype===(p.subtype||'')&&raw.size===(p.size||'standard')&&raw.stamp.join()===((p.stamp||[]).join()));
+}
+function mergeGlobalEnglishPrintings(card,options) {
+  const verified=globalEnglishPrintingRows(card);
+  const result=[...options], seen=new Set(result.map(o=>o.printing?namedVariantKey(o.printing):o.key));
+  for(const [raw,label] of verified){
+    const p=normaliseNamedPrinting(raw);
+    if(!p)continue;
+    const key=namedVariantKey(p);
+    if(seen.has(key)){const i=result.findIndex(o=>o.key===key);if(i>=0&&label)result[i]={...result[i],label};continue;}
+    seen.add(key);result.push({key,printing:p,label:label||namedPrintingLabel(p,card.baseFinish)});
+  }
+  // Published English detailed records may contain new overseas retailer
+  // or event variants. Supplement reviewed set lists without admitting
+  // foreign-language variants, fabricated saved keys, staff or generic
+  // variants. A conflicting existing stamp signature needs a manual check.
+  if(card&&(!card.language||/^en(?:glish|[-_]|$)/i.test(card.language))&&
+      (!card.languages?.length||card.languages.some(l=>/^en(?:glish|[-_]|$)/i.test(l)))) {
+    const overseas=new Set(['ultra-ball-league','great-ball-league','master-ball-league','poke-ball-league',
+      'game-on','eb-games','gamestop','best-buy','gym-challenge','pokemon-rocks-america',
+      'comic-con','gen-con','nintendo-world','wizard-world-philadelphia','wizard-world-chicago',
+      'toys-r-us','state-championships']);
+    for(const raw of (card._namedVariantDetails||[])){
+      const p=normaliseNamedPrinting(raw);
+      if(!p||!p.stamp.some(t=>overseas.has(t))||isExcludedReviewedVariantPrinting(card,p))continue;
+      const key=namedVariantKey(p);
+      if(seen.has(key)||result.some(o=>o.printing?.stamp?.join()===p.stamp.join()))continue;
+      seen.add(key);result.push({key,printing:p,label:namedPrintingLabel(p,card.baseFinish)});
+    }
+  }
+  return result;
+}
 function isExcludedReviewedVariantPrinting(card, printing) {
   if (!printing) return false;
+  if(typeof isGlobalEnglishPrinting==='function'&&isGlobalEnglishPrinting(card,printing))return false;
   if(typeof isReviewedTrainerGalleryPhantomReverse==='function'&&isReviewedTrainerGalleryPhantomReverse(card,printing))return true;
   const n = reviewedJungleVariantNumber(card);
   if (isReviewedFossilAerodactyl(card) && printing.type==='holo' && !printing.foil &&
       !printing.subtype && printing.stamp?.join()==='pre-release') return true;
   const tokens = [printing.subtype,...(printing.stamp||[])];
+  if(tokens.includes('1999-2000-copyright'))return true;
   if(typeof isReviewedPoffinCard==='function'&&isReviewedPoffinCard(card)&&
      tokens.some(t=>/^euic-2025-/.test(t)||['gym-challenge','master-ball-league','international-championship-europe','international-championship-latin-america','international-championship-north-america'].includes(t)))return true;
-  // Ultra Ball League is part of the Asia Championship Series, not UK Play!
-  // Pokémon. Keep historical ownership keys while excluding this exact stamp.
-  // Verified Wally's Compassion MEG 132, Zekrom ex BLK 034, Iris's
-  // Fighting Spirit JTG 149. Ordinary Ultra Ball cards and UK League remain.
-  if (tokens.includes('ultra-ball-league') || tokens.includes('great-ball-league')) return true;
+  // Verified English overseas league stamps are eligible regardless of region.
   // The two numbered 2025 Black Bolt Card Gym event prints and 2026 MEP
   // Game On reward are Asia-exclusive. Do not suppress older UK Gym stamps.
   const exactId=String(card?._tcgDexDetailId||card?.id||'').toLowerCase();
@@ -9351,14 +9408,6 @@ function isExcludedReviewedVariantPrinting(card, printing) {
   return (n === '45' || n === '61') && printing.type === 'reverse';
 }
 function isExcludedReviewedVariantKey(card,key) {
-  // Generic normalization rejects State stamps; inspect this legacy key
-  // before that rejection can turn it into a "previously saved" option.
-  if (typeof getEmeraldPrintingNumber==='function' && getEmeraldPrintingNumber(card)===35 && key?.startsWith('v141:')) {
-    try {
-      const marks=JSON.parse(decodeURIComponent(key.slice(5)))[4];
-      if (Array.isArray(marks) && marks.includes('state-championships')) return true;
-    } catch (_) {}
-  }
   return isExcludedReviewedVariantPrinting(card, key === 'reverseHolo'
     ? {type:'reverse'} : decodeNamedVariantKey(key));
 }
@@ -9393,6 +9442,7 @@ function reviewedGenerationsOptions(card){
 }
 
 function getNamedCardVariantDefinitions(card) {
+  if(card&&/^(?:mep)-0*131$/i.test(String(card._tcgDexDetailId||card.id||''))&&String(card.name||'').replace(/é/g,'e').toLowerCase()==='pokemon run pikachu')return [{key:'standard',label:'Stamp (Pokémon Run)',printing:normaliseNamedPrinting({type:'normal',stamp:['pokemon-run']})}];
   const poffin=typeof reviewedPoffinOptions==='function'&&reviewedPoffinOptions(card);if(poffin)return poffin;
   const generations=typeof reviewedGenerationsOptions==='function' && reviewedGenerationsOptions(card); if(generations)return generations;
   if (!card) return [];
@@ -9759,7 +9809,7 @@ function isExcludedJumboVariantOption(option) {
 }
 function getAvailableSetCardVariants(card) {
   if (card?._mepUpcomingPreview===true) return [];
-  let definitions = getNamedCardVariantDefinitions(card).filter(option =>
+  let definitions = (typeof mergeGlobalEnglishPrintings==='function'?mergeGlobalEnglishPrintings(card,getNamedCardVariantDefinitions(card)):getNamedCardVariantDefinitions(card)).filter(option =>
     !isExcludedJumboVariantOption(option) && !isMissingSymbolSetVariant(option) &&
     !isExcludedReviewedVariantPrinting(card, option.printing || decodeNamedVariantKey(option.key)));
   if (typeof isReviewedPoffinCard==='function'&&isReviewedPoffinCard(card))return definitions;
@@ -10924,18 +10974,6 @@ function isJumboOnlyCard(card) {
   // Legacy variants.jumbo means a jumbo version EXISTS, not jumbo-only.
   return false;
 }
-// MEP131: Asia-only Pokémon RUN 30 participant reward; not a UK release.
-// https://pokemongo.com/news/pokemon-run-30-2026
-// Preserve collection keys for a possible future UK distribution.
-function isAsiaOnlyRunPikachu(card) {
-  if ([card?.id,card?._tcgDexDetailId].some(id=>/^mep-0*131$/i.test(String(id||'')))) return true;
-  return String(card?.setId||card?.set?.id||card?.artworkTcgDexSetId||'').toLowerCase()==='mep' &&
-    [card?.number,card?.localId].some(n=>/^0*131$/i.test(String(n||''))) &&
-    /^pok[eé]mon run pikachu$/i.test(String(card?.name||''));
-}
-function isAsiaOnlyRunPikachuOwnershipKey(key) {
-  return /^(?:mep-|fp_(?:mep|megaevolution)(?:blackstar)?promos?_|fp_standalone_mep-)0*131(?:__|$)/i.test(String(key||''));
-}
 // A provider can publish a brief before the product is on sale.
 // Do not let that premature record turn the preview into a collectible.
 function isUnreleasedMepNumberedRecord(card, now=Date.now()) {
@@ -10944,8 +10982,10 @@ function isUnreleasedMepNumberedRecord(card, now=Date.now()) {
   return ids.some(id=>/^mep-0*119$/.test(id)) && /^(?:|unknown|unannounced|currently unannounced|tba|tbd|\?)$/i.test(String(card?.name||'').trim());
 }
 function isExcludedCollectorCard(card) {
+  if(card?.language&&!/^en(?:glish|[-_]|$)/i.test(card.language))return true;
+  if(Array.isArray(card?.languages)&&card.languages.length&&!card.languages.some(l=>/^en(?:glish|[-_]|$)/i.test(l)))return true;
   // Lt. Yoshida 025 belongs to the Japanese movie pack only.
-  return card?._mepUpcomingPreview===true || (typeof isUnreleasedMepNumberedRecord==='function'&&isUnreleasedMepNumberedRecord(card)) || (typeof isAsiaOnlyRunPikachu==='function' && isAsiaOnlyRunPikachu(card)) || (typeof isFrenchOnlyDpPromo==='function' && isFrenchOnlyDpPromo(card)) || /^det1-0*25$/i.test(String(card?.id || '').trim()) || /^wp-/i.test(String(card?.id || '').trim()) || isRetiredWStampSet(card?.set || {name:card?.setName}) ||
+  return card?._mepUpcomingPreview===true || (typeof isUnreleasedMepNumberedRecord==='function'&&isUnreleasedMepNumberedRecord(card)) || (typeof isFrenchOnlyDpPromo==='function' && isFrenchOnlyDpPromo(card)) || /^det1-0*25$/i.test(String(card?.id || '').trim()) || /^wp-/i.test(String(card?.id || '').trim()) || isRetiredWStampSet(card?.set || {name:card?.setName}) ||
     isDigitalOnlyCard(card) || isExcludedDeckProductSet(card?.set) || isJumboOnlyCard(card);
 }
 function filterCollectorCards(cards) {
@@ -11385,8 +11425,8 @@ const MEP_PROMO_CARDS = Object.freeze([
   {"id":"mep-116","localId":"116","name":"Seel","front":"./images/mep/116-Seel.png"},
   {"id":"mep-117","localId":"117","name":"Kyogre","front":"./images/mep/117-Kyogre.png"},
   {"id":"mep-120","localId":"120","name":"Celebratory Fanfare","front":"https://www.serebii.net/card/megapromos/120.jpg"},
-  {"id":"mep-131","localId":"131","name":"Pokémon RUN Pikachu","front":"https://www.serebii.net/card/megapromos/131.jpg"}
-].filter(card => !isJumboOnlyCard(card) && !isAsiaOnlyRunPikachu(card)));
+  {"id":"mep-131","localId":"131","name":"Pokémon RUN Pikachu","baseFinish":"normal","variants":{"normal":true},"front":"https://www.serebii.net/card/megapromos/131.jpg"}
+].filter(card => !isJumboOnlyCard(card)));
 // Exact English Sun & Moon promo identities; preserve SM-prefixed IDs.
 function normalizeSmPromoArtworkNumber(value) {
   const match = /^SM\s*0*(\d+)$/i.exec(String(value || '').trim());
@@ -14137,8 +14177,9 @@ function formatPokemonCatalogueResults(results, cleanName, complete, cacheKey) {
       _priceQuote: card._priceQuote
     };
   });
-  sortCardsList(cards);
-  return cards;
+  const worldwide=/^pikachu$/i.test(String(cleanName||''))?withWorldwideRunPikachu(cards):cards;
+  sortCardsList(worldwide);
+  return worldwide;
 }
 
 async function fetchJsonWithRetry(url, options = {}, retries = 2) {
@@ -15087,6 +15128,7 @@ async function loadPhysicalTcgSets(forceRefresh = false) {
 }
 
 function getPokemonIdFromCardName(cardName) {
+  if(/^pok[eé]mon run pikachu$/i.test(String(cardName||'')))return 25;
   if (!cardName || !Array.isArray(dir) || !dir.length) {
     return null;
   }
@@ -16299,7 +16341,7 @@ async function loadCardsForSet(setId, forceRefresh = false) {
     console.log(
       `[SETS] ${setId} loaded from memory cache`
     );
-    return filterCollectorCards(window.tcgSetCardsCache[setId]);
+    return filterCollectorCards(setId==='mep'?withWorldwideRunPikachu(window.tcgSetCardsCache[setId]):window.tcgSetCardsCache[setId]);
   }
   // 2. Browser cache
   if (!forceRefresh) {
@@ -16316,7 +16358,7 @@ async function loadCardsForSet(setId, forceRefresh = false) {
           `[SETS] ${setId} loaded from saved cache`
         );
         if (Date.now() - cached.savedAt >= CACHE_TIME) setTimeout(() => fetchCardsForSet(setId, true).catch(() => {}), 0);
-        return filterCollectorCards(cached.data);
+        return filterCollectorCards(setId==='mep'?withWorldwideRunPikachu(cached.data):cached.data);
       }
     } catch (error) {
       console.warn(
@@ -16439,7 +16481,7 @@ baseFinish:
     );
     if (window.tcgSetCardsCache[setId]?.length) {
       showToast('Refresh unavailable. Showing saved cards.', 'warning');
-      return filterCollectorCards(window.tcgSetCardsCache[setId]);
+      return filterCollectorCards(setId==='mep'?withWorldwideRunPikachu(window.tcgSetCardsCache[setId]):window.tcgSetCardsCache[setId]);
     }
     // 6. If live request failed, accept an expired cache
     try {
@@ -16454,7 +16496,7 @@ baseFinish:
         );
         window.tcgSetCardsCache[setId] =
           cached.data;
-        return filterCollectorCards(cached.data);
+        return filterCollectorCards(setId==='mep'?withWorldwideRunPikachu(cached.data):cached.data);
       }
     } catch (cacheError) {
       console.error(
@@ -17981,7 +18023,6 @@ function savedSetCardCount(set, index) {
   const bw = typeof isBwPromoSetId === 'function' && isBwPromoSetId(set.id);
   const remember = number => {
     if (String(set.id).toLowerCase()==='dpp' && /^(?:dp)?0*5[45]$/i.test(String(number))) return;
-    if (String(set.id).toLowerCase()==='mep' && /^0*131$/.test(String(number))) return;
     if (String(set.id).toLowerCase()==='30th' && /^[rgb](?:rgb|\/rgb)?$/i.test(String(number))) return;
     if (!bw) { 
       const n=String(number).toLowerCase();
@@ -19372,6 +19413,11 @@ function selectedPrintingQuote(card,key){
     }
   }catch{}}
   const quote=matches.length===1?matches[0].quote:null;
+  if(quote&&typeof isGlobalEnglishPrinting==='function'&&isGlobalEnglishPrinting(card,decodeNamedVariantKey(key))){
+    const pooled=q=>q?.productId&&quote.productId===q.productId&&q.currency===quote.currency&&
+      (q.fieldSuffix||'')===(quote.fieldSuffix||'')&&(q.finishBucket||'')===(quote.finishBucket||'');
+    if(pooled(card._priceQuote)||rows.some(r=>r!==matches[0]&&pooled(r.quote)))return null;
+  }
   if(quote?.source==='UK sold estimate'&&!(Date.now()<Date.parse(quote.expiresAt)))return null;
   return quote;
 }
@@ -19790,7 +19836,6 @@ function sharedProfileValueCards(data,stats){
   for(const key of wanted){const id=lookup.get(String(key));if(!id)continue;if(!matched.has(id))matched.set(id,{local:null,keys:new Set()});matched.get(id).keys.add(String(key));}
   for(const card of localCards){
     if(typeof isFrenchOnlyDpPromo==='function'&&isFrenchOnlyDpPromo(card))continue;
-    if(typeof isAsiaOnlyRunPikachu==='function'&&isAsiaOnlyRunPikachu(card))continue;
     const aliases=[...getCardOwnershipKeys(card),...(card._valueOwnershipKeys||[])];
     if(!aliases.some(key=>wanted.has(key)))continue;
     const match=sharedPriceRecordForCard(card,data);
@@ -19807,7 +19852,6 @@ function sharedProfileValueCards(data,stats){
     if(blocked.has(id))continue;
     const record=data.cards[id],set=data.sets[record.setId];
     if(typeof isFrenchOnlyDpPromo==='function'&&isFrenchOnlyDpPromo({id,setId:record.setId,number:record.number}))continue;
-    if(typeof isAsiaOnlyRunPikachu==='function'&&isAsiaOnlyRunPikachu({id,setId:record.setId,number:record.number,name:record.name}))continue;
     const base=local||{id,name:record.name,setName:set?.name||record.setId,number:record.number,baseFinish:record.baseFinish};
     const card=sharedPricePatch(base,record,id);
     card._valueOwnershipKeys=[...new Set([...keys,...getCardOwnershipKeys(base),...(base._valueOwnershipKeys||[])])];
@@ -20223,7 +20267,6 @@ function calculateProfileStats(sets) {
   };
   const add = (fp, set, finishes = []) => {
     if (typeof isBwPromoReferenceOwnershipKey === 'function' && isBwPromoReferenceOwnershipKey(fp)) return;
-    if (typeof isAsiaOnlyRunPikachuOwnershipKey==='function' && isAsiaOnlyRunPikachuOwnershipKey(fp)) return;
     owned.add(fp);
     // Even older selections without a currently available catalogue entry
     // contribute to totals; their set is grouped by its stored fingerprint.
@@ -23956,8 +23999,22 @@ function repairMcDonaldsCardArtwork(card) {
   return { ...card, smallImg: scan, largeImg: scan,
     smallImgFallbacks: previous, largeImgFallbacks: previous };
 }
-function ensureVintagePokemonCards(cards) {
-  return filterCollectorCards(cards).map(repairMcDonaldsCardArtwork);
+function withWorldwideRunPikachu(cards) {
+  if(!Array.isArray(cards))return cards;
+  if(cards.some(c=>/^mep-0*131$/i.test(String(c._tcgDexDetailId||c.id||''))||
+    String(c.setId||c.set?.id||'').toLowerCase()==='mep'&&/^0*131$/.test(String(c.number||c.localId||''))))return cards;
+  const front='https://www.serebii.net/card/megapromos/131.jpg';
+  const card={id:'mep-131',_tcgDexDetailId:'mep-131',setId:'mep',setName:'MEP Black Star Promos',
+    set:{id:'mep',name:'MEP Black Star Promos'},name:'Pokémon RUN Pikachu',number:'131',localId:'131',
+    pokemonId:25,rarity:'Promo',baseFinish:'normal',category:'Pokemon',types:['Lightning'],
+    smallImg:front,largeImg:front,images:{small:front,large:front},variants:{standard:true,holo:false,reverseHolo:false}};
+  const rec=typeof sharedPriceDocument!=='undefined'&&sharedPriceDocument?.cards?.[card.id];
+  const prepared=rec&&typeof sharedPricePatch==='function'?sharedPricePatch(card,rec,card.id):card;
+  return [...cards,prepared];
+}
+function ensureVintagePokemonCards(cards,pokemonName) {
+  const filtered=filterCollectorCards(cards).map(repairMcDonaldsCardArtwork);
+  return /^pikachu$/i.test(String(pokemonName||''))?withWorldwideRunPikachu(filtered):filtered;
 }
 
 // A brief checklist is useful immediately; missing rarity must not mean Common.

@@ -51,7 +51,7 @@ function applyReviewedPromoPrintings(snapshot,tempestFeed,previous,now) {
   if(card?.name!==name || card.setId!=='basep' || Number(card.number)!==n) continue;
   const rows=card.printingQuotes||[];
   if(n===1) {
-   snapshot.cards[id]={...card,printingQuotes:rows.filter(r=>!tokens(r.printing).some(t=>/^(?:gr[ae]y-star|(?:1st|first)-edition(?:-error)?)$/.test(t)))};
+   snapshot.cards[id]={...card,printingQuotes:rows};
    continue;
   }
   const count=(foil,token)=>rows.filter(r=>stampMatches(r.printing,foil,token));
@@ -66,40 +66,24 @@ function applyReviewedPromoPrintings(snapshot,tempestFeed,previous,now) {
   snapshot.cards[id]={...card,quote:base,printingQuotes:[row('1st-movie',base),
     row('1st-movie-inverted')]};
  }
- // English text is not evidence of a UK release: these variants came from
- // Japanese magazine and railway promotions, not the UK Pokémon League.
+ // English magazine and railway promos are eligible worldwide; keep the
+ // exact original League base quote, and do not duplicate foreign-language rows.
  for (const [n,name] of [[8,'Mew'],[10,'Meowth'],[11,'Eevee'],[12,'Mewtwo']]) {
   const id='basep-'+n, c=snapshot.cards[id];
   if(c?.setId!=='basep'||c.name!==name||!new RegExp('^0*'+n+'(?:/53)?$').test(String(c.number))) continue;
-  const rows=(c.printingQuotes||[]).filter(({printing:p})=>n===8?!tokens(p).includes('glossy'):
-   !tokens(p).some(t=>/^(?:jr-(?:east-|west-)?stamp-rally|japanese-card-?stock)$/.test(t)));
+  const rows=(c.printingQuotes||[]).filter(({printing:p})=>n===8?true:
+   !tokens(p).some(t=>t==='japanese-card-stock'||t==='japanese-cardstock'||(n!==11&&/^(?:jr-(?:east-|west-)?stamp-rally)$/.test(t))));
   if(n!==11){ snapshot.cards[id]={...c,printingQuotes:rows}; continue; }
   const exactQ=q=>q?.source==='TCGplayer market'&&Number(q.productId)===85074&&
    q.finishBucket==='Holofoil'&&q.currency==='USD'&&q.amount>0;
   const matches=rows.filter(r=>stampMatches(r.printing,'cosmos','','holo')&&exactQ(r.quote));
   const quote=exactQ(c.quote)?c.quote:matches.length===1?matches[0].quote:null;
   snapshot.cards[id]={...c,baseFinish:'holo',quote,printingQuotes:[
-   {printing:stamp('cosmos',[],'holo'),quote,reason:quote?null:'verified_printing_quote_unavailable'}
+   {printing:stamp('cosmos',[],'holo'),quote,reason:quote?null:'verified_printing_quote_unavailable'},
+   ...rows.filter(r=>stampMatches(r.printing,'','jr-stamp-rally'))
   ],printingQuotesVersion:252,rejectCachedQuote:!quote};
  }
- // Only Pikachu #093's Game On stamp is out of scope for this review.
- for(const id of ['mep-093','mep-93']){
-  const card=snapshot.cards[id];
-  if(card?.setId!=='mep'||card.name!=='Pikachu'||!/^0*93$/.test(String(card.number)))continue;
-  snapshot.cards[id]={...card,printingQuotes:(card.printingQuotes||[]).filter(r=>!tokens(r.printing).includes('game-on'))};
- }
- // US Best Buy Articuno, and the Asia and Australia/New Zealand Zapdos
- // retailer promos. Other Destined Rivals stamps, including the UK Moltres
- // collection, must retain their quotes.
- for(const [number,name,stamps] of [
-  [51,"Team Rocket's Articuno",['set-logo']],
-  [70,"Team Rocket's Zapdos",['set-logo','eb-games']]
- ]) for(const id of ['sv10-0'+number,'sv10-'+number]){
-  const card=snapshot.cards[id];
-  if(card?.setId!=='sv10'||card.name!==name||!new RegExp('^0*'+number+'(?:/182)?$').test(String(card.number)))continue;
-  snapshot.cards[id]={...card,printingQuotes:(card.printingQuotes||[]).filter(({printing:p})=>
-   !(p?.type==='holo'&&stamps.includes(p.stamp?.join())))};
- }
+ // Existing numbered English Game On and overseas retailer printings remain eligible.
  const z=snapshot.cards['base3-15'];
  if(z?.setId==='base3'&&z.name==='Zapdos'&&/^0*15(?:\/62)?$/.test(String(z.number))) {
   const printing=(foil='',subtype='',stamps=[])=>({...stamp(foil,stamps,'holo'),subtype});
@@ -133,7 +117,7 @@ export function applyClassicPrintingReview(snapshot, {tempestFeed,previous=snaps
  for(const [id,card] of Object.entries(snapshot.cards)) {
   const rows=card.printingQuotes;
   if (rows?.some(r=>tail(r.printing)))
-   snapshot.cards[id]={...card,printingQuotes:rows.filter(r=>!tail(r.printing))};
+   snapshot.cards[id]={...card,printingQuotes:rows.filter(r=>!tail(r.printing)||(id==='basep-24'&&r.printing?.type==='normal'))};
  }
  applyReviewedPromoPrintings(snapshot,tempestFeed,previous,now);
  for (const [set,number,name,productId] of specs) {

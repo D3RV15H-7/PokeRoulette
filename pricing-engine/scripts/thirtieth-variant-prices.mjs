@@ -434,12 +434,11 @@ export function applyCatalogueGapPrices(snapshot,previous,feed,direct,now) {
   const kept=rows.filter(({printing:p})=>!(p?.type==='reverse'&&!p.foil&&!p.subtype&&!p.stamp?.length&&(!p.size||p.size==='standard')));
   if(kept.length!==rows.length){snapshot.cards[id]={...r,printingQuotes:kept};totals.trainerGalleryPhantomReverseRows+=rows.length-kept.length;}
  }
- // TEF 144: retain the five established collection printings only.
- // Keep the ordinary reverse, League and Prize Pack prices unchanged.
+ // TEF 144 retains the verified English Asian league and EUIC competitor
+ // printings while event award and staff exclusions stay unchanged.
  const poffin=snapshot.cards['sv05-144'];
  if(poffin?.setId==='sv05'&&poffin.number==='144'&&poffin.name==='Buddy-Buddy Poffin'){
-  const excluded=new Set(['gym-challenge','master-ball-league','international-championship-europe','international-championship-latin-america','international-championship-north-america']);
-  const rows=(poffin.printingQuotes||[]).filter(r=>![r.printing?.subtype,...(r.printing?.stamp||[])].some(t=>excluded.has(t)||/^euic-2025-/.test(t)));
+  const rows=(poffin.printingQuotes||[]).filter(r=>![r.printing?.subtype,...(r.printing?.stamp||[])].some(t=>['euic-2025-top-eight','euic-2025-champion','champion','top-eight','staff','judge','international-championship-europe','international-championship-latin-america','international-championship-north-america'].includes(t)));
   snapshot.cards['sv05-144']={...poffin,printingQuotes:rows};
  }
  return totals;

@@ -20,16 +20,16 @@ test('exact TEF 144 has five established options (three blue); no championship o
  assert.match(html,/isReviewedPoffinCard\(card\)\)return definitions/);
  assert.match(html,/migrateNamedSetCardVariants\(card\) \{\s*if\(typeof isReviewedPoffinCard==='function'&&isReviewedPoffinCard\(card\)\)return false/);
 });
-test('EUIC and other excluded rows are removed without changing established quotes',()=>{
+test('Verified worldwide competitor and league rows retained, awards still excluded',()=>{
  const now='2026-12-29T12:00:00Z';
- assert.ok(!reviewedGapPriceRows.some(s=>s.productId===658744));
+ assert.ok(reviewedGapPriceRows.some(s=>s.productId===658744));
  const original=rows.map((o,i)=>({printing:o.printing,quote:{amount:i+1,source:'Cardmarket trend'}}));
  const excluded=['gym-challenge','master-ball-league','international-championship-latin-america','international-championship-europe','euic-2025-competitor','euic-2025-top-eight','euic-2025-champion'].map(stamp=>({printing:{...rows[0].printing,stamp:[stamp]},quote:{amount:25}}));
  const initial={cards:{'sv05-144':{...card,printingQuotes:[...original,...excluded]}},sets:{}};
  applyCatalogueGapPrices(initial,null,{},null,now);
- assert.deepEqual(initial.cards['sv05-144'].printingQuotes,original);
+ assert.deepEqual(initial.cards['sv05-144'].printingQuotes,[...original,...excluded.filter(r=>['gym-challenge','master-ball-league','euic-2025-competitor'].includes(r.printing.stamp[0]))]);
  applyCatalogueGapPrices(initial,null,{},null,now);
- assert.deepEqual(initial.cards['sv05-144'].printingQuotes,original);
+ assert.deepEqual(initial.cards['sv05-144'].printingQuotes,[...original,...excluded.filter(r=>['gym-challenge','master-ball-league','euic-2025-competitor'].includes(r.printing.stamp[0]))]);
  const different={cards:{'sv05-144':{...card,name:'Other',printingQuotes:[...original,...excluded]}},sets:{}};
  applyCatalogueGapPrices(different,null,{},null,now);
  assert.deepEqual(different.cards['sv05-144'].printingQuotes,[...original,...excluded]);
