@@ -5452,7 +5452,9 @@ html body .modal.dock-page-leaving {
 <style id="main-search-expanded">
 .main-search-heading{display:none}
 html body.main-search-focused{
+  top:var(--main-search-viewport-top,0px)!important;
   height:var(--main-search-viewport-height,100dvh)!important;
+  min-height:0!important; max-height:none!important; padding:0!important;
   grid-template: minmax(0,1fr) / minmax(0,1fr)!important;
   overflow:hidden!important;
 }
@@ -5461,15 +5463,24 @@ html.is-standalone body.main-search-focused .viewport{
   display:flex!important; flex-direction:column!important; align-items:stretch!important;
   grid-column:1!important; grid-row:1!important;
   width:min(100%,720px)!important; max-width:720px!important;
-  height:100%!important; min-height:0!important;
+  /* Use the keyboard's actual visible viewport, not the underlying dock/grid height. */
+  position:fixed!important; top:var(--main-search-viewport-top,0px)!important;
+  left:0!important; right:0!important; bottom:auto!important; margin:0 auto!important;
+  height:var(--main-search-viewport-height,100dvh)!important; min-height:0!important; max-height:none!important;
   padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important;
   overflow:hidden!important; gap:0!important;
+}
+/* The keyboard already excludes the bottom system area from visualViewport.
+   Safari can retain a large bottom inset while the keyboard is open. */
+html body.main-search-focused.main-search-keyboard-open .viewport{
+  padding-bottom:8px!important;
 }
 body.main-search-focused .viewport > :not(.search-wrap){display:none!important}
 html body.main-search-focused .hub-outer-wrap{visibility:hidden!important;pointer-events:none!important}
 html body.main-search-focused .viewport > .search-wrap{
   display:flex!important; flex:1 1 0!important; flex-direction:column;
-  height:100%; min-height:0; width:100%; max-width:none!important; gap:8px;
+  height:auto!important; min-height:0!important; max-height:none!important;
+  width:100%; max-width:none!important; gap:8px; align-self:stretch;
 }
 body.main-search-focused .main-search-heading{
   display:flex; align-items:center; justify-content:space-between; gap:8px; flex:none;
@@ -26248,13 +26259,33 @@ function installWheelDragSpin() {
   wrap.addEventListener('dragstart', event => event.preventDefault());
 }
 installWheelDragSpin();
+let mainSearchViewportBaseline = Math.max(window.innerHeight, window.visualViewport?.height || 0);
+let mainSearchViewportFrame = 0;
 function syncMainSearchViewportHeight() {
-  if (!document.body.classList.contains('main-search-focused')) return;
-  const viewportHeight = window.visualViewport?.height || window.innerHeight;
-  document.documentElement.style.setProperty(
-    '--main-search-viewport-height',
-    `${Math.round(viewportHeight)}px`
-  );
+  const viewport = window.visualViewport;
+  const viewportHeight = Math.max(1, Number(viewport?.height) || window.innerHeight);
+  if (!document.body.classList.contains('main-search-focused')) {
+    mainSearchViewportBaseline = Math.max(window.innerHeight, viewportHeight);
+    return;
+  }
+  const viewportTop = Math.max(0, Number(viewport?.offsetTop) || 0);
+  const root = document.documentElement;
+  root.style.setProperty('--main-search-viewport-height', `${Math.round(viewportHeight)}px`);
+  root.style.setProperty('--main-search-viewport-top', `${Math.round(viewportTop)}px`);
+  const keyboardOpen = Math.max(mainSearchViewportBaseline, window.innerHeight, root.clientHeight) - viewportHeight > 100;
+  document.body.classList.toggle('main-search-keyboard-open', keyboardOpen);
+  // iOS reports multiple viewport updates during keyboard transitions; take
+  // a fresh measurement on the next paint as well so the panel never keeps
+  // the height left over from the dock or a previous keyboard frame.
+  cancelAnimationFrame(mainSearchViewportFrame);
+  mainSearchViewportFrame = requestAnimationFrame(() => {
+    if (!document.body.classList.contains('main-search-focused')) return;
+    const h = Math.max(1, Number(window.visualViewport?.height) || window.innerHeight);
+    const y = Math.max(0, Number(window.visualViewport?.offsetTop) || 0);
+    root.style.setProperty('--main-search-viewport-height', `${Math.round(h)}px`);
+    root.style.setProperty('--main-search-viewport-top', `${Math.round(y)}px`);
+    document.body.classList.toggle('main-search-keyboard-open', Math.max(mainSearchViewportBaseline, window.innerHeight, root.clientHeight) - h > 100);
+  });
 }
 
 function setMainSearchFocused(isFocused) {
@@ -26264,9 +26295,10 @@ function setMainSearchFocused(isFocused) {
     syncMainSearchViewportHeight();
     window.scrollTo(0, 0);
   } else {
-    document.documentElement.style.removeProperty(
-      '--main-search-viewport-height'
-    );
+    cancelAnimationFrame(mainSearchViewportFrame);
+    document.documentElement.style.removeProperty('--main-search-viewport-height');
+    document.documentElement.style.removeProperty('--main-search-viewport-top');
+    document.body.classList.remove('main-search-keyboard-open');
     window.scrollTo(0, 0);
     syncAppViewportLayout();
   }
@@ -26302,6 +26334,7 @@ document.addEventListener('keydown',event=>{
     event.preventDefault();exitMainSearch();
   }
 });
+window.addEventListener('resize', syncMainSearchViewportHeight, {passive:true});
 if (window.visualViewport) {
   window.visualViewport.addEventListener(
     'resize',
