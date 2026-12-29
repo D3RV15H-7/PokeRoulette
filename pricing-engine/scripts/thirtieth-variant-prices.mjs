@@ -423,6 +423,17 @@ export function applyCatalogueGapPrices(snapshot,previous,feed,direct,now) {
  // Trick or Trade printings. Their separate seasonal sets use the exact
  // same physical numbered stamped card; copy only its established quote.
  totals.catalogueSeasonalAliases=applyCatalogueSeasonalAliases(snapshot,now);
+ // The provider incorrectly exposes plain reverses for these two Full Art
+ // TG cards. The regular-number BRS 129/141 cards are separate printings.
+ // Remove only the phantom rows from the published market snapshot.
+ totals.trainerGalleryPhantomReverseRows=0;
+ for(const [id,name,number] of [["swsh9tg-TG24","Acerola's Premonition","TG24"],["swsh9tg-TG26","Gloria","TG26"]]){
+  const r=snapshot.cards[id];
+  if(r?.setId!=='swsh9tg'||r.number!==number||String(r.name).replace(/’/g,"'")!==name)continue;
+  const rows=r.printingQuotes||[];
+  const kept=rows.filter(({printing:p})=>!(p?.type==='reverse'&&!p.foil&&!p.subtype&&!p.stamp?.length&&(!p.size||p.size==='standard')));
+  if(kept.length!==rows.length){snapshot.cards[id]={...r,printingQuotes:kept};totals.trainerGalleryPhantomReverseRows+=rows.length-kept.length;}
+ }
  return totals;
 }
 const seasonalGapAliases=[

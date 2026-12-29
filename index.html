@@ -9151,8 +9151,27 @@ function reviewedBlackBoltZekromOptions(card) {
   });
   return [{key:'standard',label:'Holo',printing:base},{key:namedVariantKey(exp),label:'Stamp (Expansion Card)',printing:exp},...stamps];
 }
+// Full-art Trainer Gallery TG24/TG26 are Holo-only; their regular
+// numbered BRS 129/141 cards have Reverse Holos, not the full-art cards.
+// Preserve every saved ownership key. Ignore the phantom reverse variant
+// regardless of whether it came from a provider, cached flag or legacy tick.
+function isReviewedTrainerGalleryPhantomReverse(card, printing) {
+  const ids=[card?.id,card?._tcgDexDetailId].map(id=>String(id||'').toLowerCase());
+  const number=String(card?.number||card?.localId||'').split('/')[0].trim().toLowerCase();
+  const name=String(card?.name||'').replace(/’/g,"'").toLowerCase();
+  const expected={'tg24':"acerola's premonition",'tg26':'gloria'}[number];
+  return !!expected&&name===expected&&ids.some(id=>id==='swsh9tg-'+number||id==='swsh9-'+number||id==='swsh9-5tg-'+number)&&
+    printing?.type==='reverse'&&!printing.foil&&!printing.subtype&&!printing.stamp?.length&&(!printing.size||printing.size==='standard');
+}
+function isReviewedPoffinLeagueReverse(card, printing) {
+  const ids=[card?.id,card?._tcgDexDetailId].map(id=>String(id||'').toLowerCase());
+  return card?.name==='Buddy-Buddy Poffin'&&/^0*144(?:\/162)?$/.test(String(card?.number||card?.localId||''))&&
+    ids.some(id=>/^sv0?5-0*144$/.test(id))&&printing?.type==='reverse'&&printing.foil==='player-reward'&&
+    !printing.subtype&&!printing.stamp?.length&&(!printing.size||printing.size==='standard');
+}
 function isExcludedReviewedVariantPrinting(card, printing) {
   if (!printing) return false;
+  if(typeof isReviewedTrainerGalleryPhantomReverse==='function'&&isReviewedTrainerGalleryPhantomReverse(card,printing))return true;
   const n = reviewedJungleVariantNumber(card);
   if (isReviewedFossilAerodactyl(card) && printing.type==='holo' && !printing.foil &&
       !printing.subtype && printing.stamp?.join()==='pre-release') return true;
@@ -9725,6 +9744,8 @@ function getAvailableSetCardVariants(card) {
     if (typeof getLegacyExDeltaEventKey === 'function' && getLegacyExDeltaEventKey(card,key)) continue;
     if (typeof getLegacyEmeraldEventKey==='function' && getLegacyEmeraldEventKey(card,key)) continue;
     const decoded = decodeNamedVariantKey(key);
+    if(typeof isReviewedTrainerGalleryPhantomReverse==='function'&&
+       isReviewedTrainerGalleryPhantomReverse(card,decoded||(key==='reverseHolo'?{type:'reverse'}:null)))continue;
     const printing = canonicalJungleScratchPrinting(reviewedJungleVariantNumber(card),decoded);
     if (definitions.some(v => v.key === key || printing && v.key === namedVariantKey(printing))) continue;
     if ((typeof hasExSetLogoBoosterReverse === 'function' ? hasExSetLogoBoosterReverse(card) :
@@ -9754,6 +9775,8 @@ function getAvailableSetCardVariants(card) {
     const p = option.printing || decodeNamedVariantKey(option.key);
     const finish = playPokemonPrizeFinishLabel(card, p);
     if (finish) option.label = 'Stamp (Play! Pokémon) · ' + finish;
+    if(typeof isReviewedPoffinLeagueReverse==='function'&&isReviewedPoffinLeagueReverse(card,p))
+      option.label='Reverse Holo · Stamp (Pokémon League)';
   }
   return sortSetCardVariantDefinitions(card, definitions);
 }
@@ -10018,7 +10041,8 @@ function getSetVariantCategory(card, key, label, options = getAvailableSetCardVa
   const printing = option?.printing || decodeNamedVariantKey(key);
   // Organized-play League copies are alternates even when their physical
   // finish is catalogued as a Reverse. Keep the original pricing/artwork key.
-  if (printing?.foil === 'league' || printing?.subtype === 'league' ||
+  if ((typeof isReviewedPoffinLeagueReverse==='function'&&isReviewedPoffinLeagueReverse(card,printing)) ||
+      printing?.foil === 'league' || printing?.subtype === 'league' ||
       printing?.stamp?.some(stamp => /^(?:pokemon-)?league(?:-promo)?$/.test(stamp)) ||
       /\bpok[eé]mon league\b/i.test(text)) return 'alternative';
   // EX-era logo-stamped booster reverses ARE the set's ordinary reverse
