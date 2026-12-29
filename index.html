@@ -6981,9 +6981,19 @@ function getVerifiedThirtiethReversePrintings(card) {
   const number = String(card?.number || card?.localId || "").split("/")[0].replace(/^0+(?=\d)/, "").trim();
   const name = normaliseVariantToken(card?.name);
   const setName = normaliseVariantToken(card?.setName || card?.set?.name);
-  if (!number || !name || !setName || /classic-collection/.test(setName)) return [];
+  // Detailed catalogue hydration may use a different display title, notably
+  // Mega Evolution Base Set. The same numbered physical printing must not
+  // disappear when a card gets its full provider metadata.
+  const rawId=String(card?.setId||card?.set?.id||card?.artworkTcgDexSetId||card?.artworkPokemonSetId||
+    String(card?._tcgDexDetailId||card?.id||'').replace(/-[^-]+$/,'')).trim().toLowerCase();
+  const canonical=typeof verifiedCatalogueSetIdentity==='function'?verifiedCatalogueSetIdentity(rawId):rawId;
+  const sourceId=({me1:'me01',me2:'me02',me3:'me03',me4:'me04',me5:'me05',me2pt5:'me02.5','me2.5':'me02.5',me55:'30th',sv9:'sv09',sv10pt5b:'sv10.5b',sv10pt5w:'sv10.5w'})[canonical]||canonical;
+  const expectedIds={'30th Celebration':'30th','Phantasmal Flames':'me02','Chaos Rising':'me04','Mega Evolution':'me01',
+    'Ascended Heroes':'me02.5','Black Bolt':'sv10.5b','White Flare':'sv10.5w','Pitch Black':'me05','Journey Together':'sv09','Perfect Order':'me03'};
+  const displayName=setName==='mega-evolution-base-set'?'mega-evolution':setName;
+  if (!number || !name || /classic-collection/.test(setName)) return [];
   return THIRTIETH_REVERSE_STAMP_PRINTINGS.some(([set, n, cardName]) =>
-    setName === normaliseVariantToken(set) && number === n && name === normaliseVariantToken(cardName))
+    (sourceId?sourceId===expectedIds[set]:displayName===normaliseVariantToken(set)) && number === n && name === normaliseVariantToken(cardName))
     ? [{type:'reverse', stamp:['30th-anniversary']}] : [];
 }
 // Evolutions theme-deck exclusives, matched by set, number and name.
@@ -10333,10 +10343,14 @@ function renderZoomSetVariants(container, card, options = getAvailableSetCardVar
     const label = getSetVariantDisplayLabel(card, option, options);
     return label === option.label ? option : {...option,label};
   });
+  const priorSelection=globalThis.zoomVariantArtwork?.selectedKeyFor?.(card);
   globalThis.zoomVariantArtwork?.rows(card,container,artworkOptions,false,preferredKey);
   fitSetVariantLabels(container);
   requestAnimationFrame(() => fitSetVariantLabels(container));
   container.scrollTop = scrollTop;
+  const selectedKey=globalThis.zoomVariantArtwork?.selectedKeyFor?.(card);
+  if(selectedKey&&preferredKey&&(!sameCard||priorSelection!==selectedKey))
+    globalThis.zoomVariantArtwork?.revealSelectedRow?.();
   if (focusKey) {
     const selector = {ebayVariant:'a[data-ebay-variant]',artworkPreview:'button[data-artwork-preview]',variant:'button[data-variant]'}[focusAttr];
     [...container.querySelectorAll(selector)].find(el => el.dataset[focusAttr] === focusKey)?.focus({preventScroll:true});
@@ -30733,7 +30747,7 @@ paintAppMusicToggle();
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=13"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=61"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=62"></script>
 </body>
 </html>
 

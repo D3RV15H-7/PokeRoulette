@@ -673,6 +673,17 @@
   view.addEventListener('load',event=>{
     if(event.target===front())refreshArtworkPeeks();
   },true);
+  // Scroll only the variants list, never the parent viewer or page.
+  function revealSelectedRow(){
+    if(!ctx?.container)return;
+    const container=ctx.container;
+    const key=ctx.options[selected]?.key;
+    const row=[...container.querySelectorAll('[data-printing-key]')].find(r=>r.dataset.printingKey===key);
+    if(!row)return;
+    const bounds=container.getBoundingClientRect(),rect=row.getBoundingClientRect();
+    if(rect.top<bounds.top)container.scrollTop+=rect.top-bounds.top;
+    else if(rect.bottom>bounds.bottom)container.scrollTop+=rect.bottom-bounds.bottom;
+  }
   function choose(index) {
     if (!ctx || zoomCarousel.animating || index < 0 || index >= ctx.options.length || index === selected) return;
     ++swipeGeneration;
@@ -680,6 +691,7 @@
     hideZoomCardMagnifier();
     selected = index;
     paint();
+    revealSelectedRow();
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
       panel.animate([{opacity:.55}, {opacity:1}], {duration:155, easing:'ease-out'});
   }
@@ -700,7 +712,8 @@
     const slot = front()?.closest('.tcg-carousel-card');
     if (!slot || !card?.id || !printings.length) { clear(); return; }
     const defaultKey = (printings.find(p => p.primary) || printings.find(p => p.key === 'standard') || printings[0]).key;
-    const existingKey = ctx?.card.id === card.id && panel?.parentElement === slot ? ctx.options[selected]?.key : null;
+    const lastKey = ctx?.card.id === card.id && panel?.parentElement === slot ? ctx.options[selected]?.key : null;
+    const existingKey = printings.some(p=>p.key===lastKey)?lastKey:null;
     if (!existingKey) clear();
     const signature=JSON.stringify(printings.map(p=>[p.key,p.printing]));
     const changed = ctx?.signature !== signature;
@@ -791,7 +804,7 @@
     void swipeArtwork(event.key === 'ArrowDown' ? 1 : -1);
   });
   window.zoomVariantArtwork = {
-    clear, rows, ownsTarget, syncDefault, defaultSourceFor,
+    clear, rows, ownsTarget, syncDefault, defaultSourceFor, revealSelectedRow,
     thumbnailFor: (card,option,options) => alternateArtworkUrl({card,options},option),
     selectedKeyFor: card => ctx?.card.id === card?.id ? ctx.options[selected]?.key : null,
     shareBlockedFor: card => !!(ctx && ctx.card.id === card?.id &&

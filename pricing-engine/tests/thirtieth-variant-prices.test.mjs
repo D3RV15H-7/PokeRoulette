@@ -203,6 +203,12 @@ test('each priced deck printing has an exact matching alternate option and no bo
   assert.equal(options.length,1,s.set+'-'+s.number);
   assert.equal(api.getVerifiedThirtiethReversePrintings({...card,name:'Wrong card'}).length,0);
   assert.equal(api.getVerifiedThirtiethReversePrintings({...card,setName:'Wrong set'}).length,0);
+  // Canonical source set identity is independent of the provider's display title.
+  const aliases={me01:'me1',me02:'me2',me03:'me3',me04:'me4',me05:'me5','me02.5':'me2pt5',sv09:'sv9','30th':'me55'};
+  const aliased={...card,setId:aliases[s.set]||s.set,setName:s.set==='me01'?'Mega Evolution Base Set':'Other provider display title'};
+  assert.equal(api.getVerifiedThirtiethReversePrintings(aliased).length,1,'alias '+s.set+'-'+s.number);
+  assert.equal(api.getVerifiedThirtiethReversePrintings({...aliased,setId:'wrong-set',setName:sets[s.set]}).length,0);
+  assert.equal(api.getVerifiedThirtiethReversePrintings({...aliased,number:'999'}).length,0);
   const key=api.namedVariantKey(s.printing);
   assert.equal(api.selectedPrintingQuote(card,key),quote);
   assert.equal(api.selectedPrintingQuote(card,'reverseHolo'),baseQuote);
