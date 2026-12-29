@@ -434,6 +434,18 @@ export function applyCatalogueGapPrices(snapshot,previous,feed,direct,now) {
   const kept=rows.filter(({printing:p})=>!(p?.type==='reverse'&&!p.foil&&!p.subtype&&!p.stamp?.length&&(!p.size||p.size==='standard')));
   if(kept.length!==rows.length){snapshot.cards[id]={...r,printingQuotes:kept};totals.trainerGalleryPhantomReverseRows+=rows.length-kept.length;}
  }
+ // TEF 144: only the exact London EUIC 2025 printings qualify alongside
+ // the base/reverse, UK League and Prize Pack variants. Keep all valid quotes.
+ const poffin=snapshot.cards['sv05-144'];
+ if(poffin?.setId==='sv05'&&poffin.number==='144'&&poffin.name==='Buddy-Buddy Poffin'){
+  const foreign=new Set(['gym-challenge','master-ball-league','international-championship-europe','international-championship-latin-america','international-championship-north-america']);
+  const rows=(poffin.printingQuotes||[]).filter(r=>!r.printing?.stamp?.some(t=>foreign.has(t)));
+  for(const [type,stamp] of [['reverse','euic-2025-competitor'],['normal','euic-2025-top-eight'],['normal','euic-2025-champion']]){
+   const printing={type,foil:'',subtype:'',size:'standard',stamp:[stamp]};
+   if(!rows.some(r=>identity(r.printing)===identity(printing)))rows.push({printing,quote:null,reason:'verified_printing_quote_unavailable'});
+  }
+  snapshot.cards['sv05-144']={...poffin,printingQuotes:rows};
+ }
  return totals;
 }
 const seasonalGapAliases=[

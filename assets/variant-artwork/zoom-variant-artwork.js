@@ -503,6 +503,18 @@
     const lookupKey = String(lookupId).toLowerCase() + ':' + key;
     const jungleEdition = typeof getReviewedJungleEditionPair === 'function' && getReviewedJungleEditionPair(card);
     const p = option.printing || decodeNamedVariantKey(key);
+    if(typeof isReviewedPoffinCard==='function'&&isReviewedPoffinCard(card)){
+      let hash='';
+      if(key==='reverseHolo')hash='e9eae506c8fdb785d407662749f39802';
+      else if(isReviewedPoffinLeagueReverse(card,p))hash='9b37787a139ba989bcb1a7843c01178e';
+      else if(p?.stamp?.join()==='player-rewards-program'){
+        hash=p.type==='normal'?'cc1876dcb247e3320121a4e048f93c03':
+          p.type==='holo'&&p.foil==='cosmos'?'34f6ddcb9d4430b3b5075c05d2b67e93':'';
+      }
+      if(hash)return approvedImageUrl('https://img.cardcorpus.com/s1/480/'+hash+'.avif');
+      // Never show an unstamped base scan as an exact EUIC printing.
+      if(p?.stamp?.some(s=>/^euic-2025-/.test(s)))return '';
+    }
     if (typeof isReviewedBlackBoltZekrom34==='function' && isReviewedBlackBoltZekrom34(card) &&
         p?.type==='holo' && !p.foil && p.size==='standard' && p.stamp?.join()==='player-rewards-program') {
       const product={'left-stamp':671743,'right-stamp':704471}[p.subtype];

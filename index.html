@@ -9169,6 +9169,28 @@ function isReviewedPoffinLeagueReverse(card, printing) {
     ids.some(id=>/^sv0?5-0*144$/.test(id))&&printing?.type==='reverse'&&printing.foil==='player-reward'&&
     !printing.subtype&&!printing.stamp?.length&&(!printing.size||printing.size==='standard');
 }
+// The exact TEF 144 UK checklist includes the London EUIC 2025
+// competitor, Top 8 and Champion releases, but not Staff or Asia stamps.
+function isReviewedPoffinCard(card) {
+  return isReviewedPoffinLeagueReverse(card,{type:'reverse',foil:'player-reward',size:'standard',stamp:[]});
+}
+function reviewedPoffinOptions(card) {
+  if(!isReviewedPoffinCard(card))return null;
+  const row=(type,foil,stamp,label,key)=>{
+    const printing=normaliseNamedPrinting({type,foil,stamp});
+    return {key:key||namedVariantKey(printing),label,printing};
+  };
+  return [
+    row('normal','',[],'Standard','standard'),
+    row('reverse','',[],'Reverse','reverseHolo'),
+    row('reverse','player-reward',[],'Reverse Holo · Stamp (Pokémon League)'),
+    row('normal','',['player-rewards-program'],'Non Holo · Stamp (Play! Pokémon)'),
+    row('holo','cosmos',['player-rewards-program'],'Cosmos Holo · Stamp (Play! Pokémon)'),
+    row('reverse','',['euic-2025-competitor'],'Reverse Holo · Stamp (Europe Internationals 2025)'),
+    row('normal','',['euic-2025-top-eight'],'Stamp (Europe Internationals 2025) · Top 8'),
+    row('normal','',['euic-2025-champion'],'Stamp (Europe Internationals 2025) · Champion')
+  ];
+}
 function isExcludedReviewedVariantPrinting(card, printing) {
   if (!printing) return false;
   if(typeof isReviewedTrainerGalleryPhantomReverse==='function'&&isReviewedTrainerGalleryPhantomReverse(card,printing))return true;
@@ -9176,6 +9198,8 @@ function isExcludedReviewedVariantPrinting(card, printing) {
   if (isReviewedFossilAerodactyl(card) && printing.type==='holo' && !printing.foil &&
       !printing.subtype && printing.stamp?.join()==='pre-release') return true;
   const tokens = [printing.subtype,...(printing.stamp||[])];
+  if(typeof isReviewedPoffinCard==='function'&&isReviewedPoffinCard(card)&&
+     tokens.some(t=>['gym-challenge','master-ball-league','international-championship-europe','international-championship-latin-america','international-championship-north-america'].includes(t)))return true;
   // Ultra Ball League is part of the Asia Championship Series, not UK Play!
   // Pokémon. Keep historical ownership keys while excluding this exact stamp.
   // Verified Wally's Compassion MEG 132, Zekrom ex BLK 034, Iris's
@@ -9310,6 +9334,7 @@ function reviewedGenerationsOptions(card){
 }
 
 function getNamedCardVariantDefinitions(card) {
+  const poffin=typeof reviewedPoffinOptions==='function'&&reviewedPoffinOptions(card);if(poffin)return poffin;
   const generations=typeof reviewedGenerationsOptions==='function' && reviewedGenerationsOptions(card); if(generations)return generations;
   if (!card) return [];
   const zekrom=typeof reviewedBlackBoltZekromOptions==='function'&&reviewedBlackBoltZekromOptions(card);if(zekrom)return zekrom;
@@ -9678,6 +9703,7 @@ function getAvailableSetCardVariants(card) {
   let definitions = getNamedCardVariantDefinitions(card).filter(option =>
     !isExcludedJumboVariantOption(option) && !isMissingSymbolSetVariant(option) &&
     !isExcludedReviewedVariantPrinting(card, option.printing || decodeNamedVariantKey(option.key)));
+  if (typeof isReviewedPoffinCard==='function'&&isReviewedPoffinCard(card))return definitions;
   if (typeof reviewedBlackBoltZekromOptions==='function' && reviewedBlackBoltZekromOptions(card)) return definitions;
   if (typeof reviewedGenerationsOptions==='function' && reviewedGenerationsOptions(card)) return definitions;
   if (typeof getReviewedUnseenForcesOptions==='function' && getReviewedUnseenForcesOptions(card)) return definitions;
@@ -9781,6 +9807,7 @@ function getAvailableSetCardVariants(card) {
   return sortSetCardVariantDefinitions(card, definitions);
 }
 function migrateNamedSetCardVariants(card) {
+  if(typeof isReviewedPoffinCard==='function'&&isReviewedPoffinCard(card))return false;
   if (typeof isBwPromoArtworkReference === 'function' && isBwPromoArtworkReference(card)) return false;
   const definitions = getNamedCardVariantDefinitions(card);
   const sveNumber = getScarletVioletEnergyVariantNumber(card);

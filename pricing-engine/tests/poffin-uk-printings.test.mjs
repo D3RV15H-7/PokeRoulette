@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync,readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import {reviewedGapPriceRows} from '../scripts/reviewed-gap-price-rows.mjs';
+import {applyCatalogueGapPrices} from '../scripts/thirtieth-variant-prices.mjs';
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const extract=name=>{const start=html.indexOf('function '+name+'(');assert(start>=0);return html.slice(start,html.indexOf('\n}',start)+2);};
+const helpers=['normaliseVariantToken','isExcludedCardPrinting','normaliseNamedPrinting','namedVariantKey','isReviewedPoffinLeagueReverse','isReviewedPoffinCard','reviewedPoffinOptions','getSetVariantCategory'];
+const api=runInNewContext(helpers.map(extract).join('\n')+'\n;({reviewedPoffinOptions,getSetVariantCategory})',{isRegularExpansionReverse:()=>false});
+const card={id:'sv5-144',_tcgDexDetailId:'sv05-144',setId:'sv05',name:'Buddy-Buddy Poffin',number:'144'};
+const rows=JSON.parse(JSON.stringify(api.reviewedPoffinOptions(card)));
+test('exact TEF 144 has eight UK options (six blue); no staff or foreign or cached extra rows',()=>{
+ assert.equal(rows.length,8);
+ assert.deepEqual(rows.map(o=>api.getSetVariantCategory(card,o.key,o.label,rows)),['base','reverse','alternative','alternative','alternative','alternative','alternative','alternative']);
+ assert.equal(rows[2].printing.foil,'player-reward');
+ assert.equal(rows[3].printing.stamp[0],'player-rewards-program');
+ assert.equal(rows[4].printing.foil,'cosmos');
+ for(const wrong of [{...card,id:'sv6-144',_tcgDexDetailId:'sv6-144'},{...card,number:'143'},{...card,name:'Other'}])assert.equal(api.reviewedPoffinOptions(wrong),null);
+ assert.match(html,/isReviewedPoffinCard\(card\)\)return definitions/);
+ assert.match(html,/migrateNamedSetCardVariants\(card\) \{\s*if\(typeof isReviewedPoffinCard==='function'&&isReviewedPoffinCard\(card\)\)return false/);
+});
+test('new EUIC rows do not use borrowed price; correct future quote updates only the competitor',()=>{
+ const now='2026-12-29T12:00:00Z', s=reviewedGapPriceRows.find(s=>s.productId===658744);
+ const original=rows.slice(0,5).map((o,i)=>({printing:o.printing,quote:{amount:i+1,source:'Cardmarket trend'}}));
+ const foreign=['gym-challenge','master-ball-league','international-championship-latin-america','international-championship-europe'].map(stamp=>({printing:{...rows[0].printing,stamp:[stamp]},quote:null}));
+ const mk=()=>({cards:{'sv05-144':{...card,printingQuotes:[...original,...foreign]}},sets:{}});
+ const f={1539:{updated:now,products:[{productId:658744,groupId:1539,categoryId:3,name:s.title,extendedData:[{name:'Number',value:'144/162'}]}],prices:[{productId:658744,subTypeName:'Holofoil',marketPrice:null,lowPrice:25}]}};
+ const initial=mk();applyCatalogueGapPrices(initial,null,f,null,now);
+ assert.equal(initial.cards['sv05-144'].printingQuotes.length,8);
+ assert.deepEqual(initial.cards['sv05-144'].printingQuotes.slice(0,5),original);
+ assert.deepEqual(initial.cards['sv05-144'].printingQuotes.slice(5).map(r=>r.quote),[null,null,null]);
+ f[1539].prices[0].marketPrice=25;
+ applyCatalogueGapPrices(initial,null,f,null,now);
+ assert.equal(initial.cards['sv05-144'].printingQuotes[5].quote.productId,658744);
+ assert.deepEqual(initial.cards['sv05-144'].printingQuotes.slice(6).map(r=>r.quote),[null,null]);
+ const bad=mk();f[1539].products[0].name+=' (Staff)';applyCatalogueGapPrices(bad,null,f,null,now);
+ assert.deepEqual(bad.cards['sv05-144'].printingQuotes.slice(5).map(r=>r.quote),[null,null,null]);
+});
+test('only dedicated exact scan hashes are used, never the provider base scan for EUIC',()=>{
+ const repoAsset=new URL('../../assets/variant-artwork/zoom-variant-artwork.js',import.meta.url);
+ const art=readFileSync(existsSync(repoAsset)?repoAsset:new URL('../assets/variant-artwork/zoom-variant-artwork.js',import.meta.url),'utf8');
+ for(const hash of ['e9eae506c8fdb785d407662749f39802','9b37787a139ba989bcb1a7843c01178e','cc1876dcb247e3320121a4e048f93c03','34f6ddcb9d4430b3b5075c05d2b67e93'])assert.ok(art.includes(hash));
+ assert.match(art,/if\(p\?\.stamp\?\.some\(s=>\/\^euic-2025-\/\.test\(s\)\)\)return ''/);
+});
