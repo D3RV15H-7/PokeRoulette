@@ -1,4 +1,4 @@
-import {trendProblem,usableWeekly} from './weekly-market-policy.mjs';
+import {trendProblem,usableWeekly,rollingAverageFallbackField} from './weekly-market-policy.mjs';
 
 // Pokémon's checklist has standard plus parallel for #1–96 and only one foil
 // printing each in boosters for Full Art Thundurus #97 and Tornadus #98.
@@ -129,8 +129,8 @@ function cm(source,now,id,expansion,title,suffix=''){
  // much lower most-recent sale. Fall back to the exact unstamped SKU
  // only when the trend, weekly average and daily average diverge this far.
  if(id===280018&&!suffix&&positive(t)&&positive(w)&&positive(d)&&t>2.5*w&&w>2*d)return null;
- const field=!sparseSpike&&!highSpike&&!thinSpike&&!lowerThanRecent&&!trendProblem(t,w,m,l)?'trend':usableWeekly(w,m,d,l)?'avg7':null;
- return field&&positive(get(field))?{amount:get(field),currency:'EUR',source:field==='trend'?'Cardmarket trend':'Cardmarket 7-day avg',
+ const field=!sparseSpike&&!highSpike&&!thinSpike&&!lowerThanRecent&&!trendProblem(t,w,m,l)?'trend':usableWeekly(w,m,d,l)?'avg7':rollingAverageFallbackField(get);
+ return field&&positive(get(field))?{amount:get(field),currency:'EUR',source:field==='trend'?'Cardmarket trend':field==='avg30'?'Cardmarket 30-day avg':'Cardmarket 7-day avg',
   productId:id,field,fieldSuffix:suffix,updated:source.updated,via:'Cardmarket daily extract'}:null;
 }
 function tcg(feeds,now,group,id,title,number,bucket){
@@ -145,7 +145,7 @@ function tcg(feeds,now,group,id,title,number,bucket){
 }
 const retain=(q,now,id,suffix,tcgId,bucket)=>positive(q?.amount)&&fresh(q.updated,now)&&(
  q.currency==='EUR'&&q.productId===id&&(q.fieldSuffix||'')===suffix&&q.via==='Cardmarket daily extract'&&
-    ['Cardmarket trend','Cardmarket 7-day avg'].includes(q.source)||
+    ['Cardmarket 30-day avg','Cardmarket 7-day avg','Cardmarket trend'].includes(q.source)||
  q.currency==='USD'&&q.productId===tcgId&&q.finishBucket===bucket&&q.via===via);
 const keyName=value=>String(value||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
  .replace(/[’‘]/g,"'").replace(/\s*lv\.?x$/,'').replace(/\s*\(shiny\)$/,'').replace(/\s+/g,' ').trim();

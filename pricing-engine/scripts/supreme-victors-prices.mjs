@@ -1,4 +1,4 @@
-import {trendProblem,usableWeekly} from './weekly-market-policy.mjs';
+import {trendProblem,usableWeekly,rollingAverageFallbackField} from './weekly-market-policy.mjs';
 
 // Official checklist: #1–140 have ordinary Reverses. #141–147 and SH7–SH9
 // have one foil each; #148–150 are separately numbered secret bird Holos.
@@ -186,8 +186,8 @@ function cm(source,now,id,expansion,title,suffix=''){
  // Articuno #148's single-digit Trend can be far below both rolling
  // averages and the current Cardmarket floor. Keep the exact weekly quote.
  const secretDip=id===278839&&!suffix&&positive(t)&&positive(w)&&positive(m)&&positive(l)&&t*3<Math.min(w,m,l);
- const field=!secretDip&&!highSpike&&!thinSpike&&!trendProblem(t,w,m,l)?'trend':usableWeekly(w,m,d,l)?'avg7':null;
- return field&&positive(get(field))?{amount:get(field),currency:'EUR',source:field==='trend'?'Cardmarket trend':'Cardmarket 7-day avg',
+ const field=!secretDip&&!highSpike&&!thinSpike&&!trendProblem(t,w,m,l)?'trend':usableWeekly(w,m,d,l)?'avg7':rollingAverageFallbackField(get);
+ return field&&positive(get(field))?{amount:get(field),currency:'EUR',source:field==='trend'?'Cardmarket trend':field==='avg30'?'Cardmarket 30-day avg':'Cardmarket 7-day avg',
   productId:id,field,fieldSuffix:suffix,updated:source.updated,via:'Cardmarket daily extract'}:null;
 }
 function tcg(feeds,now,group,id,title,number,bucket){
@@ -202,7 +202,7 @@ function tcg(feeds,now,group,id,title,number,bucket){
 }
 const retain=(q,now,id,suffix,tcgId,bucket)=>positive(q?.amount)&&fresh(q.updated,now)&&(
  q.currency==='EUR'&&q.productId===id&&(q.fieldSuffix||'')===suffix&&q.via==='Cardmarket daily extract'&&
-    ['Cardmarket trend','Cardmarket 7-day avg'].includes(q.source)||
+    ['Cardmarket 30-day avg','Cardmarket 7-day avg','Cardmarket trend'].includes(q.source)||
  q.currency==='USD'&&q.productId===tcgId&&q.finishBucket===bucket&&q.via===via);
 const keyName=value=>String(value||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
  .replace(/[’‘]/g,"'").replace(/\s*lv\.?x$/,'').replace(/\s*\(shiny\)$/,'').replace(/\s+/g,' ').trim();

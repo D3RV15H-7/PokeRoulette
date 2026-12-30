@@ -1,4 +1,4 @@
-import {trendProblem,usableWeekly} from './weekly-market-policy.mjs';
+import {trendProblem,usableWeekly,rollingAverageFallbackField} from './weekly-market-policy.mjs';
 
 // The official checklist covers #1–127 and SH4–SH6; secret reprints #128–130
 // are separately numbered holo listings with independent English card scans.
@@ -165,8 +165,8 @@ function cm(source,now,id,expansion,title,suffix=''){
  // The #122 trend can drop well below both longer averages. Use a backed
  // weekly figure in that case rather than displaying a lone low trend.
  const dialgaDip=id===278543&&!suffix&&positive(t)&&positive(w)&&positive(m)&&t*2<w&&w<m;
- const field=!dialgaDip&&!thinSpike&&!trendProblem(t,w,m,l)?'trend':usableWeekly(w,m,d,l)?'avg7':null;
- return field&&positive(get(field))?{amount:get(field),currency:'EUR',source:field==='trend'?'Cardmarket trend':'Cardmarket 7-day avg',
+ const field=!dialgaDip&&!thinSpike&&!trendProblem(t,w,m,l)?'trend':usableWeekly(w,m,d,l)?'avg7':rollingAverageFallbackField(get);
+ return field&&positive(get(field))?{amount:get(field),currency:'EUR',source:field==='trend'?'Cardmarket trend':field==='avg30'?'Cardmarket 30-day avg':'Cardmarket 7-day avg',
   productId:id,field,fieldSuffix:suffix,updated:source.updated,via:'Cardmarket daily extract'}:null;
 }
 function tcg(feeds,now,group,id,title,number,bucket){
@@ -181,7 +181,7 @@ function tcg(feeds,now,group,id,title,number,bucket){
 }
 const retain=(q,now,id,suffix,tcgId,bucket)=>positive(q?.amount)&&fresh(q.updated,now)&&(
  q.currency==='EUR'&&q.productId===id&&(q.fieldSuffix||'')===suffix&&q.via==='Cardmarket daily extract'&&
-    ['Cardmarket trend','Cardmarket 7-day avg'].includes(q.source)||
+    ['Cardmarket 30-day avg','Cardmarket 7-day avg','Cardmarket trend'].includes(q.source)||
  q.currency==='USD'&&q.productId===tcgId&&q.finishBucket===bucket&&q.via===via);
 const keyName=value=>String(value||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
  .replace(/[’‘]/g,"'").replace(/\s*lv\.?x$/,'').replace(/\s*\(shiny\)$/,'').replace(/\s+/g,' ').trim();

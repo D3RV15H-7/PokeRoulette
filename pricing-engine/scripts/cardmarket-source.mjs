@@ -1,3 +1,4 @@
+import {preferredCardmarketMetric} from './cardmarket-metric.mjs';
 import {baseFinish,positive,normalNumber} from './price-model.mjs';
 import {normalizeMarketplaceName,marketplaceProductName,variantProductAllowed} from './marketplace-identity.mjs';
 import {numberedProductMatches} from './numbered-links.mjs';
@@ -105,8 +106,9 @@ export function directCardmarketListing(card,data,finishOverride=null){
 export function directCardmarketQuote(card,data,finishOverride=null,listing=directCardmarketListing(card,data,finishOverride)){
  if(!listing)return null;
  const {productId,fieldSuffix}=listing;
- const amount=positive(data.guide.get(productId)?.['trend'+fieldSuffix]);
- return amount===null?null:{amount,currency:'EUR',source:'Cardmarket trend',updated:data.updated,priority:0,via:'Cardmarket daily extract',productId,fieldSuffix};
+ const row=data.guide.get(productId),amount=positive(row?.['trend'+fieldSuffix]);
+ const metric=amount!==null?{amount,field:'trend',source:'Cardmarket trend'}:preferredCardmarketMetric(row,fieldSuffix);
+ return !metric?null:{...metric,currency:'EUR',updated:data.updated,priority:0,via:'Cardmarket daily extract',productId,fieldSuffix};
 }
 export function preferDirectQuote(existing,direct){
  if(!direct)return existing;

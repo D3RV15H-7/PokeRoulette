@@ -1,6 +1,15 @@
+import {preferredCardmarketMetric} from './cardmarket-metric.mjs';
 // Select a source only after the exact product and finish have been established.
 // A free-standing product name (or shared reverse/foil bucket) is not proof.
 export const weeklyMarketEvidence=Symbol('weeklyMarketEvidence');
+// Existing set-specific Trend guards stay in force. When they reject that
+// metric, an independently identified printing can still use a sound rolling
+// sales average, but never resurrect a rejected Trend or use asking prices.
+export function rollingAverageFallbackField(read){
+ const g=Object.fromEntries(['avg30','avg7','avg1','trend','avg','low'].map(k=>[k,read(k)]));
+ const metric=preferredCardmarketMetric(g);
+ return metric&&metric.field!=='trend'?metric.field:null;
+}
 const WEEKLY='Cardmarket 7-day avg',TREND='Cardmarket trend',TCG='TCGplayer market';
 const positive=n=>typeof n==='number'&&Number.isFinite(n)&&n>0;
 const fresh=(date,now)=>{const age=Date.parse(now)-Date.parse(date);return age>=-3600000&&age<=7*86400000;};
@@ -128,7 +137,7 @@ export function applyWeeklyMarketPolicy(snapshot,previous,direct,now=snapshot.ge
   // An outage must not resurrect the prior nominal Trend. Keep the actual
   // date of a previously vetted quote, without borrowing any other product.
   if(!ready){
-   const policyOld=old?.source===WEEKLY||old?.source===TCG&&old.pricingPolicy;
+   const policyOld=old?.source===WEEKLY||old?.source==='Cardmarket 30-day avg'||old?.source===TCG&&old.pricingPolicy;
    if(policyOld&&fresh(old.updated,now)&&
      (!q||q.currency==='EUR'&&q.productId===(old.pricingPolicy?.cardmarketProductId||old.productId)&&
      (q.fieldSuffix||'')===(old.pricingPolicy?.fieldSuffix||old.fieldSuffix||'')&&Date.parse(q.updated)<=Date.parse(old.updated)))

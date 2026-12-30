@@ -1,4 +1,4 @@
-import {trendProblem,usableWeekly} from './weekly-market-policy.mjs';
+import {trendProblem,usableWeekly,rollingAverageFallbackField} from './weekly-market-policy.mjs';
 
 // https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/pl4_web_cardlist_en.pdf
 // Ordinary Reverses are #1–93; #94–99, AR1–AR9 and SH10–SH12 have one
@@ -145,8 +145,8 @@ function cm(source,now,id,expansion,title,suffix=''){
  // thin trend. Prefer a supported weekly figure when trend is under half.
  const secretDip=[278966,278967,278968].includes(id)&&!suffix&&
    positive(t)&&positive(w)&&positive(m)&&t*2<Math.min(w,m);
- const field=!secretDip&&!highSpike&&!thinSpike&&!trendProblem(t,w,m,l)?'trend':usableWeekly(w,m,d,l)?'avg7':null;
- return field&&positive(get(field))?{amount:get(field),currency:'EUR',source:field==='trend'?'Cardmarket trend':'Cardmarket 7-day avg',
+ const field=!secretDip&&!highSpike&&!thinSpike&&!trendProblem(t,w,m,l)?'trend':usableWeekly(w,m,d,l)?'avg7':rollingAverageFallbackField(get);
+ return field&&positive(get(field))?{amount:get(field),currency:'EUR',source:field==='trend'?'Cardmarket trend':field==='avg30'?'Cardmarket 30-day avg':'Cardmarket 7-day avg',
   productId:id,field,fieldSuffix:suffix,updated:source.updated,via:'Cardmarket daily extract'}:null;
 }
 function tcg(feeds,now,group,id,title,number,bucket){
@@ -161,7 +161,7 @@ function tcg(feeds,now,group,id,title,number,bucket){
 }
 const retain=(q,now,id,suffix,tcgId,bucket)=>positive(q?.amount)&&fresh(q.updated,now)&&(
  q.currency==='EUR'&&q.productId===id&&(q.fieldSuffix||'')===suffix&&q.via==='Cardmarket daily extract'&&
-    ['Cardmarket trend','Cardmarket 7-day avg'].includes(q.source)||
+    ['Cardmarket 30-day avg','Cardmarket 7-day avg','Cardmarket trend'].includes(q.source)||
  q.currency==='USD'&&q.productId===tcgId&&q.finishBucket===bucket&&q.via===via);
 const keyName=value=>String(value||'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
  .replace(/[’‘]/g,"'").replace(/\s*lv\.?x$/,'').replace(/\s*\(shiny\)$/,'').replace(/\s+/g,' ').trim();

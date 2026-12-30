@@ -1,4 +1,4 @@
-import {trendProblem,usableWeekly} from './weekly-market-policy.mjs';
+import {trendProblem,usableWeekly,rollingAverageFallbackField} from './weekly-market-policy.mjs';
 
 // 39 numbered cards: https://assets.pokemon.com/assets/cms2/pdf/trading-card-game/checklist/xy0_web_cardlist_en.pdf
 // UK Starter Decks: https://www.pokemon.com/uk/pokemon-tcg/xy-kalos-starter-set
@@ -24,8 +24,8 @@ function cm(direct,now,id,name){
  const t=g.trend,w=g.avg7,m=g.avg30,d=g.avg1,l=g.low;
  const sparseSpike=positive(t)&&positive(w)&&positive(m)&&t>3*Math.max(w,m)&&Math.max(w,m)<=2*Math.min(w,m);
  const thinSpike=positive(t)&&positive(w)&&positive(m)&&positive(d)&&t*3<Math.min(w,m,d)&&Math.max(w,m,d)<=2*Math.min(w,m,d);
- const field=!sparseSpike&&!thinSpike&&!trendProblem(t,w,m,l)?'trend':usableWeekly(w,m,d,l)?'avg7':null;
- return field&&positive(g[field])?{quote:{amount:g[field],currency:'EUR',source:field==='trend'?'Cardmarket trend':'Cardmarket 7-day avg',
+ const field=!sparseSpike&&!thinSpike&&!trendProblem(t,w,m,l)?'trend':usableWeekly(w,m,d,l)?'avg7':rollingAverageFallbackField((k=>g[k]));
+ return field&&positive(g[field])?{quote:{amount:g[field],currency:'EUR',source:field==='trend'?'Cardmarket trend':field==='avg30'?'Cardmarket 30-day avg':'Cardmarket 7-day avg',
    productId:id,field,fieldSuffix:'',updated:direct.updated,via:'Cardmarket daily extract'}}:{};
 }
 function tcg(feeds,now,group,id,name,printed,bucket){
@@ -55,7 +55,7 @@ export function applyKalosStarterSetPrices(snapshot,previous,feeds,direct,now=sn
    let q=a.quote||b.quote||null;
    const retain=q=>positive(q?.amount)&&fresh(q.updated,now)&&(
       marketId&&!a.conflict&&q.currency==='EUR'&&q.productId===marketId&&(q.fieldSuffix||'')===''&&
-      q.via==='Cardmarket daily extract'&&['Cardmarket trend','Cardmarket 7-day avg'].includes(q.source)||
+      q.via==='Cardmarket daily extract'&&['Cardmarket 30-day avg','Cardmarket 7-day avg','Cardmarket trend'].includes(q.source)||
       productId&&!b.conflict&&q.currency==='USD'&&q.productId===productId&&q.finishBucket===bucket&&q.via===via);
    if(!q)for(const source of history){
     const m=source.filter(row=>signature(row.printing)===signature(p)&&retain(row.quote));

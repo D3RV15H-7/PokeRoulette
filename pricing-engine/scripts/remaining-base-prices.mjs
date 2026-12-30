@@ -1,4 +1,4 @@
-import {trendProblem,usableWeekly} from './weekly-market-policy.mjs';
+import {trendProblem,usableWeekly,rollingAverageFallbackField} from './weekly-market-policy.mjs';
 
 // The review pins separate product numbers even when their market names are
 // identical. 30th-c-003 is the app's retained identity for Metagross δ;
@@ -50,9 +50,9 @@ function marketQuote(cm,direct,now,suffix){
  if(p?.idProduct!==id||p.idExpansion!==exp||p.name!==title||g?.idProduct!==id)return null;
  const read=f=>g[f+suffix];
  const field=!trendProblem(read('trend'),read('avg7'),read('avg30'),read('low'))?'trend':
-  usableWeekly(read('avg7'),read('avg30'),read('avg1'),read('low'))?'avg7':null;
+  usableWeekly(read('avg7'),read('avg30'),read('avg1'),read('low'))?'avg7':rollingAverageFallbackField(read);
  if(!field)return null;
- return {amount:read(field),currency:'EUR',source:field==='trend'?'Cardmarket trend':'Cardmarket 7-day avg',
+ return {amount:read(field),currency:'EUR',source:field==='trend'?'Cardmarket trend':field==='avg30'?'Cardmarket 30-day avg':'Cardmarket 7-day avg',
   via:'Cardmarket daily extract',updated:direct.updated,productId:id,field,fieldSuffix:suffix};
 }
 function tcgQuote(listing,feeds,now,bucket){
@@ -76,7 +76,7 @@ export function applyRemainingBasePrices(snapshot,previous,feeds,direct,now){
   const printing=makePrinting(signature);
   const [group,sku,,,bucket]=listing;
   const expected=q=>positive(q?.amount)&&(
-   q.productId===cm?.[1]&&q.currency==='EUR'&&['Cardmarket trend','Cardmarket 7-day avg'].includes(q.source)&&!q.fieldSuffix||
+   q.productId===cm?.[1]&&q.currency==='EUR'&&['Cardmarket 30-day avg','Cardmarket 7-day avg','Cardmarket trend'].includes(q.source)&&!q.fieldSuffix||
    q.productId===sku&&q.currency==='USD'&&q.source==='TCGplayer market'&&q.finishBucket===bucket);
   const existing=(card.printingQuotes||[]);
   const current=existing.filter(r=>same(r.printing,printing));

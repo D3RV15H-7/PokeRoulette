@@ -330,8 +330,8 @@ test('published promos omitted by the API catalogue get exact quotes without ind
   return new Response('',{status:404});
  };
  const result=await buildSnapshot({directData:data,fetchImpl,now:'2026-10-29T08:00:00Z'});
- for(const [id,amount,sku] of [['mep-094',.43,895609],['mep-096',.26,895606]]){
-  assert.equal(result.cards[id].quote.amount,amount);assert.equal(result.cards[id].quote.productId,sku);
+ for(const [id,amount,sku] of [['mep-094',.37,895609],['mep-096',.36,895606]]){
+  assert.equal(result.cards[id].quote.amount,amount);assert.equal(result.cards[id].quote.source,'Cardmarket 30-day avg');assert.equal(result.cards[id].quote.productId,sku);
   assert.equal(result.cards[id].baseFinish,'holo');assert.equal(result.cards[id].quote.updated,gapFixture.prices.createdAt);
  }
  assert.equal(result.summary.sourceOnlyCards,26);assert.equal(result.summary.sourceOnlyPriced,16);

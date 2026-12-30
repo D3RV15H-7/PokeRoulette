@@ -1,4 +1,4 @@
-import {trendProblem,usableWeekly} from './weekly-market-policy.mjs';
+import {trendProblem,usableWeekly,rollingAverageFallbackField} from './weekly-market-policy.mjs';
 
 
 // Official checklist: https://assets.pokemon.com/assets/cms/pdf/tcg/checklists/DP6_Cardlist_Lo.pdf
@@ -169,8 +169,8 @@ function cm(source,now,id,expansion,title,suffix=''){
  if(entry?.idProduct!==id||entry.idExpansion!==expansion||entry.name!==title||guide?.idProduct!==id)return null;
  const get=f=>guide[f+suffix], t=get('trend'),w=get('avg7'),m=get('avg30'),d=get('avg1'),l=get('low');
  const thinSpike=positive(t)&&positive(w)&&positive(m)&&positive(d)&&t*3<Math.min(w,m,d)&&Math.max(w,m,d)<=2*Math.min(w,m,d);
- const field=!thinSpike&&!trendProblem(t,w,m,l)?'trend':usableWeekly(w,m,d,l)?'avg7':null;
- return field&&positive(get(field))?{amount:get(field),currency:'EUR',source:field==='trend'?'Cardmarket trend':'Cardmarket 7-day avg',
+ const field=!thinSpike&&!trendProblem(t,w,m,l)?'trend':usableWeekly(w,m,d,l)?'avg7':rollingAverageFallbackField(get);
+ return field&&positive(get(field))?{amount:get(field),currency:'EUR',source:field==='trend'?'Cardmarket trend':field==='avg30'?'Cardmarket 30-day avg':'Cardmarket 7-day avg',
   productId:id,field,fieldSuffix:suffix,updated:source.updated,via:'Cardmarket daily extract'}:null;
 }
 function tcg(feeds,now,group,id,title,number,bucket){
@@ -185,7 +185,7 @@ function tcg(feeds,now,group,id,title,number,bucket){
 }
 const retain=(q,now,id,suffix,tcgId,bucket)=>positive(q?.amount)&&fresh(q.updated,now)&&(
  q.currency==='EUR'&&q.productId===id&&(q.fieldSuffix||'')===suffix&&q.via==='Cardmarket daily extract'&&
-    ['Cardmarket trend','Cardmarket 7-day avg'].includes(q.source)||
+    ['Cardmarket 30-day avg','Cardmarket 7-day avg','Cardmarket trend'].includes(q.source)||
  q.currency==='USD'&&q.productId===tcgId&&q.finishBucket===bucket&&q.via===via);
 const namesMatch=(v,name,n)=>v===name || (n===50&&v==='Castform Snow-Cloud Form') || (n>=140&&n<=146&&v===name+' LV.X') ||
  ([42,76,77,78,79,80,81,82].includes(n)&&String(v).replace(/[\[\]]/g,'')===name);

@@ -174,10 +174,11 @@ test('all 30 anniversary deck printings have separate and exact CM/TCG identitie
  direct.guide.get(922090)['avg7-holo']=0;
  changed.cards['me05-059'].name='Chi-Yu ex';
  const report=applyAnniversaryDeckPrices(changed,null,feed,direct,now);
- assert.equal(report.anniversaryDeckPrices,28);
+ assert.equal(report.anniversaryDeckPrices,29);
  assert.equal(changed.cards['me04-011'].printingQuotes.at(-1).quote.source,'Cardmarket 7-day avg');
  assert.equal(changed.cards['me04-012'].printingQuotes.at(-1).quote.source,'TCGplayer market');
- assert.equal(changed.cards['me04-013'].printingQuotes.length,1);
+ assert.equal(changed.cards['me04-013'].printingQuotes.at(-1).quote.source,'Cardmarket 30-day avg');
+ assert.equal(changed.cards['me04-013'].printingQuotes.at(-1).quote.amount,0.23);
  assert.equal(changed.cards['me05-059'].printingQuotes.length,1);
  const outage=structuredClone(original);
  assert.equal(applyAnniversaryDeckPrices(outage,snapshot,{},null,now).anniversaryDeckPricesRetained,30);

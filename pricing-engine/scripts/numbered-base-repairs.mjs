@@ -1,6 +1,6 @@
 import {reviewedGapPrices} from './remaining-base-prices.mjs';
 import {fetchRisingRivalsPrices as fetchGroup} from './rising-rivals-prices.mjs';
-import {trendProblem,usableWeekly} from './weekly-market-policy.mjs';
+import {trendProblem,usableWeekly,rollingAverageFallbackField} from './weekly-market-policy.mjs';
 
 // Independently checked against exact numbered marketplace products.
 // Cardmarket is used only if its separate exact listing is established.
@@ -103,8 +103,8 @@ export function applyNumberedBaseRepairs(snapshot,previous,feeds,direct,now){
    if(product?.idProduct===sku&&product.idExpansion===exp&&product.name===title&&g?.idProduct===sku){
     const read=f=>g[f+suffix];
     const q=!trendProblem(read('trend'),read('avg7'),read('avg30'),read('low'))?'trend':
-     usableWeekly(read('avg7'),read('avg30'),read('avg1'),read('low'))?'avg7':null;
-    if(q)quote={amount:read(q),currency:'EUR',source:q==='trend'?'Cardmarket trend':'Cardmarket 7-day avg',
+     usableWeekly(read('avg7'),read('avg30'),read('avg1'),read('low'))?'avg7':rollingAverageFallbackField(read);
+    if(q)quote={amount:read(q),currency:'EUR',source:q==='trend'?'Cardmarket trend':q==='avg30'?'Cardmarket 30-day avg':'Cardmarket 7-day avg',
      via:'Cardmarket daily extract',updated:direct.updated,productId:sku,field:q,fieldSuffix:suffix};
    }
   }
@@ -186,8 +186,8 @@ export function applyBurgerKingPrices(snapshot,previous,manifest,feeds,direct,no
     if(p?.idProduct===cmId&&p.idExpansion===set.expansion&&p.name===cmName&&g?.idProduct===cmId){
      const read=f=>g[f+set.suffix];
      const f=!trendProblem(read('trend'),read('avg7'),read('avg30'),read('low'))?'trend':
-       usableWeekly(read('avg7'),read('avg30'),read('avg1'),read('low'))?'avg7':null;
-     if(f)quote={amount:read(f),currency:'EUR',source:f==='trend'?'Cardmarket trend':'Cardmarket 7-day avg',
+       usableWeekly(read('avg7'),read('avg30'),read('avg1'),read('low'))?'avg7':rollingAverageFallbackField(read);
+     if(f)quote={amount:read(f),currency:'EUR',source:f==='trend'?'Cardmarket trend':f==='avg30'?'Cardmarket 30-day avg':'Cardmarket 7-day avg',
       via:'Cardmarket daily extract',updated:direct.updated,productId:cmId,field:f,fieldSuffix:set.suffix};
     }
    }
@@ -203,7 +203,7 @@ export function applyBurgerKingPrices(snapshot,previous,manifest,feeds,direct,no
    const old=previous?.cards?.[id],prior=old?.quote;
    if(!quote&&old?.setId===setId&&old.number===number&&old.name===name&&fresh(prior?.updated,now)&&positive(prior.amount)&&
     (prior.currency==='EUR'&&prior.productId===cmId&&prior.fieldSuffix===set.suffix&&
-      ['Cardmarket trend','Cardmarket 7-day avg'].includes(prior.source)||
+      ['Cardmarket 30-day avg','Cardmarket 7-day avg','Cardmarket trend'].includes(prior.source)||
      prior.currency==='USD'&&prior.productId===productId&&prior.finishBucket===bucket&&prior.via===marketVia))
     quote=prior;
    if(!quote)continue;

@@ -1,4 +1,4 @@
-import {trendProblem,usableWeekly} from "./weekly-market-policy.mjs";
+import {trendProblem,usableWeekly,rollingAverageFallbackField} from "./weekly-market-policy.mjs";
 
 // Reviewed against Pokémon's English checklist and exact market listings.
 // https://assets.pokemon.com/assets/cms/pdf/tcg/checklists/unseenforces_checklist.pdf
@@ -168,9 +168,9 @@ function cmQuote(direct,now,id,title,suffix='',review=''){
  const nominal=review==='nominal-base'&&positive(t)&&t<=0.05&&
    [day,w,m].every(v=>positive(v)&&v>=5*t);
  const field=!nominal&&!spike&&!trendProblem(t,w,m,low)?'trend':
-  usableWeekly(w,m,day,low)?'avg7':null;
+  usableWeekly(w,m,day,low)?'avg7':rollingAverageFallbackField(get);
  return field&&positive(get(field))?{amount:get(field),currency:'EUR',
-  source:field==='trend'?'Cardmarket trend':'Cardmarket 7-day avg',productId:id,field,fieldSuffix:suffix,
+  source:field==='trend'?'Cardmarket trend':field==='avg30'?'Cardmarket 30-day avg':'Cardmarket 7-day avg',productId:id,field,fieldSuffix:suffix,
   updated:direct.updated,via:'Cardmarket daily extract'}:null;
 }
 function tcgQuote(feeds,now,g,id,title,number,bucket){
@@ -187,7 +187,7 @@ function tcgQuote(feeds,now,g,id,title,number,bucket){
 function retain(q,now,cm,tcg,bucket,suffix=''){
  return positive(q?.amount)&&fresh(q.updated,now)&&(
   q.currency==='EUR'&&q.productId===cm&&(q.fieldSuffix||'')===suffix&&
-  ['Cardmarket trend','Cardmarket 7-day avg'].includes(q.source)||
+  ['Cardmarket 30-day avg','Cardmarket 7-day avg','Cardmarket trend'].includes(q.source)||
   q.currency==='USD'&&q.productId===tcg&&q.finishBucket===bucket&&q.via===via)?q:null;
 }
 

@@ -6198,7 +6198,7 @@ body:has(#smartSearchOverlay)  #appMusicControls{visibility:hidden;pointer-event
       </details>
       <details class="info-accordion-card info-card-3">
         <summary class="info-accordion-summary"><span class="info-accordion-icon" aria-hidden="true">£</span><span class="info-accordion-heading"><strong>Prices &amp; Card Data</strong><small>Understand values, sources and updates.</small></span><span class="info-accordion-chevron" aria-hidden="true"></span></summary>
-        <div class="info-accordion-detail"><p>GBP estimates use Cardmarket Trend when reliable, then its 7-day average, then the exact TCGplayer Market price. TCGplayer is a US estimate converted to GBP.<br>Missing quotes display N/A.</p>
+        <div class="info-accordion-detail"><p>GBP estimates prioritise CM AVG30 (30-day average), then CM AVG7 (7-day average), CM Trend and TCGPlayer Trend (US Market price converted to GBP).<br>Missing quotes display N/A.</p>
         <p>Source dates reflect supplied pricing data.<br>Prices update daily.</p><p>Source credits: TCGdex, CardCorpus (CC BY 4.0), Cardmarket and TCGplayer.</p><p style="margin-top:.7rem"><button type="button" onclick="location.href='./catalogue-health.html'" style="width:100%;padding:.55rem .7rem;border:1px solid #2a7361;border-radius:.55rem;background:#163c37;color:#d7f9e9;cursor:pointer;font:inherit;font-weight:650">Catalogue Health &nbsp;›</button></p></div>
       </details>
       <details class="info-accordion-card info-card-2">
@@ -15670,23 +15670,31 @@ function getTcgDexFinishEvidence(card) {
   };
 }
 
+// Use the same rolling sales order as the published pricing engine.
+function preferredCardmarketMetricForViewer(cm,suffix=''){
+  const get=k=>getNumericPrice(cm?.[k+suffix]);
+  const month=get('avg30'),week=get('avg7'),trend=get('trend'),day=get('avg1'),avg=get('avg'),low=get('low');
+  const positive=v=>v!=null&&v>0;
+  const extreme=(value,references)=>{
+    if(!positive(value))return true;
+    const refs=references.filter(positive);
+    if(positive(low)&&low>10*value&&refs.some(v=>v>10*value))return true;
+    return refs.some((x,i)=>refs.slice(i+1).some(y=>Math.max(x,y)<=3*Math.min(x,y)&&
+      (value>10*Math.max(x,y)||10*value<Math.min(x,y))));
+  };
+  if(positive(month)&&!extreme(month,[week,day,avg]))return {amount:month,field:'avg30',source:'Cardmarket 30-day avg'};
+  if(positive(week)&&!extreme(week,[month,day,avg]))return {amount:week,field:'avg7',source:'Cardmarket 7-day avg'};
+  if(positive(trend)&&!extreme(trend,[week,month,day,avg]))return {amount:trend,field:'trend',source:'Cardmarket trend'};
+  return null;
+}
 function getPriceFromTcgDexVariantPricing(pricing, withPriority = false) {
   if (!pricing || typeof pricing !== 'object') return null;
   const tcg = pricing.tcgplayer || {}, cm = pricing.cardmarket || {};
-  // A low listing corroborates an anomaly; it is never used as a valuation.
-  const trend=getNumericPrice(cm.trend??pricing.trend), week=getNumericPrice(cm.avg7??pricing.avg7);
-  const month=getNumericPrice(cm.avg30??pricing.avg30), today=getNumericPrice(cm.avg1??pricing.avg1);
-  const low=getNumericPrice(cm.low??pricing.low);
-  const badLow=trend>0&&low>trend*10&&(week>trend*10||month>trend*10);
-  const badHigh=week>0&&month>0&&Math.max(week,month)<=3*Math.min(week,month)&&trend>10*Math.max(week,month);
-  const useWeek=week>0&&[month,today].some(n=>n>0&&Math.max(n,week)<=5*Math.min(n,week))&&!(low>week*10&&month>week*10);
-  const candidates = [
-    [badLow||badHigh?null:trend, 'EUR', 'Cardmarket trend', cm.updated],
-    [useWeek?week:null, 'EUR', 'Cardmarket 7-day avg', cm.updated],
-    [tcg.marketPrice ?? tcg.market, 'USD', 'TCGplayer market', tcg.updated],
-    [month, 'EUR', 'Cardmarket 30-day avg', cm.updated],
-    [cm.avg ?? cm.average ?? pricing.average ?? pricing.avg, 'EUR', 'Cardmarket average', cm.updated],
-    [cm.avg1 ?? pricing.avg1, 'EUR', 'Cardmarket 1-day avg', cm.updated]
+  const fields=Object.fromEntries(['avg30','avg7','trend','avg','avg1','low'].map(k=>[k,cm[k]??pricing[k]]));
+  const metric=preferredCardmarketMetricForViewer(fields);
+  const candidates=[
+    [metric?.amount,'EUR',metric?.source,cm.updated],
+    [tcg.marketPrice??tcg.market,'USD','TCGplayer market',tcg.updated]
   ];
   for (const [priority, [value, currency, source, updated]] of candidates.entries()) {
     const amount = getNumericPrice(value);
@@ -15704,8 +15712,8 @@ function chooseTcgPriceQuote(a, b) {
   // details for this same card must not resurrect the rejected Trend.
   if (a?.pricingPolicy && !b?.pricingPolicy) return a;
   if (b?.pricingPolicy && !a?.pricingPolicy) return b;
-  const sources = ['Cardmarket trend', 'Cardmarket 7-day avg', 'TCGplayer market',
-    'Cardmarket 30-day avg', 'Cardmarket average', 'Cardmarket 1-day avg'];
+  const sources = ['Cardmarket 30-day avg', 'Cardmarket 7-day avg', 'Cardmarket trend', 'TCGplayer market',
+    'Cardmarket average', 'Cardmarket 1-day avg'];
   const rank = quote => {
     if (!quote) return null;
     const priority = sources.indexOf(quote.source);
@@ -15743,7 +15751,7 @@ function getTcgDexBasePriceGBP(card, finishEvidence, withPriority = false) {
     (!variantProduct && ((buckets.holo && !buckets.standard) ||
       (card?.variants?.holo && !card?.variants?.normal))));
   const suffix = baseType === 'holo' && !mainProduct ? '-holo' : '';
-  const selectedCm = Object.fromEntries(['trend','avg','avg1','avg7','avg30'].map(key => [key, cm[key + suffix]]));
+  const selectedCm = Object.fromEntries(['trend','avg','avg1','avg7','avg30','low'].map(key => [key, cm[key + suffix]]));
   const detailPricing = baseVariant?.pricing || {};
   const detailTcg = detailPricing.tcgplayer || {};
   const selectedDetailTcg = getTcgDexTcgPlayerFinishBuckets({pricing:{tcgplayer:detailTcg}});
@@ -19466,9 +19474,9 @@ function getPrintingPriceSource(card,key){
   }
   return {
     'Cardmarket trend':{label:'CM Trend',full:'Cardmarket Trend'},
-    'Cardmarket 7-day avg':{label:'CM 7d',full:'Cardmarket 7-day average'},
-    'Cardmarket 30-day avg':{label:'CM 30d',full:'Cardmarket 30-day average'},
-    'TCGplayer market':{label:'TCGplayer',full:'TCGplayer US Market, converted to GBP'}
+    'Cardmarket 7-day avg':{label:'CM AVG7',full:'Cardmarket 7-day average'},
+    'Cardmarket 30-day avg':{label:'CM AVG30',full:'Cardmarket 30-day average'},
+    'TCGplayer market':{label:'TCGPlayer Trend',full:'TCGplayer US Market, converted to GBP'}
   }[quote?.source]||null;
 }
 function calculateProfileValues(cards,stats){
@@ -20118,8 +20126,8 @@ function reviewedQuoteFromDetailV322(detail,rule,finish,now=Date.now()){
   const cmSources=[detail.pricing?.cardmarket,...printing.map(p=>p.pricing?.cardmarket)].filter(Boolean);
   const cmId=Number(detail.pricing?.cardmarket?.idProduct);
   const suffix=finish==='reverse'?'-holo':'';
-  const cm=cmSources.find(p=>p.unit==='EUR'&&rule.cardmarketIds.includes(Number(p.idProduct))&&Number(p.idProduct)===cmId&&reviewedQuoteDateValidV322(p.updated,now)&&getNumericPrice(p['trend'+suffix])!==null);
-  if(cm)return {amount:Number(cm['trend'+suffix]),currency:'EUR',source:'Cardmarket trend',updated:cm.updated,priority:0,productId:Number(cm.idProduct),fieldSuffix:suffix,via:'TCGdex exact-ID provider detail'};
+  const cm=cmSources.find(p=>p.unit==='EUR'&&rule.cardmarketIds.includes(Number(p.idProduct))&&Number(p.idProduct)===cmId&&reviewedQuoteDateValidV322(p.updated,now)&&preferredCardmarketMetricForViewer(p,suffix));
+  if(cm){const metric=preferredCardmarketMetricForViewer(cm,suffix);return {...metric,currency:'EUR',updated:cm.updated,priority:0,productId:Number(cm.idProduct),fieldSuffix:suffix,via:'TCGdex exact-ID provider detail'};}
   const bucket=finish==='holo'?'holofoil':finish==='reverse'?'reverse-holofoil':'normal';
   const tcgSources=[detail.pricing?.tcgplayer,...printing.map(p=>p.pricing?.tcgplayer)].filter(Boolean);
   const tcg=tcgSources.find(p=>p.unit==='USD'&&Number(p[bucket]?.productId)===rule.tcgplayerId&&reviewedQuoteDateValidV322(p.updated,now)&&getNumericPrice(p[bucket].marketPrice)!==null);
@@ -20133,7 +20141,7 @@ function reviewedSnapshotIdentityMatchesV322(record,rule){
 function reviewedPublishedQuoteV322(record,rule,now){
   const q=record?.quote,e=record?.identityEvidence;
   if(!q||!reviewedQuoteDateValidV322(q.updated,now)||getNumericPrice(q.amount)===null||record.identityStatus==='conflict'||record.baseFinish!==rule.baseFinish)return null;
-  if(['Cardmarket trend','Cardmarket 7-day avg'].includes(q.source)&&q.currency==='EUR'&&
+  if(['Cardmarket 30-day avg','Cardmarket 7-day avg','Cardmarket trend'].includes(q.source)&&q.currency==='EUR'&&
     (rule.cardmarketIds.includes(Number(q.productId))||
      ['numbered','verified_base'].includes(record.identityStatus)&&e?.cardId===rule.id&&Number(e.productId)===Number(q.productId)&&e.url))return q;
   if(q.source==='TCGplayer market'&&q.currency==='USD'&&Number(q.productId)===rule.tcgplayerId)return q;
@@ -20144,8 +20152,7 @@ function reviewedRecordFromDetailV322(record,detail,rule,now=Date.now()){
   let quote=reviewedQuoteFromDetailV322(detail,rule,rule.baseFinish,now);
   const published=reviewedPublishedQuoteV322(record,rule,now);
   // An independently verified Cardmarket feed correction still takes priority.
-  if(published&&(published.pricingPolicy||!quote||published.source==='Cardmarket trend'&&quote.source!=='Cardmarket trend'||
-      published.source===quote.source&&Date.parse(published.updated)>Date.parse(quote.updated)))quote=published;
+  if(published)quote=chooseTcgPriceQuote(quote,published);
   if(!quote)return null;
   const plain=p=>!p?.foil&&!p?.subtype&&!p?.stamp?.length&&(!p?.size||p.size==='standard');
   const extra=(record.printingQuotes||[]).filter(r=>!plain(r.printing)).map(r=>record.identityStatus==='conflict'?{...r,quote:null,reason:'printing_identity_still_unverified'}:r);
@@ -20180,7 +20187,7 @@ function reviewedPublishedPrintingV327(record,rule,type,now){
   const row=(record.printingQuotes||[]).find(p=>p.printing?.type===type&&
     (!p.printing.size||p.printing.size==='standard')&&!p.printing.foil&&!p.printing.subtype&&!p.printing.stamp?.length);
   const q=row?.quote;if(!q||!reviewedQuoteDateValidV322(q.updated,now)||getNumericPrice(q.amount)===null)return null;
-  if(['Cardmarket trend','Cardmarket 7-day avg'].includes(q.source)&&q.currency==='EUR'&&
+  if(['Cardmarket 30-day avg','Cardmarket 7-day avg','Cardmarket trend'].includes(q.source)&&q.currency==='EUR'&&
     (rule.cardmarketIds.includes(Number(q.productId))||base.currency==='EUR'&&Number(q.productId)===Number(base.productId)))return q;
   if(q.source==='TCGplayer market'&&q.currency==='USD'&&Number(q.productId)===rule.tcgplayerId)return q;
   return null;

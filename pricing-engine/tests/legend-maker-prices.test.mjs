@@ -30,15 +30,18 @@ test('Legend Maker #1 picks the weekly Holo value but does not borrow it for a s
  assert.equal(s.cards[a.id].quote.field,'avg7');
  assert.equal(price(s.cards[a.id],'reverse','set-logo').amount,50.06);
 });
-test('the Pikachu box topper uses its exact Holo SKU after unreliable Cardmarket figures',()=>{
+test('the Pikachu box topper uses its exact 30-day sale average after unreliable Trend',()=>{
  const a=card(93,'Pikachu δ'),s=snap(a);
  const tcg={1378:{updated:now,products:[{productId:88107,groupId:1378,categoryId:3,name:'Pikachu (Delta Species)',extendedData:[{name:'Number',value:'93/92'}]}],
    prices:[{productId:88107,subTypeName:'Holofoil',marketPrice:252.01},{productId:88107,subTypeName:'Normal',marketPrice:2}]}};
  const d=cm(entry(276970,pika,{trend:3.46,low:28,avg7:74.14,avg30:246.59,'trend-holo':53.63}));
  applyLegendMakerPrices(s,null,tcg,d,now);
  assert.deepEqual(s.cards[a.id].printingQuotes.map(r=>r.printing.type),['holo']);
- assert.equal(s.cards[a.id].quote.amount,252.01);
+ assert.equal(s.cards[a.id].quote.amount,246.59);
+ assert.equal(s.cards[a.id].quote.source,'Cardmarket 30-day avg');
+ assert.equal(s.cards[a.id].quote.productId,276970);
  tcg[1378].products[0].extendedData[0].value='93/100';
+ d.catalogue.get(276970).idExpansion=999;
  const wrong=snap(a);applyLegendMakerPrices(wrong,null,tcg,d,now);
  assert.equal(wrong.cards[a.id].quote,null);
 });

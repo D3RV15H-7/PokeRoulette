@@ -1,4 +1,4 @@
-import {trendProblem,usableWeekly} from "./weekly-market-policy.mjs";
+import {trendProblem,usableWeekly,rollingAverageFallbackField} from "./weekly-market-policy.mjs";
 
 // #1–95, and only those numbers, have an expansion-stamped booster parallel.
 // https://assets.pokemon.com/assets/cms/pdf/tcg/checklists/deoxys_checklist.pdf
@@ -127,9 +127,9 @@ function cmQuote(direct,now,id,title,suffix='',reviewSpike=false){
  const w=get('avg7'),m=get('avg30'),t=get('trend'),low=get('low');
  const spike=reviewSpike&&positive(w)&&positive(m)&&Math.max(w,m)<=1.5*Math.min(w,m)&&t>2*Math.max(w,m);
  const field=!spike&&!trendProblem(t,w,m,low)?'trend':
-  usableWeekly(w,m,get('avg1'),low)?'avg7':null;
+  usableWeekly(w,m,get('avg1'),low)?'avg7':rollingAverageFallbackField(get);
  return field&&positive(get(field))?{amount:get(field),currency:'EUR',
-  source:field==='trend'?'Cardmarket trend':'Cardmarket 7-day avg',productId:id,field,fieldSuffix:suffix,
+  source:field==='trend'?'Cardmarket trend':field==='avg30'?'Cardmarket 30-day avg':'Cardmarket 7-day avg',productId:id,field,fieldSuffix:suffix,
   updated:direct.updated,via:'Cardmarket daily extract'}:null;
 }
 function tcgQuote(feeds,now,g,id,title,number,bucket){
@@ -146,7 +146,7 @@ function tcgQuote(feeds,now,g,id,title,number,bucket){
 function retain(q,now,cm,tcg,bucket,suffix=''){
  return positive(q?.amount)&&fresh(q.updated,now)&&(
   q.currency==='EUR'&&q.productId===cm&&(q.fieldSuffix||'')===suffix&&
-  ['Cardmarket trend','Cardmarket 7-day avg'].includes(q.source)||
+  ['Cardmarket 30-day avg','Cardmarket 7-day avg','Cardmarket trend'].includes(q.source)||
   q.currency==='USD'&&q.productId===tcg&&q.finishBucket===bucket&&q.via===via)?q:null;
 }
 

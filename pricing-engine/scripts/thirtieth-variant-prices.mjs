@@ -1,7 +1,7 @@
 import {reviewedGapPriceRows} from './reviewed-gap-price-rows.mjs';
 import {numberedSmPromoTrainerKitGroup} from './sm-promo-printing-review.mjs';
 import {prizePackReviewedRows} from './prize-pack-reviewed-rows.mjs';
-import {trendProblem,usableWeekly} from './weekly-market-policy.mjs';
+import {trendProblem,usableWeekly,rollingAverageFallbackField} from './weekly-market-policy.mjs';
 // Reviewed alternate printings catalogued outside their main marketplace expansions.
 // IDs and finish buckets are checked against the live source on every refresh.
 // Set/card identity: https://pennysleeve.app/sets/english/30th-celebration
@@ -201,7 +201,7 @@ export function applyArceusShinyPrices(snapshot,previous,feed,direct,now){
   // The product-level Cardmarket series is for this sole printing. The
   // parallel/foil column attached to the same SKU is not a second release.
   const validQuote=q=>q&&valid(q.amount)&&fresh(q.updated,now)&&(
-   q.currency==='EUR'&&q.productId===spec.cm[0]&&q.fieldSuffix===''&&['Cardmarket trend','Cardmarket 7-day avg'].includes(q.source)||
+   q.currency==='EUR'&&q.productId===spec.cm[0]&&q.fieldSuffix===''&&['Cardmarket 30-day avg','Cardmarket 7-day avg','Cardmarket trend'].includes(q.source)||
    q.currency==='USD'&&q.productId===spec.productId&&q.finishBucket===spec.bucket&&q.source==='TCGplayer market');
   const quote=[card.quote,...(card.printingQuotes||[]).map(r=>r.quote),exact(old)?old.quote:null].find(validQuote)||null;
   snapshot.cards[id]={...card,baseFinish:'reverse',quote,rejectCachedQuote:true,
@@ -316,8 +316,8 @@ function applyReviewedVariantPrices(snapshot,previous,feed,now,{set,denominator,
    if(product?.idProduct===cmId&&product.idExpansion===expansionId&&product.name===cmName&&guide?.idProduct===cmId){
     const read=field=>guide[field+suffix];
     const problem=trendProblem(read('trend'),read('avg7'),read('avg30'),read('low'));
-    const field=!problem?'trend':usableWeekly(read('avg7'),read('avg30'),read('avg1'),read('low'))?'avg7':null;
-    if(field)quote={amount:read(field),currency:'EUR',source:field==='trend'?'Cardmarket trend':'Cardmarket 7-day avg',
+    const field=!problem?'trend':usableWeekly(read('avg7'),read('avg30'),read('avg1'),read('low'))?'avg7':rollingAverageFallbackField(read);
+    if(field)quote={amount:read(field),currency:'EUR',source:field==='trend'?'Cardmarket trend':field==='avg30'?'Cardmarket 30-day avg':'Cardmarket 7-day avg',
       updated:direct.updated,via:'Cardmarket daily extract',productId:cmId,fieldSuffix:suffix,field};
    }
   }
@@ -339,7 +339,7 @@ function applyReviewedVariantPrices(snapshot,previous,feed,now,{set,denominator,
    const prior=(old.printingQuotes||[]).filter(r=>identity(r.printing)===key);
    const q=prior.length===1?prior[0].quote:null;
    if(q?.via==='Cardmarket daily extract'&&q.currency==='EUR'&&q.productId===spec.cm[0]&&
-     q.fieldSuffix===spec.cm[3]&&['Cardmarket trend','Cardmarket 7-day avg'].includes(q.source)&&
+     q.fieldSuffix===spec.cm[3]&&['Cardmarket 30-day avg','Cardmarket 7-day avg','Cardmarket trend'].includes(q.source)&&
      valid(q.amount)&&fresh(q.updated,now)){quote=q;keep=true;}
   }
   if(!quote&&spec.productId===619563&&set==='swshp'&&number==='SWSH029'&&

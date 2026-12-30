@@ -1,5 +1,5 @@
 import {fetchRisingRivalsPrices as fetchGroup} from './rising-rivals-prices.mjs';
-import {trendProblem,usableWeekly} from './weekly-market-policy.mjs';
+import {trendProblem,usableWeekly,rollingAverageFallbackField} from './weekly-market-policy.mjs';
 
 // English Holon Phantoms exact numbered products. The #1–98 booster
 // parallel is a set-logo stamped Reverse, not another ordinary Holo.
@@ -124,8 +124,8 @@ function cmQuote(direct,now,sku,name,suffix=''){
  if(p?.idExpansion!==expansion||p.idProduct!==sku||p.name!==name||g?.idProduct!==sku)return null;
  const get=key=>g[key+suffix];
  const field=!trendProblem(get('trend'),get('avg7'),get('avg30'),get('low'))?'trend':
-  usableWeekly(get('avg7'),get('avg30'),get('avg1'),get('low'))?'avg7':null;
- return field?{amount:get(field),currency:'EUR',source:field==='trend'?'Cardmarket trend':'Cardmarket 7-day avg',
+  usableWeekly(get('avg7'),get('avg30'),get('avg1'),get('low'))?'avg7':rollingAverageFallbackField(get);
+ return field?{amount:get(field),currency:'EUR',source:field==='trend'?'Cardmarket trend':field==='avg30'?'Cardmarket 30-day avg':'Cardmarket 7-day avg',
   via:'Cardmarket daily extract',updated:direct.updated,productId:sku,field,fieldSuffix:suffix}:null;
 }
 function tcgQuote(feeds,now,g,sku,name,number,bucket){
@@ -140,7 +140,7 @@ function tcgQuote(feeds,now,g,sku,name,number,bucket){
   updated:feed.updated,productId:sku,finishBucket:bucket,via}:null;
 }
 const retain=(q,now,cm,tcg,bucket,suffix='')=>positive(q?.amount)&&fresh(q.updated,now)&&(
- q.currency==='EUR'&&q.productId===cm&&(q.fieldSuffix||'')===suffix&&['Cardmarket trend','Cardmarket 7-day avg'].includes(q.source)||
+ q.currency==='EUR'&&q.productId===cm&&(q.fieldSuffix||'')===suffix&&['Cardmarket 30-day avg','Cardmarket 7-day avg','Cardmarket trend'].includes(q.source)||
  q.currency==='USD'&&q.productId===tcg&&q.finishBucket===bucket&&q.via===via
  )?q:null;
 export function applyHolonPhantomsPrices(snapshot,previous,feeds,direct,now){

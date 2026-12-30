@@ -1,3 +1,4 @@
+import {preferredCardmarketMetric} from './cardmarket-metric.mjs';
 // Same base-card price order as the app. No asking prices or manual valuations.
 export const positive = value => { const n=Number(value); return value!==null&&value!==''&&Number.isFinite(n)&&n>0?n:null; };
 export const clean = value => String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -21,7 +22,7 @@ export function baseFinish(card){
  if(card.variants?.normal)return 'normal';if(card.variants?.holo)return 'holo';
  const b=buckets(card.pricing?.tcgplayer);return b.normal?'normal':b.holo?'holo':card.variants?.reverse&&b.reverse?'reverse':null;
 }
-export function selectQuote(card,finish=baseFinish(card)){
+export function selectQuote(card,finish=baseFinish(card),preferRolling=false){
  const tcg=card.pricing?.tcgplayer||{},cm=card.pricing?.cardmarket||{},b=buckets(tcg);
  const detailed=(card.variants_detailed||card.variantsDetailed||[]).filter(v=>v&&v.variantId!=='generated'&&(!v.size||v.size==='standard')&&(!v.languages?.length||v.languages.some(l=>/^en(?:-|$)/i.test(l))));
  let type=finish;if(!detailed.some(v=>v.type===type)){if(b.holo&&!b.normal)type='holo';else if(b.normal&&!b.holo)type='normal';}
@@ -35,7 +36,7 @@ export function selectQuote(card,finish=baseFinish(card)){
  const product=String(cm.idProduct||card.thirdParty?.cardmarket||''),variantProduct=String(variant?.thirdParty?.cardmarket||'');
  const mainProduct=product&&(variantProduct===product||(!variantProduct&&((b.holo&&!b.normal)||(card.variants?.holo&&!card.variants?.normal))));
  const suffix=type==='holo'&&!mainProduct?'-holo':'';
- const selected=Object.fromEntries(['trend','avg','avg1','avg7','avg30'].map(k=>[k,cm[k+suffix]]));
+ const selected=Object.fromEntries(['trend','avg','avg1','avg7','avg30','low'].map(k=>[k,cm[k+suffix]]));
  const vp=variant?.pricing||{},vt=vp.tcgplayer||{},vb=buckets(vt);
  const merge=(a,b)=>({...a,...Object.fromEntries(Object.entries(b||{}).filter(([,v])=>v!=null))});
  let detailBucket=type==='holo'?vb.holo:type==='reverse'?vb.reverse:vb.normal;
@@ -44,6 +45,15 @@ export function selectQuote(card,finish=baseFinish(card)){
   if(exact.length===1)detailBucket=exact[0];
  }
  const chosenCm=merge(selected,vp.cardmarket),chosenTcg=merge(sourceBucket,detailBucket||vt);
+ // Keep the original exact direct-listing resolver's preliminary selection;
+ // only apply the rolling order directly when the provider is the fallback.
+ if(preferRolling){
+  const fields=Object.fromEntries(['avg30','avg7','trend','avg','avg1','low'].map(k=>[k,positive(chosenCm[k])]));
+  const cmMetric=preferredCardmarketMetric(fields);
+  if(cmMetric)return {amount:cmMetric.amount,currency:'EUR',source:cmMetric.source,updated:vp.cardmarket?.updated||cm.updated||null,priority:0};
+  const amount=positive(chosenTcg.marketPrice??chosenTcg.market);
+  return amount===null?null:{amount,currency:'USD',source:'TCGplayer market',updated:vt.updated||tcg.updated||null,priority:1};
+ }
  const candidates=[
   [chosenCm.trend,'EUR','Cardmarket trend',vp.cardmarket?.updated||cm.updated],
   [chosenTcg.marketPrice??chosenTcg.market,'USD','TCGplayer market',vt.updated||tcg.updated]

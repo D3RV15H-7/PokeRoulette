@@ -1,3 +1,4 @@
+import {applyRollingMarketPolicy} from './rolling-market-policy.mjs';
 import {applyGenerationsPrices} from './generations-prices.mjs';
 import {applyPrimalClashPrices} from './primal-clash-prices.mjs';
 import {applyKalosStarterSetPrices} from './kalos-starter-set-prices.mjs';
@@ -76,7 +77,7 @@ import {applyExDeltaEventPrices,fetchExDeltaEventPrices} from './ex-delta-event-
 import {applyNeoDiscoveryFirstEdition} from './neo-discovery-first-edition.mjs';
 import {applySmPromoPrintingReview,numberedSmPromoTrainerKitGroup} from './sm-promo-printing-review.mjs';
 import {applySunMoonReviewPrices,fetchSunMoonReviewPrices} from './sun-moon-review-prices.mjs';
-export const PRICING_MODEL_VERSION=324;
+export const PRICING_MODEL_VERSION=325;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const day=timestamp=>new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London'}).format(new Date(timestamp));
 export async function readJson(path,fallback=null){try{return JSON.parse(await readFile(path,'utf8'));}catch{return fallback;}}
@@ -132,7 +133,7 @@ export function priceRecord(card,previous,now,directData=null){
  }
  const finish=baseFinish(card);
  const marketListing=policy?.kind==='conflict'?null:directCardmarketListing(card,directData,finish);
- const quote=policy?.kind==='conflict'?null:preferDirectQuote(selectQuote(card,finish),directCardmarketQuote(card,directData,finish,marketListing));
+ const quote=policy?.kind==='conflict'?null:preferDirectQuote(selectQuote(card,finish,!marketListing),directCardmarketQuote(card,directData,finish,marketListing));
  const anyPricing=card.pricing?.cardmarket||card.pricing?.tcgplayer||(card.variants_detailed||card.variantsDetailed||[]).some(v=>v.pricing?.cardmarket||v.pricing?.tcgplayer);
  const noPriceReason=directData||anyPricing?'source_has_no_supported_market_quote':'source_pricing_empty';
  const marketMatchReason=card._identityMapRejected?'identity_not_verified':card._identitySourceApplied?'market_quote_missing':directData&&!anyPricing?'no_verified_marketplace_link':noPriceReason;
@@ -156,7 +157,7 @@ export function priceRecord(card,previous,now,directData=null){
  // Preserve its real quote and source date, but report the retention explicitly.
  if(!quote&&!record.noPriceReason){record.noPriceReason=noPriceReason;record.marketMatchReason=marketMatchReason;}
  const sameVerifiedProduct=['numbered','corrected','verified_base'].includes(policy?.kind)&&Number(previous?.quote?.productId)===Number(policy.productId);
- if(!quote&&previous?.quote&&['Cardmarket trend','Cardmarket 7-day avg','TCGplayer market'].includes(previous.quote.source)&&(!policy||sameVerifiedProduct)){record.quote=previous.quote;record.checkedAt=previous.checkedAt;record.retained=true;record.noFreshQuote=true;}
+ if(!quote&&previous?.quote&&['Cardmarket trend','Cardmarket 7-day avg','Cardmarket 30-day avg','TCGplayer market'].includes(previous.quote.source)&&(!policy||sameVerifiedProduct)){record.quote=previous.quote;record.checkedAt=previous.checkedAt;record.retained=true;record.noFreshQuote=true;}
  record=applyVerifiedProviderFallback(record,originalCard,now);
  record=applyDevelopmentFallback(record,originalCard,now,directData?.developmentMapping,policy|| (card._identityMapRejected ? {kind:'conflict'} : null));
  if(marketListing){
@@ -524,6 +525,7 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  Object.assign(summary,applyPrimalClashPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyGenerationsPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyCatalogueGapPrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ Object.assign(summary,applyRollingMarketPolicy(snapshot,previous,directData,now));
  for(const [cardId,record] of Object.entries(cards)){if(!record.quote)snapshot.diagnostics.unpriced.push({cardId,name:record.name,setId:record.setId,checkedAt:record.checkedAt,reason:record.marketMatchReason||record.noPriceReason||'source_has_no_supported_market_quote'});if(record.quote)summary.priced++;else summary.unpriced++;if(record.retained)summary.retained++;}
  if(!Object.keys(cards).length||(!summary.succeeded&&!summary.reused)){const error=new Error('No successful price checks; previous published snapshot is untouched.');error.diagnostics=snapshot.diagnostics;throw error;}
  summary.publishedIdentityApplied=Object.values(cards).filter(r=>r.identitySourceApplied).length;
