@@ -25219,7 +25219,7 @@ function getZoomEbayLinksByVariant(card, options) {
   if (!base) return new Map();
   // Use the final displayed wording even for one-row cards and for base
   // promos with intrinsic stamps. Never add exclusions from siblings.
-  return new Map(printings.map(option => {
+  return new Map([base, ...printings.filter(option => option!==base)].map(option => {
     const label = getSetVariantDisplayLabel(card, option, options);
     const display = {...option,label};
     return [option.key,getZoomVariantEbayMarkup(card,display,getEbayPrintingTerms(display),
