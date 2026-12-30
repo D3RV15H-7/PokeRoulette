@@ -1,12 +1,12 @@
-# Owner-only artwork upload trial
+# Owner-only artwork uploads
 
 The Catalogue Health page offers **Add Artwork** for confirmed reverse or
 alternate artwork gaps with an exact variant key, only when the same existing
 Firebase user is explicitly permitted. The photo is normalized to 630 × 880
-without clipping, distortion, or manual cropping. The preview is confirmed by
+with conservative scanner-surround cleanup and no stretching or manual cropping. The preview is confirmed by
 the owner and re-encoded before publishing. Only the normalized image (not the
 original file or its metadata) is staged. No base/default or preview artwork
-can be uploaded during this one-image trial.
+can be uploaded. The completed one-image trial is retained separately.
 
 ## One-time activation, before any real upload
 
@@ -69,3 +69,9 @@ The UI is fail-closed until real configuration is present and the signed-in
 account matches. Tests use synthetic data and mock Firebase: they do not
 establish live Firestore rule permissions. Verify the rules with the actual
 accounts before setting the enabling flag.
+
+## Multi-upload queue upgrade
+
+After the trial succeeds, append the artworkUploadQueue match in ARTWORK_TRIAL_RULES.txt inside the existing database match, keeping both the users and trial rules unchanged. Substitute the already-approved owner and importer UIDs. Test owner/importer access and denial for anonymous and unrelated UIDs, including denial of importer access to the owner's collection. Only after the new build and rules have passed, add boolean `queueEnabled: true` to the existing artworkUploadTrial/config document. No new credentials are required.
+
+Each missing reverse/alternate printing has a deterministic SHA-256 queue document ID computed from its exact card ID and variant key. The owner can queue up to 20 active uploads in the interface, and retry a rejected exact printing; published/processing/pending records cannot be overwritten. The importer processes up to 10 per run (scheduled every 15 minutes), revalidates current gap evidence, and commits only verified image files and manifest entries in one fast-forward commit, requesting one app publication. Terminal queue records keep only status, identity, checksum and repository path; their staged image bytes are removed. The original completed trial record stays intact. Disable new queue processing and uploads by setting queueEnabled false; the original enabled flag remains a master kill switch. The UI loads active and recent history rather than every old upload.

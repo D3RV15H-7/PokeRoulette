@@ -1,5 +1,6 @@
 import unittest,sys,tempfile,json,base64,hashlib,io,subprocess,datetime as dt
 from pathlib import Path
+from unittest.mock import patch
 from PIL import Image,ImageDraw
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'scripts'))
@@ -53,4 +54,48 @@ assert.equal(ownerUploadedArtwork({...m,['sv3pt5-1:'+key]:{...entry,cardId:'sv3p
 assert.equal(ownerUploadedArtwork({['sv03.5-001:'+key]:{...entry,cardId:'other'}},{id:'sv03.5-001'},key),'');
 """
         subprocess.run(['node','-e',script],check=True)
+    def test_batch_keeps_independent_images_and_rejects_wrong_queue_identity(self):
+        def document(d,doc_id=None):
+            def field(v):
+                if isinstance(v,bool):return {'booleanValue':v}
+                if isinstance(v,int):return {'integerValue':str(v)}
+                return {'stringValue':v}
+            return {'name':a.DOC_NAME+a.QUEUE+'/'+(doc_id or a.queue_id(d)),
+                    'updateTime':'2026-12-30T20:00:00Z','fields':{k:field(v) for k,v in d.items()}}
+        second={**self.payload,'cardId':'sv02-002','number':'002','name':'Fixture second','label':'Holo','category':'alternate','variantKey':'holo'}
+        invalid={**self.payload,'cardId':'sv02-003','number':'003','name':'Fixture wrong'}
+        docs=[document(self.payload),document(second),document(invalid,'f'*64)]
+        report={**self.report,'generatedAt':dt.datetime.now(dt.timezone.utc).isoformat()}
+        for d in (second,invalid):
+            report['issues'].append({**{k:d[k] for k in ('setId','cardId','number','name','label','category','variantKey')},'kind':'missing-artwork','severity':'confirmed','isDefault':False})
+        statuses=[];commands=[]
+        def status(doc,token,state,message,path=None,commit=None):
+            statuses.append((a.document_path(doc),state,path))
+            return {**doc,'fields':{**doc['fields'],'status':{'stringValue':state},'message':{'stringValue':message}}}
+        def git(root,*args,capture=False):
+            commands.append(args)
+            return 'commitfixture' if capture else None
+        with tempfile.TemporaryDirectory() as tmp,patch.object(a,'patch_status',side_effect=status),patch.object(a,'request',return_value=report) as request,patch.object(a,'git',side_effect=git),patch.dict(a.os.environ,{'GITHUB_TOKEN':''}):
+            root=Path(tmp);m=root/'assets/variant-artwork/manifest.json';m.parent.mkdir(parents=True)
+            m.write_text(json.dumps({'version':1,'byVariant':{'existing:standard':{'image':'old'}}}))
+            self.assertEqual(a.process_batch(root,docs,'owner_fixture','fixture-token'),2)
+            rows=json.loads(m.read_text())['byVariant']
+            self.assertEqual(set(rows),{'existing:standard','sv02-001:reverseHolo','sv02-002:holo'})
+            self.assertEqual(rows['existing:standard'],{'image':'old'})
+            self.assertEqual(request.call_count,1)
+            self.assertEqual(sum('commit' in cmd for cmd in commands),1)
+            self.assertEqual(sum(cmd[0]=='push' for cmd in commands),1)
+            self.assertEqual([s[1] for s in statuses].count('published'),2)
+            self.assertEqual([s[1] for s in statuses].count('rejected'),1)
+            self.assertEqual(a.queue_id(self.payload),hashlib.sha256(b'sv02-001\nreverseHolo').hexdigest())
+    def test_terminal_queue_status_discards_image_bytes_only_in_queue(self):
+        d={'name':a.DOC_NAME+a.QUEUE+'/'+a.queue_id(self.payload),'updateTime':'fixture'}
+        with patch.object(a,'request',return_value={}) as req:
+            a.patch_status(d,'fixture','published','Saved','assets/variant-artwork/scans/manual_test.webp','abc')
+            url,method,body,token=req.call_args.args
+            self.assertIn('updateMask.fieldPaths=imageBase64',url)
+            self.assertNotIn('imageBase64',body['fields'])
+            self.assertIn(a.QUEUE+'/'+a.queue_id(self.payload),url)
+            self.assertEqual(method,'PATCH')
+        with self.assertRaises(RuntimeError):a.document_path({'name':a.DOC_NAME+'users/other'})
 if __name__=='__main__':unittest.main()
