@@ -268,12 +268,17 @@
     resolveCorpusFront(cardCorpus.deltaReignArtworkIdentity(card,getVerifiedDeltaReignVariantNumber),printing,isDefault,siblings));
   let assetsRequest;
   let assetsRetryAfter = 0;
+  let assetsExpiresAt = 0;
   function artworkManifest() {
-    if (assetsRequest) return assetsRequest;
+    // The owner may publish a new scan while the app is open. Keep the
+    // coalesced manifest cache bounded and bypass a stale Pages CDN entry.
+    if (assetsRequest && Date.now() < assetsExpiresAt) return assetsRequest;
     if (Date.now() < assetsRetryAfter) return Promise.resolve({});
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
-    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=55', document.baseURI), {
+    assetsExpiresAt = Date.now()+120000;
+    const revision = Math.floor(Date.now()/120000);
+    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=56&r='+revision, document.baseURI), {
       signal:controller.signal, credentials:'same-origin', cache:'no-store'
     }).then(response => {
       if (!response.ok) throw new Error('Artwork index unavailable');
@@ -496,6 +501,27 @@
     });
   }
 
+  // BEGIN owner-upload exact alias resolver
+  function ownerUploadedArtwork(manifest, card, key) {
+    // The independent catalogue's exact card identity and its mapped TCGdex
+    // detail ID can differ (e.g. sv3pt5-1 / sv03.5-001). Only these explicit
+    // identities are accepted; never infer an image from a number or name.
+    const identities = [...new Set([card?.id, card?._tcgDexDetailId]
+      .filter(Boolean).map(id=>String(id).toLowerCase()))];
+    const images = new Set();
+    for (const id of identities) {
+      const uploaded = manifest[id+':'+key];
+      if (uploaded?.manualUpload !== true || uploaded?.cardId !== id ||
+          uploaded?.variantKey !== key ||
+          !/^assets\/variant-artwork\/scans\/manual_[a-z0-9_-]+\.webp$/.test(uploaded.image || '')) continue;
+      const url = approvedImageUrl(uploaded.image);
+      if (url) images.add(url);
+    }
+    // A conflicting alias must not silently choose an unrelated scan.
+    return images.size === 1 ? [...images][0] : '';
+  }
+  // END owner-upload exact alias resolver
+
   // Use the same exact-printing checks for the main artwork and the preview.
   // A manifest row, foil name, or unavailable row alone isn't a usable image.
   async function alternateArtworkUrl({card,options}, option) {
@@ -503,12 +529,8 @@
     // A single owner-approved upload is keyed by the exact displayed card
     // and variant, not its generic foil label or an unrelated artwork ID.
     const manifest = await artworkManifest();
-    const uploaded = manifest[String(card.id).toLowerCase()+':'+key];
-    if(uploaded?.manualUpload===true && uploaded?.cardId===String(card.id).toLowerCase() &&
-        uploaded?.variantKey===key) {
-      const exact = approvedImageUrl(uploaded.image);
-      if(exact && /^assets\/variant-artwork\/scans\/manual_[a-z0-9_-]+\.webp$/.test(uploaded.image))return exact;
-    }
+    const uploaded = ownerUploadedArtwork(manifest,card,key);
+    if (uploaded) return uploaded;
     const reviewedW = typeof getReviewedWStampPromo === 'function' && getReviewedWStampPromo(card);
     const jungle = typeof getReviewedJungleArtworkVariant === 'function' && getReviewedJungleArtworkVariant(card);
     const lookupId = reviewedW && key === namedVariantKey(wStampPrinting()) ? reviewedW[0]+'-'+reviewedW[2] :
@@ -575,7 +597,7 @@
     }
     if (fossilScan) return approvedImageUrl(fossilScan.image);
     const fallback = Object.hasOwn(manifest,lookupKey) ? manifest[lookupKey] : null;
-    const verified = approvedImageUrl(fallback?.image);
+    const verified = fallback?.manualUpload === true ? '' : approvedImageUrl(fallback?.image);
     if (verified) return verified;
     // For the audited set, only a verified per-printing image is allowed.
     // The source uses the base scan for all 87 ordinary Reverses.
@@ -712,7 +734,12 @@
     else if(rect.bottom>bounds.bottom)container.scrollTop+=rect.bottom-bounds.bottom;
   }
   function choose(index) {
-    if (!ctx || zoomCarousel.animating || index < 0 || index >= ctx.options.length || index === selected) return;
+    if (!ctx || zoomCarousel.animating || index < 0 || index >= ctx.options.length) return;
+    // Retry the selected row if its image was unavailable before publication.
+    if (index === selected) {
+      if (paintedKey !== ctx.options[index]?.key) paint(true);
+      return;
+    }
     ++swipeGeneration;
     stopZoomAutoplay();
     hideZoomCardMagnifier();

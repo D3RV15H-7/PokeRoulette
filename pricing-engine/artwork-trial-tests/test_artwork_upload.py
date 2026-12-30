@@ -1,4 +1,4 @@
-import unittest,sys,tempfile,json,base64,hashlib,io,datetime as dt
+import unittest,sys,tempfile,json,base64,hashlib,io,subprocess,datetime as dt
 from pathlib import Path
 from PIL import Image,ImageDraw
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -33,4 +33,24 @@ class ArtworkTest(unittest.TestCase):
             with self.subTest(changed=changed),self.assertRaises(a.Rejected):a.exact_gap(self.report,{**self.payload,**changed},self.now)
         with self.assertRaises(a.Rejected):a.exact_gap({**self.report,'status':'partial'},self.payload,self.now)
         with self.assertRaises(a.Rejected):a.exact_gap({**self.report,'issues':self.report['issues']*2},self.payload,self.now)
+    def test_viewer_exact_provider_alias(self):
+        source=(Path(__file__).resolve().parents[2]/'assets/variant-artwork/zoom-variant-artwork.js').read_text()
+        approved=source.split('  function approvedImageUrl(value) {',1)[1].split('  // The old render scans',1)[0]
+        helper=source.split('// BEGIN owner-upload exact alias resolver',1)[1].split('// END owner-upload exact alias resolver',1)[0]
+        script="""const assert=require('node:assert/strict');
+const document={baseURI:'https://pokeroulette.co.uk/'};
+function approvedImageUrl(value) {"""+approved+helper+"""
+const key='v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22set-logo%22%5D%5D';
+const entry={manualUpload:true,cardId:'sv03.5-001',variantKey:key,image:'assets/variant-artwork/scans/manual_sv03_5-001_8a44c2c745c9ca2aa89de39c.webp'};
+const m={['sv03.5-001:'+key]:entry};
+const expected='https://pokeroulette.co.uk/'+entry.image;
+assert.equal(ownerUploadedArtwork(m,{id:'sv3pt5-1',_tcgDexDetailId:'sv03.5-001'},key),expected);
+assert.equal(ownerUploadedArtwork(m,{id:'sv03.5-001'},key),expected);
+assert.equal(ownerUploadedArtwork(m,{id:'sv3pt5-1'},key),'');
+assert.equal(ownerUploadedArtwork(m,{id:'sv3pt5-2',_tcgDexDetailId:'sv03.5-002'},key),'');
+assert.equal(ownerUploadedArtwork(m,{id:'sv3pt5-1',_tcgDexDetailId:'sv03.5-001'},'reverseHolo'),'');
+assert.equal(ownerUploadedArtwork({...m,['sv3pt5-1:'+key]:{...entry,cardId:'sv3pt5-1',image:'assets/variant-artwork/scans/manual_conflict.webp'}},{id:'sv3pt5-1',_tcgDexDetailId:'sv03.5-001'},key),'');
+assert.equal(ownerUploadedArtwork({['sv03.5-001:'+key]:{...entry,cardId:'other'}},{id:'sv03.5-001'},key),'');
+"""
+        subprocess.run(['node','-e',script],check=True)
 if __name__=='__main__':unittest.main()
