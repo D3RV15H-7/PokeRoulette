@@ -12043,6 +12043,14 @@
     "g1-RC9:standard": {
       "image": "https://img.cardcorpus.com/s1/480/806ec74d060d0a17a0aef813ef2b2dda.avif",
       "reference": "https://pennysleeve.app/sets/english/generations/rc9?copy=non-holo"
+    },
+    "sv03.5-001:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22set-logo%22%5D%5D": {
+      "image": "assets/variant-artwork/scans/manual_sv03_5-001_8a44c2c745c9ca2aa89de39c.webp",
+      "reference": "Owner-submitted card front (permission confirmed)",
+      "manualUpload": true,
+      "cardId": "sv03.5-001",
+      "variantKey": "v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22set-logo%22%5D%5D",
+      "uploadSha256": "13fe067a993e4a45d8b05ebe33ded41e4443634492005603178fe8e53a8f2299"
     }
   }
 }
