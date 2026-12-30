@@ -1,0 +1,26 @@
+name: Test artwork upload trial
+on:
+  push:
+    branches: [feature/artwork-upload-trial]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser and image dependencies
+        run: |
+          python -m pip install --disable-pip-version-check Pillow==13.0.0 playwright==1.62.0
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Validate image, identity and browser behaviour
+        run: |
+          node --check assets/variant-artwork/artwork-upload-trial.js
+          node --check assets/variant-artwork/zoom-variant-artwork.js
+          python pricing-engine/artwork-trial-tests/test_artwork_upload.py
+          python pricing-engine/artwork-trial-tests/artwork_upload_browser_test.py

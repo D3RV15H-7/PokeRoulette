@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Import one owner-approved, JPEG/PNG/WebP card front from an isolated Firebase
+Auth user and restricted Firestore document. No admin credential or user
+collection access. The only repo writes are an exact manifest entry and one
+normalized image; no replacement of existing artwork is allowed."""
+from __future__ import annotations
+import base64, datetime as dt, hashlib, io, json, os, re, subprocess, sys
+import urllib.request, urllib.error, urllib.parse
+from pathlib import Path
+from PIL import Image, ImageOps, UnidentifiedImageError
+
+WIDTH, HEIGHT, MAX_BYTES = 630, 880, 480000
+PROJECT = 'poke-roulette-app'
+SITE = 'https://pokeroulette.co.uk'
+FIELDS={'schemaVersion','status','ownerUid','setId','cardId','number','name','label','category','variantKey','auditAt','mime','imageBase64','sha256','width','height','rightsConfirmed','createdAt'}
+STATUS_FIELDS={'message','publishedPath','publishedCommit'}
+UID_RE=re.compile(r'^[A-Za-z0-9_-]{1,128}$')
+CARD_RE=re.compile(r'^[A-Za-z0-9._%!?-]{1,100}$')
+KEY_RE=re.compile(r"^v141:[A-Za-z0-9%_.!~*'()\-]{1,595}$")
+DOC=f'https://firestore.googleapis.com/v1/projects/{PROJECT}/databases/(default)/documents/artworkUploadTrial'
+MEDIA={'image/webp':'WEBP','image/jpeg':'JPEG','image/png':'PNG'}
+class Rejected(ValueError):pass
+
+def request(url,method='GET',body=None,token=None,limit=15_000_000):
+    headers={'Accept':'application/json','User-Agent':'PokeRoulette artwork trial'}
+    if token:headers['Authorization']='Bearer '+token
+    if body is not None:headers['Content-Type']='application/json'
+    req=urllib.request.Request(url,method=method,headers=headers,data=json.dumps(body).encode() if body is not None else None)
+    with urllib.request.urlopen(req,timeout=25) as response:
+        raw=response.read(limit+1)
+        if len(raw)>limit:raise RuntimeError('Response too large')
+        return json.loads(raw)
+
+def firebase_key(root):
+    s=(root/'index.html').read_text()
+    config=re.search(r'const firebaseConfig\s*=\s*\{([\s\S]*?)\};',s)
+    key=re.search(r'apiKey:\s*["\']([^"\']+)["\']',config[1] if config else '')
+    if not key or 'poke-roulette-app' not in config[1]:raise RuntimeError('Firebase public config differs')
+    return key[1]
+
+def authenticate(root):
+    # Dedicated importer email/password are Actions secrets. Never print or
+    # include tokens or credentials in files, exceptions, or workflow output.
+    url='https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key='+urllib.parse.quote(firebase_key(root),safe='')
+    data=request(url,'POST',{'email':os.environ['ARTWORK_IMPORTER_EMAIL'],'password':os.environ['ARTWORK_IMPORTER_PASSWORD'],'returnSecureToken':True})
+    uid=data.get('localId')
+    if uid!=os.environ['ARTWORK_IMPORTER_UID']:raise RuntimeError('Importer UID does not match approved account')
+    return data['idToken']
+
+def unpack(doc):
+    fields={}
+    for k,v in doc.get('fields',{}).items():
+        if 'stringValue' in v:fields[k]=v['stringValue']
+        elif 'integerValue' in v:fields[k]=int(v['integerValue'])
+        elif 'booleanValue' in v:fields[k]=v['booleanValue']
+        elif 'timestampValue' in v:fields[k]=v['timestampValue']
+        else:raise Rejected('Unexpected submission field.')
+    return fields
+
+def get_doc(name,token):
+    if name not in ('config','submission'):raise RuntimeError('Invalid document')
+    try:return request(DOC+'/'+name,token=token)
+    except urllib.error.HTTPError as e:
+        if e.code==404:return None
+        raise
+
+def patch_status(doc,token,status,message,path=None,commit=None):
+    values={'status':status,'message':message}
+    if path:values['publishedPath']=path
+    if commit:values['publishedCommit']=commit
+    query=urllib.parse.urlencode([('updateMask.fieldPaths',k) for k in values]+[('currentDocument.updateTime',doc['updateTime'])])
+    return request(DOC+'/submission?'+query,'PATCH',{'fields':{k:{'stringValue':v} for k,v in values.items()}},token)
+
+def exact_gap(report,d,now=None):
+    now=now or dt.datetime.now(dt.timezone.utc)
+    try:date=dt.datetime.fromisoformat(report['generatedAt'].replace('Z','+00:00'))
+    except (KeyError,AttributeError,ValueError):raise Rejected('Current catalogue report has no valid date.')
+    age=(now-date).total_seconds()
+    if report.get('schemaVersion')!=1 or report.get('status')!='ready' or age< -300 or age>48*3600:
+        raise Rejected('A fresh completed catalogue health check is required.')
+    keys=('setId','cardId','number','name','label','category','variantKey')
+    found=[i for i in report.get('issues',[]) if i.get('kind')=='missing-artwork' and i.get('severity')=='confirmed'
+      and i.get('isDefault') is False and all(str(i.get(k,''))==str(d[k]) for k in keys)]
+    if len(found)!=1:raise Rejected('This exact version is no longer one unique confirmed artwork gap.')
+
+def validate(d,owner_uid):
+    if not FIELDS.issubset(d) or not set(d).issubset(FIELDS|STATUS_FIELDS):
+        raise Rejected('Unexpected or incomplete submission.')
+    if d['schemaVersion']!=1 or d['status'] not in ('pending','processing') or d['rightsConfirmed'] is not True:
+        raise Rejected('Upload was not confirmed.')
+    if not UID_RE.fullmatch(owner_uid) or d['ownerUid']!=owner_uid:raise Rejected('Upload is not from the approved owner.')
+    if d['category'] not in ('reverse','alternate') or not CARD_RE.fullmatch(d['cardId']) or not CARD_RE.fullmatch(d['setId']):
+        raise Rejected('Invalid exact card identity.')
+    for k,limit in [('number',40),('name',160),('label',180),('auditAt',80)]:
+        if not isinstance(d[k],str) or not 0<len(d[k])<=limit:raise Rejected('Invalid printing metadata.')
+    key=d['variantKey']
+    if key not in ('reverseHolo','holo','other') and not KEY_RE.fullmatch(key):raise Rejected('Invalid variant key.')
+    if key.startswith('v141:'):
+        try:v=json.loads(urllib.parse.unquote(key[5:]))
+        except Exception:raise Rejected('Malformed variant key.')
+        if not isinstance(v,list) or len(v)!=5 or v[3]!='standard' or not isinstance(v[4],list) or 'staff' in v[4]:raise Rejected('Excluded printing type.')
+    if d['mime'] not in MEDIA or d['width']!=WIDTH or d['height']!=HEIGHT:raise Rejected('Invalid artwork dimensions or type.')
+    if not isinstance(d['imageBase64'],str) or len(d['imageBase64'])>640000:raise Rejected('Artwork file exceeds the upload limit.')
+    try:raw=base64.b64decode(d['imageBase64'],validate=True)
+    except (ValueError,TypeError):raise Rejected('Artwork file is invalid.')
+    if not raw or len(raw)>MAX_BYTES or hashlib.sha256(raw).hexdigest()!=d['sha256']:raise Rejected('Artwork checksum does not match.')
+    # Decode & re-encode, instead of trusting an extension, MIME or EXIF. Never
+    # accept animated or executable formats. Keep the complete fitted picture.
+    try:
+        with Image.open(io.BytesIO(raw)) as image:
+            if image.format!=MEDIA[d['mime']] or image.size!=(WIDTH,HEIGHT) or getattr(image,'n_frames',1)!=1:
+                raise Rejected('Artwork is not the expected single card front.')
+            image.load()
+            if image.getbbox() is None:raise Rejected('Artwork is blank.')
+            mode='RGBA' if ('A' in image.getbands() or 'transparency' in image.info) else 'RGB'
+            clean=image.convert(mode);out=io.BytesIO();clean.save(out,'WEBP',quality=90,method=6)
+            normalized=out.getvalue()
+    except Rejected:raise
+    except (UnidentifiedImageError,OSError,ValueError):raise Rejected('Artwork image could not be decoded.')
+    if len(normalized)>MAX_BYTES:raise Rejected('Normalized artwork file is too large.')
+    return normalized
+
+def prepare_manifest(root,d,data):
+    path=root/'assets/variant-artwork/manifest.json'
+    manifest=json.loads(path.read_text())
+    if manifest.get('version')!=1 or not isinstance(manifest.get('byVariant'),dict):raise RuntimeError('Artwork manifest schema changed')
+    card=d['cardId'].lower();key=card+':'+d['variantKey']
+    safe=re.sub('[^a-z0-9_-]','_',card)[:80]
+    digest=hashlib.sha256(data).hexdigest()[:24]
+    rel=f'assets/variant-artwork/scans/manual_{safe}_{digest}.webp'
+    entry={'image':rel,'reference':'Owner-submitted card front (permission confirmed)','manualUpload':True,'cardId':card,'variantKey':d['variantKey'],'uploadSha256':d['sha256']}
+    existing=manifest['byVariant'].get(key)
+    if existing:
+        if existing==entry and (root/rel).is_file() and (root/rel).read_bytes()==data:return rel,False
+        raise Rejected('This printing already has an artwork manifest entry; nothing was overwritten.')
+    # The import cannot alter arbitrary paths. Reject a surprising collision.
+    file=root/rel
+    if file.exists() and file.read_bytes()!=data:raise Rejected('Artwork path already exists.')
+    file.parent.mkdir(parents=True,exist_ok=True)
+    file.write_bytes(data)
+    manifest['byVariant'][key]=entry
+    path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+    return rel,True
+
+def git(root,*args,capture=False):
+    return subprocess.run(['git','-C',str(root),*args],check=True,text=True,capture_output=capture).stdout.strip() if capture else subprocess.run(['git','-C',str(root),*args],check=True)
+
+def run():
+    root=Path.cwd().resolve()
+    owner=os.environ['ARTWORK_OWNER_UID']
+    if not UID_RE.fullmatch(owner) or owner==os.environ.get('ARTWORK_IMPORTER_UID'):raise RuntimeError('Owner and importer must be distinct accounts')
+    token=authenticate(root)
+    config=get_doc('config',token)
+    if not config:return
+    conf=unpack(config)
+    if conf.get('schemaVersion')!=1 or conf.get('enabled') is not True or conf.get('ownerUid')!=owner:return
+    doc=get_doc('submission',token)
+    if not doc:return
+    d=unpack(doc)
+    if d.get('status') not in ('pending','processing'):return
+    if d.get('ownerUid')!=owner:raise RuntimeError('Unexpected owner; not importing')
+    # Claim once with the server update-time precondition. A later retry of
+    # processing is safe if the Git push or status response is interrupted.
+    if d['status']=='pending':
+        doc=patch_status(doc,token,'processing','Checking exact version and image.')
+        d=unpack(doc)
+    try:
+        data=validate(d,owner)
+        manifest=json.loads((root/'assets/variant-artwork/manifest.json').read_text())['byVariant']
+        existing=manifest.get(d['cardId'].lower()+':'+d['variantKey'])
+        # On retry, accept only this identical, previously committed upload.
+        if not (existing and existing.get('manualUpload') is True and existing.get('uploadSha256')==d['sha256']):
+            exact_gap(request(SITE+'/data/catalogue-health-v1.json'),d)
+        rel,changed=prepare_manifest(root,d,data)
+    except Rejected as e:
+        patch_status(doc,token,'rejected',str(e));print('Artwork trial requires review. No repository changes published.');return
+    if changed:
+        git(root,'add','--','assets/variant-artwork/manifest.json',rel)
+        git(root,'-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Publish approved owner artwork trial')
+        # Fast-forward push only. If a concurrent update wins, leave the
+        # submission processing for the next fresh retry. Never force-push.
+        git(root,'push','origin','HEAD:main')
+    commit=git(root,'rev-parse','HEAD',capture=True)
+    patch_status(doc,token,'published','Image saved; the app will refresh on its next publication.',rel,commit)
+    print('One approved artwork saved to the repository.')
+    # The regular scheduled workflow continues automatically. Request a
+    # publication now as well; workflow_dispatch can be triggered by GITHUB_TOKEN.
+    if os.environ.get('GITHUB_TOKEN'):
+        try:subprocess.run(['gh','workflow','run','daily-prices.yml','--ref','main'],check=True,timeout=30)
+        except Exception:print('Immediate publication request unavailable; next daily publication will include the image.')
+
+if __name__=='__main__':
+    try:run()
+    except Exception:
+        # Never echo header/body, token, password or image content in logs.
+        print('Artwork import could not complete; the submission remains available for a safe retry.',file=sys.stderr)
+        sys.exit(1)

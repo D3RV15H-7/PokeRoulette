@@ -1,0 +1,36 @@
+name: Import owner artwork trial
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: pokeroulette-artwork-upload-trial
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main' && vars.ARTWORK_TRIAL_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image validation dependency
+        run: python -m pip install --disable-pip-version-check Pillow==13.0.0
+      - name: Import one confirmed image
+        env:
+          ARTWORK_OWNER_UID: ${{ secrets.ARTWORK_OWNER_UID }}
+          ARTWORK_IMPORTER_UID: ${{ secrets.ARTWORK_IMPORTER_UID }}
+          ARTWORK_IMPORTER_EMAIL: ${{ secrets.ARTWORK_IMPORTER_EMAIL }}
+          ARTWORK_IMPORTER_PASSWORD: ${{ secrets.ARTWORK_IMPORTER_PASSWORD }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+        run: python pricing-engine/scripts/artwork_upload_import.py

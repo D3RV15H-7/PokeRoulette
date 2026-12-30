@@ -36,7 +36,7 @@ def fetch_corpus(slug):
     except Exception as e:
         print('Artwork metadata unavailable:',slug,str(e)[:160],flush=True);return slug,None
 def issue(row,kind,severity,detail):
-    return {**{k:row.get(k,'') for k in ('setId','setName','cardId','number','name','label','category')},'kind':kind,'severity':severity,'detail':detail}
+    return {**{k:row.get(k,'') for k in ('setId','setName','cardId','number','name','label','category','variantKey')},'isDefault':row.get('default'),'kind':kind,'severity':severity,'detail':detail}
 def price_value(s):
     try:return float(str(s).replace('£','').replace(',','')) if str(s).startswith('£') else None
     except ValueError:return None
@@ -239,3 +239,4 @@ if __name__=='__main__':
     cli.add_argument('--chromium');cli.add_argument('--offline',action='store_true');cli.add_argument('--previous');cli.add_argument('--baseline')
     cli.add_argument('--sample',type=int,default=80);args=cli.parse_args()
     run(args)
+

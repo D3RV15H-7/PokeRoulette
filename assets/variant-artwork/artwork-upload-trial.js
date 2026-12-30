@@ -1,0 +1,157 @@
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDzCZXdjU7ztaoExSbyHKCS-cgQl4lGQDI",
+  authDomain: "poke-roulette-app.firebaseapp.com",
+  projectId: "poke-roulette-app",
+  storageBucket: "poke-roulette-app.firebasestorage.app",
+  messagingSenderId: "514395694013",
+  appId: "1:514395694013:web:6250bd0a49674a45af28d4"
+};
+/* PokéRoulette one-artwork pilot. The Firebase web config is public by design;
+   access is enforced by Firestore rules, not by this display check.
+   No GitHub credentials, account secrets or original photos leave this page. */
+(() => {
+  'use strict';
+  const WIDTH=630,HEIGHT=880,MAX_BYTES=480000,MAX_FILE=20*1024*1024;
+  const validKey=k=>k==='reverseHolo'||k==='holo'||k==='other'||(/^v141:[A-Za-z0-9%_.!~*'()\-]+$/.test(k||'')&&k.length<600);
+  let owner=null,db=null,config=null,submission=null,selected=null,prepared=null,previewUrl='',generation=0;
+  const byId=id=>document.getElementById(id),make=(tag,cls,txt)=>{let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
+  const redraw=()=>{try{if(typeof renderIssues==='function')renderIssues();}catch(_){}};
+  const eligible=(i,report)=>owner&&config?.enabled===true&&report?.status==='ready'&&Number.isFinite(Date.parse(report.generatedAt))&&Date.now()-Date.parse(report.generatedAt)<48*3600000&&
+    i.kind==='missing-artwork'&&i.severity==='confirmed'&&i.isDefault===false&&['reverse','alternate'].includes(i.category)&&
+    /^[a-zA-Z0-9._%!?-]{1,100}$/.test(i.cardId||'')&&validKey(i.variantKey);
+  const same=(i,sub)=>i.cardId===sub?.cardId&&i.variantKey===sub?.variantKey&&i.setId===sub?.setId;
+  const statusText=s=>s?.status==='published'?'Saved to repository · app update pending or complete':s?.status==='rejected'?'Upload needs review':s?.status==='processing'?'Publishing artwork…':'Artwork queued for publishing';
+  function updateBanner(){
+    const banner=byId('artworkTrialBanner');if(!banner)return;
+    banner.hidden=!owner;
+    if(owner)banner.textContent=submission?statusText(submission)+(submission.message?' · '+submission.message:''):'Artwork trial enabled · 1 upload available';
+    redraw();
+  }
+  function mount(article,i,report){
+    if(!eligible(i,report))return;
+    const button=make('button','artwork-add',submission?(same(i,submission)?statusText(submission):'Trial slot used'):'+ Add Artwork');
+    button.type='button';button.disabled=!!submission;
+    button.setAttribute('aria-label',submission?button.textContent:'Add Artwork for '+i.name+' '+i.label);
+    button.addEventListener('click',()=>open(i,report));article.append(button);
+  }
+  async function decode(file){
+    if(!file||!file.type.startsWith('image/')||/svg\+xml|gif/i.test(file.type)||file.size>MAX_FILE)throw Error('Choose a JPG, PNG, HEIC or WebP photo under 20 MB.');
+    if(window.createImageBitmap)try{return await createImageBitmap(file,{imageOrientation:'from-image'});}catch(_){}
+    const url=URL.createObjectURL(file);
+    try{const img=new Image();img.src=url;await img.decode();return img;}
+    catch(_){throw Error('This image cannot be opened. Try a JPG or PNG from Photos.');}
+    finally{URL.revokeObjectURL(url);}
+  }
+  const toBlob=(canvas,mime,q)=>new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Image conversion failed')),mime,q));
+  async function normalize(file){
+    const source=await decode(file);
+    try {
+      const sw=source.width||source.naturalWidth,sh=source.height||source.naturalHeight;
+      if(!sw||!sh||sw*sh>50000000)throw Error('Choose an image with fewer than 50 million pixels.');
+      if(sw<100||sh<140)throw Error('Please choose a clearer, larger card image.');
+      const canvas=document.createElement('canvas');canvas.width=WIDTH;canvas.height=HEIGHT;
+      const ctx=canvas.getContext('2d',{alpha:true});
+      // Keep every edge of the card. Fit the source without stretching or
+      // inventing any card artwork. Transparent padding keeps nonstandard
+      // aspect ratios within the normal portrait slot.
+      const scale=Math.min(WIDTH/sw,HEIGHT/sh);
+      const w=Math.round(sw*scale),h=Math.round(sh*scale);
+      ctx.clearRect(0,0,WIDTH,HEIGHT);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+      ctx.drawImage(source,(WIDTH-w)/2,(HEIGHT-h)/2,w,h);
+      let blob=await toBlob(canvas,'image/webp',.88);
+      if(blob.type==='image/webp'){
+        for(const q of [.82,.74,.65]){if(blob.size<=MAX_BYTES)break;blob=await toBlob(canvas,'image/webp',q);}
+      }else if(blob.type!=='image/png'||blob.size>MAX_BYTES){
+        // Compatibility fallback. No stretch; a neutral dark mat is used only
+        // where the original aspect ratio needs padding.
+        ctx.globalCompositeOperation='destination-over';ctx.fillStyle='#111b2d';ctx.fillRect(0,0,WIDTH,HEIGHT);
+        for(const q of [.92,.84,.76,.64]){blob=await toBlob(canvas,'image/jpeg',q);if(blob.size<=MAX_BYTES)break;}
+      }
+      if(!['image/webp','image/png','image/jpeg'].includes(blob.type)||blob.size>MAX_BYTES)throw Error('Could not safely reduce this image to a suitable file size.');
+      const bytes=new Uint8Array(await blob.arrayBuffer()),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+      let s='';for(let n=0;n<bytes.length;n+=8192)s+=String.fromCharCode(...bytes.subarray(n,n+8192));
+      return {blob,mime:blob.type,base64:btoa(s),sha256:hash,width:WIDTH,height:HEIGHT,padded:w!==WIDTH||h!==HEIGHT};
+    } finally { source.close?.(); }
+  }
+  function revoke(){if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl='';}
+  function close(){generation++;revoke();prepared=null;selected=null;byId('artworkTrialDialog').close();}
+  function open(i,report){
+    if(!eligible(i,report)||submission)return;
+    generation++;revoke();prepared=null;selected={i:{...i},auditAt:report.generatedAt};
+    byId('artworkTrialTitle').textContent=i.name+' · #'+i.number;
+    byId('artworkTrialIdentity').textContent=i.setName+' · '+i.label;
+    byId('artworkTrialFile').value='';byId('artworkTrialPreview').hidden=true;
+    byId('artworkTrialPreview').removeAttribute('src');byId('artworkTrialRights').checked=false;
+    byId('artworkTrialMessage').textContent='Select a full, straight card front. It will be sized automatically; no manual crop is required.';
+    byId('artworkTrialSave').disabled=true;byId('artworkTrialCancel').disabled=false;byId('artworkTrialFile').disabled=false;
+    byId('artworkTrialDialog').showModal();
+  }
+  const maySave=()=>!!(owner&&selected&&prepared&&!submission&&byId('artworkTrialRights').checked);
+  async function fileChanged(){
+    if(!selected)return;const seq=++generation;revoke();prepared=null;byId('artworkTrialPreview').hidden=true;
+    byId('artworkTrialSave').disabled=true;const file=byId('artworkTrialFile').files[0];if(!file)return;
+    byId('artworkTrialMessage').textContent='Preparing your artwork…';
+    try{const result=await normalize(file);if(seq!==generation||!selected)return;
+      prepared=result;previewUrl=URL.createObjectURL(result.blob);
+      byId('artworkTrialPreview').src=previewUrl;byId('artworkTrialPreview').hidden=false;
+      byId('artworkTrialMessage').textContent='✓ Automatically fitted to 630 × 880.'+(result.padded?' Original proportions and edges retained.':'');
+      byId('artworkTrialSave').disabled=!maySave();
+    }catch(e){if(seq===generation)byId('artworkTrialMessage').textContent=e.message;}
+  }
+  async function submit(){
+    if(!maySave())return;
+    // Re-read the current report before staging; the importer repeats every
+    // identity check independently, so a stale/tampered browser cannot publish.
+    const seq=generation,save=byId('artworkTrialSave'),file=byId('artworkTrialFile'),cancel=byId('artworkTrialCancel');
+    save.disabled=true;file.disabled=true;cancel.disabled=true;
+    byId('artworkTrialMessage').textContent='Checking the exact card version…';
+    try {
+      const res=await fetch('./data/catalogue-health-v1.json',{cache:'no-store'});if(!res.ok)throw Error('Could not refresh the catalogue check. Try again.');
+      const report=await res.json(),old=selected.i;
+      const hits=report.issues.filter(i=>same(i,old)&&i.label===old.label&&i.number===old.number&&i.name===old.name&&i.category===old.category&&eligible(i,report));
+      if(hits.length!==1)throw Error('This version no longer has one confirmed artwork gap. Refresh the dashboard.');
+      const i=hits[0],user=owner;
+      if(seq!==generation||!user||!prepared||submission||!byId('artworkTrialRights').checked)throw Error('Upload selection changed. Try again.');
+      const payload={schemaVersion:1,status:'pending',ownerUid:user.uid,
+        setId:i.setId,cardId:i.cardId,number:String(i.number),name:i.name,label:i.label,category:i.category,
+        variantKey:i.variantKey,auditAt:report.generatedAt,mime:prepared.mime,imageBase64:prepared.base64,sha256:prepared.sha256,
+        width:WIDTH,height:HEIGHT,rightsConfirmed:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+      byId('artworkTrialMessage').textContent='Saving the artwork securely…';
+      const ref=db.collection('artworkUploadTrial').doc('submission');
+      // The Firestore Rules allow create only, and only for the owner;
+      // transactions additionally guard against double taps / another device.
+      await db.runTransaction(async tx=>{const current=await tx.get(ref);if(current.exists)throw Error('The one-image trial is already used.');tx.set(ref,payload);});
+      submission=payload;updateBanner();close();
+    }catch(e){
+      byId('artworkTrialMessage').textContent=e.code==='permission-denied'?'Upload is not enabled for this account. Check the one-time security setup.':e.message||'Upload failed. Try again.';
+      save.disabled=!maySave();file.disabled=false;cancel.disabled=false;
+    }
+  }
+  function wire(){
+    byId('artworkTrialFile').addEventListener('change',fileChanged);
+    byId('artworkTrialRights').addEventListener('change',()=>byId('artworkTrialSave').disabled=!maySave());
+    byId('artworkTrialSave').addEventListener('click',submit);
+    byId('artworkTrialCancel').addEventListener('click',close);
+    byId('artworkTrialDialog').addEventListener('cancel',e=>{e.preventDefault();if(!byId('artworkTrialCancel').disabled)close();});
+  }
+  window.PokeArtworkTrial={mount};
+  wire();
+  try{
+    if(typeof firebase==='undefined')return;
+    if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
+    const auth=firebase.auth();db=firebase.firestore();
+    async function checkAccount(user){
+      owner=null;config=null;submission=null;if(byId("artworkTrialDialog").open)close();updateBanner();
+      if(!user)return;
+      try{
+        const c=await db.collection('artworkUploadTrial').doc('config').get({source:'server'});
+        const conf=c.data();if(!c.exists||conf?.schemaVersion!==1||conf?.enabled!==true||conf?.ownerUid!==user.uid)return;
+        const s=await db.collection('artworkUploadTrial').doc('submission').get({source:'server'});
+        if(auth.currentUser?.uid!==user.uid)return;
+        owner=user;config=conf;submission=s.exists?s.data():null;updateBanner();
+      }catch(_){/* fail closed; other dashboard features remain read-only */}
+    }
+    auth.onAuthStateChanged(checkAccount);
+    byId('refresh')?.addEventListener('click',()=>checkAccount(auth.currentUser));
+  }catch(_){/* signed-out browsers and unavailable services show no upload control */}
+})();

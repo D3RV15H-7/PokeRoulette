@@ -116,6 +116,19 @@ footer{font-size:11px;color:var(--sub);margin:18px 0;text-align:center}
 @media(min-width:610px){main{padding:22px 20px 36px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.category-list{grid-template-columns:repeat(3,minmax(0,1fr))}.attention{grid-template-columns:repeat(4,minmax(0,1fr))}.change-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.controls{grid-template-columns:2fr repeat(3,minmax(0,1fr))}.control.full{grid-column:auto}.set-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:359px){main{padding-inline:9px}.section{padding:11px}.stat{padding:11px 9px}.stats{gap:7px}.stat-value{font-size:24px}.stat-meta{font-size:10px}.category{padding:10px}.metric-row{font-size:11px}.control select{font-size:13px}.attention-item{padding:8px}.attention-item small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#loading::before{animation:none}}
+
+.artwork-add{margin-top:10px;display:block;border-color:#2f9d70;color:#b4f5db;background:#163a32}
+.artwork-add:disabled{opacity:.65}
+.artwork-status{margin:.8rem 0 0;padding:.7rem;border:1px solid #29765d;border-radius:12px;color:#b4f5db;background:#163a32}
+.artwork-dialog{background:#172336;color:#edf5ff;border:1px solid #3b506d;border-radius:18px;padding:20px;width:min(92vw,420px);max-height:90dvh;overflow:auto}
+.artwork-dialog::backdrop{background:rgba(3,8,18,.78);backdrop-filter:blur(3px)}
+.artwork-dialog h2{margin:0 0 .3rem}.artwork-dialog p{margin:.4rem 0 .8rem}
+.artwork-dialog img[hidden]{display:none!important}.artwork-dialog img{display:block;max-width:min(210px,65vw);max-height:36dvh;object-fit:contain;margin:12px auto;border-radius:8px}
+.artwork-dialog input[type=file]{width:100%;font:inherit;max-width:100%;color:#c4d7ed}
+.artwork-rights{display:flex;gap:10px;font-size:.83rem;color:#c4d7ed;align-items:flex-start;margin:12px 0}
+.artwork-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.artwork-actions button:last-child{background:#176c4c;border-color:#298c63;color:#f1fff7}
+.artwork-actions button:disabled{opacity:.45}
 </style>
 </head>
 <body>
@@ -129,6 +142,7 @@ footer{font-size:11px;color:var(--sub);margin:18px 0;text-align:center}
 <div class="status-line"><h2>Latest health check</h2><span id="status" class="badge review">Loading</span></div>
 <p id="loading" class="sub" role="status">Loading the latest saved report…</p>
 <p id="failure" hidden role="alert"></p>
+<p id="artworkTrialBanner" hidden class="artwork-status" role="status"></p>
 <div id="runInfo" hidden>
 <p id="statusSummary" class="sub"></p>
 <div class="run-details">
@@ -283,6 +297,7 @@ function issueCard(i){
  sub.append(severity);
  node.append(sub);
  if(i.detail)node.append(el("div","issue-detail",typeof i.detail==="string"?i.detail:JSON.stringify(i.detail)));
+ window.PokeArtworkTrial?.mount(node,i,data);
  return node;
 }
 function renderIssues(resetPage=false){
@@ -369,5 +384,21 @@ $("setPrev").addEventListener("click",()=>{setPage--;renderSets()});
 $("setNext").addEventListener("click",()=>{setPage++;renderSets()});
 $("refresh").addEventListener("click",load);load();
 </script>
+
+<dialog id="artworkTrialDialog" class="artwork-dialog" aria-labelledby="artworkTrialTitle">
+<h2 id="artworkTrialTitle">Add Artwork</h2>
+<p id="artworkTrialIdentity" class="sub"></p>
+<label for="artworkTrialFile">Choose an image</label>
+<input type="file" id="artworkTrialFile" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/*">
+<img id="artworkTrialPreview" alt="Automatically fitted card front" hidden>
+<p id="artworkTrialMessage" class="sub" role="status"></p>
+<label class="artwork-rights"><input id="artworkTrialRights" type="checkbox"><span>This is the exact version, and I have permission to publish this image in PokéRoulette.</span></label>
+<div class="artwork-actions"><button id="artworkTrialCancel" type="button">Cancel</button><button id="artworkTrialSave" type="button" disabled>Save Artwork</button></div>
+</dialog>
+<script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script defer src="./assets/variant-artwork/artwork-upload-trial.js?v=1"></script>
 </body>
 </html>
+
