@@ -5283,6 +5283,8 @@ body.smart-search-preview-active .hub-outer-wrap{visibility:hidden!important;poi
 #smartSearchResults{overflow-anchor:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:9px 7px;min-height:0}
 .smart-search-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding:5px 3px 7px;margin:0;text-align:center;min-width:0;align-self:start}
 .smart-search-card img{width:100%;height:auto;aspect-ratio:63/88;object-fit:contain}
+#smartSearchOverlay.smart-search-selected #smartSearchResults{grid-template-columns:minmax(0,1fr);justify-items:center}
+#smartSearchOverlay.smart-search-selected .smart-search-card{width:min(100%,180px)}
 .smart-search-card .smart-search-info{width:100%;align-items:center}.smart-search-card small{font-size:10px;line-height:1.25;overflow-wrap:anywhere;margin:0}.smart-search-card small span{display:block}.smart-search-more{grid-column:1/-1}
 .smart-search-filters button{min-width:64px}.smart-search-sort-arrow{display:inline-block;min-width:.8em;margin-left:3px}
 \n/* v393: larger invisible hit area for the pull handle and reliable iOS sheet gestures */\n.smart-search-grab{width:96px!important;height:28px!important;margin:0 auto!important;position:relative!important;background:transparent!important;touch-action:none!important;flex-shrink:0!important}\n.smart-search-grab::after{content:"";position:absolute;left:26px;right:26px;top:12px;height:5px;border-radius:9px;background:#46536c}\n.smart-search-header{touch-action:none}\n#smartSearchResults{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}\n
@@ -26954,8 +26956,8 @@ function createMainSmartPreviewRow(entry,query,root){
     }
   }
   row.append(img,details);
-  row.setAttribute('aria-label',card.name+', '+smartCardSetName(entry)+', '+number.textContent+(entry.variantLabel?', '+entry.variantLabel:'')+'. Open full search results');
-  row.onclick=()=>{document.getElementById('sInput')?.blur();openSmartSearch(query);};
+  row.setAttribute('aria-label',card.name+', '+smartCardSetName(entry)+', '+number.textContent+(entry.variantLabel?', '+entry.variantLabel:'')+'. Open selected card result');
+  row.onclick=()=>{openSmartSearch(query,false,false,entry);};
   return row;
 }
 function paintMainSmartPreview(){
@@ -27217,7 +27219,7 @@ function smartSearchRender(reset=false,restoredPosition=null) {
   const position=restoredPosition||(!reset&&list.scrollTop>0?smartCaptureResultsPosition(list):null);
   const matches = smartSortEntries(smartSearchMatches,smartSearchMode,smartSearchDirection);
   smartSearchOrdered=matches;
-  document.getElementById('smartSearchCount').textContent = `${matches.length} matching ${matches.some(e=>e.variantKey)?'versions':'cards'}`;
+  document.getElementById('smartSearchCount').textContent = `${matches.length} matching ${matches.some(e=>e.variantKey)?(matches.length===1?'version':'versions'):(matches.length===1?'card':'cards')}`;
   if(position?.key){
     const index=matches.findIndex(entry=>smartResultIdentity(entry.card,entry.set,entry.variantKey)===position.key);
     if(index>=smartSearchLimit)smartSearchLimit=Math.ceil((index+1)/100)*100;
@@ -27289,7 +27291,7 @@ function smartRestoreResults(){
   if(!overlay)return;
   smartSearchRender(true,position);
 }
-async function openSmartSearch(query,cardNameOnly=false,variantOnly=false) {
+async function openSmartSearch(query,cardNameOnly=false,variantOnly=false,selectedEntry=null) {
   closeMainSearchDropdowns();
   document.getElementById('sInput')?.blur();
   smartSearchClose();
@@ -27383,6 +27385,17 @@ async function openSmartSearch(query,cardNameOnly=false,variantOnly=false) {
     }).catch(()=>{});
   });
   document.getElementById('sList')?.style && (document.getElementById('sList').style.display='none');
+  // A tapped live-preview row already has the exact card and printing. Show
+  // only that entry, using the existing gallery/viewer, without scanning sets.
+  // The Search button and preview header still perform the full query.
+  if(selectedEntry){
+    overlay.classList.add('smart-search-selected');
+    overlay.querySelector('.smart-search-filters').hidden=true;
+    smartSearchMatches=[selectedEntry];
+    overlay.querySelector('#smartSearchStatus').textContent='Selected result · Tap card to view';
+    smartSearchRender(true);
+    return;
+  }
   try {
     if(!cardNameOnly&&!variantOnly&&smartRarityMatchKeys(query)&&!smartCardCategoryQuery(query)){
       overlay.querySelector('#smartSearchStatus').textContent='Loading verified rarities…';
