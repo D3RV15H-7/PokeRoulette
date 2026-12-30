@@ -12982,7 +12982,7 @@ function isWithheldStaffArtwork(card) {
 // Only a matching card ID, name, number and current default variant qualify.
 // No number-only, nearest-name, or arbitrary remote image substitution.
 function getOwnerUploadedDefaultArtwork(card,defaultKey=null) {
-  const index=window.POKEROULETTE_OWNER_DEFAULT_ARTWORK;
+  const index=typeof window==='undefined'?null:window.POKEROULETTE_OWNER_DEFAULT_ARTWORK;
   if(!index||!card?.id||card._mepUpcomingPreview)return '';
   const ids=[...new Set([card.id,card._tcgDexDetailId].filter(Boolean).map(id=>String(id).toLowerCase()))];
   const entries=ids.flatMap(id=>Object.hasOwn(index,id)&&Array.isArray(index[id])?index[id].filter(x=>x.cardId===id):[]);
