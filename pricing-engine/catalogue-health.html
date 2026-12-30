@@ -210,7 +210,17 @@ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className
 const int=n=>typeof n==="number"&&Number.isFinite(n)&&n>=0?Math.trunc(n):null;
 const fmt=n=>int(n)===null?"—":new Intl.NumberFormat("en-GB").format(int(n));
 const pct=(n,d)=>int(n)!==null&&int(d)!==null&&d>0?Math.min(100,n/d*100):null;
-const pstr=(n,d)=>{const p=pct(n,d);return p===null?"—":p.toLocaleString("en-GB",{maximumFractionDigits:2})+"%"};
+// Near-complete coverage must never round up to 100%. Add only the precision
+// needed to distinguish it from genuinely complete coverage.
+const pstr=(n,d)=>{
+ const p=pct(n,d);if(p===null)return "—";
+ let digits=2;
+ const rounded=()=>Math.round(p*10**digits)/10**digits;
+ while(digits<6&&((p<100&&rounded()===100)||(p>0&&rounded()===0)))digits++;
+ if(p<100&&rounded()===100)return "<100%";
+ if(p>0&&rounded()===0)return ">0%";
+ return p.toLocaleString("en-GB",{maximumFractionDigits:digits})+"%";
+};
 const date=v=>{if(!v)return "Not recorded";let d=new Date(v);if(!Number.isFinite(+d))return "Not recorded";return new Intl.DateTimeFormat("en-GB",{dateStyle:"medium",timeStyle:"short",timeZone:"Europe/London"}).format(d)+" UK"};
 const count=(r,k)=>int(r?.[k]);
 const names={base:"Base",reverse:"Reverse",alternate:"Alternate"};
