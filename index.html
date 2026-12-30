@@ -22,6 +22,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="assets/variant-artwork/owner-default-artwork.js?v=1"></script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>PokéRoulette</title>
@@ -12977,7 +12978,30 @@ function isWithheldStaffArtwork(card) {
   return /^sm9-152a$/i.test(String(card?.id||'')) &&
     normalizePokemonCardName(card.name) === normalizePokemonCardName('Pokémon Communication');
 }
+// Exact owner-approved default scan, from the publication-time index.
+// Only a matching card ID, name, number and current default variant qualify.
+// No number-only, nearest-name, or arbitrary remote image substitution.
+function getOwnerUploadedDefaultArtwork(card,defaultKey=null) {
+  const index=window.POKEROULETTE_OWNER_DEFAULT_ARTWORK;
+  if(!index||!card?.id||card._mepUpcomingPreview)return '';
+  const ids=[...new Set([card.id,card._tcgDexDetailId].filter(Boolean).map(id=>String(id).toLowerCase()))];
+  const entries=ids.flatMap(id=>Object.hasOwn(index,id)&&Array.isArray(index[id])?index[id].filter(x=>x.cardId===id):[]);
+  if(!entries.length)return '';
+  if(!defaultKey){
+    const options=getAvailableSetCardVariants(card);
+    defaultKey=(options.find(o=>o.primary)||options.find(o=>o.key==='standard')||options[0])?.key;
+  }
+  if(!defaultKey)return '';
+  const images=[...new Set(entries.filter(v=>v.variantKey===defaultKey&&
+    normalizePokemonCardName(v.name)===normalizePokemonCardName(card.name)&&
+    normalizeCardNumber(v.number)===normalizeCardNumber(card.number||card.localId)&&
+    /^assets\/variant-artwork\/scans\/manual_[a-z0-9_-]+\.webp$/.test(v.image||'')
+  ).map(v=>new URL(v.image,document.baseURI).href))];
+  return images.length===1?images[0]:'';
+}
 function getCardArtworkSources(card) {
+  const uploaded=typeof getOwnerUploadedDefaultArtwork==='function'?getOwnerUploadedDefaultArtwork(card):'';
+  if(uploaded)return {small:[uploaded],large:[uploaded]};
   if(card?._mepUpcomingPreview===true)return {small:[...new Set([card.smallImg,card._mepUpcomingFallback].filter(Boolean))],large:[...new Set([card.largeImg,card._mepUpcomingFallback].filter(Boolean))]};
   if(typeof isWithheldStaffArtwork==='function'&&isWithheldStaffArtwork(card))return {small:[],large:[]};
   const raw = appendReviewedIndependentBaseArtwork(card,getUnalignedCardArtworkSources(card));
@@ -30939,7 +30963,7 @@ paintAppMusicToggle();
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=13"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=63"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=64"></script>
 </body>
 </html>
 

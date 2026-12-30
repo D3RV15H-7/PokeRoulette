@@ -6,7 +6,7 @@ from pathlib import Path
 
 def bundle_variant_viewer(html, directory):
     """Preserve the original execution order and fail if a required asset is missing."""
-    for name in ('cardcorpus-artwork', 'vintage-unlimited', 'zoom-variant-artwork'):
+    for name in ('owner-default-artwork', 'cardcorpus-artwork', 'vintage-unlimited', 'zoom-variant-artwork'):
         path = directory / f'{name}.js'
         code = path.read_text(encoding='utf-8')
         if not code.strip() or re.search(r'</script\b', code, re.I):

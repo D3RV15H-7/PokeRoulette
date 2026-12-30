@@ -75,3 +75,18 @@ accounts before setting the enabling flag.
 After the trial succeeds, append the artworkUploadQueue match in ARTWORK_TRIAL_RULES.txt inside the existing database match, keeping both the users and trial rules unchanged. Substitute the already-approved owner and importer UIDs. Test owner/importer access and denial for anonymous and unrelated UIDs, including denial of importer access to the owner's collection. Only after the new build and rules have passed, add boolean `queueEnabled: true` to the existing artworkUploadTrial/config document. No new credentials are required.
 
 Each missing reverse/alternate printing has a deterministic SHA-256 queue document ID computed from its exact card ID and variant key. The owner can queue up to 20 active uploads in the interface, and retry a rejected exact printing; published/processing/pending records cannot be overwritten. The importer processes up to 10 per run (scheduled every 15 minutes), revalidates current gap evidence, and commits only verified image files and manifest entries in one fast-forward commit, requesting one app publication. Terminal queue records keep only status, identity, checksum and repository path; their staged image bytes are removed. The original completed trial record stays intact. Disable new queue processing and uploads by setting queueEnabled false; the original enabled flag remains a master kill switch. The UI loads active and recent history rather than every old upload.
+
+### All confirmed missing artwork
+
+The queue now supports Base, Reverse and Alternate confirmed missing artwork rows,
+including the primary/default printing. Unreleased previews and unresolved or
+review-only audit rows remain ineligible. The uploader checks English/non-Staff
+printing identity and permission before staging. The importer requires the same
+exact current audit row and obtains its default-variant flag from the report,
+not the client. Default uploads additionally update the generated, metadata-only
+owner-default-artwork.js index in the same repository commit; the publication
+bundles that index into the app alongside the existing artwork helpers. A
+current default variant key plus exact source ID, name and number must match
+before the app uses the scan. Existing scans are never overwritten. The legacy
+single-upload trial rules are unchanged; only the protected queue's category
+whitelist is broadened.

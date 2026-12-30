@@ -366,7 +366,7 @@
     // McDonald's grid fronts already identify the physical catalogue print.
     // Do not overlay a digital/rendered base scan that omits its confetti foil.
     // Alternate rows still resolve independently through artworkForOption.
-    const nativeExact = !!card && (getFossilEditionPair(card) || getVerifiedVintageUnlimitedScan(card) ||
+    const nativeExact = !!card && ((typeof getOwnerUploadedDefaultArtwork==='function'&&getOwnerUploadedDefaultArtwork(card,option?.key))||getFossilEditionPair(card) || getVerifiedVintageUnlimitedScan(card) ||
       getMcDonaldsCardArtworkIdentity(card));
     const key = printing && !nativeExact && card?.id ? JSON.stringify([
       card.id,card.name,card.number ?? card.localId,card.originalSetId || card.setId || card.set?.id,card.language,printing

@@ -1,7 +1,7 @@
 name: Test artwork upload trial
 on:
   push:
-    branches: [feature/artwork-upload-trial]
+    branches: [feature/artwork-upload-trial, feature/artwork-base-uploads]
   workflow_dispatch:
 permissions:
   contents: read

@@ -12,7 +12,7 @@ else:
     repo=root.parent.parent;html=(repo/'pricing-engine/catalogue-health.html').read_text();js=(repo/'assets/variant-artwork/artwork-upload-trial.js').read_text()
 now=dt.datetime.now(dt.timezone.utc).isoformat()
 issue={'kind':'missing-artwork','severity':'confirmed','setId':'sv2','setName':'Paldea Evolved','cardId':'sv02-001','number':'001','name':'Fixture card','label':'Reverse','category':'reverse','variantKey':'reverseHolo','isDefault':False,'detail':'No dedicated route configured.'}
-report={'schemaVersion':1,'status':'ready','generatedAt':now,'scope':'Fixture','totals':{'sets':1,'versions':3},'categories':{},'sets':[{'id':'sv2','name':'Paldea Evolved'}],'issues':[issue,{**issue,'cardId':'sv02-002','number':'002','name':'Fixture second','category':'alternate','variantKey':'holo','label':'Holo'},{**issue,'cardId':'sv02-003','number':'003','category':'base','isDefault':True,'variantKey':'standard','label':'Standard'}],'changes':{}}
+report={'schemaVersion':1,'status':'ready','generatedAt':now,'scope':'Fixture','totals':{'sets':1,'versions':3},'categories':{},'sets':[{'id':'sv2','name':'Paldea Evolved'}],'issues':[issue,{**issue,'cardId':'sv02-002','number':'002','name':'Fixture second','category':'alternate','variantKey':'holo','label':'Holo'},{**issue,'cardId':'sv02-003','number':'003','name':'Fixture base','category':'base','isDefault':True,'variantKey':'standard','label':'Standard'}],'changes':{}}
 # Slightly wider than a card to prove fit does not stretch or crop the source.
 src=Image.new('RGB',(720,900),'#eacd70');draw=ImageDraw.Draw(src);draw.rectangle((30,40,690,860),fill='#3d6580');img=io.BytesIO();src.save(img,'PNG')
 # A white scanner surround around a complete silver-edged card.
@@ -91,6 +91,17 @@ with sync_playwright() as p:
             expect(page.locator('#artworkTrialBanner')).to_contain_text('2 queued')
             expect(page.get_by_role('button',name='Artwork queued',exact=True)).to_have_count(2)
             expect(page.get_by_role('button',name='Add Artwork for Fixture second Holo')).to_have_count(0)
+            base=page.get_by_role('button',name='Add Artwork for Fixture base Standard')
+            expect(base).to_be_enabled();base.click()
+            page.locator('#artworkTrialFile').set_input_files({'name':'base.png','mimeType':'image/png','buffer':img.getvalue()})
+            expect(page.locator('#artworkTrialMessage')).to_contain_text('Automatically fitted')
+            page.locator('#artworkTrialRights').check();page.locator('#artworkTrialSave').click()
+            expect(page.locator('#artworkTrialDialog')).not_to_be_visible()
+            queued=page.evaluate('window.__uploads');assert len(queued)==3
+            assert queued[2]['cardId']=='sv02-003' and queued[2]['variantKey']=='standard' and queued[2]['category']=='base'
+            assert queued[2]['queueId']==hashlib.sha256(b'sv02-003\nstandard').hexdigest()
+            expect(page.locator('#artworkTrialBanner')).to_contain_text('3 queued')
+            expect(page.get_by_role('button',name='Artwork queued',exact=True)).to_have_count(3)
         else:
             expect(page.locator('.artwork-add')).to_have_count(0)
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')

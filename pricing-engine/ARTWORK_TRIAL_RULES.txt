@@ -75,7 +75,7 @@ match /artworkUploadQueue/{uploadId} {
       && d.number is string && d.number.size() <= 40
       && d.name is string && d.name.size() <= 160
       && d.label is string && d.label.size() <= 180
-      && d.category in ['reverse','alternate']
+      && d.category in ['base','reverse','alternate']
       && d.variantKey is string && d.variantKey.size() <= 600
       && d.auditAt is string && d.auditAt.size() <= 80
       && d.mime in ['image/webp','image/jpeg','image/png']

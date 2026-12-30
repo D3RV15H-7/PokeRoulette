@@ -63,11 +63,12 @@ assert.equal(ownerUploadedArtwork({['sv03.5-001:'+key]:{...entry,cardId:'other'}
             return {'name':a.DOC_NAME+a.QUEUE+'/'+(doc_id or a.queue_id(d)),
                     'updateTime':'2026-12-30T20:00:00Z','fields':{k:field(v) for k,v in d.items()}}
         second={**self.payload,'cardId':'sv02-002','number':'002','name':'Fixture second','label':'Holo','category':'alternate','variantKey':'holo'}
-        invalid={**self.payload,'cardId':'sv02-003','number':'003','name':'Fixture wrong'}
-        docs=[document(self.payload),document(second),document(invalid,'f'*64)]
+        base={**self.payload,'cardId':'sv02-003','number':'003','name':'Fixture base','label':'Standard','category':'base','variantKey':'standard'}
+        invalid={**self.payload,'cardId':'sv02-004','number':'004','name':'Fixture wrong'}
+        docs=[document(self.payload),document(second),document(base),document(invalid,'f'*64)]
         report={**self.report,'generatedAt':dt.datetime.now(dt.timezone.utc).isoformat()}
-        for d in (second,invalid):
-            report['issues'].append({**{k:d[k] for k in ('setId','cardId','number','name','label','category','variantKey')},'kind':'missing-artwork','severity':'confirmed','isDefault':False})
+        for d in (second,base,invalid):
+            report['issues'].append({**{k:d[k] for k in ('setId','cardId','number','name','label','category','variantKey')},'kind':'missing-artwork','severity':'confirmed','isDefault':d is base})
         statuses=[];commands=[]
         def status(doc,token,state,message,path=None,commit=None):
             statuses.append((a.document_path(doc),state,path))
@@ -78,14 +79,16 @@ assert.equal(ownerUploadedArtwork({['sv03.5-001:'+key]:{...entry,cardId:'other'}
         with tempfile.TemporaryDirectory() as tmp,patch.object(a,'patch_status',side_effect=status),patch.object(a,'request',return_value=report) as request,patch.object(a,'git',side_effect=git),patch.dict(a.os.environ,{'GITHUB_TOKEN':''}):
             root=Path(tmp);m=root/'assets/variant-artwork/manifest.json';m.parent.mkdir(parents=True)
             m.write_text(json.dumps({'version':1,'byVariant':{'existing:standard':{'image':'old'}}}))
-            self.assertEqual(a.process_batch(root,docs,'owner_fixture','fixture-token'),2)
+            self.assertEqual(a.process_batch(root,docs,'owner_fixture','fixture-token'),3)
             rows=json.loads(m.read_text())['byVariant']
-            self.assertEqual(set(rows),{'existing:standard','sv02-001:reverseHolo','sv02-002:holo'})
+            self.assertEqual(set(rows),{'existing:standard','sv02-001:reverseHolo','sv02-002:holo','sv02-003:standard'})
+            self.assertTrue(rows['sv02-003:standard']['isDefault'])
+            self.assertTrue(any(a.DEFAULT_INDEX in cmd for cmd in commands))
             self.assertEqual(rows['existing:standard'],{'image':'old'})
             self.assertEqual(request.call_count,1)
             self.assertEqual(sum('commit' in cmd for cmd in commands),1)
             self.assertEqual(sum(cmd[0]=='push' for cmd in commands),1)
-            self.assertEqual([s[1] for s in statuses].count('published'),2)
+            self.assertEqual([s[1] for s in statuses].count('published'),3)
             self.assertEqual([s[1] for s in statuses].count('rejected'),1)
             self.assertEqual(a.queue_id(self.payload),hashlib.sha256(b'sv02-001\nreverseHolo').hexdigest())
     def test_terminal_queue_status_discards_image_bytes_only_in_queue(self):
@@ -98,4 +101,35 @@ assert.equal(ownerUploadedArtwork({['sv03.5-001:'+key]:{...entry,cardId:'other'}
             self.assertIn(a.QUEUE+'/'+a.queue_id(self.payload),url)
             self.assertEqual(method,'PATCH')
         with self.assertRaises(RuntimeError):a.document_path({'name':a.DOC_NAME+'users/other'})
+    def test_default_base_upload_and_exact_front_resolution(self):
+        d={**self.payload,'setId':'yellow-a-alternate','cardId':'sm9-152a','number':'152A','name':'Pokémon Communication','label':'Standard','category':'base','variantKey':'standard'}
+        issue={**{k:d[k] for k in ('setId','cardId','number','name','label','category','variantKey')},'kind':'missing-artwork','severity':'confirmed','isDefault':True}
+        report={**self.report,'issues':[issue]}
+        self.assertTrue(a.exact_gap(report,d,self.now)['isDefault'])
+        with self.assertRaises(a.Rejected):a.exact_gap({**report,'issues':[{**issue,'severity':'review'}]},d,self.now)
+        with self.assertRaises(a.Rejected):a.validate({**d,'variantKey':'v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22staff%22%5D%5D'},'owner_fixture')
+        image=a.validate(d,'owner_fixture')
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);m=root/'assets/variant-artwork/manifest.json';m.parent.mkdir(parents=True)
+            m.write_text(json.dumps({'version':1,'byVariant':{}}))
+            rel,changed=a.prepare_manifest(root,d,image,True);self.assertTrue(changed)
+            self.assertEqual(a.prepare_manifest(root,d,image,True),(rel,False))
+            self.assertEqual(json.loads(m.read_text())['byVariant']['sm9-152a:standard']['number'],'152A')
+            current=(root/a.DEFAULT_INDEX).read_text()
+            self.assertNotIn('imageBase64',current);self.assertNotIn('owner_fixture',current)
+            source=(Path(__file__).resolve().parents[2]/'index.html').read_text()
+            resolver=source.split('function getOwnerUploadedDefaultArtwork(',1)[1].split('function getCardArtworkSources(',1)[0]
+            art=source.split('function getCardArtworkSources(',1)[1].split('function getUnalignedCardArtworkSources(',1)[0]
+            script='''const assert=require('node:assert/strict');const window={};const document={baseURI:'https://pokeroulette.co.uk/'};function normalizePokemonCardName(v){return String(v||'').toLowerCase()}function normalizeCardNumber(v){return String(v||'').toUpperCase()}function getAvailableSetCardVariants(card){return [{key:card.key||'standard',primary:true}]};function isWithheldStaffArtwork(){return true}'''+current+'\nfunction getOwnerUploadedDefaultArtwork('+resolver+'\nfunction getCardArtworkSources('+art+'''
+const c={id:'sm9-152a',name:'Pokémon Communication',number:'152a'};
+assert.equal(getOwnerUploadedDefaultArtwork(c),'https://pokeroulette.co.uk/'''+rel+'''');
+assert.deepEqual(getCardArtworkSources(c).small,['https://pokeroulette.co.uk/'''+rel+'''']);
+assert.equal(getOwnerUploadedDefaultArtwork({...c,id:'sm9-152b'}),'');
+assert.equal(getOwnerUploadedDefaultArtwork({...c,number:'152b'}),'');
+assert.equal(getOwnerUploadedDefaultArtwork({...c,name:'Different'}),'');
+assert.equal(getOwnerUploadedDefaultArtwork({...c,key:'reverseHolo'}),'');
+assert.equal(getOwnerUploadedDefaultArtwork({...c,_mepUpcomingPreview:true}),'');
+assert.equal(getOwnerUploadedDefaultArtwork({...c,id:'some-exact-alias',_tcgDexDetailId:'sm9-152a'}),'https://pokeroulette.co.uk/'''+rel+'''');
+'''
+            subprocess.run(['node','-e',script],check=True)
 if __name__=='__main__':unittest.main()

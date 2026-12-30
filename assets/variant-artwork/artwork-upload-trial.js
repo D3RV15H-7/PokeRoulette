@@ -12,13 +12,13 @@ const FIREBASE_CONFIG = {
 (() => {
   'use strict';
   const WIDTH=630,HEIGHT=880,MAX_BYTES=480000,MAX_FILE=20*1024*1024;
-  const validKey=k=>k==='reverseHolo'||k==='holo'||k==='other'||(/^v141:[A-Za-z0-9%_.!~*'()\-]+$/.test(k||'')&&k.length<600);
+  const validKey=k=>k==='standard'||k==='reverseHolo'||k==='holo'||k==='other'||(/^v141:[A-Za-z0-9%_.!~*'()\-]+$/.test(k||'')&&k.length<600);
   const QUEUE='artworkUploadQueue',ACTIVE_LIMIT=20, RECENT_LIMIT=50;
   let owner=null,db=null,config=null,uploads=new Map(),selected=null,prepared=null,previewUrl='',generation=0,accountGeneration=0;
   const byId=id=>document.getElementById(id),make=(tag,cls,txt)=>{let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
   const redraw=()=>{try{if(typeof renderIssues==='function')renderIssues();}catch(_){}};
   const eligible=(i,report)=>owner&&config?.enabled===true&&config?.queueEnabled===true&&report?.status==='ready'&&Number.isFinite(Date.parse(report.generatedAt))&&Date.now()-Date.parse(report.generatedAt)<48*3600000&&
-    i.kind==='missing-artwork'&&i.severity==='confirmed'&&i.isDefault===false&&['reverse','alternate'].includes(i.category)&&
+    i.kind==='missing-artwork'&&i.severity==='confirmed'&&typeof i.isDefault==='boolean'&&['base','reverse','alternate'].includes(i.category)&&
     /^[a-zA-Z0-9._%!?-]{1,100}$/.test(i.cardId||'')&&validKey(i.variantKey);
   const same=(i,sub)=>i.cardId===sub?.cardId&&i.variantKey===sub?.variantKey&&i.setId===sub?.setId;
   const issueKey=i=>String(i?.cardId||'').toLowerCase()+'\n'+String(i?.variantKey||'');
@@ -141,7 +141,8 @@ const FIREBASE_CONFIG = {
     if(!eligible(i,report)||blocked(i))return;
     generation++;revoke();prepared=null;selected={i:{...i},auditAt:report.generatedAt};
     byId('artworkTrialTitle').textContent=i.name+' · #'+i.number;
-    byId('artworkTrialIdentity').textContent=i.setName+' · '+i.label;
+    byId('artworkTrialIdentity').textContent=i.setName+' · '+i.label+
+      (String(i.cardId).toLowerCase()==='sm9-152a'?' · Oceania Championships participation print (no Staff, Champion or Top 8 overprint)':'');
     byId('artworkTrialFile').value='';byId('artworkTrialPreview').hidden=true;
     byId('artworkTrialPreview').removeAttribute('src');byId('artworkTrialRights').checked=false;
     byId('artworkTrialMessage').textContent='Select a full, straight card front. Clear white surrounds are removed and the card is sized automatically.';
@@ -170,7 +171,7 @@ const FIREBASE_CONFIG = {
     try {
       const res=await fetch('./data/catalogue-health-v1.json',{cache:'no-store'});if(!res.ok)throw Error('Could not refresh the catalogue check. Try again.');
       const report=await res.json(),old=selected.i;
-      const hits=report.issues.filter(i=>same(i,old)&&i.label===old.label&&i.number===old.number&&i.name===old.name&&i.category===old.category&&eligible(i,report));
+      const hits=report.issues.filter(i=>same(i,old)&&i.label===old.label&&i.number===old.number&&i.name===old.name&&i.category===old.category&&i.isDefault===old.isDefault&&eligible(i,report));
       if(hits.length!==1)throw Error('This version no longer has one confirmed artwork gap. Refresh the dashboard.');
       const i=hits[0],user=owner;
       if(seq!==generation||!user||!prepared||blocked(i)||!byId('artworkTrialRights').checked)throw Error('Upload selection changed. Try again.');
