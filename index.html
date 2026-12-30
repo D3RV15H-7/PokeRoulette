@@ -2504,6 +2504,9 @@ html.is-standalone body.has-active #pokeCard { --encounter-card-size: 112px; }
 .profile-value-row-price{color:#e2e8f0;font-size:.66rem;white-space:nowrap;text-align:right;}
 .profile-value-row-price small{display:block;font-size:.54rem;color:var(--sub);}
 .profile-value-large-preview{grid-column:1/-1;justify-self:center;width:min(184px,90%);aspect-ratio:2.5/3.5;border-radius:8px;}
+.profile-value-go-set{grid-column:1/-1;justify-self:center;margin:1px 0 5px;padding:5px 12px;min-height:28px;width:auto;max-width:90%;border:1px solid #475569;border-radius:7px;background:#243247;color:#dbeafe;font-size:.65rem;font-weight:650;line-height:1.2;cursor:pointer;touch-action:manipulation;}
+.profile-value-go-set:focus-visible{outline:2px solid #93c5fd;outline-offset:2px;}
+.profile-value-go-set:disabled{opacity:.55;cursor:default;}
 .profile-value-more{display:block;margin:.5rem auto .15rem;padding:6px 12px;border:1px solid #475569;border-radius:8px;background:#243247;color:#dbeafe;font-size:.65rem;cursor:pointer;}
 .profile-value-more[hidden]{display:none!important;}
 
@@ -19998,13 +20001,40 @@ function profileValueRowArtwork(entry){
   const card=entry.artworkCard;
   if(!card?.id||!card.name||!card.number)return null;
   const setId=card.setId||card.set?.id||String(card.id).replace(/-[^-]+$/,'');
-  return {...card,setId};
+  return {...card,setId,setName:card.setName||card.set?.name||entry.setName||''};
 }
 function closeProfileValuePreview(state){
   if(!state.preview)return;
-  const {button,large}=state.preview;
+  const {button,large,go}=state.preview;
   state.preview=null;
-  button.setAttribute('aria-expanded','false');large.remove();
+  button.setAttribute('aria-expanded','false');large.remove();go?.remove();
+}
+async function openProfileValuePreviewSet(state,preview,card){
+  // A dismissed preview (or a switch to another card) cancels an unresolved
+  // catalogue lookup. The same set router handles merged Classic collections.
+  const active=()=>profileValueListStates.get(state.list)===state&&state.preview===preview&&
+    state.details.open&&document.getElementById('accountModal')?.style.display==='flex';
+  if(!active()||preview.pending)return;
+  const go=preview.go;
+  preview.pending=true;go.disabled=true;go.setAttribute('aria-busy','true');
+  let viewRequestId=null;
+  try{
+    const sets=await fetchPhysicalTcgSets();
+    if(!active())return;
+    const set=findSetForPreviewCard(card,sets);
+    if(!set){showToast('Unable to find this set. Please try again.','warning');return;}
+    openedFromDexModal=false;
+    openModal('setsModal',true);
+    const opening=openTcgSet(set);
+    viewRequestId=setsViewRequestId;
+    await opening;
+    scrollToPreviewCardInSet(card,set,viewRequestId);
+  }catch(error){
+    if(active()||(viewRequestId!==null&&setsViewRequestId===viewRequestId))
+      showToast('Unable to open this set. Please try again.','warning');
+  }finally{
+    preview.pending=false;go.disabled=false;go.removeAttribute('aria-busy');
+  }
 }
 function toggleProfileValuePreview(state,row,button,card,title){
   if(profileValueListStates.get(state.list)!==state)return;
@@ -20015,7 +20045,11 @@ function toggleProfileValuePreview(state,row,button,card,title){
   large.setAttribute('aria-label','Minimise '+title+' artwork');
   const img=document.createElement('img');img.alt=title+' base card artwork';img.decoding='async';img.draggable=false;
   large.appendChild(img);row.appendChild(large);
-  button.setAttribute('aria-expanded','true');state.preview={button,large,cardId:row.dataset.cardId};
+  const go=document.createElement('button');go.type='button';go.className='profile-value-go-set';
+  go.textContent='Go to set';go.setAttribute('aria-label','Go to set for '+title);row.appendChild(go);
+  button.setAttribute('aria-expanded','true');
+  const preview={button,large,go,cardId:row.dataset.cardId,pending:false};state.preview=preview;
+  go.onclick=event=>{event.stopPropagation();void openProfileValuePreviewSet(state,preview,card);};
   large.onclick=()=>{closeProfileValuePreview(state);button.focus({preventScroll:true});};
   setIllustratorTileArtwork(img,card,'large');
 }
