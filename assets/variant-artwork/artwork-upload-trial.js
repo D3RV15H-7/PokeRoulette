@@ -43,6 +43,53 @@ const FIREBASE_CONFIG = {
     finally{URL.revokeObjectURL(url);}
   }
   const toBlob=(canvas,mime,q)=>new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('Image conversion failed')),mime,q));
+  // Remove only a uniform, near-white scanner surround or transparent
+  // margin at an outer edge. Analyse a bounded copy, preserve the source
+  // proportions and keep the crop conservative if the edge is ambiguous.
+  function whiteSurroundBounds(source,sw,sh) {
+    const ratio=Math.min(1,1100/Math.max(sw,sh)), aw=Math.max(1,Math.round(sw*ratio)),ah=Math.max(1,Math.round(sh*ratio));
+    const probe=document.createElement('canvas');probe.width=aw;probe.height=ah;
+    const p=probe.getContext('2d',{willReadFrequently:true,alpha:true});
+    p.drawImage(source,0,0,aw,ah);
+    const data=p.getImageData(0,0,aw,ah).data;
+    function blank(x,y){
+      const n=(y*aw+x)*4,r=data[n],g=data[n+1],b=data[n+2];
+      return data[n+3]<16 || (Math.min(r,g,b)>=242 && Math.max(r,g,b)-Math.min(r,g,b)<=14);
+    }
+    function edge(horizontal,reverse){
+      const span=horizontal?ah:aw, cross=horizontal?aw:ah;
+      const lo=Math.floor(cross*.12),hi=Math.ceil(cross*.88);
+      const cap=Math.min(span-1,Math.floor(span*.18));
+      let n=0;
+      while(n<cap){
+        const q=reverse?span-1-n:n;
+        let count=0;
+        for(let j=lo;j<hi;j++)if(horizontal?blank(j,q):blank(q,j))count++;
+        if(count/(hi-lo)<.92)break;
+        n++;
+      }
+      // If no transition to the card can be located within the bounded
+      // margin, leave that edge intact instead of cropping real card art.
+      return n>=cap?0:n;
+    }
+    const left=edge(false,false),right=edge(false,true),top=edge(true,false),bottom=edge(true,true);
+    const x=Math.floor(left*sw/aw),y=Math.floor(top*sh/ah);
+    const endX=Math.ceil((aw-right)*sw/aw),endY=Math.ceil((ah-bottom)*sh/ah);
+    const width=endX-x,height=endY-y;
+    const expected=WIDTH/HEIGHT,original=sw/sh,candidate=width/height;
+    if(width<100||height<140||candidate<.62||candidate>.83||
+      Math.abs(candidate-expected)>Math.abs(original-expected)+.025)
+      return {x:0,y:0,width:sw,height:sh,trimmed:false};
+    return {x,y,width,height,trimmed:x>0||y>0||endX<sw||endY<sh};
+  }
+  function clipRoundedCard(ctx,x,y,w,h){
+    const r=Math.min(w,h)*21/480;
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+    ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+    ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+    ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();ctx.clip();
+  }
   async function normalize(file){
     const source=await decode(file);
     try {
@@ -51,13 +98,17 @@ const FIREBASE_CONFIG = {
       if(sw<100||sh<140)throw Error('Please choose a clearer, larger card image.');
       const canvas=document.createElement('canvas');canvas.width=WIDTH;canvas.height=HEIGHT;
       const ctx=canvas.getContext('2d',{alpha:true});
-      // Keep every edge of the card. Fit the source without stretching or
-      // inventing any card artwork. Transparent padding keeps nonstandard
-      // aspect ratios within the normal portrait slot.
-      const scale=Math.min(WIDTH/sw,HEIGHT/sh);
-      const w=Math.round(sw*scale),h=Math.round(sh*scale);
+      // Crop a clearly separable scanner surround, not the physical
+      // border. Preserve proportions and use the same rounded silhouette
+      // as the normal viewer to remove outside white corner triangles.
+      const bounds=whiteSurroundBounds(source,sw,sh);
+      const scale=Math.min(WIDTH/bounds.width,HEIGHT/bounds.height);
+      const w=Math.round(bounds.width*scale),h=Math.round(bounds.height*scale);
+      const x=(WIDTH-w)/2,y=(HEIGHT-h)/2;
       ctx.clearRect(0,0,WIDTH,HEIGHT);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
-      ctx.drawImage(source,(WIDTH-w)/2,(HEIGHT-h)/2,w,h);
+      ctx.save();clipRoundedCard(ctx,x,y,w,h);
+      ctx.drawImage(source,bounds.x,bounds.y,bounds.width,bounds.height,x,y,w,h);
+      ctx.restore();
       let blob=await toBlob(canvas,'image/webp',.88);
       if(blob.type==='image/webp'){
         for(const q of [.82,.74,.65]){if(blob.size<=MAX_BYTES)break;blob=await toBlob(canvas,'image/webp',q);}
@@ -70,7 +121,7 @@ const FIREBASE_CONFIG = {
       if(!['image/webp','image/png','image/jpeg'].includes(blob.type)||blob.size>MAX_BYTES)throw Error('Could not safely reduce this image to a suitable file size.');
       const bytes=new Uint8Array(await blob.arrayBuffer()),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
       let s='';for(let n=0;n<bytes.length;n+=8192)s+=String.fromCharCode(...bytes.subarray(n,n+8192));
-      return {blob,mime:blob.type,base64:btoa(s),sha256:hash,width:WIDTH,height:HEIGHT,padded:w!==WIDTH||h!==HEIGHT};
+      return {blob,mime:blob.type,base64:btoa(s),sha256:hash,width:WIDTH,height:HEIGHT,padded:w!==WIDTH||h!==HEIGHT,trimmed:bounds.trimmed};
     } finally { source.close?.(); }
   }
   function revoke(){if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl='';}
@@ -82,7 +133,7 @@ const FIREBASE_CONFIG = {
     byId('artworkTrialIdentity').textContent=i.setName+' · '+i.label;
     byId('artworkTrialFile').value='';byId('artworkTrialPreview').hidden=true;
     byId('artworkTrialPreview').removeAttribute('src');byId('artworkTrialRights').checked=false;
-    byId('artworkTrialMessage').textContent='Select a full, straight card front. It will be sized automatically; no manual crop is required.';
+    byId('artworkTrialMessage').textContent='Select a full, straight card front. Clear white surrounds are removed and the card is sized automatically.';
     byId('artworkTrialSave').disabled=true;byId('artworkTrialCancel').disabled=false;byId('artworkTrialFile').disabled=false;
     byId('artworkTrialDialog').showModal();
   }
@@ -94,7 +145,7 @@ const FIREBASE_CONFIG = {
     try{const result=await normalize(file);if(seq!==generation||!selected)return;
       prepared=result;previewUrl=URL.createObjectURL(result.blob);
       byId('artworkTrialPreview').src=previewUrl;byId('artworkTrialPreview').hidden=false;
-      byId('artworkTrialMessage').textContent='✓ Automatically fitted to 630 × 880.'+(result.padded?' Original proportions and edges retained.':'');
+      byId('artworkTrialMessage').textContent='✓ Automatically fitted to 630 × 880.'+(result.trimmed?' White surround removed.':'')+(result.padded?' Original proportions retained.':'');
       byId('artworkTrialSave').disabled=!maySave();
     }catch(e){if(seq===generation)byId('artworkTrialMessage').textContent=e.message;}
   }
