@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Import one owner-approved, JPEG/PNG/WebP card front from an isolated Firebase
-Auth user and restricted Firestore document. No admin credential or user
-collection access. The only repo writes are an exact manifest entry and one
-normalized image; no replacement of existing artwork is allowed."""
+"""Import a bounded batch of owner-approved card fronts using restricted
+Firebase Auth. No admin credential or user collection access. Only exact new
+manifest entries and normalized image files may be committed."""
 from __future__ import annotations
 import base64, datetime as dt, hashlib, io, json, os, re, subprocess, sys
 import urllib.request, urllib.error, urllib.parse
@@ -17,7 +16,12 @@ STATUS_FIELDS={'message','publishedPath','publishedCommit'}
 UID_RE=re.compile(r'^[A-Za-z0-9_-]{1,128}$')
 CARD_RE=re.compile(r'^[A-Za-z0-9._%!?-]{1,100}$')
 KEY_RE=re.compile(r"^v141:[A-Za-z0-9%_.!~*'()\-]{1,595}$")
-DOC=f'https://firestore.googleapis.com/v1/projects/{PROJECT}/databases/(default)/documents/artworkUploadTrial'
+DOC_ROOT=f'https://firestore.googleapis.com/v1/projects/{PROJECT}/databases/(default)/documents'
+DOC=DOC_ROOT+'/artworkUploadTrial'
+QUEUE='artworkUploadQueue'
+BATCH_LIMIT=10
+DOC_NAME=f'projects/{PROJECT}/databases/(default)/documents/'
+QUEUE_ID_RE=re.compile(r'^[a-f0-9]{64}$')
 MEDIA={'image/webp':'WEBP','image/jpeg':'JPEG','image/png':'PNG'}
 class Rejected(ValueError):pass
 
@@ -64,12 +68,42 @@ def get_doc(name,token):
         if e.code==404:return None
         raise
 
+def queue_id(d):
+    return hashlib.sha256((d['cardId'].lower()+'\n'+d['variantKey']).encode('utf-8')).hexdigest()
+
+def queue_docs(token):
+    # A single-field status query needs no composite index. The maximum
+    # response size is bounded by BATCH_LIMIT * the per-document image limit.
+    query={'structuredQuery':{'from':[{'collectionId':QUEUE}],
+        'where':{'fieldFilter':{'field':{'fieldPath':'status'},'op':'IN','value':{'arrayValue':{
+            'values':[{'stringValue':'pending'},{'stringValue':'processing'}]}}}},
+        'limit':BATCH_LIMIT}}
+    result=request(DOC_ROOT+':runQuery','POST',query,token)
+    if not isinstance(result,list):raise RuntimeError('Unexpected queue response')
+    docs=[r['document'] for r in result if isinstance(r,dict) and 'document' in r]
+    if len(docs)>BATCH_LIMIT:raise RuntimeError('Queue response exceeded limit')
+    return docs
+
+def document_path(doc):
+    name=doc.get('name','')
+    if name==DOC_NAME+'artworkUploadTrial/submission':return 'artworkUploadTrial/submission'
+    prefix=DOC_NAME+QUEUE+'/'
+    if name.startswith(prefix) and QUEUE_ID_RE.fullmatch(name[len(prefix):]):
+        return QUEUE+'/'+name[len(prefix):]
+    raise RuntimeError('Unexpected upload document path')
+
 def patch_status(doc,token,status,message,path=None,commit=None):
+    destination=document_path(doc)
     values={'status':status,'message':message}
     if path:values['publishedPath']=path
     if commit:values['publishedCommit']=commit
-    query=urllib.parse.urlencode([('updateMask.fieldPaths',k) for k in values]+[('currentDocument.updateTime',doc['updateTime'])])
-    return request(DOC+'/submission?'+query,'PATCH',{'fields':{k:{'stringValue':v} for k,v in values.items()}},token)
+    mask=list(values)
+    # Once terminal, the queue retains exact metadata and its checksum,
+    # not the image bytes. This bounds Firestore storage and status reads.
+    if destination.startswith(QUEUE+'/') and status in ('published','rejected'):
+        mask.append('imageBase64')
+    query=urllib.parse.urlencode([('updateMask.fieldPaths',k) for k in mask]+[('currentDocument.updateTime',doc['updateTime'])])
+    return request(DOC_ROOT+'/'+destination+'?'+query,'PATCH',{'fields':{k:{'stringValue':v} for k,v in values.items()}},token)
 
 def exact_gap(report,d,now=None):
     now=now or dt.datetime.now(dt.timezone.utc)
@@ -145,6 +179,49 @@ def prepare_manifest(root,d,data):
 def git(root,*args,capture=False):
     return subprocess.run(['git','-C',str(root),*args],check=True,text=True,capture_output=capture).stdout.strip() if capture else subprocess.run(['git','-C',str(root),*args],check=True)
 
+def process_batch(root,docs,owner,token):
+    # A single checked report and a single fast-forward commit per batch.
+    # If GitHub publication fails, leave the claimed documents processing;
+    # on retry their exact existing manifest entry is accepted idempotently.
+    ready=[];paths=[];report=None
+    for doc in docs:
+        destination=document_path(doc)
+        d=unpack(doc)
+        if d.get('status') not in ('pending','processing'):continue
+        if d.get('ownerUid')!=owner:raise RuntimeError('Unexpected owner; not importing')
+        if d['status']=='pending':
+            doc=patch_status(doc,token,'processing','Checking exact version and image.')
+            d=unpack(doc)
+        try:
+            if destination.startswith(QUEUE+'/') and destination.split('/')[-1]!=queue_id(d):
+                raise Rejected('Exact upload identity does not match its queue record.')
+            data=validate(d,owner)
+            manifest=json.loads((root/'assets/variant-artwork/manifest.json').read_text())['byVariant']
+            existing=manifest.get(d['cardId'].lower()+':'+d['variantKey'])
+            if not (existing and existing.get('manualUpload') is True and existing.get('uploadSha256')==d['sha256']):
+                if report is None:report=request(SITE+'/data/catalogue-health-v1.json')
+                exact_gap(report,d)
+            rel,changed=prepare_manifest(root,d,data)
+            ready.append((doc,rel))
+            if changed:paths.append(rel)
+        except Rejected as e:
+            patch_status(doc,token,'rejected',str(e))
+            print('One artwork needs review. No replacement was published for that version.')
+    if not ready:return 0
+    if paths:
+        git(root,'add','--','assets/variant-artwork/manifest.json',*sorted(set(paths)))
+        git(root,'-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Publish approved owner artwork batch')
+        git(root,'push','origin','HEAD:main')
+    commit=git(root,'rev-parse','HEAD',capture=True)
+    for doc,rel in ready:
+        patch_status(doc,token,'published','Image saved; app publication pending or complete.',rel,commit)
+    print(f'{len(ready)} approved artwork(s) saved to the repository.')
+    # One app publication for the whole batch, not one per upload.
+    if os.environ.get('GITHUB_TOKEN'):
+        try:subprocess.run(['gh','workflow','run','daily-prices.yml','--ref','main'],check=True,timeout=30)
+        except Exception:print('Immediate publication request unavailable; next daily publication will include the images.')
+    return len(ready)
+
 def run():
     root=Path.cwd().resolve()
     owner=os.environ['ARTWORK_OWNER_UID']
@@ -154,40 +231,13 @@ def run():
     if not config:return
     conf=unpack(config)
     if conf.get('schemaVersion')!=1 or conf.get('enabled') is not True or conf.get('ownerUid')!=owner:return
-    doc=get_doc('submission',token)
-    if not doc:return
-    d=unpack(doc)
-    if d.get('status') not in ('pending','processing'):return
-    if d.get('ownerUid')!=owner:raise RuntimeError('Unexpected owner; not importing')
-    # Claim once with the server update-time precondition. A later retry of
-    # processing is safe if the Git push or status response is interrupted.
-    if d['status']=='pending':
-        doc=patch_status(doc,token,'processing','Checking exact version and image.')
-        d=unpack(doc)
-    try:
-        data=validate(d,owner)
-        manifest=json.loads((root/'assets/variant-artwork/manifest.json').read_text())['byVariant']
-        existing=manifest.get(d['cardId'].lower()+':'+d['variantKey'])
-        # On retry, accept only this identical, previously committed upload.
-        if not (existing and existing.get('manualUpload') is True and existing.get('uploadSha256')==d['sha256']):
-            exact_gap(request(SITE+'/data/catalogue-health-v1.json'),d)
-        rel,changed=prepare_manifest(root,d,data)
-    except Rejected as e:
-        patch_status(doc,token,'rejected',str(e));print('Artwork trial requires review. No repository changes published.');return
-    if changed:
-        git(root,'add','--','assets/variant-artwork/manifest.json',rel)
-        git(root,'-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-m','Publish approved owner artwork trial')
-        # Fast-forward push only. If a concurrent update wins, leave the
-        # submission processing for the next fresh retry. Never force-push.
-        git(root,'push','origin','HEAD:main')
-    commit=git(root,'rev-parse','HEAD',capture=True)
-    patch_status(doc,token,'published','Image saved; the app will refresh on its next publication.',rel,commit)
-    print('One approved artwork saved to the repository.')
-    # The regular scheduled workflow continues automatically. Request a
-    # publication now as well; workflow_dispatch can be triggered by GITHUB_TOKEN.
-    if os.environ.get('GITHUB_TOKEN'):
-        try:subprocess.run(['gh','workflow','run','daily-prices.yml','--ref','main'],check=True,timeout=30)
-        except Exception:print('Immediate publication request unavailable; next daily publication will include the image.')
+    # Old trial remains readable for compatibility. Its published record
+    # is untouched. Queue use is independently enabled by the administrator.
+    docs=[]
+    legacy=get_doc('submission',token)
+    if legacy and unpack(legacy).get('status') in ('pending','processing'):docs.append(legacy)
+    if conf.get('queueEnabled') is True:docs.extend(queue_docs(token))
+    process_batch(root,docs,owner,token)
 
 if __name__=='__main__':
     try:run()

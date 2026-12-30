@@ -25178,29 +25178,28 @@ function openTcgZoom(index, fromModal = false, source = null, visibleIndices = n
 }
 
 function getCardEbaySearchUrl(card, qualifiers = []) {
-  const name = String(card?.name || '').trim();
+  // The search follows the card and its displayed set, not the active tab,
+  // a marketplace bucket, or the printing currently selected in the carousel.
+  const name = String(typeof getCardDisplayTitle === 'function' ? getCardDisplayTitle(card) : card?.name || '').trim();
   if (!name) return '';
-  const setName = String(card.setName || card.set?.name || '').trim();
+  const setName = String((typeof collectorDisplaySetName === 'function' && collectorDisplaySetName(card)) ||
+    card?.setName || card?.set?.name || (typeof resolveSetName === 'function' && resolveSetName(card?.set,card?.id)) || '').trim();
   const number = getCardDisplayNumber(card);
-  const query = [name, setName, number !== '?' ? `#${number}` : '', ...qualifiers].filter(Boolean).join(' ').replace(/\s+/g, ' ');
+  const query = [setName, name, number !== '?' ? number : '', ...qualifiers].filter(Boolean).join(' ').replace(/\s+/g, ' ');
   const url = new URL('https://www.ebay.co.uk/sch/i.html');
   url.searchParams.set('_nkw', query);
   return url.href;
 }
-// Use concrete distinguishing keywords, not the full UI label (which may
-// contain explanatory text such as "Stamp (Expansion Card)").
+// Search the exact text that the user sees on the specific variant row.
+// Strip presentation punctuation (including eBay's grouping syntax), but
+// retain every distinguishing word: foil, stamp, edition, deck, event, etc.
+// Plain Standard is not an extra printing and sellers often omit that word.
 function getEbayPrintingTerms(option) {
-  const p = option.printing || decodeNamedVariantKey(option.key);
-  const label = String(option.label || '');
-  const terms = [];
-  if (p?.type === 'reverse' || option.key === 'reverseHolo' || /\breverse\b/i.test(label)) terms.push('reverse');
-  else if (/\bnon[ -]?holo\b/i.test(label) || (option.key !== 'standard' && p?.type === 'normal' && !p.stamp?.length))
-    terms.push('("non holo","non-holo",nonholo)');
-  else if (option.key !== 'standard' && !p?.stamp?.length && !p?.foil && !p?.subtype && (p?.type === 'holo' || /\bholo\b/i.test(label))) terms.push('holo');
-  for (const variant of [p?.foil, p?.subtype, ...(p?.stamp || []).filter(stamp => stamp !== 'set-logo')]) {
-    if (variant) terms.push(variantDisplayName(variant).replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g,' ').trim().toLowerCase());
-  }
-  return [...new Set(terms.filter(Boolean))];
+  const label = String(option?.label || '').trim();
+  if (!label || /^standard$/i.test(label)) return [];
+  const keywords = label.replace(/[()\[\]·|/]/g, ' ').replace(/[–—]/g, ' ')
+    .replace(/\s+-\s+/g, ' ').replace(/["?]/g, '').replace(/\s+/g, ' ').trim();
+  return keywords ? [keywords] : [];
 }
 function getZoomVariantEbayMarkup(card, option, terms, kind) {
   const url = getCardEbaySearchUrl(card, terms);
@@ -25218,25 +25217,13 @@ function getZoomEbayLinksByVariant(card, options) {
   const printings = options.filter(option => option.key !== 'other');
   const base = printings.find(option => option.primary) || printings.find(option => option.key === 'standard') || printings[0];
   if (!base) return new Map();
-  if (printings.length === 1) return new Map([[base.key,getZoomVariantEbayMarkup(card,base,[],getSetVariantCategory(card,base.key,base.label,options))]]);
-  const termsByOption = new Map(printings.map(option => [option, getEbayPrintingTerms(option)]));
-  // The green search stays broad unless a sibling provides a specific
-  // differentiator. For example a plain card excludes only its known Reverse.
-  // eBay searches are still listing-keyword matches, not verified SKU results.
-  const baseTerms = termsByOption.get(base);
-  const exclusions = new Set();
-  for (const option of printings) {
-    if (option === base) continue;
-    for (const term of termsByOption.get(option)) {
-      if (baseTerms.includes(term)) continue;
-      if (term.startsWith('(')) { exclusions.add('-"non holo"'); exclusions.add('-nonholo'); }
-      else exclusions.add(term.includes(' ') ? '-"' + term + '"' : '-' + term);
-    }
-  }
-  return new Map([base, ...printings.filter(option => option !== base)].map(option => {
-    const terms = option === base ? [...baseTerms, ...exclusions] : termsByOption.get(option);
-    return [option.key,getZoomVariantEbayMarkup(card, option, terms, option === base ? 'base' :
-      getSetVariantCategory(card, option.key, option.label, options))];
+  // Use the final displayed wording even for one-row cards and for base
+  // promos with intrinsic stamps. Never add exclusions from siblings.
+  return new Map([base, ...printings.filter(option => option!==base)].map(option => {
+    const label = getSetVariantDisplayLabel(card, option, options);
+    const display = {...option,label};
+    return [option.key,getZoomVariantEbayMarkup(card,display,getEbayPrintingTerms(display),
+      option===base ? 'base' : getSetVariantCategory(card,option.key,option.label,options))];
   }));
 }
 // This is a reference to the exact numbered card held in the independent

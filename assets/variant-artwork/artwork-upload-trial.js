@@ -6,32 +6,43 @@ const FIREBASE_CONFIG = {
   messagingSenderId: "514395694013",
   appId: "1:514395694013:web:6250bd0a49674a45af28d4"
 };
-/* PokéRoulette one-artwork pilot. The Firebase web config is public by design;
+/* PokéRoulette owner-only artwork queue. The Firebase web config is public by design;
    access is enforced by Firestore rules, not by this display check.
    No GitHub credentials, account secrets or original photos leave this page. */
 (() => {
   'use strict';
   const WIDTH=630,HEIGHT=880,MAX_BYTES=480000,MAX_FILE=20*1024*1024;
   const validKey=k=>k==='reverseHolo'||k==='holo'||k==='other'||(/^v141:[A-Za-z0-9%_.!~*'()\-]+$/.test(k||'')&&k.length<600);
-  let owner=null,db=null,config=null,submission=null,selected=null,prepared=null,previewUrl='',generation=0;
+  const QUEUE='artworkUploadQueue',ACTIVE_LIMIT=20, RECENT_LIMIT=50;
+  let owner=null,db=null,config=null,uploads=new Map(),selected=null,prepared=null,previewUrl='',generation=0,accountGeneration=0;
   const byId=id=>document.getElementById(id),make=(tag,cls,txt)=>{let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
   const redraw=()=>{try{if(typeof renderIssues==='function')renderIssues();}catch(_){}};
-  const eligible=(i,report)=>owner&&config?.enabled===true&&report?.status==='ready'&&Number.isFinite(Date.parse(report.generatedAt))&&Date.now()-Date.parse(report.generatedAt)<48*3600000&&
+  const eligible=(i,report)=>owner&&config?.enabled===true&&config?.queueEnabled===true&&report?.status==='ready'&&Number.isFinite(Date.parse(report.generatedAt))&&Date.now()-Date.parse(report.generatedAt)<48*3600000&&
     i.kind==='missing-artwork'&&i.severity==='confirmed'&&i.isDefault===false&&['reverse','alternate'].includes(i.category)&&
     /^[a-zA-Z0-9._%!?-]{1,100}$/.test(i.cardId||'')&&validKey(i.variantKey);
   const same=(i,sub)=>i.cardId===sub?.cardId&&i.variantKey===sub?.variantKey&&i.setId===sub?.setId;
-  const statusText=s=>s?.status==='published'?'Saved to repository · app update pending or complete':s?.status==='rejected'?'Upload needs review':s?.status==='processing'?'Publishing artwork…':'Artwork queued for publishing';
+  const issueKey=i=>String(i?.cardId||'').toLowerCase()+'\n'+String(i?.variantKey||'');
+  const queueId=async i=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(issueKey(i)))),n=>n.toString(16).padStart(2,'0')).join('');
+  const active=s=>s?.status==='pending'||s?.status==='processing';
+  const activeCount=()=>[...uploads.values()].filter(active).length;
+  const blocked=i=>{const s=uploads.get(issueKey(i));return (s&&s.status!=='rejected')||activeCount()>=ACTIVE_LIMIT;};
+  const statusText=s=>s?.status==='published'?'Saved to repository':s?.status==='rejected'?'Retry Artwork':s?.status==='processing'?'Publishing artwork…':'Artwork queued';
   function updateBanner(){
     const banner=byId('artworkTrialBanner');if(!banner)return;
     banner.hidden=!owner;
-    if(owner)banner.textContent=submission?statusText(submission)+(submission.message?' · '+submission.message:''):'Artwork trial enabled · 1 upload available';
+    if(owner){
+      const values=[...uploads.values()];
+      const pending=values.filter(active).length,saved=values.filter(s=>s.status==='published').length,rejected=values.filter(s=>s.status==='rejected').length;
+      banner.textContent='Artwork uploads enabled · '+pending+' queued · '+saved+' saved'+(rejected?' · '+rejected+' need review':'')+(pending>=ACTIVE_LIMIT?' · Queue full; wait for publishing.':'');
+    }
     redraw();
   }
   function mount(article,i,report){
     if(!eligible(i,report))return;
-    const button=make('button','artwork-add',submission?(same(i,submission)?statusText(submission):'Trial slot used'):'+ Add Artwork');
-    button.type='button';button.disabled=!!submission;
-    button.setAttribute('aria-label',submission?button.textContent:'Add Artwork for '+i.name+' '+i.label);
+    const sub=uploads.get(issueKey(i)),button=make('button','artwork-add',sub?statusText(sub):activeCount()>=ACTIVE_LIMIT?'Queue full':'+ Add Artwork');
+    button.type='button';button.disabled=!!blocked(i);
+    button.setAttribute('aria-label',button.disabled?button.textContent:(sub?'Retry Artwork for ':'Add Artwork for ')+i.name+' '+i.label);
+    if(sub?.message)button.title=sub.message;
     button.addEventListener('click',()=>open(i,report));article.append(button);
   }
   async function decode(file){
@@ -127,7 +138,7 @@ const FIREBASE_CONFIG = {
   function revoke(){if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl='';}
   function close(){generation++;revoke();prepared=null;selected=null;byId('artworkTrialDialog').close();}
   function open(i,report){
-    if(!eligible(i,report)||submission)return;
+    if(!eligible(i,report)||blocked(i))return;
     generation++;revoke();prepared=null;selected={i:{...i},auditAt:report.generatedAt};
     byId('artworkTrialTitle').textContent=i.name+' · #'+i.number;
     byId('artworkTrialIdentity').textContent=i.setName+' · '+i.label;
@@ -137,7 +148,7 @@ const FIREBASE_CONFIG = {
     byId('artworkTrialSave').disabled=true;byId('artworkTrialCancel').disabled=false;byId('artworkTrialFile').disabled=false;
     byId('artworkTrialDialog').showModal();
   }
-  const maySave=()=>!!(owner&&selected&&prepared&&!submission&&byId('artworkTrialRights').checked);
+  const maySave=()=>!!(owner&&selected&&prepared&&!blocked(selected.i)&&byId('artworkTrialRights').checked);
   async function fileChanged(){
     if(!selected)return;const seq=++generation;revoke();prepared=null;byId('artworkTrialPreview').hidden=true;
     byId('artworkTrialSave').disabled=true;const file=byId('artworkTrialFile').files[0];if(!file)return;
@@ -162,17 +173,23 @@ const FIREBASE_CONFIG = {
       const hits=report.issues.filter(i=>same(i,old)&&i.label===old.label&&i.number===old.number&&i.name===old.name&&i.category===old.category&&eligible(i,report));
       if(hits.length!==1)throw Error('This version no longer has one confirmed artwork gap. Refresh the dashboard.');
       const i=hits[0],user=owner;
-      if(seq!==generation||!user||!prepared||submission||!byId('artworkTrialRights').checked)throw Error('Upload selection changed. Try again.');
+      if(seq!==generation||!user||!prepared||blocked(i)||!byId('artworkTrialRights').checked)throw Error('Upload selection changed. Try again.');
       const payload={schemaVersion:1,status:'pending',ownerUid:user.uid,
         setId:i.setId,cardId:i.cardId,number:String(i.number),name:i.name,label:i.label,category:i.category,
         variantKey:i.variantKey,auditAt:report.generatedAt,mime:prepared.mime,imageBase64:prepared.base64,sha256:prepared.sha256,
         width:WIDTH,height:HEIGHT,rightsConfirmed:true,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
       byId('artworkTrialMessage').textContent='Saving the artwork securely…';
-      const ref=db.collection('artworkUploadTrial').doc('submission');
-      // The Firestore Rules allow create only, and only for the owner;
-      // transactions additionally guard against double taps / another device.
-      await db.runTransaction(async tx=>{const current=await tx.get(ref);if(current.exists)throw Error('The one-image trial is already used.');tx.set(ref,payload);});
-      submission=payload;updateBanner();close();
+      const id=await queueId(i),ref=db.collection(QUEUE).doc(id);
+      // Deterministic per-printing document IDs prevent duplicate submissions
+      // from different tabs or devices. Only a rejected exact version may
+      // be replaced; pending, processing and published rows are immutable.
+      await db.runTransaction(async tx=>{
+        const current=await tx.get(ref);
+        if(current.exists&&(!same(i,current.data())||current.data().status!=='rejected'))
+          throw Error('This exact version already has an upload.');
+        tx.set(ref,payload);
+      });
+      uploads.set(issueKey(i),payload);updateBanner();close();
     }catch(e){
       byId('artworkTrialMessage').textContent=e.code==='permission-denied'?'Upload is not enabled for this account. Check the one-time security setup.':e.message||'Upload failed. Try again.';
       save.disabled=!maySave();file.disabled=false;cancel.disabled=false;
@@ -192,14 +209,24 @@ const FIREBASE_CONFIG = {
     if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
     const auth=firebase.auth();db=firebase.firestore();
     async function checkAccount(user){
-      owner=null;config=null;submission=null;if(byId("artworkTrialDialog").open)close();updateBanner();
+      const seq=++accountGeneration;
+      owner=null;config=null;uploads=new Map();if(byId("artworkTrialDialog").open)close();updateBanner();
       if(!user)return;
       try{
         const c=await db.collection('artworkUploadTrial').doc('config').get({source:'server'});
-        const conf=c.data();if(!c.exists||conf?.schemaVersion!==1||conf?.enabled!==true||conf?.ownerUid!==user.uid)return;
-        const s=await db.collection('artworkUploadTrial').doc('submission').get({source:'server'});
-        if(auth.currentUser?.uid!==user.uid)return;
-        owner=user;config=conf;submission=s.exists?s.data():null;updateBanner();
+        const conf=c.data();if(!c.exists||conf?.schemaVersion!==1||conf?.enabled!==true||conf?.queueEnabled!==true||conf?.ownerUid!==user.uid)return;
+        const queue=db.collection(QUEUE);
+        // Keep active rows even if a large number have previously published.
+        // Terminal records no longer store image data, so recent history is lightweight.
+        const [recent,waiting]=await Promise.all([
+          queue.orderBy('createdAt','desc').limit(RECENT_LIMIT).get({source:'server'}),
+          queue.where('status','in',['pending','processing']).limit(ACTIVE_LIMIT+1).get({source:'server'})
+        ]);
+        if(seq!==accountGeneration||auth.currentUser?.uid!==user.uid)return;
+        for(const snap of [...recent.docs,...waiting.docs]){
+          const sub=snap.data();if(sub.ownerUid===user.uid)uploads.set(issueKey(sub),sub);
+        }
+        owner=user;config=conf;updateBanner();
       }catch(_){/* fail closed; other dashboard features remain read-only */}
     }
     auth.onAuthStateChanged(checkAccount);

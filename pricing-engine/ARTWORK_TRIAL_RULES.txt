@@ -46,3 +46,66 @@ match /artworkUploadTrial/{docId} {
     && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','message','publishedPath','publishedCommit']);
   allow delete: if false;
 }
+
+// Multi-upload queue: append this match beside the trial block. Only the
+// existing owner and restricted importer can read these documents.
+match /artworkUploadQueue/{uploadId} {
+  function isOwner() {
+    return request.auth != null && request.auth.uid == "OWNER_UID";
+  }
+  function isImporter() {
+    return request.auth != null && request.auth.uid == "IMPORTER_UID";
+  }
+  function queueEnabled() {
+    let config = get(/databases/$(database)/documents/artworkUploadTrial/config).data;
+    return config.enabled == true && config.queueEnabled == true && config.ownerUid == request.auth.uid;
+  }
+  function validUpload() {
+    let d = request.resource.data;
+    return d.keys().hasAll(['schemaVersion','status','ownerUid','setId','cardId','number',
+        'name','label','category','variantKey','auditAt','mime','imageBase64','sha256',
+        'width','height','rightsConfirmed','createdAt'])
+      && d.keys().hasOnly(['schemaVersion','status','ownerUid','setId','cardId','number',
+        'name','label','category','variantKey','auditAt','mime','imageBase64','sha256',
+        'width','height','rightsConfirmed','createdAt'])
+      && d.schemaVersion == 1 && d.status == 'pending'
+      && d.ownerUid == request.auth.uid
+      && d.setId is string && d.setId.size() <= 100
+      && d.cardId is string && d.cardId.size() <= 100
+      && d.number is string && d.number.size() <= 40
+      && d.name is string && d.name.size() <= 160
+      && d.label is string && d.label.size() <= 180
+      && d.category in ['reverse','alternate']
+      && d.variantKey is string && d.variantKey.size() <= 600
+      && d.auditAt is string && d.auditAt.size() <= 80
+      && d.mime in ['image/webp','image/jpeg','image/png']
+      && d.imageBase64 is string && d.imageBase64.size() <= 640000
+      && d.sha256 is string && d.sha256.matches('^[a-f0-9]{64}$')
+      && d.width == 630 && d.height == 880
+      && d.rightsConfirmed == true && d.createdAt == request.time;
+  }
+  function exactDocument() {
+    return uploadId.matches('^[a-f0-9]{64}$');
+  }
+  function samePrinting() {
+    return request.resource.data.cardId == resource.data.cardId
+      && request.resource.data.setId == resource.data.setId
+      && request.resource.data.variantKey == resource.data.variantKey;
+  }
+  function importerTransition() {
+    let d = request.resource.data;
+    return resource.data.status in ['pending','processing']
+      && d.status in ['processing','published','rejected']
+      && (d.status == 'processing'
+          ? d.imageBase64 == resource.data.imageBase64
+          : !d.keys().hasAny(['imageBase64']))
+      && d.diff(resource.data).affectedKeys().hasOnly(['status','message','publishedPath','publishedCommit','imageBase64']);
+  }
+  allow get, list: if isOwner() || isImporter();
+  allow create: if exactDocument() && isOwner() && queueEnabled() && validUpload();
+  allow update: if exactDocument() && (
+    (isImporter() && importerTransition()) ||
+    (isOwner() && queueEnabled() && resource.data.status == 'rejected' && samePrinting() && validUpload())
+  );
+  allow delete: if false;
+}

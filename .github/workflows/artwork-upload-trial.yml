@@ -2,7 +2,7 @@ name: Import owner artwork trial
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '8,23,38,53 * * * *'
 permissions:
   contents: read
 concurrency:
@@ -12,7 +12,7 @@ jobs:
   import:
     if: github.ref == 'refs/heads/main' && vars.ARTWORK_TRIAL_ENABLED == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     permissions:
       contents: write
       actions: write
@@ -25,7 +25,7 @@ jobs:
           python-version: '3.12'
       - name: Install image validation dependency
         run: python -m pip install --disable-pip-version-check Pillow==13.0.0
-      - name: Import one confirmed image
+      - name: Import confirmed artwork batch
         env:
           ARTWORK_OWNER_UID: ${{ secrets.ARTWORK_OWNER_UID }}
           ARTWORK_IMPORTER_UID: ${{ secrets.ARTWORK_IMPORTER_UID }}
