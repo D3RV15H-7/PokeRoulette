@@ -1,0 +1,48 @@
+// Merge this match block INSIDE the existing Firestore
+// match /databases/{database}/documents { ... } block. Do not replace the
+// existing user collection rules. Rules are OR-combined: there must be no
+// broader permissive wildcard granting access to artworkUploadTrial.
+// Replace OWNER_UID and IMPORTER_UID with their exact Firebase Auth UIDs.
+// The Firebase console administrator creates the separate config document.
+match /artworkUploadTrial/{docId} {
+  function isOwner() {
+    return request.auth != null && request.auth.uid == "OWNER_UID";
+  }
+  function isImporter() {
+    return request.auth != null && request.auth.uid == "IMPORTER_UID";
+  }
+  function validUpload() {
+    let d = request.resource.data;
+    return d.keys().hasAll(['schemaVersion','status','ownerUid','setId','cardId','number',
+        'name','label','category','variantKey','auditAt','mime','imageBase64','sha256',
+        'width','height','rightsConfirmed','createdAt'])
+      && d.keys().hasOnly(['schemaVersion','status','ownerUid','setId','cardId','number',
+        'name','label','category','variantKey','auditAt','mime','imageBase64','sha256',
+        'width','height','rightsConfirmed','createdAt'])
+      && d.schemaVersion == 1 && d.status == 'pending'
+      && d.ownerUid == request.auth.uid
+      && d.setId is string && d.setId.size() <= 100
+      && d.cardId is string && d.cardId.size() <= 100
+      && d.number is string && d.number.size() <= 40
+      && d.name is string && d.name.size() <= 160
+      && d.label is string && d.label.size() <= 180
+      && d.category in ['reverse','alternate']
+      && d.variantKey is string && d.variantKey.size() <= 600
+      && d.auditAt is string && d.auditAt.size() <= 80
+      && d.mime in ['image/webp','image/jpeg','image/png']
+      && d.imageBase64 is string && d.imageBase64.size() <= 640000
+      && d.sha256 is string && d.sha256.matches('^[a-f0-9]{64}$')
+      && d.width == 630 && d.height == 880
+      && d.rightsConfirmed == true && d.createdAt == request.time;
+  }
+  allow get: if docId in ['config','submission'] && (isOwner() || isImporter());
+  allow list: if false;
+  allow create: if docId == 'submission' && isOwner() && validUpload()
+    && get(/databases/$(database)/documents/artworkUploadTrial/config).data.enabled == true
+    && get(/databases/$(database)/documents/artworkUploadTrial/config).data.ownerUid == request.auth.uid;
+  allow update: if docId == 'submission' && isImporter()
+    && resource.data.status in ['pending','processing']
+    && request.resource.data.status in ['processing','published','rejected']
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','message','publishedPath','publishedCommit']);
+  allow delete: if false;
+}

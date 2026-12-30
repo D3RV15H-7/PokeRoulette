@@ -274,7 +274,7 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
     assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=55', document.baseURI), {
-      signal:controller.signal, credentials:'same-origin'
+      signal:controller.signal, credentials:'same-origin', cache:'no-store'
     }).then(response => {
       if (!response.ok) throw new Error('Artwork index unavailable');
       return response.json();
@@ -500,6 +500,15 @@
   // A manifest row, foil name, or unavailable row alone isn't a usable image.
   async function alternateArtworkUrl({card,options}, option) {
     const {key} = option;
+    // A single owner-approved upload is keyed by the exact displayed card
+    // and variant, not its generic foil label or an unrelated artwork ID.
+    const manifest = await artworkManifest();
+    const uploaded = manifest[String(card.id).toLowerCase()+':'+key];
+    if(uploaded?.manualUpload===true && uploaded?.cardId===String(card.id).toLowerCase() &&
+        uploaded?.variantKey===key) {
+      const exact = approvedImageUrl(uploaded.image);
+      if(exact && /^assets\/variant-artwork\/scans\/manual_[a-z0-9_-]+\.webp$/.test(uploaded.image))return exact;
+    }
     const reviewedW = typeof getReviewedWStampPromo === 'function' && getReviewedWStampPromo(card);
     const jungle = typeof getReviewedJungleArtworkVariant === 'function' && getReviewedJungleArtworkVariant(card);
     const lookupId = reviewedW && key === namedVariantKey(wStampPrinting()) ? reviewedW[0]+'-'+reviewedW[2] :
@@ -565,7 +574,6 @@
       return new URL('images/card-variants/fossil-zapdos-15-corrected-foil.svg?v=2', document.baseURI).href;
     }
     if (fossilScan) return approvedImageUrl(fossilScan.image);
-    const manifest = await artworkManifest();
     const fallback = Object.hasOwn(manifest,lookupKey) ? manifest[lookupKey] : null;
     const verified = approvedImageUrl(fallback?.image);
     if (verified) return verified;
@@ -832,3 +840,4 @@
     artworkForMagnifier: () => panel?.querySelector('.variant-artwork-content img') || defaultImageFor(front())
   };
 })();
+
