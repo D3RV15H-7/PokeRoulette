@@ -12203,6 +12203,38 @@
     "sm3-18a:v141:%5B%22holo%22%2C%22sequin%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
       "image": "https://img.cardcorpus.com/s1/960/f94048de6e8d95267da3b5d1894ecc18.avif",
       "reference": "https://pokemon.cardcorpus.com/v1/sets/english/burning-shadows.json"
+    },
+    "xy7-15:reverseHolo": {
+      "image": "assets/variant-artwork/scans/manual_xy7-15_5372b7387eaeee22d67d1bc0.webp",
+      "reference": "Owner-submitted card front (permission confirmed)",
+      "manualUpload": true,
+      "cardId": "xy7-15",
+      "variantKey": "reverseHolo",
+      "uploadSha256": "ec5b33c978174849ebb3b1ed602d2f4c28060d7cd0d809e40b7bf099e72cb3b7"
+    },
+    "xy7-18:reverseHolo": {
+      "image": "assets/variant-artwork/scans/manual_xy7-18_620d5c9d7f8b640b58bb1b54.webp",
+      "reference": "Owner-submitted card front (permission confirmed)",
+      "manualUpload": true,
+      "cardId": "xy7-18",
+      "variantKey": "reverseHolo",
+      "uploadSha256": "ace61a956dc7debc07721d0acfedf9fd5cb0b79fadce131e8e753ea5c3c71250"
+    },
+    "xy7-21:reverseHolo": {
+      "image": "assets/variant-artwork/scans/manual_xy7-21_9a073326ecfb0a16e7af25ee.webp",
+      "reference": "Owner-submitted card front (permission confirmed)",
+      "manualUpload": true,
+      "cardId": "xy7-21",
+      "variantKey": "reverseHolo",
+      "uploadSha256": "227be0d89852e89ec575e0656f73636a1e39cec584831b4dc048d23d49a45818"
+    },
+    "xy7-11:reverseHolo": {
+      "image": "assets/variant-artwork/scans/manual_xy7-11_ccf885fa329b10b76e3896f0.webp",
+      "reference": "Owner-submitted card front (permission confirmed)",
+      "manualUpload": true,
+      "cardId": "xy7-11",
+      "variantKey": "reverseHolo",
+      "uploadSha256": "655e1db4e963a5e544e603a36b8fd02de983d1737762dddf01c027daba048022"
     }
   }
 }
