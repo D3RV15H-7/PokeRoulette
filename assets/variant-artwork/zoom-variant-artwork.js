@@ -304,6 +304,8 @@
     // Only visually verified catalogue fronts for exact promo printings.
     if (typeof value === 'string' &&
         /^https:\/\/tcgplayer-cdn\.tcgplayer\.com\/product\/(?:163858|126198|716202|92415|92416|93183|123630|174489|232764|232767|475984|475992|476009|476015|489300|489306|278705|246275|268709|168212|168213|168246|168247|219066|219067|219106|219107|140165|161463|161464|161465|161466|190940|188320|188321|188322|123183|123185|123187|126176|236076|189838|138127)_in_1000x1000\.jpg$/.test(value)) return value;
+    // Verified SVE #005 Poké Ball Reverse: exact TCGplayer product 562157.
+    if(value==='https://tcgplayer-cdn.tcgplayer.com/product/562157_400w.jpg')return value;
     // Exact BLK 034 left/right Play! Pokémon prize pack fronts.
     if (typeof value==='string' && /^https:\/\/tcgplayer-cdn\.tcgplayer\.com\/product\/(?:671743|704471)_400w\.jpg$/.test(value)) return value;
     // Four exact MEE 30th Celebration deck-stamped English fronts.
@@ -577,6 +579,14 @@
     const lookupKey = String(lookupId).toLowerCase() + ':' + key;
     const jungleEdition = typeof getReviewedJungleEditionPair === 'function' && getReviewedJungleEditionPair(card);
     const p = option.printing || decodeNamedVariantKey(key);
+    // TCGplayer's exact Poké Ball Reverse product shows the physical pattern;
+    // CardCorpus's reverse entry for #005 points back to its non-holo front.
+    const sveNumber=typeof getScarletVioletEnergyVariantNumber==='function'&&getScarletVioletEnergyVariantNumber(card);
+    if(sveNumber===5 && [card.id,card._tcgDexDetailId].some(id=>/^sve-0*5$/i.test(String(id||''))) &&
+        /^(?:basic )?psychic energy$/i.test(String(card.name||'').trim()) &&
+        (!card.language||/^en(?:glish|[-_]|$)/i.test(card.language)) &&
+        p?.type==='reverse'&&p.foil==='pokeball'&&p.size==='standard'&&!p.subtype&&!p.stamp?.length)
+      return approvedImageUrl('https://tcgplayer-cdn.tcgplayer.com/product/562157_400w.jpg');
     if(typeof isReviewedPoffinCard==='function'&&isReviewedPoffinCard(card)){
       let hash='';
       if(key==='reverseHolo')hash='e9eae506c8fdb785d407662749f39802';

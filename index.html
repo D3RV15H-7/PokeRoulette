@@ -12004,6 +12004,39 @@ function getVintageCatalogueCards(setId) {
 // Known asset paths also repair catalogues saved by the old fallback bug.
 const TCG_SET_LOGO_PATHS = Object.freeze({"base1":"base/base1","base2":"base/base2","basep":"base/basep","base3":"base/base3","base4":"base/base4","base5":"base/base5","gym1":"gym/gym1","gym2":"gym/gym2","neo1":"neo/neo1","neo2":"neo/neo2","si1":"neo/si1","neo3":"neo/neo3","neo4":"neo/neo4","lc":"lc/lc","ecard1":"ecard/ecard1","ecard2":"ecard/ecard2","ecard3":"ecard/ecard3","ex1":"ex/ex1","ex2":"ex/ex2","np":"pop/np","ex3":"ex/ex3","ex4":"ex/ex4","ex5":"ex/ex5","ex6":"ex/ex6","pop1":"pop/pop1","ex7":"ex/ex7","ex8":"ex/ex8","ex9":"ex/ex9","pop2":"pop/pop2","ex10":"ex/ex10","ex11":"ex/ex11","ex12":"ex/ex12","pop3":"pop/pop3","ex13":"ex/ex13","pop4":"pop/pop4","ex14":"ex/ex14","ex15":"ex/ex15","ex16":"ex/ex16","pop5":"pop/pop5","dpp":"dp/dpp","dp1":"dp/dp1","dp2":"dp/dp2","pop6":"pop/pop6","dp3":"dp/dp3","dp4":"dp/dp4","pop7":"pop/pop7","dp5":"dp/dp5","dp6":"dp/dp6","pop8":"pop/pop8","dp7":"dp/dp7","pl1":"pl/pl1","pop9":"pop/pop9","pl2":"pl/pl2","pl3":"pl/pl3","pl4":"pl/pl4","ru1":"pl/ru1","hgss1":"hgss/hgss1","hgssp":"hgss/hgssp","hgss2":"hgss/hgss2","hgss3":"hgss/hgss3","hgss4":"hgss/hgss4","col1":"col/col1","bw1":"bw/bw1","bwp":"bw/bwp","bw2":"bw/bw2","bw3":"bw/bw3","bw4":"bw/bw4","bw5":"bw/bw5","bw6":"bw/bw6","dv1":"bw/dv1","bw7":"bw/bw7","bw8":"bw/bw8","bw9":"bw/bw9","bw10":"bw/bw10","xyp":"xy/xyp","bw11":"bw/bw11","xy0":"xy/xy0","xy1":"xy/xy1","xy2":"xy/xy2","xy3":"xy/xy3","xy4":"xy/xy4","xy5":"xy/xy5","dc1":"xy/dc1","xy6":"xy/xy6","xy7":"xy/xy7","xy8":"xy/xy8","xy9":"xy/xy9","g1":"xy/g1","xy10":"xy/xy10","xy11":"xy/xy11","xy12":"xy/xy12","sm1":"sm/sm1","smp":"sm/smp","sm2":"sm/sm2","sm3":"sm/sm3","sm4":"sm/sm4","sm5":"sm/sm5","sm6":"sm/sm6","sm7":"sm/sm7","sm8":"sm/sm8","sm9":"sm/sm9","det1":"sm/det1","sm10":"sm/sm10","sm11":"sm/sm11","sm115":"sm/sm115","sm12":"sm/sm12","swshp":"swsh/swshp","swsh1":"swsh/swsh1","swsh2":"swsh/swsh2","swsh3":"swsh/swsh3","fut2020":"swsh/fut2020","swsh3.5":"swsh/swsh3.5","swsh4":"swsh/swsh4","swsh4.5":"swsh/swsh4.5","swsh5":"swsh/swsh5","swsh6":"swsh/swsh6","swsh7":"swsh/swsh7","cel25":"swsh/cel25","swsh8":"swsh/swsh8","swsh9":"swsh/swsh9","swsh10":"swsh/swsh10","swsh10.5":"swsh/swsh10.5","swsh11":"swsh/swsh11","swsh12":"swsh/swsh12","swsh12.5":"swsh/swsh12.5","sv01":"sv/sv01","sv02":"sv/sv02","sv03":"sv/sv03","sv03.5":"sv/sv03.5","sv04":"sv/sv04","sv04.5":"sv/sv04.5","sv06":"sv/sv06","sv06.5":"sv/sv06.5","sv07":"sv/sv07","sv08":"sv/sv08","sv08.5":"sv/sv08.5","sv09":"sv/sv09","sv10":"sv/sv10","sv10.5b":"sv/sv10.5b","sv10.5w":"sv/sv10.5w","me01":"me/me01","me02":"me/me02","me02.5":"me/me02.5","me03":"me/me03","me04":"me/me04","me05":"me/me05"});
 const setLogoRecords = new Map();
+let setLogoObserver = null;
+
+// Native lazy loading can miss visibility changes in a nested, restored
+// iOS scroller. Start only near-visible catalogue logos explicitly.
+function observeCatalogueSetLogo(img) {
+  if (!img.classList.contains('tcg-set-logo') && !img.classList.contains('tcg-compact-main-logo')) return;
+  const root=document.getElementById('setsGrid');
+  if (!root || !window.IntersectionObserver) return;
+  if (!setLogoObserver) setLogoObserver=new window.IntersectionObserver(entries=>{
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const image=entry.target, record=setLogoRecords.get(image);
+      if (!record || !image.isConnected || image.dataset.logoState!=='loading') continue;
+      if (image.complete && image.naturalWidth>0) { image.onload?.(); continue; }
+      if (image.loading!=='eager') { image.loading='eager'; record.arm(); }
+    }
+  }, {root,rootMargin:'240px 0px'});
+  setLogoObserver.observe(img);
+}
+
+// A cached overview retains its DOM nodes, but leaving the list deliberately
+// disposed their callbacks and timers. Rebind unfinished logos on return.
+// The grid keeps its exact scroll position and already decoded logos.
+function restoreCachedSetLogos(grid) {
+  for (const tile of grid.querySelectorAll('.tcg-set-item')) {
+    const set=tile._progressSet;
+    if (!set) continue;
+    for (const img of tile.querySelectorAll('img.tcg-set-logo, img.tcg-compact-main-logo')) {
+      if (img.dataset.logoState==='ready' && img.complete && img.naturalWidth>0) continue;
+      attachSetLogo(img,set.id===YELLOW_A_SET_ID?YELLOW_A_VIRTUAL_SET:set,false);
+    }
+  }
+}
 let setLogoSaveTimer = null;
 let savedSetLogoUrls = {};
 try {
@@ -12326,7 +12359,15 @@ function attachSetLogo(img, set, eager = false, recovery = 0) {
   const sources = getSetLogoSources(set);
   const record = { img, set, sources, index: 0, retried: false, timer: null };
   setLogoRecords.set(img, record);
-  const arm = () => { clearTimeout(record.timer); record.timer = setTimeout(() => img.onerror?.(), 6000); };
+  const arm = () => {
+    clearTimeout(record.timer);
+    record.timer = setTimeout(() => {
+      if (setLogoRecords.get(img)!==record || img.dataset.logoState!=='loading') return;
+      if (img.complete && img.naturalWidth>0) img.onload?.();
+      else img.onerror?.();
+    }, 9000);
+  };
+  record.arm=arm;
   img.alt = set.name || 'Set logo';
   img.loading = eager ? 'eager' : 'lazy';
   img.decoding = 'async';
@@ -12334,10 +12375,11 @@ function attachSetLogo(img, set, eager = false, recovery = 0) {
   const activeFallback = img.parentElement?.querySelector('.tcg-set-logo-fallback');
   if (activeFallback) activeFallback.hidden = true;
   img.onload = () => {
-    if (setLogoRecords.get(img) !== record) return;
+    if (setLogoRecords.get(img) !== record || img.dataset.logoState==='ready') return;
     clearTimeout(record.timer);
     if (transparentBlend && keyOutLightBackground(img)) { arm(); return; }
     img.dataset.logoState = 'ready';
+    setLogoObserver?.unobserve(img);
     const fallback = img.parentElement?.querySelector('.tcg-set-logo-fallback');
     if (fallback) fallback.hidden = true;
     rememberSetLogoUrl(set.id, record.sources[record.index]);
@@ -12349,28 +12391,40 @@ function attachSetLogo(img, set, eager = false, recovery = 0) {
     if (record.index + 1 < sources.length) {
       record.index++;
       img.src = sources[record.index];
-      arm();
+      if (img.loading==='eager') arm();
     } else if (!record.retried && /^https?:/.test(sources[0] || '')) {
       record.retried = true;
       record.index = 0;
       const retry = new URL(sources[0]);
       retry.searchParams.set('pr_logo_retry', String(Date.now()));
       img.src = retry.href;
-      arm();
+      if (img.loading==='eager') arm();
     } else {
       img.dataset.logoState = 'failed';
+      setLogoObserver?.unobserve(img);
       const fallback = img.parentElement?.querySelector('.tcg-set-logo-fallback');
       if (fallback) fallback.hidden = false;
       if (recovery < 1) record.timer = setTimeout(() => {
-        if (setLogoRecords.get(img) === record && img.isConnected) attachSetLogo(img, set, eager, recovery + 1);
+        if (setLogoRecords.get(img) === record && img.isConnected) attachSetLogo(img, set, img.loading==='eager', recovery + 1);
       }, 2000);
     }
   };
-  if (sources.length) { img.src = sources[0]; if (eager) arm(); }
+  if (sources.length) {
+    img.src = sources[0];
+    if (eager) arm();
+    else observeCatalogueSetLogo(img);
+    // A restored element may have decoded while its handlers were detached.
+    // Only settle the exact source that this record just requested.
+    queueMicrotask(()=>{
+      if (setLogoRecords.get(img)===record && img.dataset.logoState==='loading' &&
+          img.complete && img.naturalWidth>0 && img.currentSrc===img.src) img.onload?.();
+    });
+  }
   else { img.dataset.logoState = 'failed'; const fallback = img.parentElement?.querySelector('.tcg-set-logo-fallback'); if (fallback) fallback.hidden = false; }
 }
 
 function disposeSetLogos() {
+  setLogoObserver?.disconnect(); setLogoObserver=null;
   for (const [img, record] of setLogoRecords) { clearTimeout(record.timer); img.onload = img.onerror = null; }
   setLogoRecords.clear();
 }
@@ -19030,6 +19084,7 @@ async function renderTcgSets(forceRefresh = false, fromDock = false) {
   if (cachedReturn) {
     loading.style.display = 'none';
     grid.replaceChildren(...cachedReturn.nodes);
+    restoreCachedSetLogos(grid);
     refreshVisibleSetOverviewProgress();
     filterTcgSetsBySearch();
     // Exact same scroller and tiles as before opening the set.
@@ -31295,7 +31350,7 @@ paintAppMusicToggle();
 
 <script src="assets/variant-artwork/cardcorpus-artwork.js?v=13"></script>
 <script src="assets/variant-artwork/vintage-unlimited.js?v=1"></script>
-<script src="assets/variant-artwork/zoom-variant-artwork.js?v=66"></script>
+<script src="assets/variant-artwork/zoom-variant-artwork.js?v=67"></script>
 </body>
 </html>
 
