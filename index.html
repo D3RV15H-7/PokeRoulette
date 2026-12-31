@@ -6468,7 +6468,10 @@ function getDexStoredPrintingKeys(card) {
   const found = [];
   for (const token of memCardCol) {
     const prefix = prefixes.find(p => String(token).startsWith(p));
-    if (prefix) found.push({token, key:String(token).slice(prefix.length)});
+    if (prefix) {
+      const key=String(token).slice(prefix.length);
+      found.push({token,key:typeof bestOfGameOwnershipAlias==='function'?bestOfGameOwnershipAlias(card,key):key});
+    }
   }
   return found;
 }
@@ -6747,10 +6750,13 @@ function getSetCardVariantKey(card, variant) {
   
 function getCompatibleSetCardVariantKeys(card, variant) {
   if (!getSetCardVariantKey(card,variant)) return [];
-  return [].concat(getCardFingerprint(card,true)).map(key=>key+'__'+variant);
+  const variants=typeof bestOfGameCompatibleVariants==='function'?bestOfGameCompatibleVariants(card,variant):[variant];
+  return [].concat(getCardFingerprint(card,true)).flatMap(key=>variants.map(v=>key+'__'+v));
 }
 function isSetCardVariantOwned(card, variant) {
   if (!getSetCardVariantKey(card,variant)) return false;
+  if(typeof reviewedBestOfGameNumber==='function'&&reviewedBestOfGameNumber(card))
+    return getCompatibleSetCardVariantKeys(card,variant).some(key=>memSetCardVariants.has(key));
   return [].concat(getCardFingerprint(card,true)).some(key=>memSetCardVariants.has(key+'__'+variant));
 }
 // v141: keep physical printing identities, rather than grouping them as Other.
@@ -6782,8 +6788,10 @@ function getOwnedSetCardVariants(card) {
     setVariantOwnershipIndex = { ref: memSetCardVariants, size: memSetCardVariants.size, byCard };
   }
   // Keep old ownership keys stored for compatibility, but leave out excluded versions.
-  return [...new Set([].concat(getCardFingerprint(card,true)).flatMap(fp=>setVariantOwnershipIndex.byCard.get(fp)||[]))]
-    .filter(key => !isExcludedJumboVariantOption({key}) && !isExcludedReviewedVariantKey(card,key));
+  const keys=[...new Set([].concat(getCardFingerprint(card,true)).flatMap(fp=>setVariantOwnershipIndex.byCard.get(fp)||[]))];
+  const bog=typeof reviewedBestOfGameOptions==='function'&&reviewedBestOfGameOptions(card);
+  if(bog)return [...new Set(keys.map(key=>bestOfGameOwnershipAlias(card,key)))].filter(key=>bog.some(row=>row.key===key));
+  return keys.filter(key => !isExcludedJumboVariantOption({key}) && !isExcludedReviewedVariantKey(card,key));
 }
 function normaliseVariantToken(value) {
   const token = String(value || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 90);
@@ -9144,6 +9152,53 @@ function getReviewedWizardsMovieNumber(card) {
 function isReviewedIvyPikachu(card) {
   return !!exactReviewedClassicNumber(card,'basep',{'1':'pikachu'},53);
 }
+// Best of Game: 9 numbered cards, 15 regular-sized English printings.
+// #8 and #9 never received an unstamped release.
+// https://bulbapedia.bulbagarden.net/wiki/Best_of_Game_(TCG)
+// https://pokemon.cardcorpus.com/v1/sets/english/best-of-game.json
+function reviewedBestOfGameNumber(card) {
+  const id=/^(?:bog|bp)-0*([1-9])$/i.exec(String(card?.id||card?._tcgDexDetailId||''));
+  if(!id || (card.language&&!/^en(?:glish|[-_]|$)/i.test(card.language)))return 0;
+  const set=String(card.originalSetId||card.setId||card.set?.id||'').toLowerCase();
+  const n=Number(id[1]), name=String(card.name||'').toLowerCase().replace(/[’‘]/g,"'");
+  const names=['','electabuzz','hitmonchan','professor elm',"rocket's scizor","rocket's sneasel",'dark ivysaur','dark venusaur',"rocket's mewtwo","rocket's hitmonchan"];
+  const number=String(card.printedNumber||card.number||card.localId||'');
+  return ['bog','bp'].includes(set)&&new RegExp('^0*'+n+'(?:/0*9)?$').test(number)&&name===names[n]?n:0;
+}
+function reviewedBestOfGameOptions(card) {
+  const n=reviewedBestOfGameNumber(card);
+  if(!n)return null;
+  const reverse=n<=3||n>=8;
+  const printing=winner=>normaliseNamedPrinting({type:reverse?'reverse':'normal',foil:reverse?'cosmos':'',stamp:winner?['winner']:[]});
+  const rows=[{key:'standard',label:n>=8?'Stamp (Winner)':reverse?'Cosmos Reverse Holo':'Standard',printing:printing(n>=8),requiresExactBaseQuote:reverse}];
+  if(n<=7&&n!==3){
+    const p=printing(true);
+    rows.push({key:namedVariantKey(p),label:'Stamp (Winner)',printing:p});
+  }
+  return rows;
+}
+function bestOfGameOwnershipAlias(card,key) {
+  const n=reviewedBestOfGameNumber(card);
+  if(!n||key==='standard')return key;
+  const reverse=n<=3||n>=8;
+  if(reverse&&key==='reverseHolo')return 'standard';
+  const p=decodeNamedVariantKey(key);
+  if(!p||p.size!=='standard'||p.subtype||p.type!==(reverse?'reverse':'normal')||
+      (reverse?!['','cosmos'].includes(p.foil):!!p.foil))return key;
+  if(!p.stamp.length)return 'standard';
+  if(p.stamp.join()!=='winner'||n===3)return key;
+  if(n>=8)return 'standard';
+  return namedVariantKey(normaliseNamedPrinting({type:p.type,foil:reverse?'cosmos':'',stamp:['winner']}));
+}
+function bestOfGameCompatibleVariants(card,key) {
+  const n=reviewedBestOfGameNumber(card);
+  if(!n)return [key];
+  const reverse=n<=3||n>=8;
+  const candidates=['standard','reverseHolo'];
+  for(const foil of reverse?['','cosmos']:[''])for(const stamp of [[],['winner']])
+    candidates.push(namedVariantKey(normaliseNamedPrinting({type:reverse?'reverse':'normal',foil,stamp})));
+  return [...new Set([key,...candidates.filter(old=>bestOfGameOwnershipAlias(card,old)===key)])];
+}
 function getReviewedWizardsPrintingOptions(card) {
   const ivy=isReviewedIvyPikachu(card), movie=getReviewedWizardsMovieNumber(card);
   const promo=exactReviewedClassicNumber(card,'basep',{'8':'mew','11':'eevee'},53);
@@ -9453,6 +9508,7 @@ function reviewedGenerationsOptions(card){
 }
 
 function getNamedCardVariantDefinitions(card) {
+  const bog=typeof reviewedBestOfGameOptions==='function'&&reviewedBestOfGameOptions(card);if(bog)return bog;
   if(card&&/^(?:mep)-0*131$/i.test(String(card._tcgDexDetailId||card.id||''))&&String(card.name||'').replace(/é/g,'e').toLowerCase()==='pokemon run pikachu')return [{key:'standard',label:'Stamp (Pokémon Run)',printing:normaliseNamedPrinting({type:'normal',stamp:['pokemon-run']})}];
   const poffin=typeof reviewedPoffinOptions==='function'&&reviewedPoffinOptions(card);if(poffin)return poffin;
   const generations=typeof reviewedGenerationsOptions==='function' && reviewedGenerationsOptions(card); if(generations)return generations;
@@ -9820,6 +9876,7 @@ function isExcludedJumboVariantOption(option) {
 }
 function getAvailableSetCardVariants(card) {
   if (card?._mepUpcomingPreview===true) return [];
+  const bog=typeof reviewedBestOfGameOptions==='function'&&reviewedBestOfGameOptions(card);if(bog)return bog;
   let definitions = (typeof mergeGlobalEnglishPrintings==='function'?mergeGlobalEnglishPrintings(card,getNamedCardVariantDefinitions(card)):getNamedCardVariantDefinitions(card)).filter(option =>
     !isExcludedJumboVariantOption(option) && !isMissingSymbolSetVariant(option) &&
     !isExcludedReviewedVariantPrinting(card, option.printing || decodeNamedVariantKey(option.key)));
@@ -9927,6 +9984,8 @@ function getAvailableSetCardVariants(card) {
   return sortSetCardVariantDefinitions(card, definitions);
 }
 function migrateNamedSetCardVariants(card) {
+  // Retain and resolve historical aliases at read/removal time; no extra ticks.
+  if(typeof reviewedBestOfGameNumber==='function'&&reviewedBestOfGameNumber(card))return false;
   if(typeof isReviewedPoffinCard==='function'&&isReviewedPoffinCard(card))return false;
   if (typeof isBwPromoArtworkReference === 'function' && isBwPromoArtworkReference(card)) return false;
   const definitions = getNamedCardVariantDefinitions(card);
@@ -27199,7 +27258,7 @@ function smartVariantCandidates(card,options=getAvailableSetCardVariants(card)){
   return options.filter(o=>o.key!=='other').map(option=>{
     const label=getSetVariantDisplayLabel(card,option,options);
     return {variantKey:option.key,variantLabel:label,variantKind:getSetVariantCategory(card,option.key,option.label,options),
-      variantOption:option,variantOptions:options,variantDefaultKey:defaultKey,variantSearchText:smartVariantText(label!==option.label&&/^Stamp \(/i.test(label)&&/\bReverse\b/i.test(option.label)?label+' '+option.label:label)};
+      variantOption:option,variantOptions:options,variantDefaultKey:defaultKey,variantSearchText:smartVariantText(/^Stamp \(/i.test(label)&&option.printing?.type==='reverse'?label+' Reverse '+(option.printing.foil||''):label!==option.label&&/^Stamp \(/i.test(label)&&/\bReverse\b/i.test(option.label)?label+' '+option.label:label)};
   });
 }
 function smartMatchingVariants(card,query,knownVariants=null){

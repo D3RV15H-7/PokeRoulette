@@ -12075,6 +12075,54 @@
       "cardId": "me01-087",
       "variantKey": "v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22trick-or-trade%22%5D%5D",
       "uploadSha256": "4eb0e4c434d7090b8d9b56f0e74a3f973dc9b75017da79bde41d980eddc94db5"
+    },
+    "bp-1:v141:%5B%22reverse%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%22winner%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/36d2314802e3fa5b5e11068c563f825b.avif",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/best-of-game.json"
+    },
+    "bog-1:v141:%5B%22reverse%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%22winner%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/36d2314802e3fa5b5e11068c563f825b.avif",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/best-of-game.json"
+    },
+    "bp-2:v141:%5B%22reverse%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%22winner%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/63495032d8536190a2dca4d5540a5156.avif",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/best-of-game.json"
+    },
+    "bog-2:v141:%5B%22reverse%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%22winner%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/63495032d8536190a2dca4d5540a5156.avif",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/best-of-game.json"
+    },
+    "bp-4:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22winner%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/c7db013f017ffde69d928c5cb0e77b60.avif",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/best-of-game.json"
+    },
+    "bog-4:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22winner%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/c7db013f017ffde69d928c5cb0e77b60.avif",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/best-of-game.json"
+    },
+    "bp-5:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22winner%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/6f49e04e44ab1acf3d2b9a901a5eeb55.avif",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/best-of-game.json"
+    },
+    "bog-5:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22winner%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/6f49e04e44ab1acf3d2b9a901a5eeb55.avif",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/best-of-game.json"
+    },
+    "bp-6:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22winner%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/20ec6d5a1f7ccfedf5e0ba85ece4c12b.avif",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/best-of-game.json"
+    },
+    "bog-6:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22winner%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/20ec6d5a1f7ccfedf5e0ba85ece4c12b.avif",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/best-of-game.json"
+    },
+    "bp-7:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22winner%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/7cc5b576f4fe5598e9ffcb16013d3ce6.avif",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/best-of-game.json"
+    },
+    "bog-7:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22winner%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/7cc5b576f4fe5598e9ffcb16013d3ce6.avif",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/best-of-game.json"
     }
   }
 }
