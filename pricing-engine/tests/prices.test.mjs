@@ -534,7 +534,7 @@ test('printing rows show independent prices including verified Additionals',asyn
  const links=[...strip.matchAll(/<a[^>]+href="([^"]+)"/g)].map(m=>new URL(m[1]).searchParams.get('_nkw'));
  assert.equal(links.length,3);
  assert.equal(links[0],'Pitch Black Miraidon 028 Holo');
- assert.equal(links[1],'Pitch Black Miraidon 028 Reverse');
+ assert.equal(links[1],'Pitch Black Miraidon 028 Reverse Holo');
  assert.equal(links[2],'Pitch Black Miraidon 028 Non Holo');
  assert.match(strip,/data-ebay-variant="standard" data-variant-kind="base"/);
  assert.match(strip,/data-ebay-variant="reverseHolo" data-variant-kind="reverse"/);
