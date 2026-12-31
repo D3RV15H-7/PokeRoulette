@@ -41,15 +41,30 @@ test('exact scan keys preserve owner uploads and do not report shared base artwo
  for(const n of [11,15,18,21]){
   const row=manifest['xy7-'+n+':reverseHolo'];assert.ok(row.manualUpload);assert.match(row.image,/^assets\/variant-artwork\/scans\/manual_xy7-/);
  }
- for(const n of [32,35,50,67])assert.equal(manifest['xy7-'+n+':reverseHolo'],undefined);
+ // The five review-time gaps may subsequently be filled by the owner upload workflow.
+ // Accept only exact owner-upload routes, never the base scan or a generic fallback.
+ const originalGaps=[32,35,50,67].map(n=>({n,key:'reverseHolo'}));
+ originalGaps.push({n:68,key:options(68)[1].key});
+ let recovered=0;
+ for(const {n,key} of originalGaps){
+  const id='xy7-'+n, scan=manifest[id+':'+key];
+  if(!scan)continue;
+  assert.equal(scan.manualUpload,true,id+' '+key);
+  assert.equal(scan.cardId,id);
+  assert.equal(scan.variantKey,key);
+  assert.match(scan.image,new RegExp('^assets/variant-artwork/scans/manual_'+id+'_[a-f0-9]+\\.webp$'));
+  assert.match(scan.uploadSha256,/^[a-f0-9]{64}$/);
+  assert.notEqual(scan.image,manifest[id+':standard']?.image);
+  recovered++;
+ }
  const expected=[];
  for(let i=1;i<=100;i++)for(const r of options(i).slice(1)){
   const scan=manifest['xy7-'+i+':'+r.key];
   if(scan)expected.push(scan.image);
   assert.equal(context.getLateBlackWhiteOwnershipAlias(card(i),r.key),r.key);
  }
- assert.equal(expected.length,83);
- assert.equal(new Set(expected).size,83);
+ assert.equal(expected.length,83+recovered);
+ assert.equal(new Set(expected).size,expected.length);
  assert.equal(context.getLateBlackWhiteOwnershipAlias(card(15),'holo'),'standard');
  assert.equal(context.getLateBlackWhiteOwnershipAlias(card(21),options(21).find(r=>r.key!=='standard'&&r.printing.type==='normal').key),options(21).find(r=>r.key!=='standard'&&r.printing.type==='normal').key);
 });
