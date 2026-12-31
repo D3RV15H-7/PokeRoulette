@@ -12051,6 +12051,14 @@
       "cardId": "sv03.5-001",
       "variantKey": "v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22set-logo%22%5D%5D",
       "uploadSha256": "13fe067a993e4a45d8b05ebe33ded41e4443634492005603178fe8e53a8f2299"
+    },
+    "sv03.5-007:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pokemon-center%22%5D%5D": {
+      "image": "assets/variant-artwork/scans/manual_sv03_5-007_38d26a3d84b40bf1ad4af930.webp",
+      "reference": "Owner-submitted corrected Pokémon Center stamped card front (exterior scan surround trimmed)",
+      "manualUpload": true,
+      "cardId": "sv03.5-007",
+      "variantKey": "v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22pokemon-center%22%5D%5D",
+      "uploadSha256": "2f0090565c216db131a43cb7a046cd81e5ef06e1e8eaccae00a1b473277aaad9"
     }
   }
 }
