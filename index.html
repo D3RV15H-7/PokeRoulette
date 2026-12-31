@@ -6751,11 +6751,11 @@ function getSetCardVariantKey(card, variant) {
 function getCompatibleSetCardVariantKeys(card, variant) {
   if (!getSetCardVariantKey(card,variant)) return [];
   const variants=typeof bestOfGameCompatibleVariants==='function'?bestOfGameCompatibleVariants(card,variant):[variant];
-  return [].concat(getCardFingerprint(card,true)).flatMap(key=>variants.map(v=>key+'__'+v));
+  return [...new Set([].concat(getCardFingerprint(card,true)).flatMap(key=>variants.map(v=>key+'__'+v)).concat(typeof holidayCalendarLegacyOwnershipKeys==='function'?holidayCalendarLegacyOwnershipKeys(card,variant):[]))];
 }
 function isSetCardVariantOwned(card, variant) {
   if (!getSetCardVariantKey(card,variant)) return false;
-  if(typeof reviewedBestOfGameNumber==='function'&&reviewedBestOfGameNumber(card))
+  if((typeof reviewedBestOfGameNumber==='function'&&reviewedBestOfGameNumber(card)) || (typeof holidayCalendarLegacyOwnershipKeys==='function'&&/^hc\d{2}-/.test(String(card.id||''))))
     return getCompatibleSetCardVariantKeys(card,variant).some(key=>memSetCardVariants.has(key));
   return [].concat(getCardFingerprint(card,true)).some(key=>memSetCardVariants.has(key+'__'+variant));
 }
@@ -6791,6 +6791,7 @@ function getOwnedSetCardVariants(card) {
   const keys=[...new Set([].concat(getCardFingerprint(card,true)).flatMap(fp=>setVariantOwnershipIndex.byCard.get(fp)||[]))];
   const bog=typeof reviewedBestOfGameOptions==='function'&&reviewedBestOfGameOptions(card);
   if(bog)return [...new Set(keys.map(key=>bestOfGameOwnershipAlias(card,key)))].filter(key=>bog.some(row=>row.key===key));
+  if(typeof holidayCalendarLegacyOwnershipKeys==='function'&&holidayCalendarLegacyOwnershipKeys(card,'standard').length&&!keys.includes('standard'))keys.push('standard');
   return keys.filter(key => !isExcludedJumboVariantOption({key}) && !isExcludedReviewedVariantKey(card,key));
 }
 function normaliseVariantToken(value) {
@@ -7659,6 +7660,46 @@ function getVerifiedTrickOrTradeCosmosPrinting(card) {
   return normaliseNamedPrinting({type:'holo', foil:'cosmos', stamp:['trick-or-trade']});
 }
 const HOLIDAY_CALENDAR_FOILS = Object.freeze({"hc22-283285":"cosmos","hc22-283287":"cosmos","hc22-283289":"","hc22-283290":"","hc22-283291":"cosmos","hc22-283292":"cosmos","hc22-283298":"","hc22-283301":"cosmos","hc23-514447":"","hc23-514441":"","hc23-514442":"","hc23-514443":"cosmos","hc23-514446":"cosmos","hc23-514448":"cosmos","hc23-514444":"cosmos","hc23-514445":"cosmos","hc24-565449":"cosmos","hc24-579994":"","hc24-565448":"cosmos","hc24-565438":"cosmos","hc24-565439":"cosmos","hc24-565431":"","hc24-565434":"cosmos","hc24-565437":"","hc25-650942":"cosmos","hc25-650960":"","hc25-650961":"cosmos","hc25-650941":"cosmos","hc25-650959":"cosmos","hc25-650951":"cosmos","hc25-650958":"","hc25-650957":""});
+// Holiday Calendar cards are collected in their dedicated annual sets.
+ // Exact original numbered identities only; retain the numbered SWSH153
+ // Black Star Promo base card in its official promo checklist.
+const HOLIDAY_CALENDAR_ORIGINALS = Object.freeze({"hc22-283285":["swsh6-10","Abomasnow","10","Chilling Reign"],"hc22-283287":["swsh6-32","Delibird","32","Chilling Reign"],"hc22-283289":["swsh6-45","Ice Rider Calyrex V","45","Chilling Reign"],"hc22-283290":["swsh6-46","Ice Rider Calyrex VMAX","46","Chilling Reign"],"hc22-283291":["swsh1-48","Lapras","48","Sword & Shield"],"hc22-283292":["swsh3-49","Beartic","49","Darkness Ablaze"],"hc22-283298":["swsh2-55","Eiscue V","55","Rebel Clash"],"hc23-514447":["swsh12-033","Alolan Vulpix V","33","Silver Tempest"],"hc23-514441":["swsh7-40","Glaceon V","40","Evolving Skies"],"hc23-514442":["swsh7-41","Glaceon VMAX","41","Evolving Skies"],"hc23-514443":["swsh7-43","Cryogonal","43","Evolving Skies"],"hc23-514446":["swsh12-049","Pikachu","49","Silver Tempest"],"hc23-514448":["swsh11-051","Glastrier","51","Lost Origin"],"hc23-514444":["swsh8-84","Snom","84","Fusion Strike"],"hc23-514445":["swsh10-125","Stantler","125","Astral Radiance"],"hc24-565449":["sv04-037","Snorunt","37","Paradox Rift"],"hc24-579994":["sv03-042","Eiscue ex","42","Obsidian Flames"],"hc24-565448":["sv04-045","Vanilluxe","45","Paradox Rift"],"hc24-565438":["sv02-053","Cetoddle","53","Paldea Evolved"],"hc24-565439":["sv02-058","Frigibax","58","Paldea Evolved"],"hc24-565431":["sv02-061","Chien-Pao ex","61","Paldea Evolved"],"hc24-565434":["sv06-062","Iron Bundle","62","Twilight Masquerade"],"hc24-565437":["sv02-063","Pikachu ex","63","Paldea Evolved"],"hc25-650942":["sv03.5-025","Pikachu","25","151"],"hc25-650960":["sv08.5-026","Glaceon ex","26","Prismatic Evolutions"],"hc25-650961":["sv09-032","Articuno","32","Journey Together"],"hc25-650941":["sv02-046","Delibird","46","Paldea Evolved"],"hc25-650959":["sv08-047","Cryogonal","47","Surging Sparks"],"hc25-650951":["sv03.5-133","Eevee","133","151"],"hc25-650958":["sv07-149","Crabominable","149","Stellar Crown"],"hc25-650957":["sv04-190","Vanillish","190","Paradox Rift"]});
+function holidayCalendarOriginalId(value) {
+  return String(value||'').toLowerCase().replace(/^sv0(?=\d)/,'sv').replace(/-0+(?=\d+$)/,'-');
+}
+const HOLIDAY_CALENDAR_ORIGINAL_INDEX = new Map(Object.entries(HOLIDAY_CALENDAR_ORIGINALS).map(([id,row])=>[holidayCalendarOriginalId(row[0]),[id,row]]));
+function isHolidayCalendarSnowflakePrinting(printing) {
+  const stamps=Array.isArray(printing?.stamp)?printing.stamp:[];
+  // A snowflake is physical proof; other independent stamps are not aliases.
+  return (!printing?.size||printing.size==='standard') &&
+    (stamps.length>0 && stamps.every(t=>/^(?:snowflake|holiday-calendar)$/.test(t)) ||
+      !stamps.length && /^(?:snowflake|holiday-calendar)$/.test(printing?.subtype||''));
+}
+function isDuplicateHolidayCalendarPrinting(card,printing) {
+  if(!card||!isHolidayCalendarSnowflakePrinting(printing))return false;
+  const ids=[card.id,card._tcgDexDetailId];
+  if(ids.some(id=>/^hc\d{2}(?:-|$)/i.test(String(id||''))))return false;
+  return ids.some(id=>{
+    const match=HOLIDAY_CALENDAR_ORIGINAL_INDEX.get(holidayCalendarOriginalId(id));
+    if(!match)return false;
+    const row=match[1];
+    return normalizePokemonCardName(card.name)===normalizePokemonCardName(row[1]) &&
+      sharedPriceCanonicalNumber(card.number??card.localId)===sharedPriceCanonicalNumber(row[2]);
+  });
+}
+function holidayCalendarLegacyOwnershipKeys(card,variant) {
+  const row=HOLIDAY_CALENDAR_ORIGINALS[card?.id];
+  if(variant!=='standard'||!row||normalizePokemonCardName(card.name)!==normalizePokemonCardName(row[1]) ||
+      sharedPriceCanonicalNumber(card.number??card.localId)!==sharedPriceCanonicalNumber(row[2]))return [];
+  const [id,name,number,setName]=row;
+  const variants=[number,String(number).padStart(3,'0'),id.split('-').pop()];
+  const fps=new Set(variants.flatMap(n=>[].concat(getCardFingerprint({id,name,number:n,setName},true))));
+  return [...memSetCardVariants].filter(key=>{
+    const split=String(key).lastIndexOf('__');
+    return split>=0&&fps.has(key.slice(0,split))&&isHolidayCalendarSnowflakePrinting(decodeNamedVariantKey(key.slice(split+2)));
+  });
+}
+
 function getVerifiedHolidayCalendarPrinting(card) {
   const entry = getSupplementalPromoCard(card);
   if (!entry || !Object.hasOwn(HOLIDAY_CALENDAR_FOILS, entry.id) ||
@@ -9431,6 +9472,7 @@ function mergeGlobalEnglishPrintings(card,options) {
 }
 function isExcludedReviewedVariantPrinting(card, printing) {
   if (!printing) return false;
+  if(typeof isDuplicateHolidayCalendarPrinting==='function'&&isDuplicateHolidayCalendarPrinting(card,printing))return true;
   if(typeof isGlobalEnglishPrinting==='function'&&isGlobalEnglishPrinting(card,printing))return false;
   if(typeof isReviewedTrainerGalleryPhantomReverse==='function'&&isReviewedTrainerGalleryPhantomReverse(card,printing))return true;
   const n = reviewedJungleVariantNumber(card);
@@ -9765,7 +9807,7 @@ function getNamedCardVariantDefinitions(card) {
   detailed = detailed.filter(p => !isMissingExpansionSymbolPrinting(p) && !isUnsupportedPlainPrinting(card, p) && !(stampedBoosterReverse && isExDeltaSpeciesReverseAlias(p)));
   // Exclude seasonal duplicates before choosing the green base so a
   // late shared-price row cannot be mistaken for the original base printing.
-  detailed = detailed.filter(p => ![p.subtype,...p.stamp].some(t=>/^(?:trick-or-trade|halloween)(?:-(?:stamp|20\d{2}))*$/i.test(String(t||'')) || ['ultra-ball-league','great-ball-league','gym-challenge','game-on'].includes(t)) ||
+  detailed = detailed.filter(p => ![p.subtype,...p.stamp].some(t=>/^(?:trick-or-trade|halloween|snowflake|holiday-calendar)(?:-(?:stamp|20\d{2}))*$/i.test(String(t||'')) || ['ultra-ball-league','great-ball-league','gym-challenge','game-on'].includes(t)) ||
     !isExcludedReviewedVariantPrinting(card,p));
   if (wStamp) detailed = detailed.filter(p => !isWStampPrinting(p));
   if (jungleNumber) detailed = detailed.filter(p => !isExcludedReviewedVariantPrinting(card,p))
@@ -19491,6 +19533,7 @@ function hasAnyDexCardsForPokemon(id){
 // Resolve ownership aliases before counting: one physical card contributes once.
 function selectedSetPriceKeys(card,aliases=[]){
   if(card?._mepUpcomingPreview===true)return [];
+  if(typeof holidayCalendarLegacyOwnershipKeys==='function'&&holidayCalendarLegacyOwnershipKeys(card,'standard').length)return ['standard'];
   const verifiedDelta = typeof getVerifiedDeltaReignVariantDefinitions === 'function'
     ? getVerifiedDeltaReignVariantDefinitions(card) : null;
   const prefixes=new Set([...getCardOwnershipKeys(card),...(card._valueOwnershipKeys||[]),...aliases].filter(key=>key&&!isAmbiguousLegacyOwnershipKey(key)));
