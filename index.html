@@ -5898,10 +5898,13 @@ body:has(#smartSearchOverlay)  #appMusicControls{visibility:hidden;pointer-event
         </div>
       </section>
       <section id="tcgIllustratorGuide" class="tcg-rarity-guide" aria-labelledby="tcgIllustratorTitle" hidden>
-        <h2 id="tcgIllustratorTitle">Illustrator</h2>
-        <div id="tcgIllustratorName" aria-live="polite"></div>
-        <small id="tcgIllustratorSource" role="status" hidden></small>
-        <button type="button" id="tcgIllustratorBrowse" onclick="openIllustratorBrowser(event)" hidden>View all cards by this illustrator</button>
+        <div id="tcgIllustratorExamples" aria-hidden="true"></div>
+        <div class="zoom-illustrator-copy">
+          <h2 id="tcgIllustratorTitle">Illustrator</h2>
+          <div id="tcgIllustratorName" aria-live="polite"></div>
+          <small id="tcgIllustratorSource" role="status" hidden></small>
+          <button type="button" id="tcgIllustratorBrowse" onclick="openIllustratorBrowser(event)" hidden>View all cards by this illustrator</button>
+        </div>
       </section>
       <section id="tcgZoomSetDetails" class="tcg-rarity-guide" aria-labelledby="zoomSetDetailsTitle" hidden>
         <div class="zoom-set-details-head">
@@ -23343,6 +23346,7 @@ function resolvePublishedCardIllustrator(card,index=publishedIllustratorIndex){
 function closeZoomIllustratorGuide(){
   if(!zoomIllustratorCard)return;
   zoomIllustratorCard=null;zoomIllustratorRecord=null;
+  document.getElementById('tcgIllustratorExamples')?.replaceChildren();
   const guide=document.getElementById('tcgIllustratorGuide');
   const variants=document.getElementById('tcgZoomVariants');
   if(guide)guide.hidden=true;
@@ -23363,6 +23367,7 @@ async function toggleZoomIllustratorGuide(event){
   const knownPreview=typeof isMep118Preview==='function'&&isMep118Preview(card)
     ? {id:'mep-118',setId:'mep',number:'118',name:'Mega Rayquaza ex',artist:'5ban Graphics',source:'verified-promo-preview'}
     : isKnownMepPreview(card) ? {id:'mep-'+card.number,setId:'mep',number:card.number,name:card.name,artist:card._mepUpcomingArtist,source:'verified-promo-preview'} : null;
+  document.getElementById('tcgIllustratorExamples')?.replaceChildren();
   guide.hidden=false;name.textContent=knownPreview?.artist||'Loading illustrator…';source.textContent='';source.hidden=true;button.hidden=true;
   document.getElementById('tcgZoomMeta')?.setAttribute('aria-expanded','true');
   try{
@@ -23373,6 +23378,7 @@ async function toggleZoomIllustratorGuide(event){
     name.textContent=row?.artist||'Illustrator credit not available';
     source.textContent='';source.hidden=true; // Credits remain in the backing references, not this panel.
     button.hidden=!row;
+    if(row){try{renderZoomIllustratorExamples(card,row,index);}catch(_){/* Decorative previews must not hide a verified credit. */}}
   }catch(_){
     if(zoomIllustratorCard!==card||currentCardsList[currentZoomIndex]!==card)return;
     if(knownPreview){name.textContent=knownPreview.artist;source.textContent='';source.hidden=true;return;}
@@ -23403,6 +23409,54 @@ function illustratorResultRows(record,index,sets,credit=record.artist){
     if(seen.has(key))continue;seen.add(key);out.push({row,set,card});
   }
   return sortIllustratorBrowserRows(out,'oldest');
+}
+// Use the same visible English catalogue and exact credit matching as the
+// illustrator gallery, without starting a second catalogue/pricing request.
+function illustratorBrowserCatalogueSets(index){
+  return [...new Map([...getBundledTcgCatalogue(),...(Array.isArray(tcgSetsCache)?tcgSetsCache:[])]
+    .filter(s=>!isExcludedCollectorSet(s)&&!isMergedCollectorChild(s))
+    .map(s=>[illustratorSetId(s.id,index),s])).values()];
+}
+function randomIllustratorExamples(rows,record,index,random=Math.random){
+  const current=illustratorIdentity(record.setId,record.number,record.name,index);
+  const seen=new Set([current]),pool=[];
+  for(const entry of rows){
+    if(!entry?.row||!entry?.card)continue;
+    const key=illustratorIdentity(entry.row.setId,entry.row.number,entry.row.name,index);
+    if(seen.has(key))continue;
+    seen.add(key);pool.push(entry);
+  }
+  // Shuffle distinct physical identities once per opening, without replacement.
+  for(let i=pool.length-1;i>0;i--){
+    const j=Math.floor(random()*(i+1));
+    [pool[i],pool[j]]=[pool[j],pool[i]];
+  }
+  return pool;
+}
+function renderZoomIllustratorExamples(card,record,index){
+  const host=document.getElementById('tcgIllustratorExamples');
+  if(!host)return;
+  host.replaceChildren();
+  const current=()=>zoomIllustratorCard===card&&zoomIllustratorRecord===record&&currentCardsList[currentZoomIndex]===card;
+  if(!current())return;
+  const credit=record.artist.split(' / ')[0];
+  const pool=randomIllustratorExamples(illustratorResultRows(record,index,illustratorBrowserCatalogueSets(index),credit),record,index);
+  let cursor=0;
+  for(let side=0;side<2;side++){
+    const slot=document.createElement('span');slot.className='zoom-illustrator-example';host.append(slot);
+    let attempts=0;
+    const next=()=>{
+      if(!current()||!host.contains(slot)||cursor>=pool.length||attempts++>=4)return;
+      const entry=pool[cursor++],img=document.createElement('img');
+      img.alt='';img.decoding='async';slot.replaceChildren(img);
+      setIllustratorTileArtwork(img,entry.card,'small',status=>{
+        if(!current()||!slot.contains(img))return;
+        if(status==='loaded')img.classList.add('is-ready');
+        else{img.remove();next();}
+      });
+    };
+    next();
+  }
 }
 function closeIllustratorBrowser(force=false){
   const modal=document.getElementById('illustratorBrowser');
@@ -23731,9 +23785,7 @@ async function openIllustratorBrowser(event){
   if(!zoomIllustratorRecord||!publishedIllustratorIndex)return;
   const record=zoomIllustratorRecord,modal=document.getElementById('illustratorBrowser');
   if(modal.open)return;
-  const sets=[...new Map([...getBundledTcgCatalogue(),...(Array.isArray(tcgSetsCache)?tcgSetsCache:[])]
-    .filter(s=>!isExcludedCollectorSet(s)&&!isMergedCollectorChild(s))
-    .map(s=>[illustratorSetId(s.id,publishedIllustratorIndex),s])).values()];
+  const sets=illustratorBrowserCatalogueSets(publishedIllustratorIndex);
   artistBrowserState={record,rows:illustratorResultRows(record,publishedIllustratorIndex,sets),shown:0,pending:false,sortMode:'oldest'};
   document.getElementById('illustratorBrowserSort').value=artistBrowserState.sortMode;
   const credits=[...new Set(record.artist.split(' / ').filter(Boolean))];
@@ -25000,14 +25052,14 @@ const zoomSetNavigation = { requestId: 0, pending: false };
 let zoomSetTooltipCard = null, zoomPokemonTooltipCard = null;
 function closeZoomPokemonTooltip(returnFocus = false) {
   const tooltip=document.getElementById('zoomPokemonTooltip'),button=document.getElementById('zoomOpenSetBtn');
-  if(tooltip)tooltip.hidden=true;
-  button?.setAttribute('aria-expanded','false');
+  if(tooltip){tooltip.hidden=true;tooltip.inert=true;}
+  if(button){button.inert=false;button.setAttribute('aria-expanded','false');}
   zoomPokemonTooltipCard=null;
   if(returnFocus)button?.focus();
 }
 function closeZoomSetTooltip(returnFocus = false) {
   const tooltip = document.getElementById('zoomSetTooltip');
-  if (tooltip) tooltip.hidden = true;
+  if (tooltip) {tooltip.hidden = true;tooltip.inert=true;}
   zoomSetTooltipCard = null;
   closeZoomPokemonTooltip();
   if (returnFocus) document.getElementById('zoomSetSymbol')?.focus();
@@ -25016,7 +25068,7 @@ function showZoomSetTooltip(card) {
   const tooltip=document.getElementById('zoomSetTooltip');
   if(!card||!tooltip)return;
   zoomSetTooltipCard=card.id;
-  tooltip.hidden=false;
+  tooltip.inert=false;tooltip.hidden=false;
 }
 function toggleZoomPokemonTooltip(event) {
   event?.stopPropagation();
@@ -25028,8 +25080,10 @@ function toggleZoomPokemonTooltip(event) {
   if (!tooltip.hidden) { closeZoomPokemonTooltip(); return; }
   stopZoomAutoplay();
   zoomPokemonTooltipCard = card.id;
-  tooltip.hidden = false;
+  tooltip.inert=false;tooltip.hidden = false;
   button.setAttribute('aria-expanded','true');
+  button.inert=true;
+  document.getElementById('zoomViewAllCardsBtn')?.focus?.({preventScroll:true});
 }
 const zoomPokemonTargets=new WeakMap();
 function getZoomPokemonTarget(card) {
@@ -25285,7 +25339,11 @@ function renderZoomSetShortcut(button, card) {
   button.textContent = target.name;
   button.setAttribute('aria-label', target.name + '; view all cards');
   const all=document.getElementById('zoomViewAllCardsBtn');
-  if(all)all.title='View all cards for '+target.name;
+  if(all){
+    all.textContent='View all '+target.name+' cards';
+    all.title=all.textContent;
+    all.setAttribute('aria-label',all.textContent);
+  }
   const go = document.getElementById('zoomGoToSetBtn');
   if (go) go.title = `Find ${card.name} in ${displayName}`;
 }
@@ -30260,7 +30318,12 @@ async function battleStart(){
 #tcgZoomMeta[aria-expanded="true"]{border-color:#bb9b59!important;background:#352e26!important;}
 #tcgZoomMeta:focus-visible{outline:2px solid #ffcb65;outline-offset:2px;}
 #tcgZoomVariants[data-illustrator-open]{visibility:hidden;}
-#zoomVariantArea>#tcgIllustratorGuide{align-items:center;justify-content:center;gap:4px;text-align:center;}
+#zoomVariantArea>#tcgIllustratorGuide{align-items:center;justify-content:center;gap:4px;text-align:center;isolation:isolate;overflow:hidden;}
+#tcgIllustratorExamples{position:absolute;inset:7px 8px;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:0;}
+.zoom-illustrator-example{display:flex;align-items:center;justify-content:center;width:min(24%,78px);height:100%;min-width:0;}
+.zoom-illustrator-example img{display:block;width:100%;max-height:100%;aspect-ratio:63/88;object-fit:contain;border-radius:7px;opacity:0;transition:opacity .27s ease;}
+.zoom-illustrator-example img.is-ready{opacity:.46;}
+.zoom-illustrator-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;max-width:100%;padding:3px 8px;box-sizing:border-box;background:radial-gradient(ellipse at center,#121b2df7 7%,#121b2ddc 50%,#121b2d00 76%);}
 #tcgIllustratorGuide h2{margin:0;font-size:.76rem;color:var(--sub);}
 #tcgIllustratorName{font-size:clamp(.9rem,4.1vw,1.1rem);font-weight:800;overflow-wrap:anywhere;}
 #tcgIllustratorSource{font-size:.65rem;color:var(--sub);}
@@ -30387,18 +30450,29 @@ async function battleStart(){
   #zoomViewArea .tcg-zoom-set-link-row{top:calc(50% + var(--zoom-card-height,0px) / 2 + 10px);}
 }
 
-.zoom-centre-controls{grid-area:1/2;display:flex;align-items:center;justify-content:center;gap:.32rem;min-width:0;position:relative;z-index:15;}
-#zoomPokemonTooltip{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);z-index:16;white-space:nowrap;}
+/* The two faces share one measured rectangular footprint. Hidden faces
+   stay in the grid for sizing/animation, but are inert and not clickable. */
+.zoom-centre-controls{grid-area:1/2;display:grid;grid-template-columns:minmax(0,max-content);justify-content:center;align-content:center;min-width:0;position:relative;z-index:15;perspective:650px;}
+.zoom-centre-controls>#zoomOpenSetBtn,.zoom-centre-controls>#zoomPokemonTooltip{grid-area:1/1;min-width:0;max-width:100%;width:100%;align-self:stretch;justify-self:stretch;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-origin:50% 50%;transition:transform .34s cubic-bezier(.25,.75,.25,1),visibility 0s;}
+.zoom-centre-controls>#zoomOpenSetBtn{min-height:32px;height:100%;white-space:normal;overflow-wrap:anywhere;border-radius:6px;transform:rotateX(0);visibility:visible;}
+.zoom-centre-controls>#zoomOpenSetBtn[aria-expanded="true"]{transform:rotateX(-180deg);visibility:hidden;pointer-events:none;transition:transform .34s cubic-bezier(.25,.75,.25,1),visibility 0s .17s;}
+#zoomPokemonTooltip{display:grid!important;position:relative;transform:rotateX(0);visibility:visible;white-space:normal;pointer-events:auto;}
+#zoomPokemonTooltip[hidden]{display:grid!important;transform:rotateX(180deg);visibility:hidden;pointer-events:none;transition:transform .34s cubic-bezier(.25,.75,.25,1),visibility 0s .17s;}
+#zoomViewAllCardsBtn{width:100%;height:100%;min-height:32px;padding:4px 6px;white-space:normal;overflow-wrap:anywhere;font-size:clamp(.60rem,1.4dvh,.75rem);font-weight:700;line-height:1.12;box-sizing:border-box;}
+/* Reveal a rectangular tab from behind the set badge. The clip keeps it
+   on the left throughout the slide, without moving the three badges. */
 .zoom-set-symbol-wrap{position:relative;display:flex;flex:0 0 48px;width:48px;height:32px;align-items:center;justify-content:center;overflow:visible;z-index:17;}
-#zoomSetTooltip{position:absolute;right:calc(100% + 5px);top:50%;transform:translateY(-50%);z-index:18;white-space:nowrap;}
-#zoomSetTooltip #zoomGoToSetBtn{font-size:.60rem;padding:5px 5px;min-height:25px;line-height:1;white-space:nowrap;}
-#zoomSetTooltip #zoomGoToSetBtn::before{top:calc(50% - 3px);left:auto;right:-4px;transform:rotate(135deg);}
-@media(max-width:340px){#zoomSetTooltip{right:calc(100% + 3px);}#zoomSetTooltip #zoomGoToSetBtn{font-size:.55rem;padding:5px 4px;}}
-#zoomPokemonTooltip[hidden]{display:none!important;}
-#zoomSetTooltip[hidden]{display:none!important;}
-#zoomGoToSetBtn,#zoomViewAllCardsBtn{display:block;position:relative;padding:6px 12px;min-height:26px;border:1px solid #596078;border-radius:7px;background:#252c40;color:#e2e8f0;box-shadow:0 3px 10px rgba(0,0,0,.4);font:.68rem/1.1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;}
-#zoomGoToSetBtn::before,#zoomViewAllCardsBtn::before{content:"";position:absolute;top:-4px;left:calc(50% - 3px);width:6px;height:6px;transform:rotate(45deg);background:#252c40;border-top:1px solid #596078;border-left:1px solid #596078;}
-#zoomGoToSetBtn:focus-visible,#zoomViewAllCardsBtn:focus-visible,#zoomOpenSetBtn[aria-expanded="true"]{outline:1px solid #8b9ab2;outline-offset:1px;}
+#zoomSetSymbol{position:relative;z-index:2;}
+#zoomSetTooltip{position:absolute;display:block!important;right:100%;top:50%;transform:translateY(-50%);z-index:1;white-space:nowrap;overflow:hidden;padding:2px 4px 2px 2px;visibility:visible;pointer-events:auto;}
+#zoomSetTooltip[hidden]{display:block!important;visibility:hidden;pointer-events:none;transition:visibility 0s .28s;}
+#zoomGoToSetBtn,#zoomViewAllCardsBtn{display:block;position:relative;border:1px solid #596078;border-radius:6px;background:#252c40;color:#e2e8f0;cursor:pointer;touch-action:manipulation;}
+#zoomSetTooltip #zoomGoToSetBtn{font:.60rem/1 system-ui,sans-serif;padding:5px;min-height:29px;white-space:nowrap;transform:translateX(0);transition:transform .28s cubic-bezier(.25,.75,.25,1);}
+#zoomSetTooltip[hidden] #zoomGoToSetBtn{transform:translateX(110%);}
+@media(max-width:340px){#zoomSetTooltip{padding-right:3px;}#zoomSetTooltip #zoomGoToSetBtn{font-size:.55rem;padding:5px 4px;}}
+#zoomGoToSetBtn:focus-visible,#zoomViewAllCardsBtn:focus-visible,#zoomOpenSetBtn:focus-visible{outline:1px solid #8b9ab2;outline-offset:-2px;}
+@media(prefers-reduced-motion:reduce){
+  .zoom-centre-controls>#zoomOpenSetBtn,.zoom-centre-controls>#zoomPokemonTooltip,#zoomSetTooltip,#zoomSetTooltip #zoomGoToSetBtn{transition:none!important;}
+}
 /* Every card keeps its own toggle as its carousel slot moves and scales.
    Adjacent previews keep their badge visible without intercepting navigation. */
 #zoomContainer:not([data-dex-view]) .zoom-dex-action-row,

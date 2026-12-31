@@ -45,3 +45,42 @@ test('view all cards opens only the selected Pokémon, with name-search fallback
  events.length=0;ctx.currentCardsList=[card];ctx.toggleZoomPokemonTooltip();ctx.currentCardsList=[{id:'different',name:'Pikachu'}];
  ctx.openZoomPokemonCards();assert.deepEqual(events,[]);
 });
+
+test('the set tab slides in a clipped rectangular lane and the two Pokémon faces flip in place',()=>{
+ assert.match(source,/#zoomSetTooltip\{[^}]*overflow:hidden/);
+ assert.match(source,/#zoomSetTooltip\[hidden\] #zoomGoToSetBtn\{transform:translateX\(110%\)/);
+ assert.match(source,/#zoomPokemonTooltip\[hidden\]\{[^}]*rotateX\(180deg\)/);
+ assert.match(source,/#zoomOpenSetBtn\[aria-expanded="true"\]\{transform:rotateX\(-180deg\)/);
+ assert.doesNotMatch(source,/#zoomGoToSetBtn::before|#zoomViewAllCardsBtn::before/);
+ const card={id:'me2pt5-002',name:"Erika's Gloom",setId:'me2pt5'},attrs={};
+ const button={setAttribute(k,v){attrs[k]=v;}},back={setAttribute(k,v){attrs['back-'+k]=v;},focus(){attrs.focused=true;}},tip={hidden:true},setTip={hidden:true};
+ const elements={zoomOpenSetBtn:button,zoomViewAllCardsBtn:back,zoomPokemonTooltip:tip,zoomSetTooltip:setTip,tcgZoomModal:{style:{display:'flex'}},zoomSetSymbol:{setAttribute(){},querySelector(){return null;}}};
+ const ctx=vm.createContext({document:{getElementById:k=>elements[k]},currentCardsList:[card],currentZoomIndex:0,dir:[{id:44,name:'gloom',cleanName:'Gloom'}],tcgSetsCache:[],BUNDLED_TCG_CATALOGUE_V115:[],collectorDisplaySetName:()=> 'Ascended Heroes',findSetForPreviewCard:()=>({id:'me2pt5',name:'Ascended Heroes'}),verifiedCatalogueDisplayName:(_,n)=>n,parentCollectorSetId:s=>s,getCardDisplayTitle:c=>c.name,matchesExactPokemonName:(n,p)=>n.toLowerCase().endsWith(p.toLowerCase()),stopZoomAutoplay(){}});
+ vm.runInContext(source.slice(source.indexOf('const zoomSetNavigation ='),source.indexOf("document.addEventListener('pointerdown',event=>{",source.indexOf('const zoomSetNavigation ='))),ctx);
+ vm.runInContext(fn('renderZoomSetShortcut'),ctx);
+ // No logo slot in the mock, but the same card identity / gallery label applies.
+ ctx.renderZoomSetShortcut(button,card);
+ assert.equal(button.textContent,'Gloom');
+ assert.equal(back.textContent,'View all Gloom cards');
+ ctx.showZoomSetTooltip(card);
+ ctx.toggleZoomPokemonTooltip();
+ assert.equal(tip.hidden,false);assert.equal(tip.inert,false);assert.equal(button.inert,true);assert.equal(setTip.hidden,false);
+ ctx.closeZoomPokemonTooltip();
+ assert.equal(tip.hidden,true);assert.equal(tip.inert,true);assert.equal(button.inert,false);
+ assert.equal(setTip.hidden,false);
+ ctx.closeZoomSetTooltip();assert.equal(setTip.hidden,true);assert.equal(setTip.inert,true);
+});
+
+test('illustrator examples are random distinct other cards and never draw the current artwork or an alias twice',()=>{
+ const ctx=vm.createContext({illustratorIdentity:(set,n,name,index)=>[index.aliases[set]||set,String(n).replace(/^0+/,'').toLowerCase(),name.toLowerCase()].join('|')});
+ vm.runInContext(fn('randomIllustratorExamples'),ctx);
+ const index={aliases:{alias:'asc'}},record={setId:'asc',number:'002',name:"Erika's Gloom",artist:'MARINA Chikazawa'};
+ const e=(setId,number,name)=>({row:{setId,number,name},card:{id:setId+'-'+number}});
+ const rows=[e('asc','2',"Erika's Gloom"),e('alias','002',"Erika's Gloom"),e('asc','3','A'),e('alias','003','A'),e('me1','4','B'),e('me2','5','C')],original=JSON.stringify(rows);
+ const one=ctx.randomIllustratorExamples(rows,record,index,()=>0),two=ctx.randomIllustratorExamples(rows,record,index,()=>.999);
+ assert.equal(one.length,3);assert.equal(two.length,3);assert.notEqual(one[0].card.id,two[0].card.id);
+ assert.equal(new Set(one.map(e=>e.row.name)).size,3);assert.ok(one.every(e=>e.row.name!==record.name));assert.equal(JSON.stringify(rows),original);
+ assert.equal(ctx.randomIllustratorExamples(rows.slice(0,2),record,index).length,0);
+ assert.match(source,/#tcgIllustratorExamples" aria-hidden="true"|id="tcgIllustratorExamples" aria-hidden="true"/);
+ assert.match(source,/if\(!current\(\)\|\|!slot.contains\(img\)\)return/);
+});
