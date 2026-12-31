@@ -43,7 +43,7 @@ test('existing card and rarity/type searches are not split into variant rows',()
 });
 test('preview uses matching key, prices use exact printing, and no source cards are rewritten',()=>{
  assert.match(html,/smartSearchPreviewState\?\.entries\[currentZoomIndex\]\?\.variantKey/);
- assert.match(html,/zoomDisplayedPrintingPrice\(card,e\.variantKey,getAvailableSetCardVariants\(card\)\.length\)/);
+ assert.match(extract('smartSearchEntryPrice'),/zoomDisplayedPrintingPrice\(card,e\.variantKey,count\|\|getAvailableSetCardVariants\(card\)\.length\)/);
  assert.match(html,/thumbnailFor\(card,entry\.variantOption,entry\.variantOptions\)/);
  assert.match(html,/note\.textContent='Version artwork not available'/);
 });

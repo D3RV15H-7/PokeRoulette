@@ -26686,6 +26686,11 @@ let smartSearchLimit = 100;
 let smartSearchRendered = [];
 let smartSearchCardNodes = new Map();
 let smartSearchRenderPending = false;
+let smartSearchLoading = false;
+let smartSearchSortTicket = 0;
+let smartSearchQueuedSortReset = false;
+let smartSearchPriceRanks = new WeakMap();
+let smartSearchRarityRanks = new WeakMap();
 let smartSearchTypeIndex = null;
 const smartTypeAliases = {electric:'lightning',steel:'metal',dark:'darkness',colourless:'colorless'};
 const smartPrintedTypes = ['grass','fire','water','lightning','psychic','fighting','darkness','metal','dragon','fairy','colorless'];
@@ -26812,24 +26817,43 @@ function smartCompareCardNumbers(a,b){
   const text=(a,b)=>a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'});
   return text(x.prefix,y.prefix)||(x.num-y.num)||text(x.suffix,y.suffix);
 }
-function smartSortEntries(entries,mode,direction){
+function smartSearchEntryPrice(e){
+  const card=e.card||{};
+  // Search already resolved the exact printing options; never rebuild every
+  // card's variant catalogue inside a sort comparison.
+  const count=e.variantOptions?.length||0;
+  const raw=e.variantKey ? zoomDisplayedPrintingPrice(card,e.variantKey,count||getAvailableSetCardVariants(card).length)
+    : (card.priceGBP ?? extractCardPriceGBP(card));
+  const value=Number(String(raw??'').replace(/[£,]/g,''));
+  return Number.isFinite(value)&&value>0?value:null;
+}
+async function smartFillSortRanks(entries,mode,ranks,valid,yieldToUi=()=>new Promise(resolve=>setTimeout(resolve,0))){
+  // Work in small, cancellable chunks so a cold 13,000-result catalogue can
+  // keep drawing, scrolling and accepting sort selections on mobile Safari.
+  await yieldToUi();
+  let deadline=Date.now()+8;
+  for(let i=0;i<entries.length;i++){
+    if(!valid())return false;
+    const e=entries[i];
+    if(!ranks.has(e))ranks.set(e,mode==='price'?smartSearchEntryPrice(e):cardRaritySortKey(e.card,e.set));
+    if(i%64===63||Date.now()>=deadline){await yieldToUi();deadline=Date.now()+8;}
+  }
+  return valid();
+}
+function smartSortEntries(entries,mode,direction,ranks=null){
   const list=smartUniqueResults(entries);
   if(!mode)return list;
-  const text=(a,b)=>String(a??'').localeCompare(String(b??''),undefined,{numeric:true,sensitivity:'base'});
-  const setOrder=(a,b)=>text(smartCardSetName(a),smartCardSetName(b));
+  const collator=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});
+  const text=(a,b)=>collator.compare(String(a??''),String(b??''));
+  const setNames=new Map(list.map(e=>[e,smartCardSetName(e)]));
+  const setOrder=(a,b)=>text(setNames.get(a),setNames.get(b));
   const cardOrder=(a,b)=>smartCompareCardNumbers(a,b)||text(a.card.name,b.card.name);
-  const rarityRanks=mode==='rarity'?new Map(list.map(entry=>[entry,cardRaritySortKey(entry.card,entry.set)])):null;
-  const price=e=>{
-    const card=e.card||{};
-    // Reuse the catalogue's established GBP price resolution rather than
-    // estimating from rarity or a separate currency feed.
-    const raw=e.variantKey ? zoomDisplayedPrintingPrice(card,e.variantKey,getAvailableSetCardVariants(card).length) : (card.priceGBP ?? extractCardPriceGBP(card));
-    const value=Number(String(raw??'').replace(/[£,]/g,''));
-    return Number.isFinite(value)&&value>0?value:null;
-  };
+  const rarityRanks=mode==='rarity'?(ranks||new Map(list.map(entry=>[entry,cardRaritySortKey(entry.card,entry.set)]))):null;
+  const priceRanks=mode==='price'?(ranks||new Map(list.map(entry=>[entry,smartSearchEntryPrice(entry)]))):null;
+  const years=mode==='year'||mode==='number'?new Map(list.map(e=>[e,smartSetRelease(e)])):null;
   return list.sort((a,b)=>{
     if(mode==='price'){
-      const av=price(a),bv=price(b);
+      const av=priceRanks.get(a)??null,bv=priceRanks.get(b)??null;
       if(av===null && bv!==null)return 1;
       if(bv===null && av!==null)return -1;
       return (av===null?0:direction*(av-bv))
@@ -26838,9 +26862,9 @@ function smartSortEntries(entries,mode,direction){
     if(mode==='rarity')return -direction*compareCardRaritySortKeys(rarityRanks.get(a),rarityRanks.get(b))
       || text(a.card.name,b.card.name)||setOrder(a,b)||cardOrder(a,b);
     if(mode==='number')return direction*smartCompareCardNumbers(a,b)
-      || text(smartSetRelease(b),smartSetRelease(a))
+      || text(years.get(b),years.get(a))
       || setOrder(a,b)||text(a.card.name,b.card.name);
-    if(mode==='year')return direction*text(smartSetRelease(a),smartSetRelease(b))
+    if(mode==='year')return direction*text(years.get(a),years.get(b))
       || setOrder(a,b)||cardOrder(a,b);
     return direction*text(a.card.name,b.card.name)
       || setOrder(a,b)||cardOrder(a,b);
@@ -26865,7 +26889,10 @@ function smartUpdateSortButtons(overlay){
 function smartScheduleRender(){
   if(smartSearchRenderPending)return;
   smartSearchRenderPending=true;
-  requestAnimationFrame(()=>{smartSearchRenderPending=false;smartSearchRender();});
+  const session=smartSearchSession;
+  // Coalesce several completed sets instead of sorting and remounting the
+  // whole partial catalogue every animation frame.
+  setTimeout(()=>{if(session!==smartSearchSession)return;smartSearchRenderPending=false;smartSearchRender();},140);
 }
 // Rarity search uses the same exact classification as the card's rarity key.
 // Exact names and abbreviations select one rarity; partial queries select every
@@ -27273,8 +27300,13 @@ function smartOpenGallery(key,list,overlay,img){
 }
 function smartSearchClose() {
   smartRestoreGallerySource();
-  for(const node of smartSearchCardNodes.values())node._printingObserver?.disconnect();
-  ++smartSearchSession;smartSearchReturn=false;smartSearchReturnPosition=null;
+  for(const node of smartSearchCardNodes.values()){
+    node._printingObserver?.disconnect();const img=node.querySelector('img');if(img){img.onerror=null;img.removeAttribute('src');}
+  }
+  ++smartSearchSession;++smartSearchSortTicket;smartSearchLoading=false;smartSearchRenderPending=false;smartSearchQueuedSortReset=false;
+  smartSearchReturn=false;smartSearchReturnPosition=null;
+  smartSearchMatches=[];smartSearchOrdered=[];smartSearchRendered=[];smartSearchCardNodes.clear();
+  smartSearchPriceRanks=new WeakMap();smartSearchRarityRanks=new WeakMap();
   const overlay=document.getElementById('smartSearchOverlay');
   smartSetPreviewUnderlay(overlay,false);
   overlay?.remove();
@@ -27305,17 +27337,49 @@ function smartSearchRender(reset=false,restoredPosition=null) {
   // Catalogue lookups may finish while the full-size viewer is open. Defer
   // DOM replacement until the visible search grid can restore its anchor.
   if (!list||smartSearchReturn) return;
+  const ticket=++smartSearchSortTicket,session=smartSearchSession;
+  const requested=smartSearchMode;
+  const expensive=requested==='price'||requested==='rarity';
+  // While results arrive the selected sort is remembered immediately. Keep
+  // the cheap provisional grid visible until the final exact sort is ready.
+  const waiting=smartSearchLoading&&requested&&requested!=='name';
+  if(waiting&&reset&&!restoredPosition)smartSearchQueuedSortReset=true;
+  if(!waiting&&smartSearchQueuedSortReset){
+    if(!restoredPosition){reset=true;list.scrollTop=0;}
+    smartSearchQueuedSortReset=false;
+  }
+  if(!waiting&&!expensive)smartSearchQueuedSortReset=false;
+  const mode=waiting?'name':requested;
+  const ranks=mode==='price'?smartSearchPriceRanks:mode==='rarity'?smartSearchRarityRanks:null;
+  const direction=waiting?1:smartSearchDirection;
+  const count=document.getElementById('smartSearchCount');
+  if(ranks&&smartSearchMatches.some(e=>!ranks.has(e))){
+    const snapshot=smartSearchMatches.slice();
+    if(count)count.textContent=`${snapshot.length} matching ${snapshot.some(e=>e.variantKey)?'versions':'cards'} · Sorting…`;
+    const valid=()=>session===smartSearchSession&&ticket===smartSearchSortTicket&&!smartSearchReturn&&
+      document.getElementById('smartSearchResults')===list;
+    void smartFillSortRanks(snapshot,mode,ranks,valid).then(ready=>{
+      if(ready&&valid())smartSearchRender(reset,restoredPosition);
+    }).catch(err=>{if(valid()){console.warn('Smart Search sort',err);if(count)count.textContent='Unable to sort these results. Try another sort.';}});
+    return;
+  }
   const position=restoredPosition||(!reset&&list.scrollTop>0?smartCaptureResultsPosition(list):null);
-  const matches = smartSortEntries(smartSearchMatches,smartSearchMode,smartSearchDirection);
+  const matches = smartSortEntries(smartSearchMatches,mode,direction,ranks);
   smartSearchOrdered=matches;
-  document.getElementById('smartSearchCount').textContent = `${matches.length} matching ${matches.some(e=>e.variantKey)?(matches.length===1?'version':'versions'):(matches.length===1?'card':'cards')}`;
+  if(count)count.textContent = `${matches.length} matching ${matches.some(e=>e.variantKey)?(matches.length===1?'version':'versions'):(matches.length===1?'card':'cards')}${waiting?' · Sort queued':''}`;
   if(position?.key){
     const index=matches.findIndex(entry=>smartResultIdentity(entry.card,entry.set,entry.variantKey)===position.key);
     if(index>=smartSearchLimit)smartSearchLimit=Math.ceil((index+1)/100)*100;
   }
   const shown=matches.slice(0,smartSearchLimit);
-  // Preserve image elements across incremental updates and sorting; moving an
-  // existing node does not restart its image request or cause a visual flash.
+  const shownKeys=new Set(shown.map(e=>smartResultIdentity(e.card,e.set,e.variantKey)));
+  // Preserve only mounted tiles. Thousands of discarded image elements from
+  // repeated partial sorts are otherwise retained in memory on iOS.
+  for(const [key,node] of smartSearchCardNodes)if(!shownKeys.has(key)){
+    node._printingObserver?.disconnect();const img=node.querySelector('img');if(img){img.onerror=null;img.removeAttribute('src');}
+    smartSearchCardNodes.delete(key);
+  }
+  // Moving an existing node does not restart its image request or flash.
   const frag=document.createDocumentFragment();
   shown.forEach(entry => {
     const key=smartResultIdentity(entry.card,entry.set,entry.variantKey);
@@ -27338,21 +27402,25 @@ function smartSearchRender(reset=false,restoredPosition=null) {
         const note=document.createElement('small');note.className='smart-search-printing-note';note.textContent='Checking version artwork…';info.append(note);
         // Keep the base front only as a clearly marked fallback until the exact scan resolves.
         const load=async()=>{
+          const current=()=>session===smartSearchSession&&smartSearchCardNodes.get(key)===row;
+          if(!current())return;
           try{
             const exact=await window.zoomVariantArtwork?.thumbnailFor(card,entry.variantOption,entry.variantOptions);
+            if(!current())return;
             if(exact){
               const probe=new Image();probe.src=exact;
               await probe.decode();
+              if(!current())return;
               if(probe.naturalWidth>=10){img.onerror=null;img.src=exact;img.alt=card.name+' · '+entry.variantLabel;note.hidden=true;return;}
             }
           }catch(_){}
-          note.textContent='Version artwork not available';
+          if(current())note.textContent='Version artwork not available';
         };
         if('IntersectionObserver' in window){
           const observer=new IntersectionObserver(items=>{if(items.some(i=>i.isIntersecting)){observer.disconnect();void load();}},{root:list,rootMargin:'100px'});
           observer.observe(row);
           row._printingObserver=observer;
-        } else void load();
+        } else setTimeout(()=>void load(),0);
       }
     }
     row.append(img,info);
@@ -27386,6 +27454,7 @@ async function openSmartSearch(query,cardNameOnly=false,variantOnly=false,select
   smartSearchClose();
   const session = ++smartSearchSession;
   smartSearchMatches=[];smartSearchOrdered=[];smartSearchMode='name';smartSearchDirection=1;smartSearchLimit=100;smartSearchRendered=[];smartSearchCardNodes=new Map();smartSearchRenderPending=false;smartSearchTypeIndex=new Map();smartTypeVerified=new Set();smartWheelSpecies=new Set();
+  smartSearchLoading=true;smartSearchQueuedSortReset=false;smartSearchPriceRanks=new WeakMap();smartSearchRarityRanks=new WeakMap();
   const overlay=document.createElement('div');overlay.id='smartSearchOverlay';
   overlay.innerHTML=`<div class="smart-search-panel" role="dialog" aria-modal="true" aria-label="Smart card search"><div class="smart-search-grab" id="smartSearchGrab" role="button" tabindex="0" aria-label="Swipe down to close search" title="Swipe down to close"></div>
     <div class="smart-search-header"><div><strong>Card Search: ${query.replace(/[&<>"']/g,'')}</strong><small id="smartSearchCount">Searching card catalogue…</small></div><button type="button" id="smartSearchExit" class="zoom-preview-close-icon" aria-label="Close card search">✕</button></div>
@@ -27401,7 +27470,7 @@ async function openSmartSearch(query,cardNameOnly=false,variantOnly=false,select
   const results=overlay.querySelector('#smartSearchResults');
   let swipe=null, suppressClick=false;
   const begin=(x,y,target)=>{
-    if(target.closest('#smartSearchExit,.smart-search-filters,input,a,select,textarea'))return;
+    if(target.closest('#smartSearchExit,.smart-search-filters,input,a,select,textarea')){swipe=null;return;}
     if(target.closest('#smartSearchResults') && results.scrollTop>1)return;
     swipe={x,y,dy:0,drag:false};
     panel.style.transition='none';
@@ -27470,7 +27539,7 @@ async function openSmartSearch(query,cardNameOnly=false,variantOnly=false,select
   smartUpdateSortButtons(overlay);
   overlay.querySelectorAll('[data-smart]').forEach(btn=>btn.onclick=()=>{const mode=btn.dataset.smart,firstDirection=mode==='rarity'?-1:1;if(smartSearchMode!==mode){smartSearchMode=mode;smartSearchDirection=firstDirection;}else if(smartSearchDirection===firstDirection){smartSearchDirection=-firstDirection;}else{smartSearchMode=null;smartSearchDirection=1;}smartSearchLimit=100;smartUpdateSortButtons(overlay);smartSearchRender(true);document.getElementById('smartSearchResults').scrollTop=0;
     if(smartSearchMode==='rarity'&&!publishedRarityIndex)loadPublishedCardRarities().then(()=>{
-      if(session===smartSearchSession&&smartSearchMode==='rarity'&&overlay.style.display!=='none')smartSearchRender(true);
+      if(session===smartSearchSession&&smartSearchMode==='rarity'&&overlay.style.display!=='none'){smartSearchRarityRanks=new WeakMap();smartSearchRender(true);}
     }).catch(()=>{});
   });
   document.getElementById('sList')?.style && (document.getElementById('sList').style.display='none');
@@ -27480,7 +27549,7 @@ async function openSmartSearch(query,cardNameOnly=false,variantOnly=false,select
   if(selectedEntry){
     overlay.classList.add('smart-search-selected');
     overlay.querySelector('.smart-search-filters').hidden=true;
-    smartSearchMatches=[selectedEntry];
+    smartSearchMatches=[selectedEntry];smartSearchLoading=false;
     overlay.querySelector('#smartSearchStatus').textContent='Selected result · Tap card to view';
     smartSearchRender(true);
     return;
@@ -27537,8 +27606,8 @@ async function openSmartSearch(query,cardNameOnly=false,variantOnly=false,select
       }
     };
     await Promise.all([...Array.from({length:3},worker),typeTask]);
-    if(session===smartSearchSession){const unresolved=!cardNameOnly&&!variantOnly&&smartType(query)?scanned.filter(({card})=>!smartTypeResolved(card)).length:0;status.textContent=`Search complete · ${done} sets checked${failed ? ` · ${failed} unavailable` : ''}${unresolved?` · ${unresolved} cards without verified type`:''} ${typeFailed?' · Type lookup unavailable; results may be incomplete':''}${categoryFailed?' · Card category lookup unavailable; results may be incomplete':''}${printingSearch&&!printingData?' · Printing data unavailable; results may be incomplete':''}`;smartSearchRender();}
-  }catch(err){if(session===smartSearchSession)overlay.querySelector('#smartSearchStatus').textContent='Unable to load card catalogue. Close and try again.';console.warn('Smart Search',err);}
+    if(session===smartSearchSession){smartSearchLoading=false;const unresolved=!cardNameOnly&&!variantOnly&&smartType(query)?scanned.filter(({card})=>!smartTypeResolved(card)).length:0;status.textContent=`Search complete · ${done} sets checked${failed ? ` · ${failed} unavailable` : ''}${unresolved?` · ${unresolved} cards without verified type`:''} ${typeFailed?' · Type lookup unavailable; results may be incomplete':''}${categoryFailed?' · Card category lookup unavailable; results may be incomplete':''}${printingSearch&&!printingData?' · Printing data unavailable; results may be incomplete':''}`;smartSearchRender();}
+  }catch(err){if(session===smartSearchSession){smartSearchLoading=false;overlay.querySelector('#smartSearchStatus').textContent='Unable to load the full catalogue. Partial results may be available.';smartSearchRender();}console.warn('Smart Search',err);}
 }
 function submitSearch() {
   const input = document.getElementById('sInput');
