@@ -585,7 +585,7 @@
     if(sveNumber===5 && [card.id,card._tcgDexDetailId].some(id=>/^sve-0*5$/i.test(String(id||''))) &&
         /^(?:basic )?psychic energy$/i.test(String(card.name||'').trim()) &&
         (!card.language||/^en(?:glish|[-_]|$)/i.test(card.language)) &&
-        p?.type==='reverse'&&p.foil==='pokeball'&&p.size==='standard'&&!p.subtype&&!p.stamp?.length)
+        p?.type==='reverse'&&((p.subtype==='pokeball'&&!p.foil)||(p.foil==='pokeball'&&!p.subtype))&&p.size==='standard'&&!p.stamp?.length)
       return approvedImageUrl('https://tcgplayer-cdn.tcgplayer.com/product/562157_400w.jpg');
     if(typeof isReviewedPoffinCard==='function'&&isReviewedPoffinCard(card)){
       let hash='';

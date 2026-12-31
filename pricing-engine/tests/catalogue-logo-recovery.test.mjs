@@ -76,19 +76,22 @@ test('Psychic Energy exact Poké Ball reverse is permitted only for correct numb
  const end=zoom.indexOf('    if(typeof isReviewedPoffinCard',start);
  const mock=vm.createContext({
   artworkManifest:async()=>({}),ownerUploadedArtwork:()=>'',decodeNamedVariantKey:()=>null,
-  getScarletVioletEnergyVariantNumber:c=>c.setId==='sve'?Number(c.number):0,
+  sortSetCardVariantDefinitions:(_c,options)=>options,
   approvedImageUrl:v=>v
  });
+ vm.runInContext(['normaliseVariantToken','isExcludedCardPrinting','normaliseNamedPrinting','namedVariantKey','getScarletVioletEnergyVariantNumber','getScarletVioletEnergyVariantDefinitions'].map(n=>fn(html,n)).join('\n'),mock);
  vm.runInContext(zoom.slice(start,end)+'\nreturn "";\n}',mock);
  const card={id:'sve-5',number:'005',setId:'sve',name:'Basic Psychic Energy',language:'en'};
- const printing={type:'reverse',foil:'pokeball',size:'standard',subtype:'',stamp:[]};
- const option={key:'exact-reverse',printing};
+ const option=mock.getScarletVioletEnergyVariantDefinitions(card).find(o=>o.label==='Poke Ball Reverse');
+ const printing=option.printing;
+ assert.equal(printing.subtype,'pokeball');
+ assert.equal(printing.foil,'');
  const url='https://tcgplayer-cdn.tcgplayer.com/product/562157_400w.jpg';
  assert.equal(await mock.alternateArtworkUrl({card,options:[option]},option),url);
  for(const wrong of [{...card,name:'Basic Fire Energy'},{...card,number:'013'},{...card,setId:'mee'},{...card,language:'ja'}]){
   assert.equal(await mock.alternateArtworkUrl({card:wrong,options:[option]},option),'');
  }
- for(const p of [{...printing,foil:'cosmos'},{...printing,type:'holo'},{...printing,stamp:['promo']}])
+ for(const p of [{...printing,foil:'cosmos'},{...printing,subtype:'masterball'},{...printing,type:'holo'},{...printing,stamp:['promo']}])
   assert.equal(await mock.alternateArtworkUrl({card,options:[option]},{...option,printing:p}),'');
  assert.ok(zoom.includes("if(value==='"+url+"')return value;"));
 });
