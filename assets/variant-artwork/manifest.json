@@ -12567,6 +12567,14 @@
       "cardId": "xy7-32",
       "variantKey": "reverseHolo",
       "uploadSha256": "d07d47bfb73375d5fdceadb33152fd0f2ac17900fc8f059b31da4c3f7c9ac883"
+    },
+    "xy7-50:reverseHolo": {
+      "image": "assets/variant-artwork/scans/manual_xy7-50_f1fd0ae8f20e2a6d97c81ba1.webp",
+      "reference": "Owner-submitted card front (permission confirmed)",
+      "manualUpload": true,
+      "cardId": "xy7-50",
+      "variantKey": "reverseHolo",
+      "uploadSha256": "753750c2adbacae1305c295183373b23f325ba7009a7b8dbf03f8b7d7072d777"
     }
   }
 }
