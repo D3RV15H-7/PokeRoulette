@@ -12123,6 +12123,18 @@
     "bog-7:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22winner%22%5D%5D": {
       "image": "https://img.cardcorpus.com/s1/480/7cc5b576f4fe5598e9ffcb16013d3ce6.avif",
       "reference": "https://pokemon.cardcorpus.com/v1/sets/english/best-of-game.json"
+    },
+    "sm9-152a:standard": {
+      "image": "assets/variant-artwork/scans/manual_sm9-152a_c6979e83e36c6e29d3d6e997.webp",
+      "reference": "Owner-submitted card front (permission confirmed)",
+      "manualUpload": true,
+      "cardId": "sm9-152a",
+      "variantKey": "standard",
+      "uploadSha256": "c6979e83e36c6e29d3d6e9975b189b87709194b73fe7f948b19473a2e67bd6ee",
+      "isDefault": true,
+      "setId": "yellow-a-alternate",
+      "number": "152A",
+      "name": "Pokémon Communication"
     }
   }
 }
