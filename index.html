@@ -9159,8 +9159,11 @@ function isReviewedIvyPikachu(card) {
 function reviewedBestOfGameNumber(card) {
   const id=/^(?:bog|bp)-0*([1-9])$/i.exec(String(card?.id||card?._tcgDexDetailId||''));
   if(!id || (card.language&&!/^en(?:glish|[-_]|$)/i.test(card.language)))return 0;
-  const set=String(card.originalSetId||card.setId||card.set?.id||'').toLowerCase();
-  const n=Number(id[1]), name=String(card.name||'').toLowerCase().replace(/[’‘]/g,"'");
+  // The actual Sets/Dex viewer flattens the source set object; older cached
+  // cards may carry only artwork set IDs or the exact bp/bog card ID.
+  const set=String(card.originalSetId||card.setId||card.set?.id||card.artworkPokemonSetId||
+    card.artworkTcgDexSetId||String(card.id||card._tcgDexDetailId||'').split('-')[0]).trim().toLowerCase();
+  const n=Number(id[1]), name=String(card.name||'').trim().toLowerCase().replace(/[’‘]/g,"'");
   const names=['','electabuzz','hitmonchan','professor elm',"rocket's scizor","rocket's sneasel",'dark ivysaur','dark venusaur',"rocket's mewtwo","rocket's hitmonchan"];
   const number=String(card.printedNumber||card.number||card.localId||'');
   return ['bog','bp'].includes(set)&&new RegExp('^0*'+n+'(?:/0*9)?$').test(number)&&name===names[n]?n:0;
