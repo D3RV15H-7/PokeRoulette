@@ -12229,12 +12229,12 @@
       "uploadSha256": "227be0d89852e89ec575e0656f73636a1e39cec584831b4dc048d23d49a45818"
     },
     "xy7-11:reverseHolo": {
-      "image": "assets/variant-artwork/scans/manual_xy7-11_ccf885fa329b10b76e3896f0.webp",
+      "image": "assets/variant-artwork/scans/manual_xy7-11_69f3f517512428b9706823a9.webp",
       "reference": "Owner-submitted card front (permission confirmed)",
       "manualUpload": true,
       "cardId": "xy7-11",
       "variantKey": "reverseHolo",
-      "uploadSha256": "655e1db4e963a5e544e603a36b8fd02de983d1737762dddf01c027daba048022"
+      "uploadSha256": "ebe2fa3cddb2424c278e2cb2d34a699013a8a66d048b35ec1e11a4188515b6c1"
     },
     "xy7-1:reverseHolo": {
       "image": "https://img.cardcorpus.com/s1/480/221885d05c15a8c5a849c8d45cd54769.avif",
