@@ -9984,9 +9984,9 @@ function getAvailableSetCardVariants(card) {
   return sortSetCardVariantDefinitions(card, definitions);
 }
 function migrateNamedSetCardVariants(card) {
+  if(typeof isReviewedPoffinCard==='function'&&isReviewedPoffinCard(card))return false;
   // Retain and resolve historical aliases at read/removal time; no extra ticks.
   if(typeof reviewedBestOfGameNumber==='function'&&reviewedBestOfGameNumber(card))return false;
-  if(typeof isReviewedPoffinCard==='function'&&isReviewedPoffinCard(card))return false;
   if (typeof isBwPromoArtworkReference === 'function' && isBwPromoArtworkReference(card)) return false;
   const definitions = getNamedCardVariantDefinitions(card);
   const sveNumber = getScarletVioletEnergyVariantNumber(card);
