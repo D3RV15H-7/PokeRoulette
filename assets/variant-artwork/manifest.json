@@ -12068,18 +12068,6 @@
       "variantKey": "v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22gamestop%22%5D%5D",
       "uploadSha256": "04509210233a9a4d93ea7e3c5e60f08af9616c4aa3211b163141f4fd26d3b1d3"
     },
-    "sm9-152a:standard": {
-      "image": "assets/variant-artwork/scans/manual_sm9-152a_444a402258daa5baae9ec693.webp",
-      "reference": "Owner-submitted card front (permission confirmed)",
-      "manualUpload": true,
-      "cardId": "sm9-152a",
-      "variantKey": "standard",
-      "uploadSha256": "dbcef0aa00314f6ea733e78df74545bc4102af4a30e2ae288d16eedb4741ef16",
-      "isDefault": true,
-      "setId": "yellow-a-alternate",
-      "number": "152A",
-      "name": "Pokémon Communication"
-    },
     "me01-087:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22trick-or-trade%22%5D%5D": {
       "image": "assets/variant-artwork/scans/manual_me01-087_45fea7ee104571bdbe7de060.webp",
       "reference": "Owner-submitted card front (permission confirmed)",
