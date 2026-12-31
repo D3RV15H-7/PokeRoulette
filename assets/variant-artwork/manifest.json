@@ -12551,6 +12551,22 @@
     "xy7-83:reverseHolo": {
       "image": "https://img.cardcorpus.com/s1/480/faac2d4b9181e6b720c95877381bd9c8.avif",
       "reference": "https://pennysleeve.app/sets/english/ancient-origins/83?copy=reverse-holo"
+    },
+    "xy7-35:reverseHolo": {
+      "image": "assets/variant-artwork/scans/manual_xy7-35_65972d8b763041a892f9b685.webp",
+      "reference": "Owner-submitted card front (permission confirmed)",
+      "manualUpload": true,
+      "cardId": "xy7-35",
+      "variantKey": "reverseHolo",
+      "uploadSha256": "ff8cad6ec6f31c779332aa7bc95fd7c5e965189fc8fd1080eb0d03183450dda3"
+    },
+    "xy7-32:reverseHolo": {
+      "image": "assets/variant-artwork/scans/manual_xy7-32_964834d02c7642506a8d4d29.webp",
+      "reference": "Owner-submitted card front (permission confirmed)",
+      "manualUpload": true,
+      "cardId": "xy7-32",
+      "variantKey": "reverseHolo",
+      "uploadSha256": "d07d47bfb73375d5fdceadb33152fd0f2ac17900fc8f059b31da4c3f7c9ac883"
     }
   }
 }
