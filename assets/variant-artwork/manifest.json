@@ -12235,6 +12235,322 @@
       "cardId": "xy7-11",
       "variantKey": "reverseHolo",
       "uploadSha256": "655e1db4e963a5e544e603a36b8fd02de983d1737762dddf01c027daba048022"
+    },
+    "xy7-1:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/221885d05c15a8c5a849c8d45cd54769.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/1?copy=reverse-holo"
+    },
+    "xy7-2:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/7f9ac8a162412889383cde92689739ff.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/2?copy=reverse-holo"
+    },
+    "xy7-3:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/7a0c16aea4e110e53b6f038c57cab157.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/3?copy=reverse-holo"
+    },
+    "xy7-4:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/3b4df2fcf56797b851730af01d277eb8.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/4?copy=reverse-holo"
+    },
+    "xy7-4:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/95397f51bee6ee58bc4395355d1e38bb.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/4?copy=cosmos-holo"
+    },
+    "xy7-5:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/5883afb199cd6be9b830c7878ec2efe3.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/5?copy=reverse-holo"
+    },
+    "xy7-6:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/fa9121fc8149bff3c63f69fabb2d573e.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/6?copy=reverse-holo"
+    },
+    "xy7-9:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/d3ba2d0c95808d54117903688eeac67c.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/9?copy=reverse-holo"
+    },
+    "xy7-10:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/1edf2e58b05b7d24b03f7a19fff098dd.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/10?copy=reverse-holo"
+    },
+    "xy7-12:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/fcd7c33f3976d4b003e08271022cc838.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/12?copy=reverse-holo"
+    },
+    "xy7-12:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/b44bcc7f8efb653a27b24e90b1ba0ce4.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/12?copy=non-holo"
+    },
+    "xy7-13:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/7a045464a8db1619e2a105034030987e.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/13?copy=reverse-holo"
+    },
+    "xy7-13:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/6c3ef7ee13d1feb89524f5c94dc182d5.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/13?copy=cosmos-holo"
+    },
+    "xy7-14:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/7f14dbdd6297d75448f676eeafb074fb.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/14?copy=reverse-holo"
+    },
+    "xy7-14:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/3b996696fa5b800c5857c617c644fdb0.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/14?copy=cosmos-holo"
+    },
+    "xy7-16:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/21bc34398baefefe370081761edb7b14.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/16?copy=reverse-holo"
+    },
+    "xy7-17:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/5ebcb13065c5dd963a2d4e951e4cc0f5.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/17?copy=reverse-holo"
+    },
+    "xy7-19:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/545fc64a4889d39a167f1fbe26f899ec.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/19?copy=reverse-holo"
+    },
+    "xy7-20:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/f138ab44194d6fd2967091f391ce96eb.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/20?copy=reverse-holo"
+    },
+    "xy7-20:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/998986adf6d2ac85d9e0fc21a2f56364.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/20?copy=cosmos-holo"
+    },
+    "xy7-21:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/98d0f368c362d237870cc72893ae5650.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/21?copy=cosmos-holo"
+    },
+    "xy7-21:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/f47458097b10069c9f9a72eb757c5491.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/21?copy=non-holo"
+    },
+    "xy7-22:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/6a0fbbbd14d3acd350c02952a02e195e.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/22?copy=reverse-holo"
+    },
+    "xy7-22:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/676604c0f0d937df9ccbe7ba5d508b2a.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/22?copy=cosmos-holo"
+    },
+    "xy7-23:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/9e2d43c0ca653e144158bbdb8abaee2d.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/23?copy=reverse-holo"
+    },
+    "xy7-24:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/2cc7e9b1df3cd12348401ab6e0a0bbf7.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/24?copy=reverse-holo"
+    },
+    "xy7-26:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/f6b43dc8b27894c1769f5b138a3581be.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/26?copy=reverse-holo"
+    },
+    "xy7-26:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/da96004cbc2b4b5af567dc407dcf02d1.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/26?copy=cosmos-holo"
+    },
+    "xy7-29:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/9ea3b3fb1e740b03b0474b41c28ba922.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/29?copy=reverse-holo"
+    },
+    "xy7-30:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/144fd9407ba310be6f54b9da3a71b52d.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/30?copy=reverse-holo"
+    },
+    "xy7-31:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/d30b321f4f022345044daa3f1f906f2a.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/31?copy=reverse-holo"
+    },
+    "xy7-33:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/89d63459036bd399ed4996809326f311.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/33?copy=reverse-holo"
+    },
+    "xy7-34:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/7417a52bcdeed34c9cd4331e805912b1.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/34?copy=reverse-holo"
+    },
+    "xy7-38:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/22a93be903bb936dc6198587f833b62f.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/38?copy=reverse-holo"
+    },
+    "xy7-39:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/af69f465d005456461eb14ca2d49588d.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/39?copy=reverse-holo"
+    },
+    "xy7-40:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/aa6cae15e5fa8444cc2fff40a378cf65.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/40?copy=reverse-holo"
+    },
+    "xy7-40:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/1d80f98abd64fad3180e5358a0d37d24.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/40?copy=cracked-ice-holo"
+    },
+    "xy7-41:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/3218b6cf2b9e108d6ff2400919fd3d59.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/41?copy=reverse-holo"
+    },
+    "xy7-44:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/fb50507f1ba5242e710a30133b3fe015.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/44?copy=reverse-holo"
+    },
+    "xy7-45:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/12ae7f3d0ac95e3d1de9086371fca051.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/45?copy=reverse-holo"
+    },
+    "xy7-46:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/c8d517894beb3043c026e996f47f2f66.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/46?copy=reverse-holo"
+    },
+    "xy7-47:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/f43aed1aa3e507d98a5f59b5ae995052.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/47?copy=reverse-holo"
+    },
+    "xy7-48:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/630cda9e5f5353aecb3f949d1d8dedaf.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/48?copy=reverse-holo"
+    },
+    "xy7-49:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/4918b2d82bc053895c19bd4cc49684c8.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/49?copy=reverse-holo"
+    },
+    "xy7-49:v141:%5B%22holo%22%2C%22cracked-ice%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/10ac0733a5b8f832cef37cf043d8deac.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/49?copy=cracked-ice-holo"
+    },
+    "xy7-51:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/c217ad047ff2f3039a944986242fc5f8.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/51?copy=reverse-holo"
+    },
+    "xy7-52:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/3d547b8e3693eaff6245e07a0210dae8.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/52?copy=reverse-holo"
+    },
+    "xy7-53:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/7eda6c85068398a4a7e904520cb7b485.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/53?copy=reverse-holo"
+    },
+    "xy7-54:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/72ef1216b26a2df68c2a193071e34bed.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/54?copy=reverse-holo"
+    },
+    "xy7-54:v141:%5B%22holo%22%2C%22cosmos%22%2C%22%22%2C%22standard%22%2C%5B%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/b56124588c9ec657df4e7ceb3abfddda.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/54?copy=cosmos-holo"
+    },
+    "xy7-55:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/ee2921f0d2a9e120a9da3ab3888d8a6f.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/55?copy=reverse-holo"
+    },
+    "xy7-56:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/0fdfd5b3d83d922b97e33764b3c0866d.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/56?copy=reverse-holo"
+    },
+    "xy7-58:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/b2c2d113e593f2972b72ca3d0b3debaf.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/58?copy=reverse-holo"
+    },
+    "xy7-59:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/f1b6f9bc59af422b802f2c5c146d423e.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/59?copy=reverse-holo"
+    },
+    "xy7-60:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/f5f801edad63d4aabc62a874f295a8dd.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/60?copy=reverse-holo"
+    },
+    "xy7-61:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/f7368149e2dfa5c467032b60b794cf25.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/61?copy=reverse-holo"
+    },
+    "xy7-62:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/e4a2fce45c63e0b1db40d65632d5f69c.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/62?copy=reverse-holo"
+    },
+    "xy7-63:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/ccd45d33ad0330103c693892e49c8987.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/63?copy=reverse-holo"
+    },
+    "xy7-63:v141:%5B%22normal%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%22build-a-bear%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/f9cb22e2695a4a05ac0d5ee07b066004.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/63?copy=non-holo-build-a-bear-workshop-stamp"
+    },
+    "xy7-64:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/d8fe6e49ca91c735ef526226000987c5.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/64?copy=reverse-holo"
+    },
+    "xy7-65:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/e51c315708ace962656a993cab1538c2.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/65?copy=reverse-holo"
+    },
+    "xy7-66:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/6ea9d48e92c067de09cf1b13e6cde4e7.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/66?copy=reverse-holo"
+    },
+    "xy7-69:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/a98ca31ef5cdf59a615c567fc300026f.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/69?copy=reverse-holo"
+    },
+    "xy7-69:v141:%5B%22reverse%22%2C%22mirror%22%2C%22%22%2C%22standard%22%2C%5B%22international-challenge%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/beeefdc0e6a4c6f31831d6b4775987da.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/69?copy=reverse-holo-international-challenge-stamp"
+    },
+    "xy7-69:v141:%5B%22reverse%22%2C%22mirror%22%2C%22%22%2C%22standard%22%2C%5B%22regional%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/480/eaaf7cfe923e98527a83994c93085539.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/69?copy=reverse-holo-regional-championships-stamp"
+    },
+    "xy7-70:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/1f25b1282b2c13c9bccddc7e1b3acad6.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/70?copy=reverse-holo"
+    },
+    "xy7-71:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/54e68ca918367819460425f0eccec832.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/71?copy=reverse-holo"
+    },
+    "xy7-72:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/153f81e367c6907fc72318dec401ed20.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/72?copy=reverse-holo"
+    },
+    "xy7-73:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/8cb8402f538c4624aeae5bc090b3ac47.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/73?copy=reverse-holo"
+    },
+    "xy7-74:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/834e445f2d0cf3746f2c10963e5b9b52.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/74?copy=reverse-holo"
+    },
+    "xy7-75:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/0167638a08faa6d1f9ed7b5f1cc4e392.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/75?copy=reverse-holo"
+    },
+    "xy7-76:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/5e06b9f486b5a42dce5c596057743a7d.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/76?copy=reverse-holo"
+    },
+    "xy7-77:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/9fb25a5a17e48cce0d5b48589a3c436b.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/77?copy=reverse-holo"
+    },
+    "xy7-78:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/de4fec16cec7c1cc03649f721bfce772.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/78?copy=reverse-holo"
+    },
+    "xy7-79:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/ff72220630d315875ba019eae56630de.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/79?copy=reverse-holo"
+    },
+    "xy7-80:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/6216c672dfbbc317eaa49a77d27e51b3.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/80?copy=reverse-holo"
+    },
+    "xy7-81:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/c6bf0a150311e1fe837f165ed36db4b8.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/81?copy=reverse-holo"
+    },
+    "xy7-82:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/37544a93a003c1bec43a86848dab6d64.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/82?copy=reverse-holo"
+    },
+    "xy7-83:reverseHolo": {
+      "image": "https://img.cardcorpus.com/s1/480/faac2d4b9181e6b720c95877381bd9c8.avif",
+      "reference": "https://pennysleeve.app/sets/english/ancient-origins/83?copy=reverse-holo"
     }
   }
 }
