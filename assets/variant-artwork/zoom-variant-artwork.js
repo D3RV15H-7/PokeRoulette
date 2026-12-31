@@ -278,12 +278,17 @@
     const timer = setTimeout(() => controller.abort(), 5000);
     assetsExpiresAt = Date.now()+120000;
     const revision = Math.floor(Date.now()/120000);
-    assetsRequest = fetch(new URL('assets/variant-artwork/manifest.json?v=56&r='+revision, document.baseURI), {
+    const readIndex = file => fetch(new URL('assets/variant-artwork/'+file+'&r='+revision, document.baseURI), {
       signal:controller.signal, credentials:'same-origin', cache:'no-store'
     }).then(response => {
       if (!response.ok) throw new Error('Artwork index unavailable');
       return response.json();
-    }).then(data => data?.version === 1 ? (data.byVariant || {}) : {}).catch(() => {
+    }).then(data => data?.version === 1 ? (data.byVariant || {}) : {});
+    // Keep bulk CardCorpus routes separate from individually curated/owner
+    // uploads. The established manifest always wins for a matching key.
+    assetsRequest = Promise.all([readIndex('manifest.json?v=56'),
+      readIndex('bulk-reverse-artwork.json?v=1').catch(()=>({}))])
+      .then(([existing, bulk])=>Object.assign(Object.create(null),bulk,existing)).catch(() => {
       assetsRetryAfter = Date.now() + 30000;
       assetsRequest = null;
       return {};
@@ -522,6 +527,27 @@
   }
   // END owner-upload exact alias resolver
 
+  // Bulk-reviewed CardCorpus reverse scans: identity and physical variant keys
+  // are checked again at read time. Owner uploads and earlier curated scans win.
+  function bulkReviewedReverseArtwork(manifest, card, option, options) {
+    const key=option?.key;
+    if(!key||!cardCorpus||card?.language&&!/^en(?:glish|[-_]|$)/i.test(card.language))return '';
+    const ids=[...new Set([card.id,card._tcgDexDetailId].filter(Boolean).map(id=>String(id).toLowerCase()))];
+    if(!ids.some(id=>manifest[id+':'+key]?.reviewedReverseBatch===true))return '';
+    if(typeof getSetVariantCategory!=='function'||typeof getSetVariantDisplayLabel!=='function'||
+        getSetVariantCategory(card,key,getSetVariantDisplayLabel(card,option,options),options)!=='reverse')return '';
+    const eligible=ids.flatMap(id=>{
+      const row=manifest[id+':'+key];
+      if(row?.reviewedReverseBatch!==true||row.cardId!==id||row.variantKey!==key||
+          cardCorpus.number(row.number)!==cardCorpus.number(card.number??card.localId)||
+          cardCorpus.name(row.name)!==cardCorpus.name(card.name))return [];
+      const url=approvedImageUrl(row.image);
+      return url&&/^https:\/\/img\.cardcorpus\.com\/s1\/(?:240|480|960)\/[a-f0-9]{32}\.avif$/.test(url)?[url]:[];
+    });
+    const distinct=[...new Set(eligible)];
+    return distinct.length===1?distinct[0]:'';
+  }
+
   // Use the same exact-printing checks for the main artwork and the preview.
   // A manifest row, foil name, or unavailable row alone isn't a usable image.
   async function alternateArtworkUrl({card,options}, option) {
@@ -597,8 +623,10 @@
     }
     if (fossilScan) return approvedImageUrl(fossilScan.image);
     const fallback = Object.hasOwn(manifest,lookupKey) ? manifest[lookupKey] : null;
-    const verified = fallback?.manualUpload === true ? '' : approvedImageUrl(fallback?.image);
+    const verified = fallback?.manualUpload === true || fallback?.reviewedReverseBatch===true ? '' : approvedImageUrl(fallback?.image);
     if (verified) return verified;
+    const bulkReverse=bulkReviewedReverseArtwork(manifest,card,option,options);
+    if(bulkReverse)return bulkReverse;
     // For the audited set, only a verified per-printing image is allowed.
     // The source uses the base scan for all 87 ordinary Reverses.
     if (typeof reviewedLateBlackWhiteCard==='function' && reviewedLateBlackWhiteCard(card)) return '';

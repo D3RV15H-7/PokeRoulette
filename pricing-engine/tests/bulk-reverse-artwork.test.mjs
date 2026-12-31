@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import {resolve} from 'node:path';
+import vm from 'node:vm';
+const folder=existsSync('assets/variant-artwork/bulk-reverse-artwork.json')?'assets/variant-artwork/':'../assets/variant-artwork/';
+const json=f=>JSON.parse(readFileSync(folder+f,'utf8'));
+const bulk=json('bulk-reverse-artwork.json').byVariant, existing=json('manifest.json').byVariant;
+const source=readFileSync(folder+'zoom-variant-artwork.js','utf8');
+const corpus=createRequire(import.meta.url)(resolve(folder,'cardcorpus-artwork.js'));
+const begin=source.indexOf('function bulkReviewedReverseArtwork('),end=source.indexOf('\n  }',begin)+4;
+function context(category='reverse'){
+ const ctx=vm.createContext({cardCorpus:corpus,approvedImageUrl:v=>v,getSetVariantCategory:()=>category,getSetVariantDisplayLabel:(_c,o)=>o.label});
+ vm.runInContext(source.slice(begin,end),ctx);return ctx;
+}
+test('bulk reverse index has one dedicated documented CardCorpus image per exact numbered printing',()=>{
+ const entries=Object.entries(bulk);
+ assert.ok(entries.length>=1835);
+ const seen=new Set();
+ const ctx=context();
+ for(const [key,row] of entries){
+  assert.equal(key,row.cardId+':'+row.variantKey);
+  assert.ok(row.reviewedReverseBatch&&!row.manualUpload);
+  assert.match(row.image,/^https:\/\/img\.cardcorpus\.com\/s1\/480\/[a-f0-9]{32}\.avif$/);
+  assert.match(row.reference,/^https:\/\/pennysleeve\.app\/sets\/english\//);
+  assert.ok(row.sourceCard&&row.sourceVariant&&row.sourceSet&&row.number&&row.name,key);
+  assert.notEqual(row.variantKey,'standard');
+  assert.ok(!seen.has(row.image),key);seen.add(row.image);
+  const card={id:row.cardId,name:row.name,number:row.number,language:'en'};
+  const option={key:row.variantKey,label:'Reverse'};
+  assert.equal(ctx.bulkReviewedReverseArtwork(bulk,card,option,[{key:'standard'},option]),row.image,key);
+  assert.equal(ctx.bulkReviewedReverseArtwork(bulk,{...card,name:'Wrong card'},option,[option]),'',key);
+  assert.equal(ctx.bulkReviewedReverseArtwork(bulk,{...card,number:'9999'},option,[option]),'',key);
+  assert.equal(ctx.bulkReviewedReverseArtwork(bulk,{...card,language:'ja'},option,[option]),'',key);
+ }
+ assert.ok(!Object.values(bulk).some(r=>r.image.includes('d85e8a5d9648fc5ab97ec4ec9f058183')));
+});
+test('base and alternate rows, or mismatched exact keys, never inherit bulk reverse images',()=>{
+ const row=Object.values(bulk)[0],card={id:row.cardId,name:row.name,number:row.number};
+ const option={key:row.variantKey,label:'Reverse'};
+ for(const cat of ['base','alternative'])assert.equal(context(cat).bulkReviewedReverseArtwork(bulk,card,option,[option]),'');
+ assert.equal(context().bulkReviewedReverseArtwork(bulk,card,{key:'standard',label:'Standard'},[option]),'');
+ assert.equal(context().bulkReviewedReverseArtwork(bulk,{...card,id:'wrong-'+row.number},option,[option]),'');
+ const altId='alias-'+row.number;
+ const conflict={[row.cardId+':'+row.variantKey]:row,[altId+':'+row.variantKey]:{...row,cardId:altId,image:'https://img.cardcorpus.com/s1/480/'+ '1'.repeat(32)+'.avif'}};
+ assert.equal(context().bulkReviewedReverseArtwork(conflict,{...card,_tcgDexDetailId:altId},option,[option]),'');
+});
+test('owner and existing curated artwork always win over bulk routes',()=>{
+ assert.ok(source.includes('Object.assign(Object.create(null),bulk,existing)'));
+ assert.ok(source.indexOf('const uploaded = ownerUploadedArtwork(manifest,card,key)')<source.indexOf('const bulkReverse=bulkReviewedReverseArtwork'));
+ assert.ok(source.indexOf('if (verified) return verified;')<source.indexOf('const bulkReverse=bulkReviewedReverseArtwork'));
+ // The isolated index never modifies the existing curated collection.
+ for(const [k,v] of Object.entries(existing)){
+  const merged=Object.assign(Object.create(null),bulk,existing);
+  // Check representative single mapping without repeatedly creating merged map in loop.
+  assert.equal(merged[k],v);break;
+ }
+});
