@@ -57,3 +57,41 @@ test('owner and existing curated artwork always win over bulk routes',()=>{
   assert.equal(merged[k],v);break;
  }
 });
+
+test('every reviewed reverse resolves against the actual independent catalogue, including historical ID/name aliases',()=>{
+ const data=JSON.parse(readFileSync('data/independent-catalogue-v1.json','utf8'));
+ const actual=Object.values(data.cardsBySet).flat().map(c=>({...c,_tcgDexDetailId:c.tcgdexId}));
+ const byId=new Map(actual.map(c=>[c.id,c]));
+ const bySource=new Map(actual.flatMap(c=>[[c.id,c],...(c.tcgdexId?[[c.tcgdexId,c]]:[])]));
+ const ctx=context();
+ ctx.independentCatalogue={cardsById:byId};
+ for(const row of Object.values(bulk)){
+  const card=bySource.get(row.cardId);
+  assert.ok(card,row.cardId);
+  const option={key:row.variantKey,label:'Reverse'};
+  assert.equal(ctx.bulkReviewedReverseArtwork(bulk,card,option,[option]),row.image,row.cardId);
+  // The older collection ID still resolves even when the flattened card omits the provider field.
+  assert.equal(ctx.bulkReviewedReverseArtwork(bulk,{...card,_tcgDexDetailId:undefined},option,[option]),row.image,row.cardId);
+  assert.equal(ctx.bulkReviewedReverseArtwork(bulk,{...card,name:'Wrong card'},option,[option]),'',row.cardId);
+ }
+});
+
+test('XY uses the original graphical expansion symbol and display title regardless of provider title',()=>{
+ const html=readFileSync('index.html','utf8');
+ const ctx=vm.createContext({AUDITED_ARTWORK_SET_ALIASES:{},isBurgerKingCollection:()=>false,resolveSetName:set=>set.name,getMcDonaldsSetInfo:()=>null});
+ for(const name of ['LOCAL_SET_SYMBOL_FILES','LOCAL_SET_SYMBOL_ALIASES','LOCAL_SET_SYMBOL_IDS']){
+  const start=html.indexOf('const '+name+' = ');
+  vm.runInContext(html.slice(start,html.indexOf(';',start)+1),ctx);
+ }
+ for(const name of ['verifiedCatalogueSetIdentity','verifiedCatalogueDisplayName','localSetSymbolSource']){
+  const start=html.indexOf('function '+name+'('); 
+  vm.runInContext(html.slice(start,html.indexOf('\n}',start)+2),ctx);
+ }
+ for(const title of ['XY','XY Base','XY Base Set']){
+  assert.equal(ctx.verifiedCatalogueDisplayName('xy1',title),'XY');
+  assert.equal(ctx.localSetSymbolSource({id:'xy1',name:title}),'assets/set-symbols/xy.png');
+ }
+ assert.equal(ctx.verifiedCatalogueDisplayName('xy2','Flashfire'),'Flashfire');
+ assert.notEqual(ctx.localSetSymbolSource({id:'xy2',name:'Flashfire'}),'assets/set-symbols/xy.png');
+ assert.ok(html.includes("sourceSet.id==='xy1'?{...sourceSet,name:'XY'}:sourceSet"));
+});

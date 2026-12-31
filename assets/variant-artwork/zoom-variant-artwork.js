@@ -287,7 +287,7 @@
     // Keep bulk CardCorpus routes separate from individually curated/owner
     // uploads. The established manifest always wins for a matching key.
     assetsRequest = Promise.all([readIndex('manifest.json?v=56'),
-      readIndex('bulk-reverse-artwork.json?v=1').catch(()=>({}))])
+      readIndex('bulk-reverse-artwork.json?v=1').catch(()=>{assetsExpiresAt=Date.now()+15000;return {};})])
       .then(([existing, bulk])=>Object.assign(Object.create(null),bulk,existing)).catch(() => {
       assetsRetryAfter = Date.now() + 30000;
       assetsRequest = null;
@@ -532,7 +532,19 @@
   function bulkReviewedReverseArtwork(manifest, card, option, options) {
     const key=option?.key;
     if(!key||!cardCorpus||card?.language&&!/^en(?:glish|[-_]|$)/i.test(card.language))return '';
-    const ids=[...new Set([card.id,card._tcgDexDetailId].filter(Boolean).map(id=>String(id).toLowerCase()))];
+    // The viewer may use the historical collection ID/name while the audit
+    // uses the exact mapped TCGdex ID and printed metadata. Recover only the
+    // explicit archived provider ID; never infer another card from its number.
+    const archived=typeof independentCatalogue!=='undefined'&&independentCatalogue?.cardsById?.get(card.id);
+    const ids=[...new Set([card.id,card._tcgDexDetailId,archived?._tcgDexDetailId].filter(Boolean).map(id=>String(id).toLowerCase()))];
+    // Exact numbered aliases observed in the independent English checklist.
+    // Do not strip "Basic" or parenthetical text from arbitrary card names.
+    const displayAliases={
+      'sve-001':'Basic Grass Energy','sve-002':'Basic Fire Energy','sve-003':'Basic Water Energy',
+      'sve-004':'Basic Lightning Energy','sve-006':'Basic Fighting Energy',
+      'sve-007':'Basic Darkness Energy','sve-008':'Basic Metal Energy',
+      'swsh2-154':"Boss's Orders",'swsh4.5-58':"Boss's Orders",'swsh4.5-60':"Professor's Research"
+    };
     if(!ids.some(id=>manifest[id+':'+key]?.reviewedReverseBatch===true))return '';
     if(typeof getSetVariantCategory!=='function'||typeof getSetVariantDisplayLabel!=='function'||
         getSetVariantCategory(card,key,getSetVariantDisplayLabel(card,option,options),options)!=='reverse')return '';
@@ -540,7 +552,8 @@
       const row=manifest[id+':'+key];
       if(row?.reviewedReverseBatch!==true||row.cardId!==id||row.variantKey!==key||
           cardCorpus.number(row.number)!==cardCorpus.number(card.number??card.localId)||
-          cardCorpus.name(row.name)!==cardCorpus.name(card.name))return [];
+          (cardCorpus.name(row.name)!==cardCorpus.name(card.name) &&
+           (!displayAliases[id]||cardCorpus.name(displayAliases[id])!==cardCorpus.name(card.name))))return [];
       const url=approvedImageUrl(row.image);
       return url&&/^https:\/\/img\.cardcorpus\.com\/s1\/(?:240|480|960)\/[a-f0-9]{32}\.avif$/.test(url)?[url]:[];
     });
