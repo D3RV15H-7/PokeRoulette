@@ -5832,10 +5832,14 @@ body:has(#smartSearchOverlay)  #appMusicControls{visibility:hidden;pointer-event
     <div class="tcg-zoom-view-area" id="zoomViewArea">
       <div class="tcg-zoom-title" id="tcgZoomTitle">Card Title</div>
       <div class="tcg-zoom-set-link-row">
-        <button type="button" class="tcg-zoom-set-symbol" id="zoomSetSymbol" aria-label="Show set details" aria-expanded="false" aria-controls="tcgZoomSetDetails" onclick="toggleZoomSetDetails(event)">
+        <div class="zoom-set-symbol-wrap"><button type="button" class="tcg-zoom-set-symbol" id="zoomSetSymbol" aria-label="Show set details" aria-expanded="false" aria-controls="tcgZoomSetDetails" onclick="toggleZoomSetDetails(event)">
           <span class="tcg-set-symbol-slot" hidden><img class="tcg-set-symbol-image" alt="" hidden><span class="tcg-unified-code" hidden></span></span>
           <span class="zoom-set-link-fallback">Set</span>
         </button>
+          <div class="zoom-set-tooltip zoom-set-side-tooltip" id="zoomSetTooltip" hidden>
+            <button type="button" id="zoomGoToSetBtn" onclick="openZoomCardSet(event)">View set</button>
+          </div>
+        </div>
         <button type="button" class="tcg-zoom-meta" id="tcgZoomMeta" aria-label="Show illustrator" aria-controls="tcgIllustratorGuide" aria-expanded="false" onclick="toggleZoomIllustratorGuide(event)">#</button>
         <div class="zoom-rarity-action" id="zoomRarityAction"></div>
         <span id="zoomInDexStamp" class="zoom-in-dex-stamp" hidden>In Dex</span>
@@ -5874,9 +5878,9 @@ body:has(#smartSearchOverlay)  #appMusicControls{visibility:hidden;pointer-event
     <div class="tcg-zoom-jump-row">
       <button type="button" aria-label="Jump to first card" title="Jump to first card" class="tcg-zoom-arrow left" id="zoomLeftArrow" onclick="jumpToZoomCardEnd(-1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6-6 6 6 6m8-12-6 6 6 6"/></svg></button>
       <div class="zoom-centre-controls">
-        <button type="button" class="tcg-zoom-set-link" id="zoomOpenSetBtn" aria-label="Set options" aria-expanded="false" aria-controls="zoomSetTooltip" onclick="toggleZoomSetTooltip(event)">Set</button>
-        <div class="zoom-set-tooltip" id="zoomSetTooltip" hidden>
-          <button type="button" id="zoomGoToSetBtn" onclick="openZoomCardSet(event)">Go to set</button>
+        <button type="button" class="tcg-zoom-set-link" id="zoomOpenSetBtn" aria-label="Card options" aria-expanded="false" aria-controls="zoomPokemonTooltip" onclick="toggleZoomPokemonTooltip(event)">Pokémon</button>
+        <div class="zoom-set-tooltip" id="zoomPokemonTooltip" hidden>
+          <button type="button" id="zoomViewAllCardsBtn" onclick="openZoomPokemonCards(event)">View all cards</button>
         </div>
       </div>
       <div class="zoom-forward-controls">
@@ -10476,7 +10480,14 @@ function getSetVariantDisplayLabel(card, option, options) {
     else if(anniversaryPromo===101&&marks.length===1&&/^Pok[eé]mon Center$/i.test(marks[0]))
       marks[0]='30th Anniversary - Pokémon Center';
   }
-  if(!marks.length)return label;
+  if(!marks.length){
+    // Standardise the ordinary yellow parallel and its genuine foil pattern.
+    // Keep printing keys and all named/stamped identities unchanged.
+    const reverse=typeof getSetVariantCategory==='function'
+      ?getSetVariantCategory(card,option.key,label,rows)==='reverse'
+      :option.key==='reverseHolo'||p?.type==='reverse';
+    return reverse?label.replace(/\bReverse\b(?!\s+Holo(?:foil)?\b)/gi,'Reverse Holo'):label;
+  }
   let finish=finishParts.filter(x=>!/^Standard$/i.test(x)).join(' · ');
   // Avoid repeating a stamp expressed as a legacy finish parenthesis.
   finish=finish.replace(/\s*\(([^()]+)\)/g,(all,inner)=>marks.some(m=>norm(m)===norm(inner))?'':all).trim();
@@ -24986,34 +24997,88 @@ async function shareZoomCard(event) {
 }
 
 const zoomSetNavigation = { requestId: 0, pending: false };
-let zoomSetTooltipCard = null;
+let zoomSetTooltipCard = null, zoomPokemonTooltipCard = null;
+function closeZoomPokemonTooltip(returnFocus = false) {
+  const tooltip=document.getElementById('zoomPokemonTooltip'),button=document.getElementById('zoomOpenSetBtn');
+  if(tooltip)tooltip.hidden=true;
+  button?.setAttribute('aria-expanded','false');
+  zoomPokemonTooltipCard=null;
+  if(returnFocus)button?.focus();
+}
 function closeZoomSetTooltip(returnFocus = false) {
   const tooltip = document.getElementById('zoomSetTooltip');
-  const button = document.getElementById('zoomOpenSetBtn');
   if (tooltip) tooltip.hidden = true;
-  button?.setAttribute('aria-expanded','false');
   zoomSetTooltipCard = null;
-  if (returnFocus) button?.focus();
+  closeZoomPokemonTooltip();
+  if (returnFocus) document.getElementById('zoomSetSymbol')?.focus();
 }
-function toggleZoomSetTooltip(event) {
+function showZoomSetTooltip(card) {
+  const tooltip=document.getElementById('zoomSetTooltip');
+  if(!card||!tooltip)return;
+  zoomSetTooltipCard=card.id;
+  tooltip.hidden=false;
+}
+function toggleZoomPokemonTooltip(event) {
   event?.stopPropagation();
   const card = currentCardsList[currentZoomIndex];
-  const tooltip = document.getElementById('zoomSetTooltip');
+  const tooltip = document.getElementById('zoomPokemonTooltip');
   const button = document.getElementById('zoomOpenSetBtn');
   if (!card || !tooltip || !button || zoomSetNavigation.pending ||
       document.getElementById('tcgZoomModal')?.style.display !== 'flex') return;
-  if (!tooltip.hidden) { closeZoomSetTooltip(); return; }
+  if (!tooltip.hidden) { closeZoomPokemonTooltip(); return; }
   stopZoomAutoplay();
-  zoomSetTooltipCard = card.id;
+  zoomPokemonTooltipCard = card.id;
   tooltip.hidden = false;
   button.setAttribute('aria-expanded','true');
 }
+const zoomPokemonTargets=new WeakMap();
+function getZoomPokemonTarget(card) {
+  const title=typeof getCardDisplayTitle==='function'?getCardDisplayTitle(card):String(card?.name||'Card');
+  const isNonPokemon=/^(trainer|energy)$/i.test(String(card?.supertype||card?.category||''));
+  const directory=typeof dir!=='undefined'&&Array.isArray(dir)?dir:[];
+  const cached=card&&zoomPokemonTargets.get(card);
+  if(cached?.directory===directory&&cached.title===title)return cached.target;
+  const remember=target=>{if(card&&typeof card==='object')zoomPokemonTargets.set(card,{directory,title,target});return target;};
+  if(!isNonPokemon){
+    // Use the existing Dex directory, not the previously selected wheel Pokémon.
+    // An ambiguous multi-Pokémon title must not be assigned to a random species.
+    const candidates=directory.filter(p=>[p.cleanName,p.name].some(n=>n&&matchesExactPokemonName(card?.name,n)));
+    const byId=new Map(candidates.map(p=>[Number(p.id),p]));
+    const pokemon=byId.size===1?[...byId.values()][0]:null;
+    if(pokemon)return remember({name:pokemon.cleanName||getCleanNationalDexName(pokemon.name),pokemon});
+  }
+  return remember({name:title,pokemon:null});
+}
+function openZoomPokemonCards(event) {
+  event?.stopPropagation();
+  const card=currentCardsList[currentZoomIndex];
+  if(!card||zoomPokemonTooltipCard!==card.id||zoomSetNavigation.pending||
+    document.getElementById('tcgZoomModal')?.style.display!=='flex')return;
+  const target=getZoomPokemonTarget(card);
+  closeZoomPokemonTooltip();
+  if(target.pokemon&&openedFromDexModal&&Number(activeDexModalPoke?.id)===Number(target.pokemon.id)){
+    closeTcgZoom();return;
+  }
+  stopZoomAutoplay();openedFromDexModal=false;
+  if(smartSearchReturn)smartSearchClose();
+  closeTcgZoom(true);closeDexCardsModal();
+  if(target.pokemon){
+    openModal('dexModal',true);
+    openDexCardsModal(target.pokemon);
+  }else{
+    // Trainers, Energies and ambiguous multi-species titles use the existing
+    // name-only gallery rather than creating a false Dex ownership identity.
+    openSmartSearch(target.name,true);
+  }
+}
 document.addEventListener('pointerdown',event=>{
-  if (zoomSetTooltipCard && !event.target.closest?.('#zoomOpenSetBtn,#zoomSetTooltip')) closeZoomSetTooltip();
+  if (zoomPokemonTooltipCard && !event.target.closest?.('#zoomOpenSetBtn,#zoomPokemonTooltip')) closeZoomPokemonTooltip();
 },true);
 document.addEventListener('keydown',event=>{
-  if (event.key === 'Escape' && zoomSetTooltipCard) {
-    event.preventDefault();event.stopPropagation();closeZoomSetTooltip(true);
+  if(event.key==='Escape'&&zoomPokemonTooltipCard){
+    event.preventDefault();event.stopPropagation();closeZoomPokemonTooltip(true);
+  }else if(event.key==='Escape'&&zoomSetTooltipCard){
+    event.preventDefault();event.stopPropagation();closeZoomSetDetails();document.getElementById('zoomSetSymbol')?.focus();
   }
 },true);
 function findSetForPreviewCard(card, sets) {
@@ -25085,6 +25150,7 @@ function summarizeZoomSetDetails(cards){
 function closeZoomSetDetails(){
   if(!zoomSetDetailsState)return;
   zoomSetDetailsState=null;
+  closeZoomSetTooltip();
   const guide=document.getElementById('tcgZoomSetDetails'),variants=document.getElementById('tcgZoomVariants');
   if(guide)guide.hidden=true;
   variants?.removeAttribute('data-set-details-open');
@@ -25116,6 +25182,7 @@ async function toggleZoomSetDetails(event){
   const state=zoomSetDetailsState={card,set};
   variants.setAttribute('data-set-details-open','');variants.setAttribute('inert','');guide.hidden=false;guide.scrollTop=0;
   document.getElementById('zoomSetSymbol')?.setAttribute('aria-expanded','true');
+  showZoomSetTooltip(card);
   document.getElementById('zoomSetDetailsTitle').textContent=verifiedCatalogueDisplayName(set.id,set.name)||'Set details';
   const series=typeof set.series==='string'&&set.series!==set.name?set.series:'';
   document.getElementById('zoomSetDetailsRelease').textContent=[series,formatTcgSetDisplayDate(set.releaseDate,set.id)].filter(Boolean).join(' · ')||'Release date unavailable';
@@ -25212,9 +25279,13 @@ function renderZoomSetShortcut(button, card) {
     attachSetSymbol(slot, set);
   }
   if (zoomSetTooltipCard && zoomSetTooltipCard !== card.id) closeZoomSetTooltip();
-  document.getElementById('zoomSetSymbol')?.setAttribute('aria-label',displayName+'; show set details');
-  button.textContent = displayName;
-  button.setAttribute('aria-label', displayName + '; set options');
+  if (zoomPokemonTooltipCard && zoomPokemonTooltipCard !== card.id) closeZoomPokemonTooltip();
+  document.getElementById('zoomSetSymbol')?.setAttribute('aria-label',displayName+'; show set details and View set');
+  const target=getZoomPokemonTarget(card);
+  button.textContent = target.name;
+  button.setAttribute('aria-label', target.name + '; view all cards');
+  const all=document.getElementById('zoomViewAllCardsBtn');
+  if(all)all.title='View all cards for '+target.name;
   const go = document.getElementById('zoomGoToSetBtn');
   if (go) go.title = `Find ${card.name} in ${displayName}`;
 }
@@ -25252,7 +25323,7 @@ async function openZoomCardSet(event) {
   closeZoomSetTooltip();
   const requestId = ++zoomSetNavigation.requestId;
   zoomSetNavigation.pending = true;
-  const button = document.getElementById('zoomOpenSetBtn');
+  const button = document.getElementById('zoomSetSymbol');
   if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
   try {
     const sets = await fetchPhysicalTcgSets();
@@ -26382,7 +26453,7 @@ function finishCloseTcgZoom() {
   resetZoomShare();
   ++zoomSetNavigation.requestId;
   zoomSetNavigation.pending = false;
-  const openSetButton = document.getElementById('zoomOpenSetBtn');
+  const openSetButton = document.getElementById('zoomSetSymbol');
   if (openSetButton) { openSetButton.disabled = false; openSetButton.removeAttribute('aria-busy'); }
   cancelZoomCarousel();
   document.querySelectorAll('#zoomViewArea .tcg-carousel-card img').forEach(cancelTcgZoomArtworkUpgrade);
@@ -30317,11 +30388,17 @@ async function battleStart(){
 }
 
 .zoom-centre-controls{grid-area:1/2;display:flex;align-items:center;justify-content:center;gap:.32rem;min-width:0;position:relative;z-index:15;}
-#zoomSetTooltip{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);z-index:16;white-space:nowrap;}
+#zoomPokemonTooltip{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);z-index:16;white-space:nowrap;}
+.zoom-set-symbol-wrap{position:relative;display:flex;flex:0 0 48px;width:48px;height:32px;align-items:center;justify-content:center;overflow:visible;z-index:17;}
+#zoomSetTooltip{position:absolute;right:calc(100% + 5px);top:50%;transform:translateY(-50%);z-index:18;white-space:nowrap;}
+#zoomSetTooltip #zoomGoToSetBtn{font-size:.60rem;padding:5px 5px;min-height:25px;line-height:1;white-space:nowrap;}
+#zoomSetTooltip #zoomGoToSetBtn::before{top:calc(50% - 3px);left:auto;right:-4px;transform:rotate(135deg);}
+@media(max-width:340px){#zoomSetTooltip{right:calc(100% + 3px);}#zoomSetTooltip #zoomGoToSetBtn{font-size:.55rem;padding:5px 4px;}}
+#zoomPokemonTooltip[hidden]{display:none!important;}
 #zoomSetTooltip[hidden]{display:none!important;}
-#zoomGoToSetBtn{display:block;position:relative;padding:6px 12px;min-height:26px;border:1px solid #596078;border-radius:7px;background:#252c40;color:#e2e8f0;box-shadow:0 3px 10px rgba(0,0,0,.4);font:.68rem/1.1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;}
-#zoomGoToSetBtn::before{content:"";position:absolute;top:-4px;left:calc(50% - 3px);width:6px;height:6px;transform:rotate(45deg);background:#252c40;border-top:1px solid #596078;border-left:1px solid #596078;}
-#zoomGoToSetBtn:focus-visible,#zoomOpenSetBtn[aria-expanded="true"]{outline:1px solid #8b9ab2;outline-offset:1px;}
+#zoomGoToSetBtn,#zoomViewAllCardsBtn{display:block;position:relative;padding:6px 12px;min-height:26px;border:1px solid #596078;border-radius:7px;background:#252c40;color:#e2e8f0;box-shadow:0 3px 10px rgba(0,0,0,.4);font:.68rem/1.1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation;}
+#zoomGoToSetBtn::before,#zoomViewAllCardsBtn::before{content:"";position:absolute;top:-4px;left:calc(50% - 3px);width:6px;height:6px;transform:rotate(45deg);background:#252c40;border-top:1px solid #596078;border-left:1px solid #596078;}
+#zoomGoToSetBtn:focus-visible,#zoomViewAllCardsBtn:focus-visible,#zoomOpenSetBtn[aria-expanded="true"]{outline:1px solid #8b9ab2;outline-offset:1px;}
 /* Every card keeps its own toggle as its carousel slot moves and scales.
    Adjacent previews keep their badge visible without intercepting navigation. */
 #zoomContainer:not([data-dex-view]) .zoom-dex-action-row,

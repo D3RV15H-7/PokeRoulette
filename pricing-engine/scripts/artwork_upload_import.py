@@ -113,9 +113,14 @@ def exact_gap(report,d,now=None):
     age=(now-date).total_seconds()
     if report.get('schemaVersion')!=1 or report.get('status')!='ready' or age< -300 or age>48*3600:
         raise Rejected('A fresh completed catalogue health check is required.')
-    keys=('setId','cardId','number','name','label','category','variantKey')
+    keys=('setId','cardId','number','name','category','variantKey')
+    # Reverse -> Reverse Holo is a presentation-only rename. Accept a queued
+    # pre-update label only for the identical yellow printing; never a different stamp or foil.
+    def same_label(i):
+        return i.get('label') == d['label'] or (d['category']=='reverse' and
+            re.sub(r'\bReverse\b(?!\s+Holo(?:foil)?\b)','Reverse Holo',d['label'],flags=re.I)==i.get('label'))
     found=[i for i in report.get('issues',[]) if i.get('kind')=='missing-artwork' and i.get('severity')=='confirmed'
-      and isinstance(i.get('isDefault'),bool) and all(str(i.get(k,''))==str(d[k]) for k in keys)]
+      and isinstance(i.get('isDefault'),bool) and same_label(i) and all(str(i.get(k,''))==str(d[k]) for k in keys)]
     if len(found)!=1:raise Rejected('This exact version is no longer one unique confirmed artwork gap.')
     return found[0]
 

@@ -60,7 +60,7 @@
  function exact(i){
   if(!authorized()||i?.kind!=='missing-artwork'||i.severity!=='confirmed')return null;
   const r=records.get(key(i));
-  return r&&r.sid===i.setId&&r.name===i.name&&r.number===String(i.number)&&r.label===i.label&&r.category===i.category?r:null;
+  return r&&r.sid===i.setId&&r.name===i.name&&r.number===String(i.number)&&(r.label===i.label||(i.category==="reverse"&&r.label.replace(/\bReverse\b(?!\s+Holo(?:foil)?\b)/gi,"Reverse Holo")===i.label))&&r.category===i.category?r:null;
  }
  function updateControls(){
   const box=by('privateReviewControls');if(!box)return;

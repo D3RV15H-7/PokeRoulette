@@ -171,7 +171,7 @@ const FIREBASE_CONFIG = {
     try {
       const res=await fetch('./data/catalogue-health-v1.json',{cache:'no-store'});if(!res.ok)throw Error('Could not refresh the catalogue check. Try again.');
       const report=await res.json(),old=selected.i;
-      const hits=report.issues.filter(i=>same(i,old)&&i.label===old.label&&i.number===old.number&&i.name===old.name&&i.category===old.category&&i.isDefault===old.isDefault&&eligible(i,report));
+      const hits=report.issues.filter(i=>same(i,old)&&(i.label===old.label||(i.category==="reverse"&&old.label.replace(/\bReverse\b(?!\s+Holo(?:foil)?\b)/gi,"Reverse Holo")===i.label))&&i.number===old.number&&i.name===old.name&&i.category===old.category&&i.isDefault===old.isDefault&&eligible(i,report));
       if(hits.length!==1)throw Error('This version no longer has one confirmed artwork gap. Refresh the dashboard.');
       const i=hits[0],user=owner;
       if(seq!==generation||!user||!prepared||blocked(i)||!byId('artworkTrialRights').checked)throw Error('Upload selection changed. Try again.');

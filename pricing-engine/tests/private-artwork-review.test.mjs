@@ -63,3 +63,13 @@ test('non-owner cannot import, invalid URL rejected, neither changes catalogue o
  assert.ok(!/runTransaction|\.set\(payload|firebase\.storage\(/.test(source));
  assert.ok(html.includes('window.PokePrivateReview?.mount(node,i)'));assert.ok(html.includes('privateReviewControls" hidden'));
 });
+test('old Reverse wording survives the label-only update without matching a different printing',async()=>{
+ const f=fixture();await f.setUser('fixture-owner');f.api.report({issues:[issue]});
+ await f.import({...raw,records:[{...rec,label:'Reverse'}]});
+ assert.match(f.by('privateReviewStatus').textContent,/1 with candidate images/);
+ f.by('privateReviewOnly').checked=true;
+ assert.equal(f.api.allowIssue(issue),true);
+ assert.equal(f.api.allowIssue({...issue,label:'Cosmos Reverse Holo'}),false);
+ assert.equal(f.api.allowIssue({...issue,variantKey:'wrong'}),false);
+ assert.equal(f.api.allowIssue({...issue,category:'alternate'}),false);
+});
