@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 import vm from 'node:vm';
 const html=readFileSync('index.html','utf8');
-const zoom=readFileSync('assets/variant-artwork/zoom-variant-artwork.js','utf8');
+const zoomPath='assets/variant-artwork/zoom-variant-artwork.js';
+const zoom=readFileSync(existsSync(zoomPath)?zoomPath:'../'+zoomPath,'utf8');
 function fn(source,name,indent=''){
  const start=source.indexOf('function '+name+'(');
  assert.ok(start>=0,name);
