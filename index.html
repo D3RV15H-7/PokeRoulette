@@ -10243,6 +10243,27 @@ function getSetVariantDisplayLabel(card, option, options) {
     else if(anniversaryPromo===101&&/Stamp \(Pok[eé]mon Center\)/i.test(label))
       label = 'Holo - Stamp (30th Anniversary - Pokémon Center)';
   }
+  // A plain reverse foil retailer/event stamp needs only its stamp name when
+  // that stamp uniquely identifies a blue alternative. Never simplify a base,
+  // an ordinary stamped booster reverse, a named foil, or competing finishes.
+  const reverseStamp = /^Reverse(?: Holo(?:foil)?)?\s*[·-]\s*(Stamp \(([^)]+)\))$/i.exec(label) ||
+    /^(Stamp \(([^)]+)\))\s*[·-]\s*Reverse(?: Holo(?:foil)?)?$/i.exec(label);
+  if (reverseStamp && Array.isArray(options) && options.length>1 &&
+      getSetVariantCategory(card,option.key,label,options)==='alternative') {
+    const printing=option.printing||decodeNamedVariantKey(option.key);
+    const stampName=reverseStamp[2].trim().toLowerCase();
+    if (printing?.type==='reverse' && !printing.foil && !printing.subtype &&
+        printing.stamp?.length===1) {
+      const stamp=printing.stamp[0];
+      const ambiguous=options.some(other=>{
+        if(other.key===option.key)return false;
+        const p=other.printing||decodeNamedVariantKey(other.key);
+        return p?.stamp?.includes(stamp) || [...String(other.label||'').matchAll(/Stamp \(([^)]+)\)/gi)]
+          .some(m=>m[1].trim().toLowerCase()===stampName);
+      });
+      if(!ambiguous)return reverseStamp[1];
+    }
+  }
   // Reorder explicit finishes on blue rows without changing the printing key,
   // the saved label used by catalogue rules, or any stamp-only name.
   const parts = /^(Stamp \([^)]+\)(?: · Stamp \([^)]+\))*) · ((?:(?:[\w-]+ )*Holo(?:foil)?)(?: \([^)]+\))?)(?= · |$)/i.exec(label);
@@ -25289,7 +25310,10 @@ function getZoomEbayLinksByVariant(card, options) {
   return new Map([base, ...printings.filter(option => option!==base)].map(option => {
     const label = getSetVariantDisplayLabel(card, option, options);
     const display = {...option,label};
-    return [option.key,getZoomVariantEbayMarkup(card,display,getEbayPrintingTerms(display),
+    // Keep the full physical finish in the search even when the short stamp
+    // label is enough to distinguish this one printing visually.
+    const searchOption=/^Stamp \(/i.test(label)&&label!==option.label&&/\bReverse\b/i.test(option.label)?option:display;
+    return [option.key,getZoomVariantEbayMarkup(card,display,getEbayPrintingTerms(searchOption),
       option===base ? 'base' : getSetVariantCategory(card,option.key,option.label,options))];
   }));
 }
@@ -27148,7 +27172,7 @@ function smartVariantCandidates(card,options=getAvailableSetCardVariants(card)){
   return options.filter(o=>o.key!=='other').map(option=>{
     const label=getSetVariantDisplayLabel(card,option,options);
     return {variantKey:option.key,variantLabel:label,variantKind:getSetVariantCategory(card,option.key,option.label,options),
-      variantOption:option,variantOptions:options,variantDefaultKey:defaultKey,variantSearchText:smartVariantText(label)};
+      variantOption:option,variantOptions:options,variantDefaultKey:defaultKey,variantSearchText:smartVariantText(label!==option.label&&/^Stamp \(/i.test(label)&&/\bReverse\b/i.test(option.label)?label+' '+option.label:label)};
   });
 }
 function smartMatchingVariants(card,query,knownVariants=null){

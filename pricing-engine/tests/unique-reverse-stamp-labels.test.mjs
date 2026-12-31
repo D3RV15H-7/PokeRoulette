@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const extract=name=>{const i=html.indexOf('function '+name+'(');assert.ok(i>=0,name);return html.slice(i,html.indexOf('\n}',i)+2);};
+const p=(type,stamp=[],foil='',subtype='')=>({type,stamp,foil,subtype,size:'standard'});
+const v=(key,label,printing)=>({key,label,printing});
+const base=v('standard','Standard',p('normal'));
+const eb=v('eb','Reverse · Stamp (EB Games)',p('reverse',['eb-games']));
+const gs=v('gs','Stamp (GameStop)',p('normal',['gamestop']));
+const card={id:'sv03.5-004',name:'Charmander',number:'004',setName:'Scarlet & Violet 151'};
+const c=vm.createContext({URL,decodeNamedVariantKey:()=>null,isRegularExpansionReverse:(_c,x)=>x?.stamp?.[0]==='booster-logo',isUnreleasedEnglishPromo:()=>false,getAvailableSetCardVariants:()=>[base,eb,gs],getCardDisplayNumber:c=>c.number,getCardDisplayTitle:c=>c.name,collectorDisplaySetName:c=>c.setName,resolveSetName:()=>'',escapeSetVariantHtml:s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;')});
+for (const f of ['getSetVariantCategory','getSetVariantDisplayLabel','smartCanonicalText','smartCardNameKey','smartVariantText','smartVariantLabelMatches','smartVariantCandidates','getCardEbaySearchUrl','getEbayPrintingTerms','getZoomVariantEbayMarkup','getZoomEbayLinksByVariant']) vm.runInContext(extract(f),c);
+const label=(row,options=[base,row])=>c.getSetVariantDisplayLabel(card,row,options);
+test('unique retailer stamps use the same blue naming without changing the printing key',()=>{
+ const options=[base,eb,gs];const before=JSON.stringify(options);
+ assert.equal(label(eb,options),'Stamp (EB Games)');assert.equal(label(gs,options),'Stamp (GameStop)');
+ assert.equal(c.getSetVariantCategory(card,eb.key,eb.label,options),'alternative');
+ assert.equal(c.getSetVariantCategory(card,gs.key,gs.label,options),'alternative');
+ assert.equal(JSON.stringify(options),before);
+});
+test('same stamp on several finishes stays explicit, including source aliases',()=>{
+ const alt=v('eb-normal','Stamp (EB Games)',p('normal',['eb-games']));
+ assert.equal(label(eb,[base,eb,alt]),eb.label);
+ const labelOnly=v('old','Holo · Stamp (EB Games)',null);
+ assert.equal(label(eb,[base,eb,labelOnly]),eb.label);
+ const named=v('cos','Cosmos Reverse · Stamp (EB Games)',p('reverse',['eb-games'],'cosmos'));
+ assert.equal(label(named),named.label);
+});
+test('other unique stamped reverses simplify, but booster reverses and base retain their labels',()=>{
+ const prize=v('prize','Stamp (Prerelease) · Reverse Holo',p('reverse',['pre-release']));
+ assert.equal(label(prize),'Stamp (Prerelease)');
+ const ann=v('ann','Reverse Holo · Stamp (30th Anniversary)',p('reverse',['30th-anniversary']));
+ assert.equal(label(ann),'Stamp (30th Anniversary)');
+ const booster=v('reverseHolo','Reverse · Stamp (Expansion Card)',p('reverse',['booster-logo']));
+ assert.equal(label(booster),booster.label);
+ const sole=v('standard','Reverse · Stamp (Pokémon Center)',p('reverse',['pokemon-center']));
+ assert.equal(label(sole,[sole]),sole.label);
+ const holo=v('other-foil','Holo - Stamp (What’s Your Favourite?)',p('holo',['whats-your-favourite']));
+ assert.equal(label(holo),holo.label);
+});
+test('short display labels retain original reverse keywords for search and eBay',()=>{
+ const opts=[base,eb,gs];const rows=c.smartVariantCandidates(card,opts);const hit=rows.find(x=>x.variantKey==='eb');
+ assert.equal(hit.variantLabel,'Stamp (EB Games)');
+ assert.equal(c.smartVariantLabelMatches(hit.variantSearchText,'reverse stamp eb games'),true);
+ const html=c.getZoomEbayLinksByVariant(card,opts).get('eb');
+ const href=html.match(/href="([^"]+)"/)[1].replaceAll('&amp;','&');
+ assert.equal(new URL(href).searchParams.get('_nkw'),'Scarlet & Violet 151 Charmander 004 Reverse Stamp EB Games');
+});
