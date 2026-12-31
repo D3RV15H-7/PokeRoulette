@@ -9168,6 +9168,20 @@ function reviewedBestOfGameNumber(card) {
   const number=String(card.printedNumber||card.number||card.localId||'');
   return ['bog','bp'].includes(set)&&new RegExp('^0*'+n+'(?:/0*9)?$').test(number)&&name===names[n]?n:0;
 }
+// The 2019 Unified Minds League Challenge awarded four numbered Yellow A
+// Lusamine printings. The 1st-place scan is the existing green base.
+function reviewedLusaminePlacementOptions(card) {
+  if(!/^sm5-0*153a$/i.test(String(card?.id||card?._tcgDexDetailId||'')) ||
+    !/^0*153a(?:\/156)?$/i.test(String(card?.printedNumber||card?.number||card?.localId||'')) ||
+    String(card?.name||'').trim().toLowerCase()!=='lusamine' ||
+    (card.language&&!/^en(?:glish|[-_]|$)/i.test(card.language)))return null;
+  const set=String(card.originalSetId||card.artworkPokemonSetId||card.setId||card.set?.id||'sm5').toLowerCase();
+  if(!['sm5','yellow-a-alternate'].includes(set))return null;
+  return ['1st','2nd','3rd','4th'].map((place,i)=>{
+    const printing=normaliseNamedPrinting({type:'reverse',stamp:[place+'-place','league-challenge']});
+    return {key:i===0?'standard':namedVariantKey(printing),label:'Stamp (League Challenge - '+place+' Place)',printing,requiresExactBaseQuote:i===0};
+  });
+}
 function reviewedBestOfGameOptions(card) {
   const n=reviewedBestOfGameNumber(card);
   if(!n)return null;
@@ -9512,6 +9526,7 @@ function reviewedGenerationsOptions(card){
 
 function getNamedCardVariantDefinitions(card) {
   const bog=typeof reviewedBestOfGameOptions==='function'&&reviewedBestOfGameOptions(card);if(bog)return bog;
+  const lusamine=typeof reviewedLusaminePlacementOptions==='function'&&reviewedLusaminePlacementOptions(card);if(lusamine)return lusamine;
   if(card&&/^(?:mep)-0*131$/i.test(String(card._tcgDexDetailId||card.id||''))&&String(card.name||'').replace(/é/g,'e').toLowerCase()==='pokemon run pikachu')return [{key:'standard',label:'Stamp (Pokémon Run)',printing:normaliseNamedPrinting({type:'normal',stamp:['pokemon-run']})}];
   const poffin=typeof reviewedPoffinOptions==='function'&&reviewedPoffinOptions(card);if(poffin)return poffin;
   const generations=typeof reviewedGenerationsOptions==='function' && reviewedGenerationsOptions(card); if(generations)return generations;
@@ -9880,6 +9895,7 @@ function isExcludedJumboVariantOption(option) {
 function getAvailableSetCardVariants(card) {
   if (card?._mepUpcomingPreview===true) return [];
   const bog=typeof reviewedBestOfGameOptions==='function'&&reviewedBestOfGameOptions(card);if(bog)return bog;
+  const lusamine=typeof reviewedLusaminePlacementOptions==='function'&&reviewedLusaminePlacementOptions(card);if(lusamine)return lusamine;
   let definitions = (typeof mergeGlobalEnglishPrintings==='function'?mergeGlobalEnglishPrintings(card,getNamedCardVariantDefinitions(card)):getNamedCardVariantDefinitions(card)).filter(option =>
     !isExcludedJumboVariantOption(option) && !isMissingSymbolSetVariant(option) &&
     !isExcludedReviewedVariantPrinting(card, option.printing || decodeNamedVariantKey(option.key)));
@@ -16065,7 +16081,7 @@ const YELLOW_A_CARD_CATALOGUE = Object.freeze({
   'sm5-122a': ["Escape Board","122a","Ultra Prism",[],"Uncommon","https://img.cardcorpus.com/s1/240/75d056f75eb0f3de023159026f08d261.avif","https://img.cardcorpus.com/s1/960/75d056f75eb0f3de023159026f08d261.avif"],
   'sm5-125a': ["Lillie","125a","Ultra Prism",[],"Uncommon","https://img.cardcorpus.com/s1/240/7a60f08423bc6758a0c82d502f34bfdd.avif","https://img.cardcorpus.com/s1/960/7a60f08423bc6758a0c82d502f34bfdd.avif"],
   'sm5-135a': ["Volkner","135a","Ultra Prism",[],"Uncommon","https://img.cardcorpus.com/s1/240/2b3a817a0bce7f2ce0d6a1ad3abd44a3.avif","https://img.cardcorpus.com/s1/960/2b3a817a0bce7f2ce0d6a1ad3abd44a3.avif"],
-  'sm5-153a': ["Lusamine","153a","Ultra Prism",[],"Rare Ultra","https://img.cardcorpus.com/s1/240/392b3544549cd7ea354e9c1e63f20a1f.avif","https://img.cardcorpus.com/s1/960/392b3544549cd7ea354e9c1e63f20a1f.avif"],
+  'sm5-153a': ["Lusamine","153a","Ultra Prism",[],"Uncommon","https://img.cardcorpus.com/s1/240/392b3544549cd7ea354e9c1e63f20a1f.avif","https://img.cardcorpus.com/s1/960/392b3544549cd7ea354e9c1e63f20a1f.avif"],
   'sm6-2a': ["Alolan Exeggutor","2a","Forbidden Light",["Grass"],"Rare","https://img.cardcorpus.com/s1/240/200827f9df29ad766a862eb65a952bf4.avif","https://img.cardcorpus.com/s1/960/200827f9df29ad766a862eb65a952bf4.avif"],
   'sm6-102a': ["Beast Ring","102a","Forbidden Light",[],"Rare","https://img.cardcorpus.com/s1/240/1734a34be564389b5e3ff935e78283f1.avif","https://img.cardcorpus.com/s1/960/1734a34be564389b5e3ff935e78283f1.avif"],
   'sm6-112a': ["Metal Frying Pan","112a","Forbidden Light",[],"Uncommon","https://img.cardcorpus.com/s1/240/7bbf3bf98d759773d438a4b412fb2328.avif","https://img.cardcorpus.com/s1/960/7bbf3bf98d759773d438a4b412fb2328.avif"],

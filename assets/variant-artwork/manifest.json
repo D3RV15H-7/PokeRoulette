@@ -12135,6 +12135,22 @@
       "setId": "yellow-a-alternate",
       "number": "152A",
       "name": "Pokémon Communication"
+    },
+    "sm5-153a:standard": {
+      "image": "https://img.cardcorpus.com/s1/960/392b3544549cd7ea354e9c1e63f20a1f.avif",
+      "reference": "https://pennysleeve.app/sets/english/ultra-prism/153a?copy=reverse-holo-1st-place-league-challenge-stamp"
+    },
+    "sm5-153a:v141:%5B%22reverse%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%222nd-place%22%2C%22league-challenge%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/960/179cc74465a10cd15f2302d79b81f58f.avif",
+      "reference": "https://pennysleeve.app/sets/english/ultra-prism/153a?copy=reverse-holo-2nd-place-league-challenge-stamp"
+    },
+    "sm5-153a:v141:%5B%22reverse%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%223rd-place%22%2C%22league-challenge%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/960/a7b6048824f581e3770e36fb0e9f7d9b.avif",
+      "reference": "https://pennysleeve.app/sets/english/ultra-prism/153a?copy=reverse-holo-3rd-place-league-challenge-stamp"
+    },
+    "sm5-153a:v141:%5B%22reverse%22%2C%22%22%2C%22%22%2C%22standard%22%2C%5B%224th-place%22%2C%22league-challenge%22%5D%5D": {
+      "image": "https://img.cardcorpus.com/s1/960/dc1f73a9d57b5164b132e7ed2c556c57.avif",
+      "reference": "https://pennysleeve.app/sets/english/ultra-prism/153a?copy=reverse-holo-4th-place-league-challenge-stamp"
     }
   }
 }
