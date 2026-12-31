@@ -84,3 +84,13 @@ test('illustrator examples are random distinct other cards and never draw the cu
  assert.match(source,/#tcgIllustratorExamples" aria-hidden="true"|id="tcgIllustratorExamples" aria-hidden="true"/);
  assert.match(source,/if\(!current\(\)\|\|!slot.contains\(img\)\)return/);
 });
+
+test('illustrator button stays in the central grid column instead of overlapping the previews',()=>{
+ assert.match(source,/#zoomVariantArea>#tcgIllustratorGuide:not\(\[hidden\]\)\{display:grid;grid-template-columns:minmax\(0,min\(24%,78px\)\) minmax\(0,1fr\) minmax\(0,min\(24%,78px\)\)/);
+ assert.match(source,/#tcgIllustratorExamples\{display:contents/);
+ assert.match(source,/\.zoom-illustrator-example\{grid-row:1;grid-column:1/);
+ assert.match(source,/\.zoom-illustrator-example:nth-child\(2\)\{grid-column:3/);
+ assert.match(source,/\.zoom-illustrator-copy\{grid-column:2;grid-row:1;[^}]*min-width:0;max-width:100%/);
+ assert.match(source,/#tcgIllustratorBrowse\{max-inline-size:100%;box-sizing:border-box;white-space:normal/);
+ assert.match(source,/id="tcgIllustratorBrowse" onclick="openIllustratorBrowser\(event\)" aria-label="View all cards by this illustrator" hidden>View all cards<\/button>/);
+});
