@@ -35,7 +35,7 @@ test('exact 2024 Cosmos checklist displays one green option using the existing o
     for (const zoom of [false,true]) {
       const markup=api.getSetVariantOptionsMarkup(card,zoom);
       assert.equal((markup.match(/<button /g)||[]).length,1);
-      assert.match(markup,/data-variant="standard" data-variant-kind="base" aria-pressed="true" title="Cosmos Holo"/);
+      assert.match(markup,/data-variant="standard" data-variant-kind="base" aria-pressed="true" title="Cosmos Holo · Stamp \(Trick or Trade\)"/);
       if (zoom) assert.match(markup,/Cosmos Holo.*£0\.30/);
       else assert.doesNotMatch(markup,/£|tcg-version-price/);
     }
@@ -113,7 +113,7 @@ test('blue stamped labels lead with the documented finish without renaming keys'
     'Galaxy Holo · Stamp (1st Edition) · Stamp (Prerelease) · Deck Copy');
   assert.equal(format('Stamp (Pokémon Center NY)'), 'Stamp (Pokémon Center NY)');
   assert.equal(format('Stamp (Expansion Card) · Reverse Holo', 'reverseHolo'), 'Reverse Holo · Stamp (Expansion Card)');
-  assert.equal(format('Stamp (Prerelease) · Holo', 'standard'), 'Stamp (Prerelease) · Holo');
+  assert.equal(format('Stamp (Prerelease) · Holo', 'standard'), 'Holo · Stamp (Prerelease)');
   for (const zoom of [false,true]) {
     const markup = formatter.getSetVariantOptionsMarkup(card, zoom);
     assert.match(markup, /data-variant="national" data-variant-kind="alternative" aria-pressed="true" title="Non Holo · Stamp \(National Championships\)"/);

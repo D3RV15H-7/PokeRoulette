@@ -309,15 +309,16 @@
     };
   }
   function uiPrinting(card, option, decode) {
+    const label=option?.sourceLabel??option?.label;
     const exact = option?.printing || decode(option?.key);
     if (exact) {
-      if (/^Water Web Holo(?: · Stamp \((?:Prerelease|Detective Pikachu)\))?$/.test(option.label) &&
+      if (/^Water Web Holo(?: · Stamp \((?:Prerelease|Detective Pikachu)\))?$/.test(label) &&
           exact.type === 'holo' && !exact.foil) return {...exact,foil:'water-web'};
       return exact;
     }
     const plain = {Standard:'normal','Non Holo':'normal',Holo:'holo',Reverse:'reverse','Reverse Holo':'reverse'};
-    const type = option?.key === 'standard' ? plain[option.label] :
-      option?.key === 'reverseHolo' && /^Reverse(?: Holo)?$/.test(option.label) ? 'reverse' : null;
+    const type = option?.key === 'standard' ? plain[label] :
+      option?.key === 'reverseHolo' && /^Reverse(?: Holo)?$/.test(label) ? 'reverse' : null;
     return type ? {type,foil:'',subtype:'',size:'standard',stamp:[]} : null;
   }
   // The live app can receive Delta Reign as me6-45 even after it has

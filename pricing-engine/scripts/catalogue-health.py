@@ -95,7 +95,7 @@ def summarize(rows,errors,missing_groups,corpus,config,site,baseline,stamp,price
             # No exact route from available sources; a failed metadata request
             # means the absence itself is not proven for affected cards.
             sid=max((k for k in config.get('sets',{}) if row['cardId'].lower().startswith(k.lower()+'-')),key=len,default='');slug=config.get('sets',{}).get(sid)
-            if slug and corpus.get(slug) is not None and not row.get('label','').lower().startswith('stamp (play'):
+            if slug and corpus.get(slug) is not None and 'stamp (play' not in row.get('label','').lower():
                 art_state='missing';bump(group,'missingArtwork',cat);issues.append(issue(row,'missing-artwork','confirmed','No dedicated scan route returned by the current catalogue and available artwork metadata.'))
             else:
                 art_state='unresolved';bump(group,'unresolvedArtwork',cat);issues.append(issue(row,'artwork-unresolved','review','No dedicated route returned; external artwork metadata was unavailable or incomplete.'))
