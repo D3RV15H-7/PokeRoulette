@@ -9182,12 +9182,49 @@ function reviewedLusaminePlacementOptions(card) {
     return {key:i===0?'standard':namedVariantKey(printing),label:'Stamp (League Challenge - '+place+' Place)',printing,requiresExactBaseQuote:i===0};
   });
 }
+// Confirmed English Yellow A printings from the exact numbered CardCorpus
+// records, Bulbapedia release/checklist and separate TCGCSV marketplace SKUs.
+function reviewedYellowAAdditionalOptions(card) {
+  const id=String(card?.id||card?._tcgDexDetailId||'').toLowerCase();
+  const rules={
+    'sm3-112a':["Acerola","112a","147","placement"],
+    'sm5-135a':["Volkner","135a","156","placement"],
+    'sm8-188a':["Professor Elm's Lecture","188a","214","placement"],
+    'xy6-92a':["Trainers' Mail","92a","108","sheen"],
+    'xy8-146a':["Professor's Letter","146a","162","holo"],
+    'xy9-98a':["Delinquent","98a","122","sheen"],
+    'xy9-107a':["Professor Sycamore","107a","122","sheen"],
+    'sm3-18a':["Charmander","18a","147","charmander"],
+    'sm2-121a':["Choice Band","121a","145","choice"],
+    'sm9-152a':["Pokémon Communication","152a","181","communication"]
+  };
+  const rule=rules[id];if(!rule||card.language&&!/^en(?:glish|[-_]|$)/i.test(card.language))return null;
+  const [name,number,total,kind]=rule;
+  const set=String(card.originalSetId||card.artworkPokemonSetId||card.setId||card.set?.id||id.split('-')[0]).toLowerCase();
+  if(![id.split('-')[0],'yellow-a-alternate'].includes(set)||
+     !new RegExp('^0*'+number+'(?:/'+total+')?$','i').test(String(card.printedNumber||card.number||card.localId||''))||
+     String(card.name||'').trim().replace(/[’‘]/g,"'").toLowerCase()!==name.toLowerCase())return null;
+  const row=(p,label,base=false,exact=false)=>{
+    const printing=normaliseNamedPrinting(p);
+    return {key:base?'standard':namedVariantKey(printing),label,printing,requiresExactBaseQuote:exact};
+  };
+  if(kind==='placement')return ['1st','2nd','3rd','4th'].map((place,i)=>row(
+    {type:'reverse',stamp:[place+'-place','league-challenge']},'Stamp (League Challenge - '+place+' Place)',i===0,i===0));
+  if(kind==='charmander')return [
+    row({type:'holo',foil:'cosmos'},'Cosmos Holo',true,true),
+    row({type:'holo',foil:'sequin'},'Sequin Holo')];
+  if(kind==='choice')return [
+    row({type:'reverse',stamp:['north-america-internationals']},'Stamp (North America Internationals)',true,true),
+    row({type:'reverse',stamp:['oceania-internationals']},'Stamp (Oceania Internationals)')];
+  if(kind==='communication')return [row({type:'reverse',stamp:['oceania-internationals']},'Stamp (Oceania Internationals)',true)];
+  return [row({type:'normal'},'Standard',true),row({type:'holo',foil:kind==='sheen'?'sheen':''},kind==='sheen'?'Sheen Holo':'Holo')];
+}
 function reviewedBestOfGameOptions(card) {
   const n=reviewedBestOfGameNumber(card);
   if(!n)return null;
   const reverse=n<=3||n>=8;
   const printing=winner=>normaliseNamedPrinting({type:reverse?'reverse':'normal',foil:reverse?'cosmos':'',stamp:winner?['winner']:[]});
-  const rows=[{key:'standard',label:n>=8?'Stamp (Winner)':reverse?'Cosmos Reverse Holo':'Standard',printing:printing(n>=8),requiresExactBaseQuote:reverse}];
+  const rows=[{key:'standard',label:reverse?'Cosmos Reverse Holo':'Standard',printing:printing(n>=8),requiresExactBaseQuote:reverse}];
   if(n<=7&&n!==3){
     const p=printing(true);
     rows.push({key:namedVariantKey(p),label:'Stamp (Winner)',printing:p});
@@ -9527,6 +9564,7 @@ function reviewedGenerationsOptions(card){
 function getNamedCardVariantDefinitions(card) {
   const bog=typeof reviewedBestOfGameOptions==='function'&&reviewedBestOfGameOptions(card);if(bog)return bog;
   const lusamine=typeof reviewedLusaminePlacementOptions==='function'&&reviewedLusaminePlacementOptions(card);if(lusamine)return lusamine;
+  const yellow=typeof reviewedYellowAAdditionalOptions==='function'&&reviewedYellowAAdditionalOptions(card);if(yellow)return yellow;
   if(card&&/^(?:mep)-0*131$/i.test(String(card._tcgDexDetailId||card.id||''))&&String(card.name||'').replace(/é/g,'e').toLowerCase()==='pokemon run pikachu')return [{key:'standard',label:'Stamp (Pokémon Run)',printing:normaliseNamedPrinting({type:'normal',stamp:['pokemon-run']})}];
   const poffin=typeof reviewedPoffinOptions==='function'&&reviewedPoffinOptions(card);if(poffin)return poffin;
   const generations=typeof reviewedGenerationsOptions==='function' && reviewedGenerationsOptions(card); if(generations)return generations;
@@ -9896,6 +9934,7 @@ function getAvailableSetCardVariants(card) {
   if (card?._mepUpcomingPreview===true) return [];
   const bog=typeof reviewedBestOfGameOptions==='function'&&reviewedBestOfGameOptions(card);if(bog)return bog;
   const lusamine=typeof reviewedLusaminePlacementOptions==='function'&&reviewedLusaminePlacementOptions(card);if(lusamine)return lusamine;
+  const yellow=typeof reviewedYellowAAdditionalOptions==='function'&&reviewedYellowAAdditionalOptions(card);if(yellow)return yellow;
   let definitions = (typeof mergeGlobalEnglishPrintings==='function'?mergeGlobalEnglishPrintings(card,getNamedCardVariantDefinitions(card)):getNamedCardVariantDefinitions(card)).filter(option =>
     !isExcludedJumboVariantOption(option) && !isMissingSymbolSetVariant(option) &&
     !isExcludedReviewedVariantPrinting(card, option.printing || decodeNamedVariantKey(option.key)));
@@ -16058,7 +16097,7 @@ const YELLOW_A_CARD_CATALOGUE = Object.freeze({
   'sm2-51a': ["Garbodor","51a","Guardians Rising",["Psychic"],"Rare","https://img.cardcorpus.com/s1/240/d5b3b583e647f084f06b0ce294a31993.avif","https://img.cardcorpus.com/s1/960/d5b3b583e647f084f06b0ce294a31993.avif"],
   'sm2-60a': ["Tapu Lele-GX","60a","Guardians Rising",["Psychic"],"Rare Holo GX","https://img.cardcorpus.com/s1/240/e7d88c08798f05ec13320ca62ca90d1c.avif","https://img.cardcorpus.com/s1/960/e7d88c08798f05ec13320ca62ca90d1c.avif"],
   'sm2-92a': ["Sylveon-GX","92a","Guardians Rising",["Fairy"],"Rare Holo GX","https://img.cardcorpus.com/s1/240/065233b31a7acb4ff378628b89d698f9.avif","https://img.cardcorpus.com/s1/960/065233b31a7acb4ff378628b89d698f9.avif"],
-  'sm2-121a': ["Choice Band","121a","Guardians Rising",[],"Uncommon","https://img.cardcorpus.com/s1/240/333b7de071ed1f40959f7e82236be75d.avif","https://img.cardcorpus.com/s1/960/333b7de071ed1f40959f7e82236be75d.avif"],
+  'sm2-121a': ["Choice Band","121a","Guardians Rising",[],"Uncommon","https://img.cardcorpus.com/s1/240/8778bead602f607d1537e6c7284ac704.avif","https://img.cardcorpus.com/s1/960/8778bead602f607d1537e6c7284ac704.avif"],
   'sm2-124a': ["Enhanced Hammer","124a","Guardians Rising",[],"Uncommon","https://img.cardcorpus.com/s1/240/667cb78a172e29a10371379798d37cda.avif","https://img.cardcorpus.com/s1/960/667cb78a172e29a10371379798d37cda.avif"],
   'sm2-125a': ["Field Blower","125a","Guardians Rising",[],"Uncommon","https://img.cardcorpus.com/s1/240/caacc5caa0ba5a92f483fa03778c9aec.avif","https://img.cardcorpus.com/s1/960/caacc5caa0ba5a92f483fa03778c9aec.avif"],
   'sm2-128a': ["Max Potion","128a","Guardians Rising",[],"Uncommon","https://img.cardcorpus.com/s1/240/734b4f9a6bd26c81d3be39da058236be.avif","https://img.cardcorpus.com/s1/960/734b4f9a6bd26c81d3be39da058236be.avif"],
@@ -22485,7 +22524,7 @@ const ZOOM_REVIEWED_COLLECTION_RARITIES=Object.freeze({
   "sm2-51a":["Garbodor","51a","Rare","★","ink","yellow-a-alternate","https://img.cardcorpus.com/s1/960/d5b3b583e647f084f06b0ce294a31993.avif","scan"],
   "sm2-60a":["Tapu Lele-GX","60a","Rare Holo GX","★","silver","yellow-a-alternate","https://img.cardcorpus.com/s1/960/e7d88c08798f05ec13320ca62ca90d1c.avif","scan"],
   "sm2-92a":["Sylveon-GX","92a","Rare Holo GX","★","silver","yellow-a-alternate","https://img.cardcorpus.com/s1/960/065233b31a7acb4ff378628b89d698f9.avif","scan"],
-  "sm2-121a":["Choice Band","121a","Uncommon","◆","ink","yellow-a-alternate","https://img.cardcorpus.com/s1/960/333b7de071ed1f40959f7e82236be75d.avif","scan"],
+  "sm2-121a":["Choice Band","121a","Uncommon","◆","ink","yellow-a-alternate","https://img.cardcorpus.com/s1/960/8778bead602f607d1537e6c7284ac704.avif","scan"],
   "sm2-124a":["Enhanced Hammer","124a","Uncommon","◆","ink","yellow-a-alternate","https://img.cardcorpus.com/s1/960/667cb78a172e29a10371379798d37cda.avif","scan"],
   "sm2-125a":["Field Blower","125a","Uncommon","◆","ink","yellow-a-alternate","https://img.cardcorpus.com/s1/960/caacc5caa0ba5a92f483fa03778c9aec.avif","scan"],
   "sm2-128a":["Max Potion","128a","Uncommon","◆","ink","yellow-a-alternate","https://img.cardcorpus.com/s1/960/734b4f9a6bd26c81d3be39da058236be.avif","scan"],
@@ -25390,7 +25429,7 @@ function getZoomEbayLinksByVariant(card, options) {
     const display = {...option,label};
     // Keep the full physical finish in the search even when the short stamp
     // label is enough to distinguish this one printing visually.
-    const searchOption=/^Stamp \(/i.test(label)&&label!==option.label&&/\bReverse\b/i.test(option.label)?option:display;
+    const searchOption=option.printing?.stamp?.includes('winner')&&!/Winner/i.test(label)?{...display,label:label+' · Stamp (Winner)'}:/^Stamp \(/i.test(label)&&label!==option.label&&/\bReverse\b/i.test(option.label)?option:display;
     return [option.key,getZoomVariantEbayMarkup(card,display,getEbayPrintingTerms(searchOption),
       option===base ? 'base' : getSetVariantCategory(card,option.key,option.label,options))];
   }));

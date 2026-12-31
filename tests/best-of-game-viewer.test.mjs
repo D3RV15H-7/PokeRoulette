@@ -27,7 +27,7 @@ test('flattened viewer, cached cards and provider aliases have exactly 15 printi
    total+=rows.length;
    if(n>=8){
      assert.equal(rows[0].key,'standard');
-     assert.equal(rows[0].label,'Stamp (Winner)');
+     assert.equal(rows[0].label,'Cosmos Reverse Holo');
      assert.equal(rows[0].printing.stamp.join(),'winner');
      assert.equal(cx.bestOfGameOwnershipAlias(card,'reverseHolo'),'standard');
    }
