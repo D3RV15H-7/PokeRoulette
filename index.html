@@ -23191,8 +23191,60 @@ function getZoomSetRarityRows(card,activeRow){
   }
   return rows;
 }
-let zoomRarityKeyCard=null;
+let zoomRarityKeyCard=null,zoomRarityPopup=null;
+function closeZoomRarityPopup(restoreFocus=false){
+  const state=zoomRarityPopup;
+  if(!state)return;
+  zoomRarityPopup=null;
+  state.item.setAttribute('aria-expanded','false');
+  state.button.remove();
+  document.removeEventListener('pointerdown',state.outside,true);
+  document.removeEventListener('keydown',state.escape,true);
+  window.removeEventListener('resize',state.position);
+  state.guide.removeEventListener('scroll',state.position);
+  if(restoreFocus)state.item.focus();
+}
+function toggleZoomRarityPopup(card,row,item,keyboard=false){
+  if(zoomRarityPopup?.item===item){closeZoomRarityPopup(keyboard);return;}
+  closeZoomRarityPopup();
+  const guide=document.getElementById('tcgRarityGuide');
+  if(!guide||guide.hidden||zoomRarityKeyCard!==card)return;
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='tcg-rarity-browse-popup';
+  button.textContent='View '+row[0]+' cards';
+  item.setAttribute('aria-expanded','true');
+  const position=()=>{
+    const g=guide.getBoundingClientRect(),r=item.getBoundingClientRect();
+    const w=button.offsetWidth,h=button.offsetHeight;
+    const left=Math.max(4,Math.min(guide.clientWidth-w-4,r.left-g.left+(r.width-w)/2));
+    let top=r.bottom-g.top+3;
+    if(top+h>guide.clientHeight-4)top=r.top-g.top-h-3;
+    top=Math.max(4,Math.min(guide.clientHeight-h-4,top));
+    button.style.left=left+'px';
+    button.style.top=(top+guide.scrollTop)+'px';
+  };
+  const outside=event=>{
+    if(!button.contains(event.target)&&!item.contains(event.target))closeZoomRarityPopup();
+  };
+  const escape=event=>{
+    if(event.key==='Escape'){event.preventDefault();event.stopPropagation();closeZoomRarityPopup(true);}
+  };
+  zoomRarityPopup={button,item,guide,position,outside,escape};
+  button.addEventListener('click',event=>{
+    event.stopPropagation();
+    closeZoomRarityPopup(true);
+    openZoomRarityBrowser(card,row);
+  });
+  guide.append(button);position();
+  document.addEventListener('pointerdown',outside,true);
+  document.addEventListener('keydown',escape,true);
+  window.addEventListener('resize',position);
+  guide.addEventListener('scroll',position);
+  if(keyboard)button.focus();
+}
 function closeZoomRarityGuide(){
+  closeZoomRarityPopup();
   if(!zoomRarityKeyCard)return;
   zoomRarityKeyCard=null;
   const guide=document.getElementById('tcgRarityGuide');
@@ -23260,9 +23312,10 @@ function toggleZoomRarityGuide(activeRow,card,trigger){
     item.setAttribute('role','button');
     item.tabIndex=0;
     item.setAttribute('aria-label','View '+row[0]+' cards in this set');
-    item.addEventListener('click',event=>{event.stopPropagation();openZoomRarityBrowser(card,row);});
+    item.setAttribute('aria-expanded','false');
+    item.addEventListener('click',event=>{event.stopPropagation();toggleZoomRarityPopup(card,row,item);});
     item.addEventListener('keydown',event=>{
-      if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();openZoomRarityBrowser(card,row);}
+      if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();toggleZoomRarityPopup(card,row,item,true);}
     });
     return item;
   }));
@@ -30632,6 +30685,9 @@ async function battleStart(){
 @media(hover:hover){.tcg-rarity-guide-list li[role="button"]:hover{background:rgba(219,187,108,.12);}}
 #illustratorBrowserSort[hidden]{display:none;}
 .tcg-rarity-guide-list li.is-current{border-color:#a27d40;background:#3c3023;}
+.tcg-rarity-guide-list li[aria-expanded="true"]{border-color:#e0ba6f;background:#493922;}
+.tcg-rarity-browse-popup{position:absolute;z-index:5;box-sizing:border-box;max-width:calc(100% - 10px);min-height:30px;padding:5px 12px;border:1px solid #bb9b59;border-radius:6px;background:#242c3f;color:#f5e6ba;box-shadow:0 3px 12px #000b;font-family:inherit;font-size:.72rem;font-weight:600;line-height:1.15;text-align:center;white-space:normal;cursor:pointer;touch-action:manipulation;}
+.tcg-rarity-browse-popup:focus-visible{outline:2px solid #ffcb65;outline-offset:1px;}
 .tcg-zoom-view-area .tcg-zoom-meta-rarity{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;margin-left:.02em!important;padding:0!important;overflow:visible!important;-webkit-text-stroke:0!important;text-shadow:none!important;vertical-align:middle!important;}
 .tcg-zoom-view-area .tcg-zoom-meta-rarity.rarity-asset{height:.96em!important;width:auto!important;}
 .tcg-zoom-view-area .tcg-zoom-meta-rarity.rarity-asset[data-stars="2"]{height:1em!important;}

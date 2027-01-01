@@ -140,6 +140,36 @@ test('rarity browser filters exact display label, not shared star colour; omits 
  assert.deepEqual(Array.from(ctx.rarityBrowserRows(cards,set,['Rare']),x=>x.card.id),['30th-31']);
  assert.equal(ctx.rarityBrowserRows(cards,set,['Futuristic Rare']).length,2);
  assert.equal(ctx.rarityBrowserRows(cards,set,['Classic Collection']).length,1);
- assert.match(source,/item\.addEventListener\('click',event=>\{event\.stopPropagation\(\);openZoomRarityBrowser\(card,row\);\}\)/);
+ assert.match(source,/item\.addEventListener\('click',event=>\{event\.stopPropagation\(\);toggleZoomRarityPopup\(card,row,item\);\}\)/);
  assert.match(source,/const cards=await fetchCardsForSet\(set\.id\);\s*if\(artistBrowserState!==state\|\|!modal\.open\)return;\s*if\(!cards\.length\)throw Error/);
+});
+
+test('rarity tap reveals an explicit view button; only confirmation opens the selected gallery',()=>{
+ const events=[],listeners={};
+ const make=()=>({attributes:{},style:{},listeners:{},offsetWidth:140,offsetHeight:30,hidden:false,clientWidth:280,clientHeight:120,scrollTop:0,
+   setAttribute(k,v){this.attributes[k]=v},getBoundingClientRect(){return {left:0,top:10,bottom:30,width:140}},
+   addEventListener(k,f){this.listeners[k]=f},removeEventListener(k){delete this.listeners[k]},
+   append(x){this.button=x},contains(x){return x===this},remove(){this.removed=true},focus(){this.focused=true}});
+ const guide=make(),item=make(),second=make(),card={id:'card'},row=['Futuristic Rare'];
+ const document={getElementById:()=>guide,createElement:make,addEventListener(k,f){listeners[k]=f},removeEventListener(k){delete listeners[k]}};
+ const ctx=vm.createContext({document,window:make(),zoomRarityKeyCard:card,zoomRarityPopup:null,openZoomRarityBrowser:(c,r)=>events.push([c,r])});
+ for(const name of ['closeZoomRarityPopup','toggleZoomRarityPopup'])vm.runInContext(fn(name),ctx);
+ ctx.toggleZoomRarityPopup(card,row,item);
+ assert.equal(guide.button.textContent,'View Futuristic Rare cards');
+ assert.equal(item.attributes['aria-expanded'],'true');
+ assert.equal(events.length,0);
+ const previous=guide.button;
+ ctx.toggleZoomRarityPopup(card,['Common'],second);
+ assert.equal(previous.removed,true);
+ assert.equal(item.attributes['aria-expanded'],'false');
+ assert.equal(guide.button.textContent,'View Common cards');
+ listeners.pointerdown({target:{}});
+ assert.equal(guide.button.removed,true);
+ assert.equal(events.length,0);
+ ctx.toggleZoomRarityPopup(card,row,item,true);
+ assert.equal(guide.button.focused,true);
+ guide.button.listeners.click({stopPropagation(){}});
+ assert.equal(item.attributes['aria-expanded'],'false');
+ assert.equal(guide.button.removed,true);
+ assert.deepEqual(events,[[card,row]]);
 });
