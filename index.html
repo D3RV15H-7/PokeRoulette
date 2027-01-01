@@ -5925,7 +5925,7 @@ body:has(#smartSearchOverlay)  #appMusicControls{visibility:hidden;pointer-event
   </div>
 </div>
 
-<dialog id="illustratorBrowser" aria-labelledby="illustratorBrowserTitle" onclose="if(!this.open)artistBrowserState=null" oncancel="if(artistBrowserState?.previewRows){event.preventDefault();closeIllustratorPreview()}" onkeydown="handleIllustratorPreviewKey(event)">
+<dialog id="illustratorBrowser" aria-labelledby="illustratorBrowserTitle" onclose="if(!this.open)finishIllustratorBrowserClose()" oncancel="if(artistBrowserState?.previewRows){event.preventDefault();closeIllustratorPreview()}" onkeydown="handleIllustratorPreviewKey(event)">
   <div id="illustratorPullHandle" aria-hidden="true" title="Pull down to close"></div>
   <div class="illustrator-browser-header"><div><small id="illustratorBrowserSubtitle">Illustrator collection · All sets</small><h2 id="illustratorBrowserTitle"></h2></div><button type="button" id="illustratorBrowserClose" aria-label="Close illustrator collection" onclick="closeIllustratorBrowser()">✕</button></div>
   <div id="illustratorBrowserBody">
@@ -17241,7 +17241,13 @@ function queueSetVersionProgressRefresh() {
     if (!grid || !activeTcgSet || activeTcgSetFilter === 'all') return;
     const displayed = [...grid.querySelectorAll('.tcg-set-card[data-live-card-id]')].map(node => node.dataset.liveCardId);
     const matching = getVisibleCurrentSetCards().map(({card}) => String(card.id));
-    if (displayed.length !== matching.length || displayed.some((id,i) => id !== matching[i])) renderCurrentSetCards();
+    if (displayed.length !== matching.length || displayed.some((id,i) => id !== matching[i])) {
+      if(artistBrowserState?.mode==='rarity' && document.getElementById('illustratorBrowser')?.open){
+        artistBrowserState.refreshParentSet=activeTcgSet;
+        return;
+      }
+      renderCurrentSetCards();
+    }
   },150);
 }
 
@@ -17587,12 +17593,13 @@ function bindDexCollectionPicker(button, selector, card, cards, ownerId) {
   };
   paintDexCardOwnershipIndicator(button.closest('[data-live-card-id]'),card);
 }
-function bindSetCollectionPicker(button, selector, getCard) {
+function bindSetCollectionPicker(button, selector, getCard, afterToggle=null) {
   const toggle = (card, variant) => {
     const previous = isSetCardVariantOwned(card, variant);
     toggleSetCardVariant(card, variant);
     if (previous === isSetCardVariantOwned(card, variant)) return;
     paintVisibleCardDetails(card);
+    if(afterToggle){afterToggle(card);return;}
     updateCurrentSetProgress();
     if (activeTcgSetFilter !== 'all') renderCurrentSetCards();
   };
@@ -23522,13 +23529,22 @@ function renderZoomIllustratorExamples(card,record,index){
     next();
   }
 }
+function dismissRarityGalleryPicker(){
+  if(openSetCardVariantSelector?.closest('#illustratorBrowser'))closeSetCardVariantSelector();
+}
+function finishIllustratorBrowserClose(){
+  const state=artistBrowserState;
+  dismissRarityGalleryPicker();
+  artistBrowserState=null;
+  if(state?.refreshParentSet&&activeTcgSet===state.refreshParentSet)renderCurrentSetCards();
+}
 function closeIllustratorBrowser(force=false){
   const modal=document.getElementById('illustratorBrowser');
   if(!force&&artistBrowserState?.previewRows){closeIllustratorPreview();return;}
   clearTimeout(artistBrowserState?.previewCloseTimer);
   if(modal){delete modal.dataset.previewClosing;modal.style.removeProperty('--illustrator-preview-pull-y');}
   document.getElementById('illustratorPreviewArt')?.replaceChildren();
-  artistBrowserState=null;
+  finishIllustratorBrowserClose();
   if(modal?.open)modal.close();
 }
 // Match the other pull-down sheets without intercepting gallery scrolling or
@@ -23596,7 +23612,7 @@ function closeIllustratorBrowser(force=false){
     suppressClickUntil=0;
     gesture=null;
     if(!dialog.open||event.touches.length!==1||!atTop()||
-       event.target.closest('#illustratorPullHandle,#illustratorBrowserClose,#illustratorPreviewBack,#illustratorPreviewGoToSet,#illustratorPreviewPrevious,#illustratorPreviewNext,input,select,textarea,a,[contenteditable]'))return;
+       event.target.closest('#illustratorPullHandle,#illustratorBrowserClose,#illustratorPreviewBack,#illustratorPreviewGoToSet,#illustratorPreviewPrevious,#illustratorPreviewNext,.tcg-collection-dots,.tcg-variant-selector,input,select,textarea,a,[contenteditable]'))return;
     const touch=event.touches[0];
     gesture={id:touch.identifier,x:touch.clientX,y:touch.clientY,dragging:false,preview:pane.hidden};
   },{passive:true});
@@ -23692,6 +23708,7 @@ function openIllustratorPreview(entry,tile){
   const state=artistBrowserState;if(!state||state.pending)return;
   const rows=state.filteredRows||[];
   const index=rows.indexOf(entry);if(index<0)return;
+  if(state.mode==='rarity')dismissRarityGalleryPicker();
   state.returnTile=tile;
   state.returnScroll=document.querySelector('#illustratorGridPane .illustrator-browser-scroll').scrollTop;
   state.previewRows=rows.slice();state.previewIndex=index;state.swipe=null;
@@ -23820,21 +23837,61 @@ function setIllustratorTileArtwork(img,card,quality='small',onState=null){
   // The tile is attached by the caller just after this; preview already is.
   if(urls.length)img.src=urls[pos++];else unavailable();
 }
+// A rarity gallery is a filtered Sets binder, not a separate Dex collection.
+function rarityGalleryAfterToggle(state,card,set){
+  if(artistBrowserState!==state)return;
+  const current=currentCardsList[currentZoomIndex];
+  if(isSetCardPreviewContext()&&current&&current!==card&&current.id===card.id){
+    renderZoomVariantLinks(current);
+    document.getElementById('zoomContainer')?.classList.toggle('card-owned',isSetCardCollected(current));
+  }
+  if(activeTcgSet&&String(activeTcgSet.id)===String(set.id)){
+    updateCurrentSetProgress();
+    if(activeTcgSetFilter!=='all')state.refreshParentSet=activeTcgSet;
+  }
+}
+function createRarityGalleryTile(state,entry,img,name,label){
+  const {card,set}=entry;
+  const tile=document.createElement('div');
+  tile.className='illustrator-card-tile illustrator-rarity-tile tcg-set-card';
+  tile.dataset.liveCardId=card.id;
+  const frame=document.createElement('div');
+  frame.className='tcg-set-card-image-wrap';
+  const indicator=document.createElement('button');
+  indicator.type='button';indicator.className='tcg-collection-dots';indicator.hidden=true;
+  const selector=document.createElement('div');
+  selector.className='tcg-variant-selector rarity-set-variant-selector';selector.style.display='none';
+  frame.append(img,indicator,selector);
+  tile.append(frame,name,label);
+  img.setAttribute('role','button');img.tabIndex=0;
+  img.setAttribute('aria-label','Preview #'+getCardDisplayNumber(card,set)+' '+getCardDisplayTitle(card));
+  tile.addEventListener('click',()=>openIllustratorPreview(entry,img));
+  img.addEventListener('keydown',event=>{
+    if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();openIllustratorPreview(entry,img);}
+  });
+  paintSetCardOwnershipIndicator(tile,card);
+  bindSetCollectionPicker(indicator,selector,()=>card,changed=>rarityGalleryAfterToggle(state,changed,set));
+  return tile;
+}
 function renderIllustratorBrowser(reset=false){
   const state=artistBrowserState;if(!state)return;
   const grid=document.getElementById('illustratorBrowserGrid'),search=document.getElementById('illustratorBrowserSearch');
   const count=document.getElementById('illustratorBrowserCount'),more=document.getElementById('illustratorBrowserMore');
   const rows=state.mode==='rarity'?filterIllustratorBrowserRows(state.rows,search.value):sortIllustratorBrowserRows(filterIllustratorBrowserRows(state.rows,search.value),state.sortMode);
   state.filteredRows=rows;
-  if(reset){state.shown=0;grid.replaceChildren();grid.parentElement.scrollTop=0;}
+  if(reset){if(state.mode==='rarity')dismissRarityGalleryPicker();state.shown=0;grid.replaceChildren();grid.parentElement.scrollTop=0;}
   const limit=Math.min(state.shown+60,rows.length),frag=document.createDocumentFragment();
   for(let i=state.shown;i<limit;i++){
     const entry=rows[i],{card,set}=entry;
-    const tile=document.createElement('button');tile.type='button';tile.className='illustrator-card-tile';
     const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt=card.name;
     const name=document.createElement('span');name.className='illustrator-card-name';name.textContent=getCardDisplayTitle(card);
     const label=document.createElement('small');label.textContent=set.name+' · #'+getCardDisplayNumber(card,set);
-    tile.append(img,name,label);tile.addEventListener('click',()=>openIllustratorPreview(entry,tile));
+    let tile;
+    if(state.mode==='rarity')tile=createRarityGalleryTile(state,entry,img,name,label);
+    else{
+      tile=document.createElement('button');tile.type='button';tile.className='illustrator-card-tile';
+      tile.append(img,name,label);tile.addEventListener('click',()=>openIllustratorPreview(entry,tile));
+    }
     frag.appendChild(tile);
     setIllustratorTileArtwork(img,card);
   }
@@ -30506,6 +30563,12 @@ async function battleStart(){
 #illustratorBrowserGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px;align-items:start;}
 .illustrator-card-tile{display:flex;flex-direction:column;gap:3px;background:none;border:0;color:#f1f4fc;padding:0;text-align:center;min-width:0;cursor:pointer;}
 .illustrator-card-tile img{width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:6px;}
+.illustrator-rarity-tile .tcg-set-card-image-wrap{width:100%;aspect-ratio:63/88;}
+.illustrator-rarity-tile .tcg-set-card-image-wrap>img{width:100%;height:100%;border-radius:2.8% / 2%;}
+.illustrator-rarity-tile .tcg-variant-selector{width:calc(100% - 6px);padding:6px 4px;gap:5px;}
+.illustrator-rarity-tile .tcg-variant-option{font-size:clamp(.54rem,2.1vw,.74rem);gap:3px;min-height:22px;}
+.illustrator-rarity-tile .tcg-variant-circle{width:15px;height:15px;flex-basis:15px;}
+.illustrator-rarity-tile img[role="button"]:focus-visible{outline:2px solid var(--green);outline-offset:2px;}
 .illustrator-card-name{font-size:.68rem;font-weight:700;overflow-wrap:anywhere;line-height:1.16;width:100%;}
 .illustrator-card-tile small{font-size:.58rem;color:var(--sub);line-height:1.18;width:100%;overflow-wrap:anywhere;}
 .illustrator-empty{grid-column:1/-1;text-align:center;color:var(--sub);}

@@ -173,3 +173,45 @@ test('rarity tap reveals an explicit view button; only confirmation opens the se
  assert.equal(guide.button.removed,true);
  assert.deepEqual(events,[[card,row]]);
 });
+
+test('rarity tiles use the actual Sets picker, not Dex ownership or a nested button',()=>{
+ const calls=[];
+ const make=(tag='div')=>({tag,dataset:{},style:{},attributes:{},listeners:{},children:[],
+   setAttribute(k,v){this.attributes[k]=v},append(...nodes){this.children.push(...nodes)},addEventListener(k,f){this.listeners[k]=f}});
+ const img=make('img'),name=make('span'),label=make('small'),state={mode:'rarity'},card={id:'me06-008',name:'Shaymin'},set={id:'me06'};
+ const ctx=vm.createContext({document:{createElement:make},getCardDisplayNumber:()=> '008',getCardDisplayTitle:c=>c.name,
+   paintSetCardOwnershipIndicator:(tile,c)=>calls.push(['paint',tile,c]),
+   bindSetCollectionPicker:(button,selector,getCard,after)=>calls.push(['bind',button,selector,getCard(),after]),
+   openIllustratorPreview:(entry,trigger)=>calls.push(['preview',entry,trigger])});
+ vm.runInContext(fn('createRarityGalleryTile'),ctx);
+ const entry={card,set},tile=ctx.createRarityGalleryTile(state,entry,img,name,label);
+ assert.equal(tile.tag,'div');assert.equal(tile.dataset.liveCardId,card.id);
+ assert.match(tile.className,/tcg-set-card/);
+ assert.equal(tile.children[0].children[0],img);assert.equal(tile.children[0].children[1].tag,'button');
+ assert.equal(tile.children[0].children[2].className,'tcg-variant-selector rarity-set-variant-selector');
+ assert.equal(calls[0][0],'paint');assert.equal(calls[0][2],card);
+ assert.equal(calls[1][0],'bind');assert.equal(calls[1][3],card);
+ tile.listeners.click();assert.deepEqual(calls[2],['preview',entry,img]);
+ assert.match(source,/if\(state.mode==='rarity'\)tile=createRarityGalleryTile/);
+});
+test('gallery Sets picker independently toggles exact Base, Reverse and alternate keys, updating the visible selector',()=>{
+ const owned=new Set(),dex=new Set(),card={id:'me06-008'},options=[{key:'standard'},{key:'reverseHolo'},{key:'named:stamp'}];
+ const changes=[],button={setAttribute(){}},selector={style:{},querySelector:()=>null};
+ const ctx=vm.createContext({isSetCardVariantOwned:(c,k)=>owned.has(c.id+'__'+k),toggleSetCardVariant:(c,k)=>{const key=c.id+'__'+k;owned.has(key)?owned.delete(key):owned.add(key)},
+   paintVisibleCardDetails:c=>changes.push(['paint',c.id]),getAvailableSetCardVariants:()=>options,
+   openSetCardVariantSelector:null,closeSetCardVariantSelector(){ctx.openSetCardVariantSelector=null;selector.style.display='none'},
+   refreshSetCollectionPicker:()=>changes.push(['refresh']),updateCurrentSetProgress(){throw Error('unexpected parent update')},renderCurrentSetCards(){throw Error('unexpected parent redraw')}});
+ vm.runInContext(fn('bindSetCollectionPicker'),ctx);
+ ctx.bindSetCollectionPicker(button,selector,()=>card,c=>changes.push(['gallery',c.id]));
+ const event={stopPropagation(){},detail:1};
+ button.onclick(event);assert.equal(selector.style.display,'flex');
+ assert.equal(owned.size,0);
+ for(const {key} of options)selector.onclick({...event,target:{closest:()=>({dataset:{variant:key}})}});
+ assert.deepEqual([...owned],options.map(o=>card.id+'__'+o.key));assert.equal(dex.size,0);
+ assert.equal(selector.style.display,'flex');assert.equal(changes.filter(c=>c[0]==='gallery').length,3);
+ selector.onclick({...event,target:{closest:()=>({dataset:{variant:'reverseHolo'}})}});
+ assert.deepEqual([...owned],[card.id+'__standard',card.id+'__named:stamp']);
+ button.onclick(event);assert.equal(selector.style.display,'none');
+ options.splice(1);button.onclick(event);assert.equal(owned.has(card.id+'__standard'),false);
+ assert.equal(ctx.openSetCardVariantSelector,null);
+});
