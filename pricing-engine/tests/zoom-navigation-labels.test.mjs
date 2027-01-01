@@ -108,3 +108,15 @@ test('four illustrator previews are assigned across two fans with distinct artwo
  assert.deepEqual(seen,[1,2,3,4]);
  assert.ok(host.children.every(f=>f.children[0].className.endsWith('is-front')&&f.children[1].className.endsWith('is-back')));
 });
+
+test('smaller angled illustrator previews extend towards the centre and fade beneath the legible foreground',()=>{
+ assert.match(source,/\.zoom-illustrator-fan\{[^}]*width:calc\(100% \+ 34px\)/);
+ assert.match(source,/\.zoom-illustrator-example\{[^}]*width:calc\(100% - 26px\)/);
+ for(const [side,direction] of [['left','right'],['right','left']]){
+   const rule=source.match(new RegExp('\\.zoom-illustrator-fan--'+side+'\\{([^}]+)\\}'))[1];
+   assert.ok(rule.includes('-webkit-mask-image:linear-gradient(to '+direction));
+   assert.ok(rule.includes('mask-image:linear-gradient(to '+direction));
+   assert.ok(rule.includes('transparent 100%'));
+ }
+ assert.match(source,/\.zoom-illustrator-copy\{[^}]*position:relative;z-index:1/);
+});
