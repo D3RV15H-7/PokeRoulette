@@ -95,7 +95,7 @@ test('illustrator button stays in the central grid column instead of overlapping
  assert.match(source,/fans\[slotIndex%2\]\.append\(slot\)/);
  assert.match(source,/\.zoom-illustrator-copy\{grid-column:2;grid-row:1;[^}]*min-width:0;max-width:100%/);
  assert.match(source,/#tcgIllustratorBrowse\{max-inline-size:100%;box-sizing:border-box;white-space:normal/);
- assert.match(source,/id="tcgIllustratorBrowse" onclick="openIllustratorBrowser\(event\)" aria-label="View all cards by this illustrator" hidden>View all illustrator’s cards<\/button>/);
+ assert.match(source,/id="tcgIllustratorBrowse" onclick="openIllustratorBrowser\(event\)" aria-label="View their other cards" hidden>View their other cards<\/button>/);
 });
 
 test('four illustrator previews are assigned across two fans with distinct artworks',()=>{
