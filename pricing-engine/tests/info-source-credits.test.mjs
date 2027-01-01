@@ -6,7 +6,7 @@ test('pricing and legal explanatory paragraphs remain plain text; source links a
   const price=source.match(/<details class="info-accordion-card info-card-3">([\s\S]*?)<\/details>/)[1];
   assert.doesNotMatch(price,/Source credits:|CC BY 4\.0/);
   assert.match(price,/Prices update daily\./);
-  assert.match(price,/Catalogue Health/);
+  assert.doesNotMatch(price,/Catalogue Health|catalogue-health\.html/);
   assert.doesNotMatch(price,/<a\b/);
   assert.match(price,/CM AVG30 \(30-day average\), then CM AVG7 \(7-day average\), CM Trend and TCGPlayer Trend/);
   const legal=source.match(/<details class="info-accordion-card info-card-4">([\s\S]*?)<details class="info-source-licences">([\s\S]*?)<\/details>/);
