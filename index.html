@@ -23297,7 +23297,10 @@ function toggleZoomRarityPopup(card,row,item,keyboard=false){
   const button=document.createElement('button');
   button.type='button';
   button.className='tcg-rarity-browse-popup';
-  button.textContent='View '+row[0]+' cards';
+  // Keep the key and the gallery title complete; abbreviate only this action.
+  const shortRarity=String(row[0]).replace(/\bSpecial Illustration Rare(?:\s*\(SIR\))?/gi,'SIR').replace(/\bIllustration Rare(?:\s*\(IR\))?/gi,'IR');
+  button.textContent='View all '+shortRarity+' in this set';
+  button.setAttribute('aria-label','View all '+row[0]+' cards in this set');
   item.setAttribute('aria-expanded','true');
   const position=()=>{
     const g=guide.getBoundingClientRect(),r=item.getBoundingClientRect();

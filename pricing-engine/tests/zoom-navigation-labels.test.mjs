@@ -155,14 +155,14 @@ test('rarity tap reveals an explicit view button; only confirmation opens the se
  const ctx=vm.createContext({document,window:make(),zoomRarityKeyCard:card,zoomRarityPopup:null,openZoomRarityBrowser:(c,r)=>events.push([c,r])});
  for(const name of ['closeZoomRarityPopup','toggleZoomRarityPopup'])vm.runInContext(fn(name),ctx);
  ctx.toggleZoomRarityPopup(card,row,item);
- assert.equal(guide.button.textContent,'View Futuristic Rare cards');
+ assert.equal(guide.button.textContent,'View all Futuristic Rare in this set');
  assert.equal(item.attributes['aria-expanded'],'true');
  assert.equal(events.length,0);
  const previous=guide.button;
  ctx.toggleZoomRarityPopup(card,['Common'],second);
  assert.equal(previous.removed,true);
  assert.equal(item.attributes['aria-expanded'],'false');
- assert.equal(guide.button.textContent,'View Common cards');
+ assert.equal(guide.button.textContent,'View all Common in this set');
  listeners.pointerdown({target:{}});
  assert.equal(guide.button.removed,true);
  assert.equal(events.length,0);
@@ -172,6 +172,12 @@ test('rarity tap reveals an explicit view button; only confirmation opens the se
  assert.equal(item.attributes['aria-expanded'],'false');
  assert.equal(guide.button.removed,true);
  assert.deepEqual(events,[[card,row]]);
+ for(const [full,short] of [['Illustration Rare (IR)','IR'],['Special Illustration Rare (SIR)','SIR'],['Illustration Rare','IR'],['Special Illustration Rare','SIR'],['Ultra Rare','Ultra Rare']]){
+  ctx.toggleZoomRarityPopup(card,[full],item);
+  assert.equal(guide.button.textContent,'View all '+short+' in this set');
+  assert.equal(guide.button.attributes['aria-label'],'View all '+full+' cards in this set');
+  ctx.closeZoomRarityPopup();
+ }
 });
 
 test('rarity tiles use the actual Sets picker, not Dex ownership or a nested button',()=>{
