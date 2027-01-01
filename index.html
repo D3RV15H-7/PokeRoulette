@@ -5955,6 +5955,9 @@ body:has(#smartSearchOverlay)  #appMusicControls{visibility:hidden;pointer-event
   </section>
   </div>
   <div id="illustratorBrowserError" role="status"></div>
+  <button type="button" id="illustratorBrowserJump" class="tcg-set-back-top" aria-controls="illustratorBrowserGrid" aria-label="Jump to bottom" title="Jump to bottom" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
   </div><!-- illustratorBrowserPanel -->
 </dialog>
 <dialog id="raritySetZoomHost" aria-labelledby="tcgZoomTitle" oncancel="event.preventDefault();closeTcgZoom()"></dialog>
@@ -23740,7 +23743,7 @@ function closeIllustratorBrowser(force=false){
     suppressClickUntil=0;
     gesture=null;
     if(!dialog.open||event.touches.length!==1||!atTop()||
-       event.target.closest('.hub-outer-wrap,#illustratorPullHandle,#illustratorBrowserClose,#illustratorPreviewBack,#illustratorPreviewGoToSet,#illustratorPreviewPrevious,#illustratorPreviewNext,.tcg-collection-dots,.tcg-variant-selector,input,select,textarea,a,[contenteditable]'))return;
+       event.target.closest('.hub-outer-wrap,#illustratorPullHandle,#illustratorBrowserClose,#illustratorPreviewBack,#illustratorPreviewGoToSet,#illustratorPreviewPrevious,#illustratorPreviewNext,#illustratorBrowserJump,.tcg-collection-dots,.tcg-variant-selector,input,select,textarea,a,[contenteditable]'))return;
     const touch=event.touches[0];
     gesture={id:touch.identifier,x:touch.clientX,y:touch.clientY,dragging:false,preview:pane.hidden};
   },{passive:true});
@@ -30862,6 +30865,16 @@ html body #illustratorBrowser > .hub-outer-wrap .hub,html body #raritySetZoomHos
 .illustrator-empty{grid-column:1/-1;text-align:center;color:var(--sub);}
 #illustratorBrowserMore{display:block;margin:12px auto 4px;}
 #illustratorBrowserMore[hidden],#tcgIllustratorBrowse[hidden]{display:none;}
+
+/* Native rarity/illustrator dialog: the shortcut floats above the dock, not inside the scroller. */
+#illustratorBrowser #illustratorBrowserJump{
+  left:max(16px,calc(50% - 216px),env(safe-area-inset-left,0px));right:auto;
+  bottom:var(--illustrator-dock-clearance,12px);z-index:3;
+}
+@media(orientation:landscape) and (min-width:600px){
+  #illustratorBrowser #illustratorBrowserJump{left:auto!important;right:14px!important;bottom:14px!important;}
+}
+
 @media(min-width:600px){#illustratorBrowserGrid{grid-template-columns:repeat(6,minmax(0,1fr));}}
 </style>
 <style id="v290-rarity-logo-revert">
@@ -31701,6 +31714,66 @@ function updateCatalogueGridProgress(item,total,collected,progress){
 
 }
 </style>
+<script id="gallery-jump-control">
+(()=>{
+  const dialog=document.getElementById('illustratorBrowser'),pane=document.getElementById('illustratorGridPane');
+  const host=document.getElementById('raritySetZoomHost'),grid=document.getElementById('illustratorBrowserGrid');
+  const scroller=pane?.querySelector('.illustrator-browser-scroll'),button=document.getElementById('illustratorBrowserJump');
+  const more=document.getElementById('illustratorBrowserMore'),icon=button?.querySelector('svg');
+  if(!dialog||!pane||!host||!grid||!scroller||!button||!icon)return;
+  let animation=null,updateFrame=null;
+  const max=()=>Math.max(0,scroller.scrollHeight-scroller.clientHeight);
+  const active=()=>dialog.open&&!pane.hidden&&!host.open&&!!grid.querySelector('.illustrator-card-tile');
+  const cancel=()=>{if(animation!==null)cancelAnimationFrame(animation);animation=null;};
+  function update(){
+    const distance=max(),up=scroller.scrollTop>=distance/2;
+    const visible=active()&&distance>3;
+    button.hidden=!visible;
+    if(!visible){cancel();return;}
+    const label=up?'Back to top':'Jump to bottom';
+    if(button.title!==label){button.title=label;button.setAttribute('aria-label',label);}
+    icon.style.transform=up?'':'rotate(180deg)';
+  }
+  function scheduleUpdate(){
+    if(updateFrame!==null)return;
+    updateFrame=requestAnimationFrame(()=>{updateFrame=null;update();});
+  }
+  function contentChanged(){cancel();scheduleUpdate();}
+  button.addEventListener('click',event=>{
+    event.stopPropagation();if(!active()||max()<=3){update();return;}
+    cancel();
+    const start=scroller.scrollTop,toBottom=start<max()/2;
+    if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){scroller.scrollTop=toBottom?max():0;update();return;}
+    const started=performance.now();
+    const animate=now=>{
+      animation=null;if(!active())return;
+      const progress=Math.min(1,Math.max(0,(now-started)/320));
+      const target=toBottom?max():0;
+      scroller.scrollTop=target+(start-target)*Math.pow(1-progress,3);
+      update();
+      if(progress<1&&active()&&max()>3)animation=requestAnimationFrame(animate);
+    };
+    animation=requestAnimationFrame(animate);
+  });
+  scroller.addEventListener('scroll',scheduleUpdate,{passive:true});
+  for(const event of ['touchstart','wheel','pointerdown'])scroller.addEventListener(event,cancel,{passive:true});
+  window.addEventListener('resize',contentChanged,{passive:true});
+  window.visualViewport?.addEventListener('resize',contentChanged,{passive:true});
+  if(typeof ResizeObserver==='function'){
+    const ro=new ResizeObserver(scheduleUpdate);ro.observe(scroller);ro.observe(grid);
+  }
+  if(typeof MutationObserver==='function'){
+    const mo=new MutationObserver(contentChanged);
+    mo.observe(grid,{childList:true});
+    mo.observe(dialog,{attributes:true,attributeFilter:['open']});
+    mo.observe(pane,{attributes:true,attributeFilter:['hidden']});
+    mo.observe(host,{attributes:true,attributeFilter:['open']});
+    if(more)mo.observe(more,{attributes:true,attributeFilter:['hidden']});
+  }
+  dialog.addEventListener('close',contentChanged);host.addEventListener('close',contentChanged);
+  update();
+})();
+</script>
 <script id="v435-arrow-position">
 (()=>{
  const dock=document.querySelector('.hub'), root=document.documentElement;
