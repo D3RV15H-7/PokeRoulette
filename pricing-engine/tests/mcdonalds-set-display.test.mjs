@@ -1,8 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 import vm from 'node:vm';
 const html=readFileSync('index.html','utf8');
+// CI tests run from the extracted app before publishing repository assets.
+const assetPath=path=>existsSync('../'+path)?'../'+path:path;
 const fn=name=>{const start=html.indexOf('function '+name+'(');assert(start>=0);return html.slice(start,html.indexOf('\n}',start)+2)};
 const extract=name=>html.match(new RegExp('const '+name+' = [^\\n]+;'))[0];
 const ctx=vm.createContext({AUDITED_ARTWORK_SET_ALIASES:{},isBurgerKingCollection:()=>false,resolveSetName:set=>set.name,SET_PROMO_LOGO_V120:'promo.png',isBwPromoSetId:()=>false,isRemovedMcDonalds2013Set:s=>['mcd13','2013bw'].includes(s.id),ensureSupplementalPromoSets:sets=>sets});
@@ -29,14 +31,14 @@ test('EX1 gets original verified set emblem for either spelling',()=>{
  assert.equal(ctx.localSetSymbolSource({id:'',name:'EX Ruby & Sapphire'}),'assets/set-symbols/ruby-sapphire.png');
 });
 test('M23 and M24 actual EN scan assets match M26 size and work for both catalogue sources',()=>{
- const manifest=JSON.parse(readFileSync('assets/set-symbols/mcdonalds-printed-symbol-sources.json','utf8'));
+ const manifest=JSON.parse(readFileSync(assetPath('assets/set-symbols/mcdonalds-printed-symbol-sources.json'),'utf8'));
  for(const record of manifest){
   const info=ctx.getMcDonaldsSetInfo(record.setId);
   for(const id of [record.setId,info.dexId]){
    const set={id,name:info.name};assert.equal(ctx.unifiedLetterSetCode(set),record.code);assert.equal(ctx.localSetSymbolSource(set),record.asset);
   }
   assert.match(record.source,/tcgplayer-cdn/);
-  const png=readFileSync(record.asset);assert.equal(png.readUInt32BE(16),220);assert.equal(png.readUInt32BE(20),128);
+  const png=readFileSync(assetPath(record.asset));assert.equal(png.readUInt32BE(16),220);assert.equal(png.readUInt32BE(20),128);
  }
  assert.equal(ctx.localSetSymbolSource({id:'mcd26',name:"McDonald's Collection 2026"}),'assets/set-symbols/mcdonald-s-collection-2026.png');
  for(const set of catalogue.filter(s=>Number(s.name.slice(-4))<2023))assert.equal(ctx.unifiedLetterSetCode(set),'');
