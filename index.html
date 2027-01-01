@@ -9998,7 +9998,7 @@ function isExcludedJumboVariantOption(option) {
   return /^(jumbo|oversize|oversized)$/i.test(String(printing?.size || '').trim()) ||
     /(?:^|[\s·_-])(?:jumbo|oversize|oversized)(?:$|[\s·_-])/i.test(String(option?.label || option?.key || ''));
 }
-function getAvailableSetCardVariants(card) {
+function getAvailableSetCardVariants(card, ownedVariants = null) {
   if (card?._mepUpcomingPreview===true) return [];
   const m26=typeof getMcDonalds2026Variant==='function'&&getMcDonalds2026Variant(card);if(m26)return m26;
   const bog=typeof reviewedBestOfGameOptions==='function'&&reviewedBestOfGameOptions(card);if(bog)return bog;
@@ -10061,7 +10061,7 @@ function getAvailableSetCardVariants(card) {
   const anniversary = typeof getThirtyCelebrationVariantSupplement === 'function' &&
     getThirtyCelebrationVariantSupplement(card);
   const basePrinting = definitions.find(v => v.key === 'standard')?.printing;
-  for (const key of getOwnedSetCardVariants(card)) {
+  for (const key of ownedVariants || getOwnedSetCardVariants(card)) {
     if ((isRebelButterfree && key === 'holo') ||
         (typeof isHolonGoldStarBaseAlias === 'function' && isHolonGoldStarBaseAlias(card,key))) continue;
     // Legacy duplicate base Holo/anniversary-stamp selections are mapped to
@@ -10565,9 +10565,9 @@ function collectionDotMarkup(kind, checked, hasMore = false, holoBase = false) {
   const foil = kind === 'base' && holoBase;
   return `<span class="tcg-collection-dot${checked ? ' checked' : ''}" data-variant-kind="${kind}"${foil ? ' data-base-holo="true"' : ''}>${checked ? collectionTickMarkup() : ''}${hasMore ? '<span class="tcg-collection-dot-more"></span>' : ''}</span>`;
 }
-function paintSetCollectionDots(button, card, options = getAvailableSetCardVariants(card), ownedKeys = new Set(getOwnedSetCardVariants(card))) {
+function paintSetCollectionDots(button, card, options = getAvailableSetCardVariants(card), ownedKeys = new Set(getOwnedSetCardVariants(card)), preparedGroups = null) {
   if (!button) return;
-  const groups = getSetCollectionDotGroups(card, options, ownedKeys);
+  const groups = preparedGroups || getSetCollectionDotGroups(card, options, ownedKeys);
   button.hidden = !groups.length;
   button.innerHTML = groups.length
     ? '<span class="tcg-collection-dot-tray" aria-hidden="true">' +
@@ -10640,11 +10640,19 @@ function dexCollectionDotMarkup() {
   return '<button type="button" class="tcg-collection-dots" hidden></button><div class="tcg-variant-selector dex-variant-selector" data-dex-picker="true" style="display:none"></div>';
 }
 
-function paintSetCardOwnershipIndicator(node, card) {
-  if (!node.matches('.tcg-set-card')) return;
+function buildSetCardPresentation(card) {
   const ownedKeys = new Set(getOwnedSetCardVariants(card));
+  const options = getAvailableSetCardVariants(card, ownedKeys);
+  return {ownedKeys,options,groups:getSetCollectionDotGroups(card,options,ownedKeys)};
+}
+function buildSetPresentationSnapshot(cards) {
+  return new Map(cards.map(card=>[card,buildSetCardPresentation(card)]));
+}
+function paintSetCardOwnershipIndicator(node, card, presentation = null) {
+  if (!node.matches('.tcg-set-card')) return;
+  const {ownedKeys,options,groups} = presentation || buildSetCardPresentation(card);
   node.classList.toggle('card-owned', ownedKeys.size > 0);
-  paintSetCollectionDots(node.querySelector('.tcg-collection-dots'), card, getAvailableSetCardVariants(card), ownedKeys);
+  paintSetCollectionDots(node.querySelector('.tcg-collection-dots'), card, options, ownedKeys, groups);
 }
 function updateSetCardOwnershipIndicators(card) {
   document.querySelectorAll('.tcg-set-card[data-live-card-id]').forEach(node => {
@@ -13079,10 +13087,11 @@ function getVerifiedLocalArtworkFallbacks(card) {
 }
 // v2.122: Delta Reign's collector-provided image is fully verified by set,
 // printed number and name. Display it directly, without the general queued
-// thumbnail resolver that may keep a previously successful provider card back.
+// thumbnail URL resolver that may keep a previously successful provider card back.
+// In a binder the same exact-source path is scheduled by the bounded loader.
 // On failure, retry the identical repository file via its raw URL, not a
 // possibly unrelated catalogue artwork. This changes image display only.
-function showVerifiedDeltaReignFrontDirect(img, card) {
+function showVerifiedDeltaReignFrontDirect(img, card, lifecycle = null) {
   const verifiedSet = verifiedDeltaReignArtworkNumber(card) ? 'delta-reign' :
     verifiedSveArtworkNumber(card) ? 'scarlet-violet-energies' : '';
   if (!verifiedSet) return false;
@@ -13093,22 +13102,28 @@ function showVerifiedDeltaReignFrontDirect(img, card) {
   img._tcgCard = card;
   img.dataset.verifiedFront = verifiedSet;
   let next = 0;
+  const current = () => !lifecycle || lifecycle.current();
   const advance = () => {
+    if (!current()) return;
     if (next >= candidates.length) {
       img.onerror = img.onload = null;
       img.src = TCG_CARD_ARTWORK_UNAVAILABLE;
       img.dataset.artworkStatus = 'verified-front-failed';
+      lifecycle?.finish();
       return;
     }
     img.dataset.artworkStatus = 'verified-front-loading';
     img.src = candidates[next++];
+    lifecycle?.armTimeout();
   };
   img.onload = () => {
+    if (!current()) return;
     if (img.naturalWidth < 10 || img.naturalHeight < 10) { advance(); return; }
     img.dataset.artworkStatus = 'verified-front-loaded';
     card.resolvedSmallImg = candidates[next - 1];
     setTcgArtworkUnavailable(img, false);
     setCardImageLoading(img, false);
+    lifecycle?.finish();
   };
   img.onerror = advance;
   img.loading = 'eager';
@@ -16453,8 +16468,7 @@ async function fetchCardsForSetOriginal(setId, forceRefresh = false) {
   // TCGdex has started publishing Delta Reign scans, so fetch the English
   // numbered catalogue directly instead of returning placeholders forever.
   if (setId === 'me06') {
-    await loadLocalArtworkManifest(forceRefresh);
-    await loadPublishedEarlyCatalogue(false);
+    await Promise.all([loadLocalArtworkManifest(forceRefresh),loadPublishedEarlyCatalogue(false)]);
     let saved = window.tcgSetCardsCache?.me06 || [];
     if (!saved.length) {
       try { saved = JSON.parse(localStorage.getItem(getSetCardsCacheKey('me06')) || 'null')?.data || []; } catch (_) {}
@@ -16465,8 +16479,7 @@ async function fetchCardsForSetOriginal(setId, forceRefresh = false) {
     window.tcgSetCardsCache.me06 = merged;
     return merged;
   }
-  await loadLocalArtworkManifest(forceRefresh);
-  await loadPublishedEarlyCatalogue(forceRefresh);
+  await Promise.all([loadLocalArtworkManifest(forceRefresh),loadPublishedEarlyCatalogue(forceRefresh)]);
   if (isExcludedDeckProductSet({ id: setId })) return [];
 
   if (tcgSetRequests.has(setId)) return tcgSetRequests.get(setId);
@@ -17220,10 +17233,10 @@ function getSetDetailProgress(collected, total, completionLevel=1) {
 }
 
 // Set-detail progress counts individual available printings, not cards with any tick.
-function getSetVersionProgress(cards) {
+function getSetVersionProgress(cards, snapshot = null) {
   const result = { base:{collected:0,total:0}, reverse:{collected:0,total:0}, alternative:{collected:0,total:0} };
   for (const card of cards) {
-    for (const {kind, versions} of getSetCollectionDotGroups(card)) {
+    for (const {kind, versions} of (snapshot?.get(card)?.groups || getSetCollectionDotGroups(card))) {
       result[kind].total += versions.length;
       result[kind].collected += versions.filter(version => version.owned).length;
     }
@@ -17265,14 +17278,14 @@ function getSetVersionProgressMarkup(totals, kind) {
   const summary = `<div class="tcg-set-version-progress-summary"><span>${award||'Master'}</span><span class="tcg-version-progress-count" title="Master target: Base + Reverse. Alternate versions count as bonus cards; they cannot replace a missing Base or Reverse.">${total ? collected+'/'+total+' · '+percentage+'%' : 'No versions'}</span>${completionBox('Master',requiredCollected,total,level,award)}</div>`;
   return summary + ['base','reverse','alternative'].map(row).join('');
 }
-function updateCurrentSetProgress() {
+function updateCurrentSetProgress(snapshot = null) {
   if (!activeTcgSet || !currentCardsList.length) return;
   const panel = document.getElementById('tcgSetVersionProgress');
   if (!panel) return;
   const control = panel.previousElementSibling;
   control.querySelectorAll('button[data-progress-kind]').forEach(button =>
     button.setAttribute('aria-pressed', String(button.dataset.progressKind === activeSetProgressKind)));
-  const markup = getSetVersionProgressMarkup(getSetVersionProgress(currentCardsList),activeSetProgressKind);
+  const markup = getSetVersionProgressMarkup(getSetVersionProgress(currentCardsList,snapshot),activeSetProgressKind);
   if (panel._progressMarkup !== markup) {
     panel.innerHTML = markup;
     panel._progressMarkup = markup;
@@ -17282,12 +17295,13 @@ let setVersionProgressRefreshTimer = null;
 function queueSetVersionProgressRefresh() {
   clearTimeout(setVersionProgressRefreshTimer);
   setVersionProgressRefreshTimer = setTimeout(() => {
-    updateCurrentSetProgress();
     // Late variant enrichment can move a partially owned card into or out of a filter.
     const grid = document.getElementById('tcgSetCards');
-    if (!grid || !activeTcgSet || activeTcgSetFilter === 'all') return;
+    const snapshot = grid && activeTcgSet && activeTcgSetFilter !== 'all' ? buildSetPresentationSnapshot(currentCardsList) : null;
+    updateCurrentSetProgress(snapshot);
+    if (!snapshot) return;
     const displayed = [...grid.querySelectorAll('.tcg-set-card[data-live-card-id]')].map(node => node.dataset.liveCardId);
-    const matching = getVisibleCurrentSetCards().map(({card}) => String(card.id));
+    const matching = getVisibleCurrentSetCards(snapshot).map(({card}) => String(card.id));
     if (displayed.length !== matching.length || displayed.some((id,i) => id !== matching[i])) {
       if(artistBrowserState?.mode==='rarity' && document.getElementById('illustratorBrowser')?.open){
         artistBrowserState.refreshParentSet=activeTcgSet;
@@ -17405,14 +17419,6 @@ function createSetThumbnailLoader(root) {
     img._tcgFreshRound = record.retries > 0;
     if (img._tcgFreshRound) img._tcgRetryStamp = String(Date.now());
     const current = () => !disposed && record.version === version && img.isConnected;
-    setTcgImageFallbacks(img, record.card);
-    const sources = getCardArtworkSources(record.card).small;
-    const verifiedFront = getVerifiedLocalCardArtwork(record.card);
-    const first = verifiedFront && sources[0] === verifiedFront ? verifiedFront :
-      (sources.includes(record.card.resolvedSmallImg) ? record.card.resolvedSmallImg : record.card.smallImg);
-    img._tcgArtworkFallbacks = sources.filter(source => source !== first);
-    const onload = img.onload;
-    const onerror = img.onerror;
     function finish() {
       if (record.state !== 'loading') return;
       clearTimeout(record.timer);
@@ -17439,6 +17445,17 @@ function createSetThumbnailLoader(root) {
       // their original allowance; cached native image loads are immediate.
       }, 15000);
     }
+    // Exact local fronts used to bypass the queue and download the entire
+    // set. Schedule them here, preserving the identical local/raw fallback.
+    if (showVerifiedDeltaReignFrontDirect(img, record.card, {current,finish,armTimeout})) return;
+    setTcgImageFallbacks(img, record.card);
+    const sources = getCardArtworkSources(record.card).small;
+    const verifiedFront = getVerifiedLocalCardArtwork(record.card);
+    const first = verifiedFront && sources[0] === verifiedFront ? verifiedFront :
+      (sources.includes(record.card.resolvedSmallImg) ? record.card.resolvedSmallImg : record.card.smallImg);
+    img._tcgArtworkFallbacks = sources.filter(source => source !== first);
+    const onload = img.onload;
+    const onerror = img.onerror;
     img.onload = () => {
       if (!current()) return;
       const source = img.getAttribute('src');
@@ -17694,20 +17711,20 @@ function normalizeSetCardSearch(value) {
 }
 
 // A numbered card can be both owned and missing when different printings are collected.
-function matchesSetVersionOwnership(card, filter, versionKind = 'all') {
+function matchesSetVersionOwnership(card, filter, versionKind = 'all', preparedGroups = null) {
   if (filter === 'all') return true;
-  return getSetCollectionDotGroups(card).some(({kind,versions}) =>
+  return (preparedGroups || getSetCollectionDotGroups(card)).some(({kind,versions}) =>
     (versionKind === 'all' || versionKind === kind) &&
       versions.some(version => filter === 'owned' ? version.owned : !version.owned));
 }
 
-function getVisibleCurrentSetCards() {
+function getVisibleCurrentSetCards(snapshot = null) {
   const words = normalizeSetCardSearch(activeTcgSetSearch).split(/\s+/).filter(Boolean);
   return currentCardsList.map((card, originalIndex) => ({ card, originalIndex }))
     .filter(({ card }) => {
       const searchText = words.length ? normalizeSetCardSearch(`${getCardDisplayTitle(card)} ${card.name || ''} ${card.number || card.localId || ''}`) : '';
       if (!words.every(word => searchText.includes(word))) return false;
-      return matchesSetVersionOwnership(card, activeTcgSetFilter, activeSetOwnedVersion);
+      return matchesSetVersionOwnership(card, activeTcgSetFilter, activeSetOwnedVersion, snapshot?.get(card)?.groups);
     });
 }
 
@@ -18029,7 +18046,10 @@ function renderCurrentSetCards() {
   // Drawing/filtering cards must not cancel the header logo still loading.
   disposeSetThumbnails(false);
   setThumbnailLoader = createSetThumbnailLoader(document.querySelector('#setsModal .modal-body'));
-  updateCurrentSetProgress();
+  // Each card's exact variant and ownership presentation is computed once per
+  // render, then reused for progress, filtering and its visible checkbox.
+  const snapshot = buildSetPresentationSnapshot(currentCardsList);
+  updateCurrentSetProgress(snapshot);
   cardGrid.innerHTML = '';
   // Update filter button states
   const filterButtons = document.querySelectorAll('.tcg-set-filter-btn');
@@ -18048,7 +18068,7 @@ function renderCurrentSetCards() {
       button.setAttribute('aria-pressed', String(button.dataset.ownedVersion === activeSetOwnedVersion)));
   }
   // Work out which cards should currently be shown
-  const visibleCards = getVisibleCurrentSetCards();
+  const visibleCards = getVisibleCurrentSetCards(snapshot);
   if (!visibleCards.length) {
     const empty = document.createElement('div');
     empty.className = 'tcg-set-search-empty';
@@ -18058,14 +18078,11 @@ function renderCurrentSetCards() {
     cardGrid.appendChild(empty);
   }
   const visibleIndices = visibleCards.map(({originalIndex}) => originalIndex);
+  const fragment = document.createDocumentFragment(), thumbnails = [];
   visibleCards.forEach(({ card, originalIndex }) => {
     const item = document.createElement('div');
     item.className = 'tcg-set-card';
     item.dataset.liveCardId = card.id;
-    const owned = isSetCardCollected(card);
-    if (owned) {
-      item.classList.add('card-owned');
-    }
     item.innerHTML = `
       <div class="tcg-set-card-image-wrap">
 
@@ -18095,7 +18112,7 @@ function renderCurrentSetCards() {
     }
     const setCardImg = item.querySelector('.tcg-set-card-image-wrap img');
     const checkCircle = item.querySelector('.tcg-collection-dots');
-    paintSetCardOwnershipIndicator(item, card);
+    paintSetCardOwnershipIndicator(item, card, snapshot.get(card));
     bindSetCollectionPicker(checkCircle, item.querySelector('.tcg-variant-selector'), () => card);
     item.onclick = () => openTcgZoom(originalIndex, false, setCardImg, visibleIndices);
     setCardImg.setAttribute('role', 'button');
@@ -18107,11 +18124,12 @@ function renderCurrentSetCards() {
         item.click();
       }
     };
-    cardGrid.appendChild(item);
-    if (!showVerifiedDeltaReignFrontDirect(setCardImg, card))
-      setThumbnailLoader.observe(setCardImg, card);
+    fragment.appendChild(item);
+    thumbnails.push([setCardImg,card]);
   });
+  cardGrid.appendChild(fragment);
   applyCurrentSetCardLayout(cardGrid);
+  for(const [img,card] of thumbnails)setThumbnailLoader.observe(img,card);
   updateSetCardsBackTop();
 }
   
@@ -18895,12 +18913,16 @@ window.addEventListener('resize', () => fitSetOverviewTitles(document.getElement
 function fitSetOverviewTitles(root) {
   if (!root) return;
   const fit = () => {
-    for (const el of root.querySelectorAll('.tcg-set-item .tcg-set-name')) {
-      if (isLandscapeAppLayout()) {
-        el.style.removeProperty('font-size');
-        continue;
-      }
-      el.style.setProperty('font-size', '0.90rem', 'important');
+    const titles=[...root.querySelectorAll('.tcg-set-item .tcg-set-name')];
+    if (isLandscapeAppLayout()) {
+      for(const el of titles)el.style.removeProperty('font-size');
+      return;
+    }
+    // Reset every title before measuring. Alternating style writes and layout
+    // reads forced the phone to recalculate the entire set list for each title.
+    for(const el of titles)el.style.setProperty('font-size','0.90rem','important');
+    const adjustments=[];
+    for (const el of titles) {
       const available = el.getBoundingClientRect().width;
       if (available <= 0) continue;
       // Measure the actual glyph width, rather than scrollWidth (which can be
@@ -18917,9 +18939,10 @@ function fitSetOverviewTitles(root) {
       if (measured > available - 3) {
         const base = parseFloat(style.fontSize) || 14;
         const adjusted = Math.max(7.5, Math.floor(base * (available - 5) / measured * 10) / 10);
-        el.style.setProperty('font-size', adjusted + 'px', 'important');
+        adjustments.push([el,adjusted+'px']);
       }
     }
+    for(const [el,size] of adjustments)el.style.setProperty('font-size',size,'important');
   };
   fit();
   requestAnimationFrame(fit);
