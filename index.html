@@ -5955,6 +5955,7 @@ body:has(#smartSearchOverlay)  #appMusicControls{visibility:hidden;pointer-event
   </div>
   <div id="illustratorBrowserError" role="status"></div>
 </dialog>
+<dialog id="raritySetZoomHost" aria-labelledby="tcgZoomTitle" oncancel="event.preventDefault();closeTcgZoom()"></dialog>
 <div class="dex-cards-modal" id="dexCardsModal" onclick="closeDexCardsModal()">
   <div class="dex-cards-content" onclick="event.stopPropagation()">
     <div class="dex-cards-header">
@@ -6624,7 +6625,7 @@ const KNOWN_SETS = {
   'mcd11': "McDonald's Collection 2011", 'mcd12': "McDonald's Collection 2012", 'mcd14': "McDonald's Collection 2014",
   'mcd15': "McDonald's Collection 2015", 'mcd16': "McDonald's Collection 2016", 'mcd17': "McDonald's Collection 2017",
   'mcd18': "McDonald's Collection 2018", 'mcd19': "McDonald's Collection 2019", 'mcd21': "McDonald's Collection 2021",
-  'mcd22': "McDonald's Collection 2022", 'mcd23': "McDonald's Collection 2023", 'mcd24': "McDonald's Collection 2024",
+  'mcd22': "McDonald's Collection 2022", 'mcd23': "McDonald's Collection 2023", 'mcd24': "McDonald's Collection 2024", 'mcd26': "McDonald's Collection 2026",
   '2021swsh': "McDonald's Collection 2021", '2022swsh': "McDonald's Collection 2022", '2023sv': "McDonald's Collection 2023",
   'ru1': 'Pokémon Rumble', 'rumble': 'Pokémon Rumble',
   'pop1': 'POP Series 1', 'pop2': 'POP Series 2', 'pop3': 'POP Series 3', 'pop4': 'POP Series 4', 'pop5': 'POP Series 5',
@@ -9614,7 +9615,19 @@ function reviewedGenerationsOptions(card){
  return options;
 }
 
+function getMcDonalds2026Variant(card) {
+  if(!card||![card.id,card.setId,card.set?.id,card.artworkPokemonSetId,card.artworkTcgDexSetId].some(v=>/^(?:mcd26|m26)(?:-|$)/i.test(String(v||''))))return null;
+  const info=getMcDonaldsCardArtworkIdentity(card);
+  if(info?.id!=='mcd26')return null;
+  const n=normalizeCardNumber(String(card.localId||card.number||'').split('/')[0]);
+  const entry=info.cards.find(([number])=>normalizeCardNumber(number)===n);
+  if(!entry)return null;
+  const holo=entry[3];
+  return [{key:'standard',primary:true,label:holo?'Confetti Holo':'Standard',
+    printing:normaliseNamedPrinting({type:holo?'holo':'normal',foil:holo?'confetti':''}),requiresExactBaseQuote:true}];
+}
 function getNamedCardVariantDefinitions(card) {
+  const m26=typeof getMcDonalds2026Variant==='function'&&getMcDonalds2026Variant(card);if(m26)return m26;
   const bog=typeof reviewedBestOfGameOptions==='function'&&reviewedBestOfGameOptions(card);if(bog)return bog;
   const lusamine=typeof reviewedLusaminePlacementOptions==='function'&&reviewedLusaminePlacementOptions(card);if(lusamine)return lusamine;
   const yellow=typeof reviewedYellowAAdditionalOptions==='function'&&reviewedYellowAAdditionalOptions(card);if(yellow)return yellow;
@@ -9985,6 +9998,7 @@ function isExcludedJumboVariantOption(option) {
 }
 function getAvailableSetCardVariants(card) {
   if (card?._mepUpcomingPreview===true) return [];
+  const m26=typeof getMcDonalds2026Variant==='function'&&getMcDonalds2026Variant(card);if(m26)return m26;
   const bog=typeof reviewedBestOfGameOptions==='function'&&reviewedBestOfGameOptions(card);if(bog)return bog;
   const lusamine=typeof reviewedLusaminePlacementOptions==='function'&&reviewedLusaminePlacementOptions(card);if(lusamine)return lusamine;
   const yellow=typeof reviewedYellowAAdditionalOptions==='function'&&reviewedYellowAAdditionalOptions(card);if(yellow)return yellow;
@@ -10748,7 +10762,13 @@ function renderZoomSetVariants(container, card, options = getAvailableSetCardVar
       } else {
         toggleSetCardVariant(card,option.dataset.variant);
         paintVisibleCardDetails(card);
-        if(activeTcgSet&&!smartSearchReturn){updateCurrentSetProgress();if(activeTcgSetFilter!=='all')renderCurrentSetCards();}
+        if(activeTcgSet&&!smartSearchReturn){
+          updateCurrentSetProgress();
+          if(activeTcgSetFilter!=='all'){
+            if(typeof raritySetZoomState!=='undefined'&&raritySetZoomState)raritySetZoomState.gallery.refreshParentSet=activeTcgSet;
+            else renderCurrentSetCards();
+          }
+        }
       }
     };
   });
@@ -12178,6 +12198,7 @@ function getSetLogoSources(set) {
   // v420: year-specific Holiday Calendar artwork; preserve existing Trick or Trade logos.
   const promoId = String(set?.id || '').toLowerCase().trim();
   const promoName = String(set?.name || '').trim();
+  if(promoId==='mcd26')return [getMcDonaldsSetInfo('mcd26').logo];
   const holidayYear = promoId.match(/^hc(22|23|24|25)$/)?.[1] || promoName.match(/^Holiday Calendar 20(22|23|24|25)$/i)?.[1];
   if (holidayYear) return [`assets/embedded_images/Holiday-Calendar-20${holidayYear}.png`];
   const v418McDonaldsLogo = getV418McDonaldsLogo(set);
@@ -12599,12 +12620,12 @@ function repairVintageSetDetails(sets) {
 }
 // v83: checked English McDonald's releases with the correct 2023/2024 logos.
 // Preserve existing IDs and metadata; fill gaps even when an older cache is used.
-const MCDONALDS_CATALOGUE = Object.freeze([{"id":"mcd11","dexId":"2011bw","name":"McDonald's Collection 2011","releaseDate":"2011/06/17","cards":[["1","Snivy"],["2","Maractus"],["3","Tepig"],["4","Oshawott"],["5","Alomomola"],["6","Blitzle"],["7","Munna"],["8","Sandile"],["9","Zorua"],["10","Klink"],["11","Pidove"],["12","Audino"]]},{"id":"mcd12","dexId":"2012bw","name":"McDonald's Collection 2012","releaseDate":"2012/06/15","cards":[["1","Servine"],["2","Pansage"],["3","Dwebble"],["4","Pignite"],["5","Dewott"],["6","Emolga"],["7","Woobat"],["8","Drilbur"],["9","Purrloin"],["10","Scraggy"],["11","Klang"],["12","Axew"]]},{"id":"mcd14","dexId":"2014xy","name":"McDonald's Collection 2014","releaseDate":"2014/05/23","cards":[["1","Weedle"],["2","Chespin"],["3","Fennekin"],["4","Froakie"],["5","Pikachu"],["6","Inkay"],["7","Honedge"],["8","Snubbull"],["9","Swirlix"],["10","Bunnelby"],["11","Fletchling"],["12","Furfrou"]]},{"id":"mcd15","dexId":"2015xy","name":"McDonald's Collection 2015","releaseDate":"2015/11/27","cards":[["1","Treecko"],["2","Lotad"],["3","Torchic"],["4","Staryu"],["5","Mudkip"],["6","Pikachu"],["7","Electrike"],["8","Rhyhorn"],["9","Meditite"],["10","Marill"],["11","Zigzagoon"],["12","Skitty"]]},{"id":"mcd16","dexId":"2016xy","name":"McDonald's Collection 2016","releaseDate":"2016/08/20","cards":[["1","Vulpix"],["2","Torchic"],["3","Fennekin"],["4","Magikarp"],["5","Totodile"],["6","Pikachu"],["7","Scraggy"],["8","Jigglypuff"],["9","Togepi"],["10","Dedenne"],["11","Meowth"],["12","Eevee"]]},{"id":"mcd17","dexId":"2017sm","name":"McDonald's Collection 2017","releaseDate":"2017/08/03","cards":[["1","Rowlet"],["2","Grubbin"],["3","Litten"],["4","Popplio"],["5","Pikachu"],["6","Cosmog"],["7","Crabrawler"],["8","Alolan Meowth"],["9","Alolan Diglett"],["10","Cutiefly"],["11","Pikipek"],["12","Yungoos"]]},{"id":"mcd18","dexId":"2018sm","name":"McDonald's Collection 2018","releaseDate":"2018/10/19","cards":[["1","Growlithe"],["2","Psyduck"],["3","Horsea"],["4","Pikachu"],["5","Slowpoke"],["6","Machop"],["7","Cubone"],["8","Magnemite"],["9","Dratini"],["10","Chansey"],["11","Eevee"],["12","Porygon"]]},{"id":"mcd19","dexId":"2019sm","name":"McDonald's Collection 2019","releaseDate":"2019/10/15","cards":[["1","Caterpie"],["2","Alolan Exeggutor"],["3","Magmar"],["4","Alolan Sandshrew"],["5","Lapras"],["6","Pikachu"],["7","Gastly"],["8","Mankey"],["9","Onix"],["10","Alolan Meowth"],["11","Alolan Dugtrio"],["12","Eevee"]]},{"id":"mcd21","dexId":"2021swsh","name":"McDonald's Collection 2021","releaseDate":"2021/02/09","cards":[["1","Bulbasaur"],["2","Chikorita"],["3","Treecko"],["4","Turtwig"],["5","Snivy"],["6","Chespin"],["7","Rowlet"],["8","Grookey"],["9","Charmander"],["10","Cyndaquil"],["11","Torchic"],["12","Chimchar"],["13","Tepig"],["14","Fennekin"],["15","Litten"],["16","Scorbunny"],["17","Squirtle"],["18","Totodile"],["19","Mudkip"],["20","Piplup"],["21","Oshawott"],["22","Froakie"],["23","Popplio"],["24","Sobble"],["25","Pikachu"]]},{"id":"mcd22","dexId":"2022swsh","name":"McDonald's Collection 2022","releaseDate":"2022/08/03","cards":[["1","Ledyba"],["2","Rowlet"],["3","Gossifleur"],["4","Growlithe"],["5","Victini"],["6","Lapras"],["7","Pikachu"],["8","Chinchou"],["9","Flaaffy"],["10","Tynamo"],["11","Cutiefly"],["12","Bewear"],["13","Pangoro"],["14","Drampa"],["15","Smeargle"]]},{"id":"mcd23","dexId":"2023sv","name":"McDonald's Collection 2023","releaseDate":"2023/08/01","cards":[["1","Sprigatito"],["2","Fuecoco"],["3","Quaxly"],["4","Cetoddle"],["5","Cetitan"],["6","Pikachu"],["7","Pawmi"],["8","Kilowattrel"],["9","Flittle"],["10","Sandaconda"],["11","Klawf"],["12","Blissey"],["13","Tandemaus"],["14","Cyclizar"],["15","Kirlia"]],"logo":"assets/embedded_images/a983d7c743c59b34.png"},{"id":"mcd24","dexId":"2024sv","name":"McDonald's Collection 2024","releaseDate":"2024/12/04","cards":[["1","Charizard"],["2","Pikachu"],["3","Miraidon"],["4","Jigglypuff"],["5","Hatenna"],["6","Dragapult"],["7","Quagsire"],["8","Koraidon"],["9","Umbreon"],["10","Hydreigon"],["11","Roaring Moon"],["12","Dragonite"],["13","Eevee"],["14","Rayquaza"],["15","Drampa"]],"logo":""}]);
+const MCDONALDS_CATALOGUE = Object.freeze([{"id":"mcd11","dexId":"2011bw","name":"McDonald's Collection 2011","releaseDate":"2011/06/17","cards":[["1","Snivy"],["2","Maractus"],["3","Tepig"],["4","Oshawott"],["5","Alomomola"],["6","Blitzle"],["7","Munna"],["8","Sandile"],["9","Zorua"],["10","Klink"],["11","Pidove"],["12","Audino"]]},{"id":"mcd12","dexId":"2012bw","name":"McDonald's Collection 2012","releaseDate":"2012/06/15","cards":[["1","Servine"],["2","Pansage"],["3","Dwebble"],["4","Pignite"],["5","Dewott"],["6","Emolga"],["7","Woobat"],["8","Drilbur"],["9","Purrloin"],["10","Scraggy"],["11","Klang"],["12","Axew"]]},{"id":"mcd14","dexId":"2014xy","name":"McDonald's Collection 2014","releaseDate":"2014/05/23","cards":[["1","Weedle"],["2","Chespin"],["3","Fennekin"],["4","Froakie"],["5","Pikachu"],["6","Inkay"],["7","Honedge"],["8","Snubbull"],["9","Swirlix"],["10","Bunnelby"],["11","Fletchling"],["12","Furfrou"]]},{"id":"mcd15","dexId":"2015xy","name":"McDonald's Collection 2015","releaseDate":"2015/11/27","cards":[["1","Treecko"],["2","Lotad"],["3","Torchic"],["4","Staryu"],["5","Mudkip"],["6","Pikachu"],["7","Electrike"],["8","Rhyhorn"],["9","Meditite"],["10","Marill"],["11","Zigzagoon"],["12","Skitty"]]},{"id":"mcd16","dexId":"2016xy","name":"McDonald's Collection 2016","releaseDate":"2016/08/20","cards":[["1","Vulpix"],["2","Torchic"],["3","Fennekin"],["4","Magikarp"],["5","Totodile"],["6","Pikachu"],["7","Scraggy"],["8","Jigglypuff"],["9","Togepi"],["10","Dedenne"],["11","Meowth"],["12","Eevee"]]},{"id":"mcd17","dexId":"2017sm","name":"McDonald's Collection 2017","releaseDate":"2017/08/03","cards":[["1","Rowlet"],["2","Grubbin"],["3","Litten"],["4","Popplio"],["5","Pikachu"],["6","Cosmog"],["7","Crabrawler"],["8","Alolan Meowth"],["9","Alolan Diglett"],["10","Cutiefly"],["11","Pikipek"],["12","Yungoos"]]},{"id":"mcd18","dexId":"2018sm","name":"McDonald's Collection 2018","releaseDate":"2018/10/19","cards":[["1","Growlithe"],["2","Psyduck"],["3","Horsea"],["4","Pikachu"],["5","Slowpoke"],["6","Machop"],["7","Cubone"],["8","Magnemite"],["9","Dratini"],["10","Chansey"],["11","Eevee"],["12","Porygon"]]},{"id":"mcd19","dexId":"2019sm","name":"McDonald's Collection 2019","releaseDate":"2019/10/15","cards":[["1","Caterpie"],["2","Alolan Exeggutor"],["3","Magmar"],["4","Alolan Sandshrew"],["5","Lapras"],["6","Pikachu"],["7","Gastly"],["8","Mankey"],["9","Onix"],["10","Alolan Meowth"],["11","Alolan Dugtrio"],["12","Eevee"]]},{"id":"mcd21","dexId":"2021swsh","name":"McDonald's Collection 2021","releaseDate":"2021/02/09","cards":[["1","Bulbasaur"],["2","Chikorita"],["3","Treecko"],["4","Turtwig"],["5","Snivy"],["6","Chespin"],["7","Rowlet"],["8","Grookey"],["9","Charmander"],["10","Cyndaquil"],["11","Torchic"],["12","Chimchar"],["13","Tepig"],["14","Fennekin"],["15","Litten"],["16","Scorbunny"],["17","Squirtle"],["18","Totodile"],["19","Mudkip"],["20","Piplup"],["21","Oshawott"],["22","Froakie"],["23","Popplio"],["24","Sobble"],["25","Pikachu"]]},{"id":"mcd22","dexId":"2022swsh","name":"McDonald's Collection 2022","releaseDate":"2022/08/03","cards":[["1","Ledyba"],["2","Rowlet"],["3","Gossifleur"],["4","Growlithe"],["5","Victini"],["6","Lapras"],["7","Pikachu"],["8","Chinchou"],["9","Flaaffy"],["10","Tynamo"],["11","Cutiefly"],["12","Bewear"],["13","Pangoro"],["14","Drampa"],["15","Smeargle"]]},{"id":"mcd23","dexId":"2023sv","name":"McDonald's Collection 2023","releaseDate":"2023/08/01","cards":[["1","Sprigatito"],["2","Fuecoco"],["3","Quaxly"],["4","Cetoddle"],["5","Cetitan"],["6","Pikachu"],["7","Pawmi"],["8","Kilowattrel"],["9","Flittle"],["10","Sandaconda"],["11","Klawf"],["12","Blissey"],["13","Tandemaus"],["14","Cyclizar"],["15","Kirlia"]],"logo":"assets/embedded_images/a983d7c743c59b34.png"},{"id":"mcd24","dexId":"2024sv","name":"McDonald's Collection 2024","releaseDate":"2024/12/04","cards":[["1","Charizard"],["2","Pikachu"],["3","Miraidon"],["4","Jigglypuff"],["5","Hatenna"],["6","Dragapult"],["7","Quagsire"],["8","Koraidon"],["9","Umbreon"],["10","Hydreigon"],["11","Roaring Moon"],["12","Dragonite"],["13","Eevee"],["14","Rayquaza"],["15","Drampa"]],"logo":""},{"id":"mcd26","dexId":"mcd26","name":"McDonald's Collection 2026","releaseDate":"2026/11/03","logo":"https://img.cardcorpus.com/s1/480/93f3272f42bcdc77fe93b8637363c81b.avif","symbol":"assets/set-symbols/mcdonald-s-collection-2026.png","cards":[["1","Decidueye",730416,false,"f5c25ca85bcd459ed10761f14c6475d2","DOM",724,"Grass"],["2","Chandelure",730417,true,"3afa8fd64053e44cac0d03890d5821dd","Haru Akasaka",609,"Fire"],["3","Palafin",730418,true,"1923d8757463ef358ed483086867127b","Souichirou Gunjima",964,"Water"],["4","Pikachu",730419,true,"a214c4eb01ace56601cb445ea8ef4654","kodama",25,"Lightning"],["5","Mimikyu",730420,true,"a6051d4c6af2d0b8ae98f2f9febc323a","miki kudo",778,"Psychic"],["6","Lucario",730421,true,"707dec2c38e01024fa240c07368ae6c4","Nurikabe",448,"Fighting"],["7","Hawlucha",730422,false,"884a2914a8fd1a8f52f9511f5fbbab7a","GOSSAN",701,"Fighting"],["8","Tyranitar",730423,true,"40aadde6a3c6f8ee451a19b9d0485c33","hncl",248,"Dark"],["9","Absol",730424,false,"52e356a6e9cfb38e8a3beddd2343ec8b","rika",359,"Darkness"],["10","Zoroark",730426,false,"fca5737dcccaf8e97195e575142560cc","akagi",571,"Darkness"],["11","Metagross",730427,false,"e0d01f57d73b5e5eaabc1c9835b4a81b","Nurikabe",376,"Metal"],["12","Jirachi",730429,true,"5c373ec19a5ef72a3c5f31fcc203b980","Kuroimori",385,"Metal"],["13","Eevee",730430,false,"3b578dbb1a99f5e4a715fd9564034f29","Susumu Maeya",133,"Colorless"],["14","Snorlax",730431,false,"c94ebb2ed3919c0472e726ac1d730b55","Souichirou Gunjima",143,"Colorless"],["15","Wooloo",730432,false,"446f54b771ea546e0a19209bfdab7b9f","Wintr Wandr",831,"Colorless"]]}]);
 const MCDONALDS_CHECKED_FRONTS = Object.freeze({"2023sv-1":[516512,true],"2023sv-2":[516513,true],"2023sv-3":[516514,true],"2023sv-4":[516515,false],"2023sv-5":[516516,true],"2023sv-6":[516517,true],"2023sv-7":[516518,false],"2023sv-8":[516519,false],"2023sv-9":[516520,false],"2023sv-10":[516521,false],"2023sv-11":[516522,true],"2023sv-12":[516523,false],"2023sv-13":[516524,false],"2023sv-14":[516525,false],"2023sv-15":[516526,false],"2024sv-1":[614370,false],"2024sv-2":[614371,true],"2024sv-3":[614372,true],"2024sv-4":[614373,false],"2024sv-5":[614374,false],"2024sv-6":[614375,false],"2024sv-7":[614376,false],"2024sv-8":[614377,true],"2024sv-9":[614378,false],"2024sv-10":[614379,true],"2024sv-11":[614380,true],"2024sv-12":[614381,true],"2024sv-13":[614382,false],"2024sv-14":[614383,false],"2024sv-15":[614384,true]});
 const MCDONALDS_FALLBACK_LOGO = "https://www.pikawiz.com/images/logos/mcdonalds.png";
 function getMcDonaldsSetInfo(id) {
   const key = String(id || '').toLowerCase();
-  return MCDONALDS_CATALOGUE.find(set => set.id === key || set.dexId === key) || null;
+  return MCDONALDS_CATALOGUE.find(set => set.id === key || set.dexId === key || (set.id==='mcd26'&&['m26','mcdonald-s-collection-2026'].includes(key))) || null;
 }
 // Match the exact English checklist identity before locking its base front.
 // A generic foil render can hide the confetti on an otherwise correct card.
@@ -12624,7 +12645,7 @@ function ensureMcDonaldsSets(sets) {
   const found = new Map();
   for (const set of sets) {
     if (isRemovedMcDonalds2013Set(set)) continue;
-    const info = getMcDonaldsSetInfo(set.id);
+    const info = getMcDonaldsSetInfo(set.id) || (/^mcdonald[’']?s (?:collection|promos) 2026$/i.test(String(set.name||''))?getMcDonaldsSetInfo('mcd26'):null);
     if (!info) { result.push(set); continue; }
     const previous = found.get(info.id);
     // Primary IDs are already used by saved collections. Avoid duplicate aliases.
@@ -12633,12 +12654,12 @@ function ensureMcDonaldsSets(sets) {
   for (const info of MCDONALDS_CATALOGUE) {
     const old = found.get(info.id);
     result.push({
-      ...old, id: old?.id || info.id, name: old?.name || info.name,
+      ...old, id: info.id==='mcd26'?info.id:old?.id || info.id, name: info.id==='mcd26'?info.name:old?.name || info.name,
       series: 'McDonalds', releaseDate: old?.releaseDate || info.releaseDate,
       total: Math.max(Number(old?.total) || 0, info.cards.length),
       printedTotal: Math.max(Number(old?.printedTotal) || 0, info.cards.length),
       logo: info.logo || old?.logo || old?.images?.logo || MCDONALDS_FALLBACK_LOGO,
-      symbol: old?.symbol || old?.images?.symbol || ''
+      symbol: info.symbol || old?.symbol || old?.images?.symbol || ''
     });
   }
   return ensureSupplementalPromoSets(result);
@@ -12646,6 +12667,14 @@ function ensureMcDonaldsSets(sets) {
 function getMcDonaldsCatalogueCards(setId) {
   const info = getMcDonaldsSetInfo(setId);
   if (!info) return [];
+  if(info.id==='mcd26') return info.cards.map(([localId,name,product,holo,hash,artist,pokemonId,type])=>{
+    const finish=holo?'holo':'normal', small=`https://tcgplayer-cdn.tcgplayer.com/product/${product}_200w.jpg`, large=`https://tcgplayer-cdn.tcgplayer.com/product/${product}_in_1000x1000.jpg`;
+    const variants={standard:true,holo,reverseHolo:false,other:false,hasNormal:!holo,hasHolo:holo,baseFinish:finish,source:'checked-mcdonalds-catalogue'};
+    return {id:'mcd26-'+localId,localId,number:localId,printedNumber:localId.padStart(3,'0')+'/015',name,artist,pokemonId,
+      language:'en',category:'Pokemon',supertype:'Pokémon',types:[type],rarity:'Promo',baseFinish:finish,
+      images:{small,large},corpusImage:hash,variants,_previousVariants:variants,artworkPokemonSetId:'mcd26',_tcgDexDetailId:'mcd26-'+localId,
+      set:{id:'mcd26',name:info.name,series:'McDonalds',total:15,printedTotal:15,releaseDate:info.releaseDate,logo:info.logo,symbol:info.symbol}};
+  });
   return info.cards.map(([localId, name]) => {
     const checked = MCDONALDS_CHECKED_FRONTS[`${info.dexId}-${localId}`];
     return {
@@ -12778,7 +12807,7 @@ async function fetchPhysicalPromoSets(forceRefresh = false) {
       id: mcdonalds.id, name: mcdonalds.name, series: 'McDonalds',
       total: mcdonalds.cards.length, printedTotal: mcdonalds.cards.length,
       releaseDate: mcdonalds.releaseDate,
-      images: { logo: mcdonalds.logo || MCDONALDS_FALLBACK_LOGO, symbol: '' }
+      images: { logo: mcdonalds.logo || MCDONALDS_FALLBACK_LOGO, symbol: mcdonalds.symbol || '' }
     };
     let detail = brief;
     try { detail = await fetchJsonWithRetry(`https://api.tcgdex.net/v2/en/sets/${encodeURIComponent(brief.id)}`, { deadline, timeoutMs: 1800 }, 0); }
@@ -12802,6 +12831,7 @@ async function fetchPhysicalPromoSets(forceRefresh = false) {
 async function fetchPromoCatalogueCards(setId, forceRefresh = false) {
   const deadline = Date.now() + 12000;
   const mcdonalds = getMcDonaldsSetInfo(setId);
+  if(mcdonalds?.id==='mcd26')return getMcDonaldsCatalogueCards('mcd26');
   const dexSetId = mcdonalds?.dexId || setId;
   let previousCards = window.tcgSetCardsCache?.[setId] || [];
   if (mcdonalds && !previousCards.length) {
@@ -13406,6 +13436,11 @@ function getUnalignedCardArtworkSources(card) {
   const checkedMcDonalds = mcdonalds && getMcDonaldsCatalogueCards(mcdonalds.id).find(entry =>
     normalizeCardNumber(entry.localId) === normalizeCardNumber(localId.split('/')[0]) &&
     normalizePokemonCardName(entry.name) === normalizePokemonCardName(card.name));
+  if(checkedMcDonalds?.corpusImage && mcdonalds.id==='mcd26'){
+    const hash=checkedMcDonalds.corpusImage;
+    return {small:[checkedMcDonalds.images.small,checkedMcDonalds.images.large,`https://img.cardcorpus.com/s1/480/${hash}.avif`],
+      large:[checkedMcDonalds.images.large,checkedMcDonalds.images.small,`https://img.cardcorpus.com/s1/960/${hash}.avif`]};
+  }
   if (checkedMcDonalds?.images) return {
     // Both sizes of these exact TCGplayer products retain the same foil.
     small: [checkedMcDonalds.images.small, checkedMcDonalds.images.large],
@@ -14651,6 +14686,16 @@ async function loadIndependentCatalogue(deadline = Date.now() + 20000) {
       for (const [id,row] of Object.entries(compatibility)) {
         const card=cardsByLowerId.get(id);
         for (const key of row[3]) independentCollectionCardsByFingerprint.set(key,{setId:card.set.id,number:card.number});
+      }
+      // The historical snapshot stays unchanged. Add the new, verified M26 set
+      // once to the runtime index so Dex, Smart Search and Sets share IDs.
+      if(typeof getMcDonaldsCatalogueCards==='function'&&!sets.has('mcd26')){
+        const m26=getMcDonaldsCatalogueCards('mcd26');
+        if(m26.length===15){
+          sets.set('mcd26',m26[0].set);
+          cardsBySet.set('mcd26',m26);
+          for(const card of m26)cardsById.set(card.id,card);
+        }
       }
       independentCatalogue = {sets,cardsBySet,cardsById};
       return independentCatalogue;
@@ -18501,6 +18546,7 @@ function getSetCompletionBadgeCode(set) {
     'svp': 'SVP',
     'sve': 'SVE',
     'mep': 'MEP',
+    'mcd26': 'M26',
     'mee': 'MEE'
   };
   if (explicit[canonical]) return explicit[canonical];
@@ -18560,6 +18606,7 @@ function localSetSymbolSource(set) {
   // v358: Embedded corrected MEP/MEE symbols; no external asset or cache dependency.
   if (String(set?.id || '').toLowerCase().trim() === 'sp' || /^sample set \(e-reader promos\)$/i.test(String(set?.name || '').trim())) return SAMPLE_EREADER_EXTRACTED_SYMBOL;
   const symbolId = String(set?.id || '').toLowerCase().trim();
+  if(symbolId==='mcd26')return 'assets/set-symbols/mcdonald-s-collection-2026.png';
   if (String(set?.id || '').toLowerCase() === 'xya' || /^yellow a alternat/i.test(String(set?.name || ''))) return V340_YELLOW_A_LOGO;
   const id = String(set?.id || '').toLowerCase().trim();
   if (id === 'exu' || /^unseen forces unown collection$/i.test(String(set?.name || '').trim())) {
@@ -19152,7 +19199,7 @@ async function renderTcgSets(forceRefresh = false, fromDock = false) {
   item.className = 'tcg-set-item';
   if (['mcd22','2022swsh','mcd23','2023sv'].includes(String(set.id).toLowerCase())) item.dataset.mcdLogoYear = /23/.test(String(set.id)) ? '2023' : '2022';
   // Index the exact same printed letter code used by the set symbol.
-  item.dataset.searchText = `${set.name} ${set.id} ${group.name} Series ${unifiedLetterSetCode(set)}`.trim().toLowerCase();
+  item.dataset.searchText = `${set.name} ${set.id} ${group.name} Series ${unifiedLetterSetCode(set)} ${set.id==='mcd26'?'M26':''}`.trim().toLowerCase();
   // Ownership is known even before card records are loaded on this device.
   const { total: totalCount, collected: collectedCount, completionLevel } =
     calculateOverviewSetProgress(set, savedProgressIndex);
@@ -21068,6 +21115,7 @@ function closeCollectionSignInPrompt() {
 
 function openCollectionSignIn() {
   closeCollectionSignInPrompt();
+  if(typeof raritySetZoomState!=='undefined'&&raritySetZoomState)closeRaritySetZoomForNavigation();
   if (document.getElementById('accountModal')?.style.display !== 'flex') navigateHub('accountModal');
   document.getElementById('authEmail')?.focus({preventScroll:true});
   syncAccountAuthViewport();
@@ -23342,6 +23390,8 @@ function toggleZoomRarityGuide(activeRow,card,trigger){
 // Never infer a credit for another artwork from a Pokémon's name alone.
 let publishedIllustratorIndex=null, publishedIllustratorRequest=null;
 let zoomIllustratorCard=null, zoomIllustratorRecord=null, artistBrowserState=null;
+// Temporary Sets-viewer scope while a rarity gallery stays open below it.
+let raritySetZoomState=null;
 function illustratorNumber(value){
   return String(value??'').trim().replace(/^#+/,'').split('/')[0].toLowerCase().replace(/^([a-z]*)0+(?=\d)/,'$1');
 }
@@ -23706,9 +23756,9 @@ function syncIllustratorPreviewControls(){
 }
 function openIllustratorPreview(entry,tile){
   const state=artistBrowserState;if(!state||state.pending)return;
+  if(state.mode==='rarity'){openRaritySetZoom(state,entry,tile);return;}
   const rows=state.filteredRows||[];
   const index=rows.indexOf(entry);if(index<0)return;
-  if(state.mode==='rarity')dismissRarityGalleryPicker();
   state.returnTile=tile;
   state.returnScroll=document.querySelector('#illustratorGridPane .illustrator-browser-scroll').scrollTop;
   state.previewRows=rows.slice();state.previewIndex=index;state.swipe=null;
@@ -23719,6 +23769,74 @@ function openIllustratorPreview(entry,tile){
   document.getElementById('illustratorBrowserError').textContent='';
   renderIllustratorPreview();
   document.getElementById('illustratorPreviewBack').focus({preventScroll:true});
+}
+// The rarity gallery keeps the actual full checklist for progress and ownership,
+// but the carousel only traverses the current filtered rows, including rows
+// beyond the 60 currently rendered. Do not reuse the artist-only image preview.
+function openRaritySetZoom(gallery,entry,tile){
+  if(raritySetZoomState||artistBrowserState!==gallery||!gallery.cards)return;
+  const rows=gallery.filteredRows||[];
+  if(!rows.includes(entry))return;
+  const cards=gallery.cards;
+  const indices=rows.map(row=>cards.indexOf(row.card)).filter(index=>index>=0);
+  const index=cards.indexOf(entry.card);
+  if(!indices.includes(index))return;
+  const host=document.getElementById('raritySetZoomHost'),modal=document.getElementById('tcgZoomModal');
+  const scroller=document.querySelector('#illustratorGridPane .illustrator-browser-scroll');
+  if(!host||host.open||!modal?.parentNode||!scroller)return;
+  dismissRarityGalleryPicker();stopZoomAutoplay();
+  const originalCard=currentCardsList[currentZoomIndex];
+  const state=raritySetZoomState={
+    gallery,host,modal,parent:modal.parentNode,next:modal.nextSibling,tile,scroller,scroll:scroller.scrollTop,
+    cards:currentCardsList,index:currentZoomIndex,scope:zoomBrowseScope,activeSet:activeTcgSet,
+    fromDex:openedFromDexModal,smartReturn:smartSearchReturn,
+    variant:window.zoomVariantArtwork?.selectedKeyFor(originalCard),
+    rarityOpen:zoomRarityKeyCard===originalCard,
+    motion:{source:zoomCardMotion.source,rect:zoomCardMotion.rect,cardId:zoomCardMotion.cardId}
+  };
+  closeZoomRarityGuide();
+  // Unrelated origins (wheel, Dex, or Smart Search) must not change the
+  // parent set totals or apply an unrelated Smart Search printing preference.
+  if(String(activeTcgSet?.id)!==String(entry.set.id))activeTcgSet=null;
+  smartSearchReturn=false;
+  currentCardsList=cards;
+  host.append(modal);host.showModal();
+  openTcgZoom(index,false,tile,indices);
+  modal.querySelector('.zoom-preview-close-icon')?.focus({preventScroll:true});
+}
+function returnFromRaritySetZoom(){
+  const state=raritySetZoomState;if(!state)return false;
+  raritySetZoomState=null;
+  currentCardsList=state.cards;currentZoomIndex=state.index;zoomBrowseScope=state.scope;
+  activeTcgSet=state.activeSet;openedFromDexModal=state.fromDex;smartSearchReturn=state.smartReturn;
+  Object.assign(zoomCardMotion,state.motion);
+  // Restore the real parent preview before exposing the gallery again. Its
+  // original scroll, search, rendered tiles and scope have never been reset.
+  state.parent.insertBefore(state.modal,state.next);
+  state.modal.style.display='flex';state.modal.style.zIndex='300';
+  updateZoomModalContent();
+  const originalCard=currentCardsList[currentZoomIndex];
+  if(state.variant&&originalCard){
+    const variants=document.getElementById('tcgZoomVariants');
+    if(variants)renderZoomSetVariants(variants,originalCard,getAvailableSetCardVariants(originalCard),!isSetCardPreviewContext(),state.variant);
+  }
+  if(state.rarityOpen&&originalCard){
+    const row=resolveZoomRarityGuideRow(originalCard),trigger=document.getElementById('zoomRarityAction')?.querySelector('button');
+    if(row&&trigger&&!zoomRarityKeyCard)toggleZoomRarityGuide(row,originalCard,trigger);
+  }
+  if(activeTcgSet){updateCurrentSetProgress();if(activeTcgSetFilter!=='all')state.gallery.refreshParentSet=activeTcgSet;}
+  if(state.host.open)state.host.close();
+  state.scroller.scrollTop=state.scroll;
+  state.tile?.focus({preventScroll:true});
+  requestAnimationFrame(()=>{if(artistBrowserState===state.gallery&&!raritySetZoomState)state.scroller.scrollTop=state.scroll;});
+  return true;
+}
+// Explicit navigation out of the preview should leave both gallery layers;
+// ordinary X, backdrop, Escape and pull-down only return to the rarity list.
+function closeRaritySetZoomForNavigation(){
+  if(!raritySetZoomState)return;
+  closeTcgZoom(true);
+  closeIllustratorBrowser(true);
 }
 function closeIllustratorPreview(){
   const state=artistBrowserState;if(!state?.previewRows||state.previewClosing)return;
@@ -23905,12 +24023,13 @@ async function openIllustratorBrowser(event){
   event?.stopPropagation();
   if(!zoomIllustratorRecord||!publishedIllustratorIndex)return;
   const record=zoomIllustratorRecord,modal=document.getElementById('illustratorBrowser');
-  if(modal.open)return;
+  if(modal.open&&!raritySetZoomState)return;
+  if(raritySetZoomState)closeTcgZoom(true);
   const sets=illustratorBrowserCatalogueSets(publishedIllustratorIndex);
   document.getElementById('illustratorBrowserSubtitle').textContent='Illustrator collection · All sets';
   document.getElementById('illustratorBrowserSearch').setAttribute('aria-label','Search illustrator cards');
   document.getElementById('illustratorBrowserSort').hidden=false;
-  artistBrowserState={record,rows:illustratorResultRows(record,publishedIllustratorIndex,sets),shown:0,pending:false,sortMode:'oldest'};
+  artistBrowserState={record,refreshParentSet:artistBrowserState?.refreshParentSet,rows:illustratorResultRows(record,publishedIllustratorIndex,sets),shown:0,pending:false,sortMode:'oldest'};
   document.getElementById('illustratorBrowserSort').value=artistBrowserState.sortMode;
   const credits=[...new Set(record.artist.split(' / ').filter(Boolean))];
   const chooser=document.getElementById('illustratorBrowserCredit');
@@ -23926,7 +24045,7 @@ async function openIllustratorBrowser(event){
   preview.hidden=true;preview.inert=false;pane.hidden=false;pane.inert=false;pane.removeAttribute('aria-hidden');
   delete modal.dataset.previewClosing;modal.style.removeProperty('--illustrator-preview-pull-y');
   document.getElementById('illustratorBrowserClose').setAttribute('aria-label','Close illustrator collection');
-  modal.showModal();renderIllustratorBrowser(true);
+  if(!modal.open)modal.showModal();renderIllustratorBrowser(true);
 }
 // Browse the same verified rarities used by the key, limited to the
 // actual English binder checklist rather than a search of the whole catalogue.
@@ -23944,11 +24063,12 @@ function rarityBrowserRows(cards,set,row){
 }
 async function openZoomRarityBrowser(card,row){
   const modal=document.getElementById('illustratorBrowser');
-  if(!modal||modal.open||zoomRarityKeyCard!==card)return;
+  if(!modal||(modal.open&&!raritySetZoomState)||zoomRarityKeyCard!==card)return;
   const sets=illustratorBrowserCatalogueSets(publishedRarityIndex);
   const set=(isYellowAAlternateCard(card)?sets.find(s=>s.id===YELLOW_A_SET_ID):null)||findSetForPreviewCard(card,sets);
   if(!set){showToast('Unable to identify this set.','warning');return;}
-  const state=artistBrowserState={mode:'rarity',rows:[],shown:0,loading:true,pending:false,sortMode:'oldest'};
+  if(raritySetZoomState)closeTcgZoom(true);
+  const state=artistBrowserState={mode:'rarity',refreshParentSet:artistBrowserState?.refreshParentSet,rows:[],shown:0,loading:true,pending:false,sortMode:'oldest'};
   document.getElementById('illustratorBrowserSubtitle').textContent=set.name;
   document.getElementById('illustratorBrowserTitle').textContent=row[0]+' cards';
   const search=document.getElementById('illustratorBrowserSearch');
@@ -23961,12 +24081,13 @@ async function openZoomRarityBrowser(card,row){
   preview.hidden=true;preview.inert=false;pane.hidden=false;pane.inert=false;pane.removeAttribute('aria-hidden');
   delete modal.dataset.previewClosing;modal.style.removeProperty('--illustrator-preview-pull-y');
   document.getElementById('illustratorBrowserClose').setAttribute('aria-label','Close rarity collection');
-  modal.showModal();renderIllustratorBrowser(true);
+  if(!modal.open)modal.showModal();renderIllustratorBrowser(true);
   try{
     if(!publishedRarityIndex)await loadPublishedCardRarities();
     const cards=await fetchCardsForSet(set.id);
     if(artistBrowserState!==state||!modal.open)return;
     if(!cards.length)throw Error('Set unavailable');
+    state.cards=cards;
     state.rows=rarityBrowserRows(cards,set,row);
   }catch(_){
     if(artistBrowserState===state&&modal.open)document.getElementById('illustratorBrowserError').textContent='Unable to load the set. Close and tap the rarity to retry.';
@@ -25284,7 +25405,7 @@ function openZoomPokemonCards(event) {
   if(target.pokemon&&openedFromDexModal&&Number(activeDexModalPoke?.id)===Number(target.pokemon.id)){
     closeTcgZoom();return;
   }
-  stopZoomAutoplay();openedFromDexModal=false;
+  stopZoomAutoplay();if(typeof raritySetZoomState!=='undefined'&&raritySetZoomState)closeRaritySetZoomForNavigation();openedFromDexModal=false;
   if(smartSearchReturn)smartSearchClose();
   closeTcgZoom(true);closeDexCardsModal();
   if(target.pokemon){
@@ -25566,6 +25687,7 @@ async function openZoomCardSet(event) {
     }
     // Open the destination directly; dock toggling must not minimise Sets
     // when this shortcut is used from a card already within that view.
+    if(typeof raritySetZoomState!=='undefined'&&raritySetZoomState)closeRaritySetZoomForNavigation();
     openedFromDexModal = false;
     // Navigating to the set ends the Smart Search return flow. Otherwise
     // closing the preview reopens the search over the destination set.
@@ -25697,7 +25819,7 @@ function animateZoomPanel(opening, thumbnailRect, done) {
   sprite.alt='';sprite.setAttribute('aria-hidden','true');
   sprite.className='zoom-shared-card-sprite';
   Object.assign(sprite.style, {left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px'});
-  document.body.appendChild(sprite);
+  ((typeof raritySetZoomState!=='undefined'&&raritySetZoomState?.host)||document.body).appendChild(sprite);
   zoomCardMotion.sprite=sprite;
   image.style.visibility='hidden';
   const keyframe = r => ({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
@@ -25746,6 +25868,11 @@ function findVisibleZoomThumbnail(cardId) {
 // active in the full-size preview. The target rectangle is measured AFTER the
 // strip moves, so the closing image finishes at the thumbnail's exact size.
 function getZoomReturnThumbnailRect() {
+  if(typeof raritySetZoomState!=='undefined'&&raritySetZoomState){
+    // Preserve the user's gallery position even if they swiped on to a
+    // different matching card. Never scroll the hidden full set behind it.
+    return zoomMotionRect(raritySetZoomState.tile)||zoomCardMotion.rect;
+  }
   // Return to the original search tile, never to a temporary set thumbnail.
   // This also supplies the target throughout an interactive pull-down.
   if(smartSearchReturn){
@@ -25918,7 +26045,7 @@ function getZoomEbayLinksByVariant(card, options) {
 // This is a reference to the exact numbered card held in the independent
 // Dex collection, never a Set collection tick or a species-only match.
 function isSetCardPreviewContext(){
-  return !!(activeTcgSet || (typeof smartSearchReturn!=='undefined' && smartSearchReturn));
+  return !!((typeof raritySetZoomState!=='undefined' && raritySetZoomState) || activeTcgSet || (typeof smartSearchReturn!=='undefined' && smartSearchReturn));
 }
 function paintZoomInDexStamp(card,options=null){
   const stamp=document.getElementById('zoomInDexStamp');
@@ -26089,7 +26216,10 @@ function toggleZoomCardOwned(e) {
         availableVariants[0].key
       );
       updateZoomModalContent();
-      if(activeTcgSet&&!smartSearchReturn)renderCurrentSetCards();
+      if(activeTcgSet&&!smartSearchReturn){
+        if(typeof raritySetZoomState!=='undefined'&&raritySetZoomState)raritySetZoomState.gallery.refreshParentSet=activeTcgSet;
+        else renderCurrentSetCards();
+      }
       return;
     }
 
@@ -26693,7 +26823,7 @@ function finishCloseTcgZoom() {
   zoomCardMotion.closing=false;
   zoomCardMotion.rect=null;
   zoomCardMotion.source=null;
-  if(!smartSearchReturn)flushDeferredCataloguePaint();
+  if(!smartSearchReturn&&!(typeof raritySetZoomState!=='undefined'&&raritySetZoomState))flushDeferredCataloguePaint();
   // Park only the five base images that already painted successfully.
   // Reset failed/in-flight sources; alternate artwork has its own layer.
   zoomViewArea?.querySelectorAll('.tcg-carousel-card > .tcg-zoom-img').forEach(img => {
@@ -26710,6 +26840,7 @@ function finishCloseTcgZoom() {
     }
   });
   zoomBrowseScope = null;
+  if(typeof raritySetZoomState!=='undefined'&&raritySetZoomState&&returnFromRaritySetZoom())return;
   const returnState = dexPreviewReturnState;
   dexPreviewReturnState = null;
   if(smartSearchReturn){smartRestoreResults();flushDeferredCataloguePaint();return;}
@@ -30516,6 +30647,9 @@ async function battleStart(){
 #illustratorPullHandle::before{content:"";width:40px;height:4px;border-radius:99px;background:rgba(148,163,184,.35);pointer-events:none;}
 @media(prefers-reduced-motion:reduce){#illustratorBrowser[open]{transition:none;}}
 #illustratorBrowser::backdrop{background:rgba(5,10,19,.75);backdrop-filter:blur(5px);}
+#raritySetZoomHost{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;padding:0;border:0;background:transparent;overflow:visible;color:inherit;}
+#raritySetZoomHost::backdrop{background:transparent;}
+#raritySetZoomHost:not([open]){display:none;}
 #illustratorBrowser .illustrator-browser-header{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;}
 #illustratorBrowser .illustrator-browser-header small{color:var(--sub);font-size:.68rem;}
 #illustratorBrowser h2{font-size:1.1rem;margin:1px 0;}

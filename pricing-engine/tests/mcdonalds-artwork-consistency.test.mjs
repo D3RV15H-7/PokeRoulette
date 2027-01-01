@@ -20,7 +20,7 @@ test('each canonical and provider McDonalds identity locks the ordinary base sca
    assert.equal(match({...card,language:'ja'}),null);
   }
  }
- assert.equal(count,166);
+ assert.equal(count,181);
  assert.equal(match({id:'sv03.5-25',number:'25',name:'Pikachu'}),null);
 });
 test('2023 and 2024 paired sources are exact same TCGplayer products, not generic render fallbacks',()=>{

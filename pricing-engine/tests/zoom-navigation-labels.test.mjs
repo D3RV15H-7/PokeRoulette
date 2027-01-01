@@ -215,3 +215,75 @@ test('gallery Sets picker independently toggles exact Base, Reverse and alternat
  options.splice(1);button.onclick(event);assert.equal(owned.has(card.id+'__standard'),false);
  assert.equal(ctx.openSetCardVariantSelector,null);
 });
+
+test('rarity cards use the existing full Sets carousel in a second native dialog and restore the gallery without repainting it',()=>{
+ const first={id:'set-1'},third={id:'set-3'},cards=[first,{id:'set-2'},third,{id:'set-4'}],
+   set={id:'set'},rows=[{card:first,set},{card:third,set}],gallery={mode:'rarity',cards,rows,filteredRows:rows,shown:2};
+ const oldCards=[{id:'other-1'},{id:'other-2'}],oldScope={source:oldCards,indices:[1]};
+ const parent={insertBefore(el,next){assert.equal(next,'next-sibling');el.parentNode=this;}},modal={parentNode:parent,nextSibling:'next-sibling',style:{display:'flex'},querySelector(){return closeButton}},
+   host={open:false,append(el){el.parentNode=this},showModal(){this.open=true},close(){this.open=false}},
+   scroller={scrollTop:410},closeButton={focus(){}},tile={focus(){this.focused=true}},calls=[];
+ const document={getElementById:id=>({raritySetZoomHost:host,tcgZoomModal:modal})[id],querySelector:()=>scroller};
+ const ctx=vm.createContext({artistBrowserState:gallery,raritySetZoomState:null,activeTcgSet:null,currentCardsList:oldCards,currentZoomIndex:1,
+  zoomBrowseScope:oldScope,openedFromDexModal:true,smartSearchReturn:true,document,
+  window:{zoomVariantArtwork:{selectedKeyFor:()=>null}},zoomRarityKeyCard:null,zoomCardMotion:{source:'original',rect:{left:1},cardId:'other-2'},
+  dismissRarityGalleryPicker(){calls.push('picker closed')},stopZoomAutoplay(){},closeZoomRarityGuide(){},
+  openTcgZoom(index,fromDex,origin,indices){ctx.currentZoomIndex=index;ctx.openedFromDexModal=fromDex;ctx.setZoomBrowseScope(indices,index);calls.push(['open',index,fromDex,origin,[...indices]])},
+  updateZoomModalContent(){calls.push('restore original viewer')},requestAnimationFrame(cb){cb()},
+  updateCurrentSetProgress(){throw Error('unrelated set progress updated')}});
+ for(const name of ['setZoomBrowseScope','getZoomBrowsePosition','getZoomBrowseLength','getZoomBrowseIndex','getZoomBrowseOffsetIndex','isSetCardPreviewContext','openRaritySetZoom','returnFromRaritySetZoom','openIllustratorPreview'])
+  vm.runInContext(fn(name),ctx);
+ ctx.openIllustratorPreview(rows[1],tile);
+ assert.equal(host.open,true);assert.equal(modal.parentNode,host);
+ assert.equal(ctx.currentCardsList,cards);assert.equal(ctx.currentZoomIndex,2);
+ assert.equal(ctx.smartSearchReturn,false);assert.equal(ctx.isSetCardPreviewContext(),true);
+ assert.deepEqual(calls[1],['open',2,false,tile,[0,2]]);
+ assert.equal(ctx.getZoomBrowsePosition(),1);assert.equal(ctx.getZoomBrowseLength(),2);
+ assert.equal(ctx.getZoomBrowseOffsetIndex(-1),0);assert.equal(ctx.getZoomBrowseOffsetIndex(1),-1);
+ // A real carousel swipe can land on a different rarity match; closing still
+ // restores the original gallery position and original preview's context.
+ ctx.currentZoomIndex=0;scroller.scrollTop=0;
+ assert.equal(ctx.returnFromRaritySetZoom(),true);
+ assert.equal(host.open,false);assert.equal(modal.parentNode,parent);assert.equal(modal.style.display,'flex');
+ assert.equal(ctx.currentCardsList,oldCards);assert.equal(ctx.currentZoomIndex,1);assert.equal(ctx.zoomBrowseScope,oldScope);
+ assert.equal(ctx.smartSearchReturn,true);assert.equal(ctx.openedFromDexModal,true);assert.equal(scroller.scrollTop,410);assert.equal(tile.focused,true);
+ assert.equal(ctx.artistBrowserState,gallery);assert.equal(gallery.shown,2);assert.equal(ctx.raritySetZoomState,null);
+ assert.equal(calls.at(-1),'restore original viewer');
+ assert.match(source,/<dialog id="raritySetZoomHost"[^>]*oncancel="event.preventDefault\(\);closeTcgZoom\(\)"/);
+ assert.match(source,/#raritySetZoomHost::backdrop\{background:transparent;\}/);
+ assert.match(fn('finishCloseTcgZoom'),/returnFromRaritySetZoom\(\)\)return;[\s\S]*if\(smartSearchReturn\)\{smartRestoreResults/);
+ assert.match(fn('getZoomReturnThumbnailRect'),/return zoomMotionRect\(raritySetZoomState.tile\)\|\|zoomCardMotion.rect;/);
+});
+
+test('nested rarity preview retains real variant controls, defers filtered parent redraws and restores original rarity key',()=>{
+ const set={id:'set'},original={id:'set-1'},other={id:'set-2'},cards=[original,other],
+   gallery={cards,filteredRows:[{card:other,set}]},tile={focus(){}},scroller={scrollTop:20};
+ const parent={insertBefore(el){el.parentNode=this}},modal={parentNode:parent,nextSibling:null,style:{},querySelector:()=>null},
+  host={open:false,append(el){el.parentNode=this},showModal(){this.open=true},close(){this.open=false}},
+  variants={},row=['Rare','★','ink'],trigger={},calls=[];
+ const document={getElementById:id=>({raritySetZoomHost:host,tcgZoomModal:modal,tcgZoomVariants:variants,zoomRarityAction:{querySelector:()=>trigger}})[id],querySelector:()=>scroller};
+ const ctx=vm.createContext({artistBrowserState:gallery,raritySetZoomState:null,activeTcgSet:set,activeTcgSetFilter:'not-owned',
+  currentCardsList:cards,currentZoomIndex:0,zoomBrowseScope:null,openedFromDexModal:false,smartSearchReturn:false,
+  document,window:{zoomVariantArtwork:{selectedKeyFor:()=> 'reverseHolo'}},globalThis:null,
+  zoomRarityKeyCard:original,zoomCardMotion:{},requestAnimationFrame(cb){cb()},dismissRarityGalleryPicker(){},stopZoomAutoplay(){},
+  closeZoomRarityGuide(){ctx.zoomRarityKeyCard=null},resolveZoomRarityGuideRow:()=>row,
+  toggleZoomRarityGuide(r,c,t){calls.push(['key restored',r,c,t]);ctx.zoomRarityKeyCard=c},
+  updateZoomModalContent(){},updateCurrentSetProgress(){calls.push('full set progress')},
+  openTcgZoom(i){ctx.currentZoomIndex=i},getAvailableSetCardVariants:()=>[{key:'standard'},{key:'reverseHolo'}],
+  renderZoomSetVariants(el,c,opts,readOnly,key){calls.push(['variants',el,c,opts,readOnly,key])},paintZoomInDexStamp(){}});
+ for(const name of ['isSetCardPreviewContext','openRaritySetZoom','returnFromRaritySetZoom','renderZoomVariantLinks'])
+  vm.runInContext(fn(name),ctx);
+ ctx.openRaritySetZoom(gallery,gallery.filteredRows[0],tile);
+ assert.equal(ctx.activeTcgSet,set);assert.equal(ctx.currentCardsList,cards);
+ ctx.renderZoomVariantLinks(other);
+ assert.equal(calls[0][0],'variants');assert.equal(calls[0][2],other);assert.equal(calls[0][4],false);
+ assert.equal(ctx.returnFromRaritySetZoom(),true);
+ assert.equal(ctx.currentZoomIndex,0);assert.equal(ctx.activeTcgSet,set);
+ assert.equal(calls[1][0],'variants');assert.equal(calls[1][2],original);assert.equal(calls[1][5],'reverseHolo');
+ assert.deepEqual(calls[2],['key restored',row,original,trigger]);
+ assert.equal(gallery.refreshParentSet,set);
+ assert.equal(calls[3],'full set progress');
+ assert.match(fn('renderZoomSetVariants'),/toggleSetCardVariant\(card,option.dataset.variant\);[\s\S]*raritySetZoomState.gallery.refreshParentSet=activeTcgSet/);
+ assert.match(fn('openZoomCardSet'),/closeRaritySetZoomForNavigation\(\)/);
+ assert.match(fn('openZoomPokemonCards'),/closeRaritySetZoomForNavigation\(\)/);
+});

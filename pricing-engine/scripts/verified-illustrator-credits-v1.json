@@ -2240,6 +2240,141 @@
         "Naoki Saito"
       ],
       "previousArtist": "sui"
+    },
+    "mcd26-1": {
+      "name": "Decidueye",
+      "number": "1",
+      "setId": "mcd26",
+      "setName": "McDonald's Collection 2026",
+      "artist": "DOM",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/mcdonald-s-collection-2026.json"
+    },
+    "mcd26-2": {
+      "name": "Chandelure",
+      "number": "2",
+      "setId": "mcd26",
+      "setName": "McDonald's Collection 2026",
+      "artist": "Haru Akasaka",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/mcdonald-s-collection-2026.json"
+    },
+    "mcd26-3": {
+      "name": "Palafin",
+      "number": "3",
+      "setId": "mcd26",
+      "setName": "McDonald's Collection 2026",
+      "artist": "Souichirou Gunjima",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/mcdonald-s-collection-2026.json"
+    },
+    "mcd26-4": {
+      "name": "Pikachu",
+      "number": "4",
+      "setId": "mcd26",
+      "setName": "McDonald's Collection 2026",
+      "artist": "kodama",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/mcdonald-s-collection-2026.json"
+    },
+    "mcd26-5": {
+      "name": "Mimikyu",
+      "number": "5",
+      "setId": "mcd26",
+      "setName": "McDonald's Collection 2026",
+      "artist": "miki kudo",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/mcdonald-s-collection-2026.json"
+    },
+    "mcd26-6": {
+      "name": "Lucario",
+      "number": "6",
+      "setId": "mcd26",
+      "setName": "McDonald's Collection 2026",
+      "artist": "Nurikabe",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/mcdonald-s-collection-2026.json"
+    },
+    "mcd26-7": {
+      "name": "Hawlucha",
+      "number": "7",
+      "setId": "mcd26",
+      "setName": "McDonald's Collection 2026",
+      "artist": "GOSSAN",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/mcdonald-s-collection-2026.json"
+    },
+    "mcd26-8": {
+      "name": "Tyranitar",
+      "number": "8",
+      "setId": "mcd26",
+      "setName": "McDonald's Collection 2026",
+      "artist": "hncl",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/mcdonald-s-collection-2026.json"
+    },
+    "mcd26-9": {
+      "name": "Absol",
+      "number": "9",
+      "setId": "mcd26",
+      "setName": "McDonald's Collection 2026",
+      "artist": "rika",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/mcdonald-s-collection-2026.json"
+    },
+    "mcd26-10": {
+      "name": "Zoroark",
+      "number": "10",
+      "setId": "mcd26",
+      "setName": "McDonald's Collection 2026",
+      "artist": "akagi",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/mcdonald-s-collection-2026.json"
+    },
+    "mcd26-11": {
+      "name": "Metagross",
+      "number": "11",
+      "setId": "mcd26",
+      "setName": "McDonald's Collection 2026",
+      "artist": "Nurikabe",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/mcdonald-s-collection-2026.json"
+    },
+    "mcd26-12": {
+      "name": "Jirachi",
+      "number": "12",
+      "setId": "mcd26",
+      "setName": "McDonald's Collection 2026",
+      "artist": "Kuroimori",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/mcdonald-s-collection-2026.json"
+    },
+    "mcd26-13": {
+      "name": "Eevee",
+      "number": "13",
+      "setId": "mcd26",
+      "setName": "McDonald's Collection 2026",
+      "artist": "Susumu Maeya",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/mcdonald-s-collection-2026.json"
+    },
+    "mcd26-14": {
+      "name": "Snorlax",
+      "number": "14",
+      "setId": "mcd26",
+      "setName": "McDonald's Collection 2026",
+      "artist": "Souichirou Gunjima",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/mcdonald-s-collection-2026.json"
+    },
+    "mcd26-15": {
+      "name": "Wooloo",
+      "number": "15",
+      "setId": "mcd26",
+      "setName": "McDonald's Collection 2026",
+      "artist": "Wintr Wandr",
+      "source": "cardcorpus",
+      "reference": "https://pokemon.cardcorpus.com/v1/sets/english/mcdonald-s-collection-2026.json"
     }
   }
 }

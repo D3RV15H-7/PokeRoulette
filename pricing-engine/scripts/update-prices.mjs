@@ -524,6 +524,8 @@ export async function buildSnapshot({previous=null,manifest={},fetchImpl=fetch,b
  Object.assign(summary,applyRemainingBasePrices(snapshot,previous,numberedBaseRepairs,directData,now));
  Object.assign(summary,applyPrimalClashPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyGenerationsPrices(snapshot,previous,reviewedVariantPrices,directData,now));
+ // M26 is published independently of the lagging provider set index.
+ snapshot.sets.mcd26={name:"McDonald's Collection 2026",aliases:['mcd26','m26'],names:["McDonald's Collection 2026","McDonald's Promos 2026"]};
  Object.assign(summary,applyCatalogueGapPrices(snapshot,previous,reviewedVariantPrices,directData,now));
  Object.assign(summary,applyRollingMarketPolicy(snapshot,previous,directData,now));
  for(const [cardId,record] of Object.entries(cards)){if(!record.quote)snapshot.diagnostics.unpriced.push({cardId,name:record.name,setId:record.setId,checkedAt:record.checkedAt,reason:record.marketMatchReason||record.noPriceReason||'source_has_no_supported_market_quote'});if(record.quote)summary.priced++;else summary.unpriced++;if(record.retained)summary.retained++;}
