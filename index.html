@@ -23771,8 +23771,7 @@ function renderIllustratorBrowser(reset=false){
   const state=artistBrowserState;if(!state)return;
   const grid=document.getElementById('illustratorBrowserGrid'),search=document.getElementById('illustratorBrowserSearch');
   const count=document.getElementById('illustratorBrowserCount'),more=document.getElementById('illustratorBrowserMore');
-  const filtered=filterIllustratorBrowserRows(state.rows,search.value);
-  const rows=state.mode==='rarity'?filtered:sortIllustratorBrowserRows(filtered,state.sortMode);
+  const rows=state.mode==='rarity'?filterIllustratorBrowserRows(state.rows,search.value):sortIllustratorBrowserRows(filterIllustratorBrowserRows(state.rows,search.value),state.sortMode);
   state.filteredRows=rows;
   if(reset){state.shown=0;grid.replaceChildren();grid.parentElement.scrollTop=0;}
   const limit=Math.min(state.shown+60,rows.length),frag=document.createDocumentFragment();
