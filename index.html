@@ -5927,7 +5927,7 @@ body:has(#smartSearchOverlay)  #appMusicControls{visibility:hidden;pointer-event
 
 <dialog id="illustratorBrowser" aria-labelledby="illustratorBrowserTitle" onclose="if(!this.open)artistBrowserState=null" oncancel="if(artistBrowserState?.previewRows){event.preventDefault();closeIllustratorPreview()}" onkeydown="handleIllustratorPreviewKey(event)">
   <div id="illustratorPullHandle" aria-hidden="true" title="Pull down to close"></div>
-  <div class="illustrator-browser-header"><div><small>Illustrator collection · All sets</small><h2 id="illustratorBrowserTitle"></h2></div><button type="button" id="illustratorBrowserClose" aria-label="Close illustrator collection" onclick="closeIllustratorBrowser()">✕</button></div>
+  <div class="illustrator-browser-header"><div><small id="illustratorBrowserSubtitle">Illustrator collection · All sets</small><h2 id="illustratorBrowserTitle"></h2></div><button type="button" id="illustratorBrowserClose" aria-label="Close illustrator collection" onclick="closeIllustratorBrowser()">✕</button></div>
   <div id="illustratorBrowserBody">
   <div id="illustratorGridPane">
     <select id="illustratorBrowserCredit" aria-label="Choose illustrator" onchange="selectIllustratorBrowserCredit()" hidden></select>
@@ -23257,6 +23257,13 @@ function toggleZoomRarityGuide(activeRow,card,trigger){
       item.setAttribute('aria-current','true');
     }
     item.append(createZoomRarityGuideSymbol(row),label);
+    item.setAttribute('role','button');
+    item.tabIndex=0;
+    item.setAttribute('aria-label','View '+row[0]+' cards in this set');
+    item.addEventListener('click',event=>{event.stopPropagation();openZoomRarityBrowser(card,row);});
+    item.addEventListener('keydown',event=>{
+      if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopPropagation();openZoomRarityBrowser(card,row);}
+    });
     return item;
   }));
   zoomRarityKeyCard=card;
@@ -23638,7 +23645,7 @@ function openIllustratorPreview(entry,tile){
   const pane=document.getElementById('illustratorGridPane'),preview=document.getElementById('illustratorPreview');
   pane.hidden=true;pane.inert=true;pane.setAttribute('aria-hidden','true');
   preview.hidden=false;preview.inert=false;
-  document.getElementById('illustratorBrowserClose').setAttribute('aria-label','Back to illustrator cards');
+  document.getElementById('illustratorBrowserClose').setAttribute('aria-label',state.mode==='rarity'?'Back to rarity cards':'Back to illustrator cards');
   document.getElementById('illustratorBrowserError').textContent='';
   renderIllustratorPreview();
   document.getElementById('illustratorPreviewBack').focus({preventScroll:true});
@@ -23660,7 +23667,7 @@ function closeIllustratorPreview(){
     delete dialog.dataset.previewClosing;
     dialog.style.removeProperty('--illustrator-preview-pull-y');
     pane.hidden=false;pane.inert=false;pane.removeAttribute('aria-hidden');
-    document.getElementById('illustratorBrowserClose').setAttribute('aria-label','Close illustrator collection');
+    document.getElementById('illustratorBrowserClose').setAttribute('aria-label',state.mode==='rarity'?'Close rarity collection':'Close illustrator collection');
     document.getElementById('illustratorBrowserError').textContent='';
     scroller.scrollTop=scroll;
     tile?.focus({preventScroll:true});
@@ -23764,7 +23771,8 @@ function renderIllustratorBrowser(reset=false){
   const state=artistBrowserState;if(!state)return;
   const grid=document.getElementById('illustratorBrowserGrid'),search=document.getElementById('illustratorBrowserSearch');
   const count=document.getElementById('illustratorBrowserCount'),more=document.getElementById('illustratorBrowserMore');
-  const rows=sortIllustratorBrowserRows(filterIllustratorBrowserRows(state.rows,search.value),state.sortMode);
+  const filtered=filterIllustratorBrowserRows(state.rows,search.value);
+  const rows=state.mode==='rarity'?filtered:sortIllustratorBrowserRows(filtered,state.sortMode);
   state.filteredRows=rows;
   if(reset){state.shown=0;grid.replaceChildren();grid.parentElement.scrollTop=0;}
   const limit=Math.min(state.shown+60,rows.length),frag=document.createDocumentFragment();
@@ -23780,9 +23788,9 @@ function renderIllustratorBrowser(reset=false){
   }
   grid.append(frag);state.shown=limit;
   const setCount=new Set(rows.map(r=>r.set.id)).size;
-  count.textContent=rows.length.toLocaleString('en-GB')+' matching card'+(rows.length===1?'':'s')+' across '+setCount+' set'+(setCount===1?'':'s');
+  count.textContent=rows.length.toLocaleString('en-GB')+' matching card'+(rows.length===1?'':'s')+(state.mode==='rarity'?'':' across '+setCount+' set'+(setCount===1?'':'s'));
   more.hidden=limit>=rows.length;
-  if(!rows.length){const empty=document.createElement('p');empty.className='illustrator-empty';empty.textContent='No matching cards';grid.append(empty);}
+  if(!rows.length){const empty=document.createElement('p');empty.className='illustrator-empty';empty.textContent=state.loading?'Loading set cards…':'No matching cards';grid.append(empty);}
 }
 async function openIllustratorBrowser(event){
   event?.stopPropagation();
@@ -23790,6 +23798,9 @@ async function openIllustratorBrowser(event){
   const record=zoomIllustratorRecord,modal=document.getElementById('illustratorBrowser');
   if(modal.open)return;
   const sets=illustratorBrowserCatalogueSets(publishedIllustratorIndex);
+  document.getElementById('illustratorBrowserSubtitle').textContent='Illustrator collection · All sets';
+  document.getElementById('illustratorBrowserSearch').setAttribute('aria-label','Search illustrator cards');
+  document.getElementById('illustratorBrowserSort').hidden=false;
   artistBrowserState={record,rows:illustratorResultRows(record,publishedIllustratorIndex,sets),shown:0,pending:false,sortMode:'oldest'};
   document.getElementById('illustratorBrowserSort').value=artistBrowserState.sortMode;
   const credits=[...new Set(record.artist.split(' / ').filter(Boolean))];
@@ -23799,6 +23810,7 @@ async function openIllustratorBrowser(event){
   if(credits.length>1)artistBrowserState.rows=illustratorResultRows(record,publishedIllustratorIndex,sets,credits[0]);
   document.getElementById('illustratorBrowserTitle').textContent=credits[0]||record.artist;
   document.getElementById('illustratorBrowserSearch').value='';
+  document.getElementById('illustratorBrowserSearch').disabled=false;
   document.getElementById('illustratorBrowserError').textContent='';
   document.getElementById('illustratorPreviewArt').replaceChildren();
   const pane=document.getElementById('illustratorGridPane'),preview=document.getElementById('illustratorPreview');
@@ -23806,6 +23818,52 @@ async function openIllustratorBrowser(event){
   delete modal.dataset.previewClosing;modal.style.removeProperty('--illustrator-preview-pull-y');
   document.getElementById('illustratorBrowserClose').setAttribute('aria-label','Close illustrator collection');
   modal.showModal();renderIllustratorBrowser(true);
+}
+// Browse the same verified rarities used by the key, limited to the
+// actual English binder checklist rather than a search of the whole catalogue.
+function rarityBrowserRows(cards,set,row){
+  const key=zoomRarityKeyIdentity(row),seen=new Set(),out=[];
+  for(const card of cards||[]){
+    if(!card||isExcludedCollectorCard(card)||isUnreleasedEnglishPromo(card))continue;
+    if(zoomRarityKeyIdentity(resolveZoomRarityGuideRow(card))!==key)continue;
+    const id=String(card.id||card._tcgDexDetailId||'');
+    if(!id||seen.has(id))continue;
+    seen.add(id);
+    out.push({card,set,row:{id,name:card.name,number:card.number||card.localId,setId:card.originalSetId||card.setId||card.set?.id||set.id,setName:set.name}});
+  }
+  return out;
+}
+async function openZoomRarityBrowser(card,row){
+  const modal=document.getElementById('illustratorBrowser');
+  if(!modal||modal.open||zoomRarityKeyCard!==card)return;
+  const sets=illustratorBrowserCatalogueSets(publishedRarityIndex);
+  const set=(isYellowAAlternateCard(card)?sets.find(s=>s.id===YELLOW_A_SET_ID):null)||findSetForPreviewCard(card,sets);
+  if(!set){showToast('Unable to identify this set.','warning');return;}
+  const state=artistBrowserState={mode:'rarity',rows:[],shown:0,loading:true,pending:false,sortMode:'oldest'};
+  document.getElementById('illustratorBrowserSubtitle').textContent=set.name;
+  document.getElementById('illustratorBrowserTitle').textContent=row[0]+' cards';
+  const search=document.getElementById('illustratorBrowserSearch');
+  search.value='';search.setAttribute('aria-label','Search rarity cards');search.disabled=true;
+  document.getElementById('illustratorBrowserCredit').hidden=true;
+  document.getElementById('illustratorBrowserSort').hidden=true;
+  document.getElementById('illustratorBrowserError').textContent='';
+  document.getElementById('illustratorPreviewArt').replaceChildren();
+  const pane=document.getElementById('illustratorGridPane'),preview=document.getElementById('illustratorPreview');
+  preview.hidden=true;preview.inert=false;pane.hidden=false;pane.inert=false;pane.removeAttribute('aria-hidden');
+  delete modal.dataset.previewClosing;modal.style.removeProperty('--illustrator-preview-pull-y');
+  document.getElementById('illustratorBrowserClose').setAttribute('aria-label','Close rarity collection');
+  modal.showModal();renderIllustratorBrowser(true);
+  try{
+    if(!publishedRarityIndex)await loadPublishedCardRarities();
+    const cards=await fetchCardsForSet(set.id);
+    if(artistBrowserState!==state||!modal.open)return;
+    if(!cards.length)throw Error('Set unavailable');
+    state.rows=rarityBrowserRows(cards,set,row);
+  }catch(_){
+    if(artistBrowserState===state&&modal.open)document.getElementById('illustratorBrowserError').textContent='Unable to load the set. Close and tap the rarity to retry.';
+  }finally{
+    if(artistBrowserState===state&&modal.open){state.loading=false;search.disabled=false;renderIllustratorBrowser(true);}
+  }
 }
 function selectIllustratorBrowserCredit(){
   const state=artistBrowserState;if(!state)return;
@@ -23834,14 +23892,14 @@ async function openIllustratorResult(entry){
   try{
     const cards=await fetchCardsForSet(entry.set.id);
     if(artistBrowserState!==state||state.navigationToken!==token)return;
-    const match=findIllustratorResultCard(cards,entry);
+    const match=state.mode==='rarity'?cards.find(c=>c.id===entry.card.id):findIllustratorResultCard(cards,entry);
     if(!match){error.textContent='This card could not be matched to the current set. Try refreshing the set.';return;}
     closeIllustratorBrowser(true);
     openedFromDexModal=false;if(smartSearchReturn)smartSearchClose();
     closeTcgZoom(true);closeDexCardsModal();openModal('setsModal',true);
     await openTcgSet(entry.set);
     if(activeTcgSet!==entry.set)return;
-    const loaded=findIllustratorResultCard(currentCardsList,entry);
+    const loaded=state.mode==='rarity'?currentCardsList.find(c=>c.id===entry.card.id):findIllustratorResultCard(currentCardsList,entry);
     if(!loaded){showToast('Unable to open the matching card.','warning');return;}
     scrollToPreviewCardInSet(loaded,entry.set,setsViewRequestId);
   }catch(_){if(artistBrowserState===state&&state.navigationToken===token)error.textContent='Unable to open this card. Please try again.';}
@@ -30570,6 +30628,10 @@ async function battleStart(){
 .tcg-rarity-guide-list:not([data-single-column]) li[data-key-right] > .tcg-rarity-guide-symbol{grid-column:1;grid-row:1;justify-self:center;}
 .tcg-rarity-guide-list:not([data-single-column]) li[data-key-right] > .tcg-rarity-key-label{grid-column:2;grid-row:1;}
 .tcg-rarity-key-label{display:block;min-width:0;white-space:nowrap;}
+.tcg-rarity-guide-list li[role="button"]{cursor:pointer;touch-action:manipulation;}
+.tcg-rarity-guide-list li[role="button"]:focus-visible{outline:1px solid #dbbb6c;outline-offset:1px;}
+@media(hover:hover){.tcg-rarity-guide-list li[role="button"]:hover{background:rgba(219,187,108,.12);}}
+#illustratorBrowserSort[hidden]{display:none;}
 .tcg-rarity-guide-list li.is-current{border-color:#a27d40;background:#3c3023;}
 .tcg-zoom-view-area .tcg-zoom-meta-rarity{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;margin-left:.02em!important;padding:0!important;overflow:visible!important;-webkit-text-stroke:0!important;text-shadow:none!important;vertical-align:middle!important;}
 .tcg-zoom-view-area .tcg-zoom-meta-rarity.rarity-asset{height:.96em!important;width:auto!important;}

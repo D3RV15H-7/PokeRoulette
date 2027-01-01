@@ -120,3 +120,26 @@ test('smaller angled illustrator previews extend towards the centre and fade ben
  }
  assert.match(source,/\.zoom-illustrator-copy\{[^}]*position:relative;z-index:1/);
 });
+
+test('rarity browser filters exact display label, not shared star colour; omits unreleased and duplicate entries',()=>{
+ const set={id:'30th',name:'30th Celebration'};
+ const ctx=vm.createContext({zoomRarityKeyIdentity:r=>String(r?.[0]||'').toLowerCase(),resolveZoomRarityGuideRow:c=>c.rarity?[c.rarity,'★','ink']:null,isExcludedCollectorCard:c=>c.excluded,isUnreleasedEnglishPromo:c=>c.unreleased});
+ vm.runInContext(fn('rarityBrowserRows'),ctx);
+ const cards=[
+ {id:'30th-22',name:'Wishiwashi',number:'022',rarity:'Common'},
+ {id:'30th-23',name:'Pikachu',number:'023',rarity:'Common'},
+ {id:'30th-23',name:'Pikachu',number:'023',rarity:'Common'},
+ {id:'30th-31',name:'Different',number:'031',rarity:'Rare'},
+ {id:'30th-32',name:'Other',number:'032',rarity:'Double Rare'},
+ {id:'30th-33',name:'Unannounced',number:'033',rarity:'Common',unreleased:true},
+ {id:'30th-34',name:'Excluded',number:'034',rarity:'Common',excluded:true},
+ {id:'30th-c-1',name:'Classic',number:'1',rarity:'Classic Collection'},
+ {id:'30th-157',name:'Mewtwo ex',number:'157',rarity:'Futuristic Rare'},
+ {id:'30th-158',name:'Mew ex',number:'158',rarity:'Futuristic Rare'}];
+ assert.deepEqual(Array.from(ctx.rarityBrowserRows(cards,set,['Common']),x=>x.card.id),['30th-22','30th-23']);
+ assert.deepEqual(Array.from(ctx.rarityBrowserRows(cards,set,['Rare']),x=>x.card.id),['30th-31']);
+ assert.equal(ctx.rarityBrowserRows(cards,set,['Futuristic Rare']).length,2);
+ assert.equal(ctx.rarityBrowserRows(cards,set,['Classic Collection']).length,1);
+ assert.match(source,/item\.addEventListener\('click',event=>\{event\.stopPropagation\(\);openZoomRarityBrowser\(card,row\);\}\)/);
+ assert.match(source,/const cards=await fetchCardsForSet\(set\.id\);\s*if\(artistBrowserState!==state\|\|!modal\.open\)return;\s*if\(!cards\.length\)throw Error/);
+});
