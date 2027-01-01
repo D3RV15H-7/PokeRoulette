@@ -79,11 +79,11 @@ test('every reviewed reverse resolves against the actual independent catalogue, 
 test('XY uses the original graphical expansion symbol and display title regardless of provider title',()=>{
  const html=readFileSync('index.html','utf8');
  const ctx=vm.createContext({AUDITED_ARTWORK_SET_ALIASES:{},isBurgerKingCollection:()=>false,resolveSetName:set=>set.name,getMcDonaldsSetInfo:()=>null});
- for(const name of ['LOCAL_SET_SYMBOL_FILES','LOCAL_SET_SYMBOL_ALIASES','LOCAL_SET_SYMBOL_IDS']){
+ for(const name of ['LOCAL_SET_SYMBOL_FILES','LOCAL_SET_SYMBOL_ALIASES','LOCAL_SET_SYMBOL_IDS','PRINTED_ENGLISH_SET_CODES']){
   const start=html.indexOf('const '+name+' = ');
   vm.runInContext(html.slice(start,html.indexOf(';',start)+1),ctx);
  }
- for(const name of ['verifiedCatalogueSetIdentity','verifiedCatalogueDisplayName','localSetSymbolSource']){
+ for(const name of ['verifiedCatalogueSetIdentity','verifiedCatalogueDisplayName','unifiedLetterSetCode','printedEnglishSetSymbolSource','localSetSymbolSource']){
   const start=html.indexOf('function '+name+'('); 
   vm.runInContext(html.slice(start,html.indexOf('\n}',start)+2),ctx);
  }
