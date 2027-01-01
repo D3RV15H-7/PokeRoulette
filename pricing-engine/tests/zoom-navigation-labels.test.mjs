@@ -315,3 +315,15 @@ test('gallery keeps the single actual dock across nested viewing, then restores 
  assert.match(source,/#illustratorBrowserPanel\{[\s\S]*?max-height:100%/);
  assert.match(fn('navigateHub'),/illustratorBrowser'\)\?\.open\)closeIllustratorBrowser\(true\)/);
 });
+
+test('portrait galleries scroll behind the floating dock with reachable final cards and clear preview actions',()=>{
+ const layout=source.slice(source.indexOf('/* Like the Dex results sheet'),source.indexOf('#illustratorPullHandle{position:absolute'));
+ assert.match(layout,/@media not all and \(orientation:landscape\) and \(min-width:600px\)/);
+ assert.match(layout,/#illustratorBrowser\[open\]\{\s*inset:var\(--app-viewport-top,0px\) 0 auto;\s*height:var\(--app-visible-height,100dvh\);[\s\S]*?padding:16px 0 0;/);
+ assert.match(layout,/#illustratorBrowserPanel\{\s*width:100%;max-width:none;height:100%;max-height:100%;\s*border-radius:24px 24px 0 0;border-bottom:0;padding-bottom:0;/);
+ assert.match(layout,/#illustratorBrowser \.illustrator-browser-scroll\{[\s\S]*?padding-bottom:var\(--illustrator-dock-clearance\);\s*scroll-padding-bottom:var\(--illustrator-dock-clearance\);/);
+ assert.match(layout,/#illustratorBrowser #illustratorPreview\{box-sizing:border-box;padding-bottom:var\(--illustrator-dock-clearance\);\}/);
+ assert.match(layout,/--illustrator-dock-clearance:max\(calc\(var\(--measured-dock-height,78px\) \+ 12px\),calc\(108px \+ env\(safe-area-inset-bottom,0px\)\)\);/);
+ assert.match(source,/#illustratorBrowser > \.hub-outer-wrap,html body #raritySetZoomHost > \.hub-outer-wrap\{\s*visibility:visible!important;position:fixed!important;z-index:1000!important;/);
+ assert.match(source,/@media\(orientation:landscape\) and \(min-width:600px\)\{\s*#illustratorBrowser\[open\]\{padding:calc\(var\(--app-viewport-top,0px\) \+ 12px\) calc\(var\(--landscape-dock-width\) \+ 10px\) 12px 10px;\}/);
+});
