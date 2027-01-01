@@ -1,0 +1,506 @@
+[
+  {
+    "code": "SVI",
+    "setId": "sv1",
+    "card": "Pineco",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/ab1782eeee6f0f6c144cf1b13fbb0153.avif",
+    "sourceDimensions": [
+      734,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      988
+    ],
+    "asset": "assets/set-symbols/printed-svi-en.png"
+  },
+  {
+    "code": "PAL",
+    "setId": "sv2",
+    "card": "Hoppip",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/f0207f34ede0ce9063a47950a2a040bf.avif",
+    "sourceDimensions": [
+      734,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      988
+    ],
+    "asset": "assets/set-symbols/printed-pal-en.png"
+  },
+  {
+    "code": "OBF",
+    "setId": "sv3",
+    "card": "Oddish",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/c9e16f26b2c24ceedaec15210365fb60.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      67,
+      959,
+      115,
+      988
+    ],
+    "asset": "assets/set-symbols/printed-obf-en.png"
+  },
+  {
+    "code": "MEW",
+    "setId": "sv3pt5",
+    "card": "Bulbasaur",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/879fdeebf79d952cbfec41de3f1297af.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      961,
+      115,
+      988
+    ],
+    "asset": "assets/set-symbols/printed-mew-en.png"
+  },
+  {
+    "code": "PAR",
+    "setId": "sv4",
+    "card": "Surskit",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/ebd104e08e6712f376a78afcb2d19916.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      988
+    ],
+    "asset": "assets/set-symbols/printed-par-en.png"
+  },
+  {
+    "code": "PAF",
+    "setId": "sv4pt5",
+    "card": "Pineco",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/0a27b1c638188fa9212fdc7c71136809.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      988
+    ],
+    "asset": "assets/set-symbols/printed-paf-en.png"
+  },
+  {
+    "code": "TEF",
+    "setId": "sv5",
+    "card": "Scyther",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/0ed07d5df193e764017bec84e2400ca7.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      987
+    ],
+    "asset": "assets/set-symbols/printed-tef-en.png"
+  },
+  {
+    "code": "TWM",
+    "setId": "sv6",
+    "card": "Tangela",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/64544048179558fc5a3ae9bcf7afe398.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      961,
+      115,
+      988
+    ],
+    "asset": "assets/set-symbols/printed-twm-en.png"
+  },
+  {
+    "code": "SFA",
+    "setId": "sv6pt5",
+    "card": "Joltik",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/0cb82930177f34cc98167ecc582e955a.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      988
+    ],
+    "asset": "assets/set-symbols/printed-sfa-en.png"
+  },
+  {
+    "code": "SCR",
+    "setId": "sv7",
+    "card": "Venusaur ex",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/3a3ab57503dd92da389ce3af1c265007.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      67,
+      959,
+      115,
+      988
+    ],
+    "asset": "assets/set-symbols/printed-scr-en.png"
+  },
+  {
+    "code": "SSP",
+    "setId": "sv8",
+    "card": "Exeggcute",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/0eddbc536acf86f20b864639491b2d01.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      988
+    ],
+    "asset": "assets/set-symbols/printed-ssp-en.png"
+  },
+  {
+    "code": "PRE",
+    "setId": "sv8pt5",
+    "card": "Exeggcute",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/fac9fda8d94735897efce94adb92a4ba.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      988
+    ],
+    "asset": "assets/set-symbols/printed-pre-en.png"
+  },
+  {
+    "code": "JTG",
+    "setId": "sv9",
+    "card": "Caterpie",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/ce904c20df0f455f813f4d21f2048374.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      988
+    ],
+    "asset": "assets/set-symbols/printed-jtg-en.png"
+  },
+  {
+    "code": "DRI",
+    "setId": "sv10",
+    "card": "Ethan's Pinsir",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/01b687a39ebcfca951ff3c6ec0155251.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      987
+    ],
+    "asset": "assets/set-symbols/printed-dri-en.png"
+  },
+  {
+    "code": "BLK",
+    "setId": "zsv10pt5",
+    "card": "Snivy",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/67c4b55ae8eb5ed88aaf4bd1b3faa28d.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      987
+    ],
+    "asset": "assets/set-symbols/printed-blk-en.png"
+  },
+  {
+    "code": "WHT",
+    "setId": "rsv10pt5",
+    "card": "Sewaddle",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/8b5cb8e57685516aab46b9dbf4eeeef3.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      987
+    ],
+    "asset": "assets/set-symbols/printed-wht-en.png"
+  },
+  {
+    "code": "SVP",
+    "setId": "svp",
+    "card": "Sprigatito",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/b6661cbb3a9b40f6efdf2ac1782e70f7.avif",
+    "sourceDimensions": [
+      734,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      987
+    ],
+    "asset": "assets/set-symbols/printed-svp-en.png"
+  },
+  {
+    "code": "SVE",
+    "setId": "sve",
+    "card": "Basic Grass Energy",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/f662d5be46e910d59786f661bc3da7a7.avif",
+    "sourceDimensions": [
+      734,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      988
+    ],
+    "asset": "assets/set-symbols/printed-sve-en.png"
+  },
+  {
+    "code": "MEG",
+    "setId": "me1",
+    "card": "Bulbasaur",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/b03dbd3ce7a16de343b99429cfebbc1f.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      988
+    ],
+    "asset": "assets/set-symbols/printed-meg-en.png"
+  },
+  {
+    "code": "PFL",
+    "setId": "me2",
+    "card": "Oddish",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/dca517678d9a0d09f65af43882abf1a3.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      987
+    ],
+    "asset": "assets/set-symbols/printed-pfl-en.png"
+  },
+  {
+    "code": "ASC",
+    "setId": "me2pt5",
+    "card": "Erika's Oddish",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/e1ec5ed9501bea245c13efe90a1c406b.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      987
+    ],
+    "asset": "assets/set-symbols/printed-asc-en.png"
+  },
+  {
+    "code": "POR",
+    "setId": "me3",
+    "card": "Spinarak",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/f807e80b6af233a8b322e65924623f7b.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      987
+    ],
+    "asset": "assets/set-symbols/printed-por-en.png"
+  },
+  {
+    "code": "CRI",
+    "setId": "me4",
+    "card": "Weedle",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/9b54035f3f17d54ed2144c9b430dd895.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      987
+    ],
+    "asset": "assets/set-symbols/printed-cri-en.png"
+  },
+  {
+    "code": "PBL",
+    "setId": "me5",
+    "card": "Tropius",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/108fbbc0bf492f0a8e18ba6f71913849.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      987
+    ],
+    "asset": "assets/set-symbols/printed-pbl-en.png"
+  },
+  {
+    "code": "DLR",
+    "setId": "me6",
+    "card": "Heracross",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/c58e4c2c9e1b80649457ac50145f0353.avif",
+    "sourceDimensions": [
+      744,
+      1040
+    ],
+    "crop": [
+      71,
+      975,
+      118,
+      1002
+    ],
+    "asset": "assets/set-symbols/printed-dlr-en.png"
+  },
+  {
+    "code": "30C",
+    "setId": "me55",
+    "card": "Exeggcute",
+    "number": "001",
+    "source": "https://img.cardcorpus.com/s1/960/c11623bb3d4308112a74d95c7de0a805.avif",
+    "sourceDimensions": [
+      733,
+      1024
+    ],
+    "crop": [
+      68,
+      960,
+      115,
+      987
+    ],
+    "asset": "assets/set-symbols/printed-30c-en.png"
+  },
+  {
+    "code": "MEP",
+    "setId": "mep",
+    "card": "Meganium",
+    "number": "001",
+    "source": "https://assets.tcgdex.net/en/me/mep/001/high.webp",
+    "sourceDimensions": [
+      600,
+      825
+    ],
+    "crop": [
+      57,
+      774,
+      95,
+      796
+    ],
+    "asset": "assets/set-symbols/printed-mep-en.png"
+  },
+  {
+    "code": "MEE",
+    "setId": "mee",
+    "card": "Basic Grass Energy",
+    "number": "001",
+    "source": "https://static.pokemoncardlist.net/images/cards/mee-001.avif",
+    "sourceDimensions": [
+      727,
+      1018
+    ],
+    "crop": [
+      65,
+      957,
+      112,
+      985
+    ],
+    "asset": "assets/set-symbols/printed-mee-en.png"
+  }
+]

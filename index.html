@@ -18590,7 +18590,14 @@ const LOCAL_SET_SYMBOL_FILES = {"deltareign":"delta-reign.png","30thcelebration"
 const LOCAL_SET_SYMBOL_ALIASES = {"scarletviolet151":"151","pokemon151":"151","megaevolutions":"megaevolution","megas":"megaevolution","blackwhite":"blackwhite","exrubyandsapphire":"rubysapphire","exsandstorm":"sandstorm","exdragon":"dragon","exteamagmavsteamaqua":"teammagmavsteamaqua","exteammagmavsteamaqua":"teammagmavsteamaqua","exhiddenlegends":"hiddenlegends","exfireredleafgreen":"fireredleafgreen","exteamrocketreturns":"teamrocketreturns","exdeoxys":"deoxys","exemerald":"emerald","exunseenforces":"unseenforces","exdeltaspecies":"deltaspecies","exlegendmaker":"legendmaker","exholonphantoms":"holonphantoms","excrystalguardians":"crystalguardians","exdragonfrontiers":"dragonfrontiers","expowerkeepers":"powerkeepers","base set":"base","base set 2":"baseset2","classiccollection":"celebrationsclassiccollection","30thcelebrationclassic":"30thcelebrationclassiccollection","mcdonaldscollection2024":"mcdonaldscollection2024","triumphant":"hstriumphant","undaunted":"hsundaunted","unleashed":"hsunleashed","pokemonfutsal2020":"pokemonfutsalcollection"};
 const LOCAL_SET_SYMBOL_IDS = {"xy1":"xy.png","mep":"mep-en.png","mee":"mee-en.png","me01":"mega-evolution.png","me02":"phantasmal-flames.png","me02.5":"ascended-heroes.png","me03":"perfect-order.png","me04":"chaos-rising.png","me05":"pitch-black.png","me06":"delta-reign.png","30th":"30th-celebration.png","30th-c":"30th-celebration-classic-collection.png","cel25":"celebrations.png","cel25cc":"celebrations-classic-collection.png","sve":"scarlet-violet-energies.png","svp":"scarlet-violet-black-star-promos.png","hgss2":"hs-unleashed.png","hgss3":"hs-undaunted.png","hgss4":"hs-triumphant.png","fut2020":"pokemon-futsal-collection.png","fut20":"pokemon-futsal-collection.png","swsh4.5sv":"shining-fates-shiny-vault.png","base1":"base.png","tk-bw-e":"black-white-trainer-kit-excadrill.png","tk-bw-z":"black-white-trainer-kit-zoroark.png","tk-dp-l":"diamond-pearl-trainer-kit-lucario.png","tk-dp-m":"diamond-pearl-trainer-kit-manaphy.png","tk-sm-l":"sun-moon-trainer-kit-lycanroc.png","tk-sm-r":"sun-moon-trainer-kit-alolan-raichu.png"};
 const SAMPLE_EREADER_EXTRACTED_SYMBOL = 'assets/embedded_images/233d2d32e569988c.png';
+// Exact English code marks cropped from verified English card fronts.
+const PRINTED_ENGLISH_SET_CODES = new Set(["SVI","PAL","OBF","MEW","PAR","PAF","TEF","TWM","SFA","SCR","SSP","PRE","JTG","DRI","BLK","WHT","SVP","SVE","MEG","PFL","ASC","POR","CRI","PBL","DLR","30C","MEP","MEE"]);
+function printedEnglishSetSymbolSource(code) {
+  return PRINTED_ENGLISH_SET_CODES.has(code) ? 'assets/set-symbols/printed-'+code.toLowerCase()+'-en.png' : '';
+}
 function localSetSymbolSource(set) {
+  const printed = printedEnglishSetSymbolSource(unifiedLetterSetCode(set));
+  if (printed) return printed;
   // Use the same logo as the set header, in the standard local-symbol badge.
   if (isBurgerKingCollection(set)) return getSetLogoSources(set)[0];
   // v420: use the dedicated shared symbol for each supplemental seasonal collection.
@@ -18651,8 +18658,8 @@ function getSetSymbolSources(set) {
   return source ? [source] : [];
 }
 
-// Letter-only symbols are rendered from the set's stable ID, never from PNGs.
-// This is intentionally an allowlist: official graphical expansion symbols remain intact.
+// Letter-only set codes are resolved from the stable ID for searching and
+// selecting the exact English printed emblem. Graphical emblems stay intact.
 function unifiedLetterSetCode(set) {
   const id = String(set?.id || '').toLowerCase().trim();
   const canonical = String(AUDITED_ARTWORK_SET_ALIASES[id] || id).toLowerCase();
@@ -18745,23 +18752,29 @@ function attachSetSymbol(slot, set) {
   image.classList.toggle('tcg-art-transparent-blend', transparentBlend);
   const codeElement = slot.querySelector('.tcg-unified-code');
   const code = unifiedLetterSetCode(set);
+  const printedSource = printedEnglishSetSymbolSource(code);
   if (codeElement) {
-    codeElement.hidden = !code;
+    codeElement.hidden = true;
     codeElement.textContent = code;
     codeElement.classList.toggle('code-long', code.length > 3);
-    codeElement.style.backgroundImage = code ? `url("${pokerouletteCodeSymbolUri(code)}")` : '';
+    codeElement.style.backgroundImage = '';
   }
-  slot.classList.toggle('has-code-symbol', !!code);
-  if (code) {
+  image.onload = null;
+  image.onerror = null;
+  slot.classList.remove('has-code-symbol');
+  const showCodeFallback = () => {
+    if (!codeElement || !code) return false;
     image.hidden = true;
     image.removeAttribute('src');
-    image.onload = null;
-    image.onerror = null;
+    codeElement.hidden = false;
+    codeElement.style.backgroundImage = `url("${pokerouletteCodeSymbolUri(code)}")`;
     slot.hidden = false;
     slot.classList.remove('has-local-symbol');
-    return;
-  }
-  const source = localSetSymbolSource(set);
+    slot.classList.add('has-code-symbol');
+    return true;
+  };
+  if (code && !printedSource && showCodeFallback()) return;
+  const source = printedSource || localSetSymbolSource(set);
   if (!source) {
     image.removeAttribute('src');
     image.hidden = true;
@@ -18776,7 +18789,8 @@ function attachSetSymbol(slot, set) {
   slot.hidden = false;
   slot.classList.add('has-local-symbol');
   image.onerror = () => {
-    // Only missing local assets are hidden; never load old logos/card art.
+    // Keep the correct text code if an exact printed emblem fails to load.
+    if (printedSource && showCodeFallback()) return;
     image.hidden = true;
     slot.hidden = !slot.classList.contains('tcg-set-overview-symbol');
     slot.classList.toggle('set-symbol-info-fallback',!slot.hidden);
@@ -18787,7 +18801,7 @@ function attachSetSymbol(slot, set) {
     if (transparentBlend) keyOutLightBackground(image);
     if (source.includes('Trick-or-Trade-symbol.png')) cleanTrickOrTradeSymbol(image);
   };
-  image.src = source.startsWith('data:') ? source : `${source}?v=${source.includes('Trick-or-Trade-symbol.png') ? 447 : 309}`;
+  image.src = source.startsWith('data:') ? source : `${source}?v=${printedSource ? 1 : source.includes('Trick-or-Trade-symbol.png') ? 447 : 309}`;
 }
 
 // Repaint the existing tiles when Firebase ownership arrives; don't re-fetch
