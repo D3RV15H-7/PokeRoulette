@@ -95,7 +95,7 @@ test('illustrator button stays in the central grid column instead of overlapping
  assert.match(source,/fans\[slotIndex%2\]\.append\(slot\)/);
  assert.match(source,/\.zoom-illustrator-copy\{grid-column:2;grid-row:1;[^}]*min-width:0;max-width:100%/);
  assert.match(source,/#tcgIllustratorBrowse\{max-inline-size:100%;box-sizing:border-box;white-space:normal/);
- assert.match(source,/id="tcgIllustratorBrowse" onclick="openIllustratorBrowser\(event\)" aria-label="View their other cards" hidden>View their other cards<\/button>/);
+ assert.match(source,/id="tcgIllustratorBrowse" onclick="openIllustratorBrowser\(event\)" aria-label="View all cards by this illustrator" hidden>View all cards<\/button>/);
 });
 
 test('four illustrator previews are assigned across two fans with distinct artworks',()=>{
@@ -326,4 +326,16 @@ test('portrait galleries scroll behind the floating dock with reachable final ca
  assert.match(layout,/--illustrator-dock-clearance:max\(calc\(var\(--measured-dock-height,78px\) \+ 12px\),calc\(108px \+ env\(safe-area-inset-bottom,0px\)\)\);/);
  assert.match(source,/#illustratorBrowser > \.hub-outer-wrap,html body #raritySetZoomHost > \.hub-outer-wrap\{\s*visibility:visible!important;position:fixed!important;z-index:1000!important;/);
  assert.match(source,/@media\(orientation:landscape\) and \(min-width:600px\)\{\s*#illustratorBrowser\[open\]\{padding:calc\(var\(--app-viewport-top,0px\) \+ 12px\) calc\(var\(--landscape-dock-width\) \+ 10px\) 12px 10px;\}/);
+});
+
+test('set info is discoverable directly beneath the list symbol without changing tile size or expanded layout',()=>{
+ const ctx=vm.createContext({escapeSetVariantHtml:x=>x});
+ vm.runInContext(fn('getSetSymbolMarkup'),ctx);
+ const interactive=ctx.getSetSymbolMarkup({name:'Delta Reign'},true),plain=ctx.getSetSymbolMarkup({name:'Delta Reign'},false);
+ assert.match(interactive,/<button[^>]*aria-expanded="false"[^>]*aria-label="Delta Reign set details"[\s\S]*?<span class="tcg-set-info-hint" aria-hidden="true">Set info<\/span>[\s\S]*?<\/button>/);
+ assert.doesNotMatch(plain,/tcg-set-info-hint/);
+ assert.match(source,/#setsGrid \.tcg-set-info-hint\{\s*position:absolute;top:100%;left:50%;transform:translateX\(-50%\);[\s\S]*?pointer-events:auto;/);
+ assert.match(source,/#setsGrid \.tcg-set-overview-symbol\[aria-expanded="true"\] \.tcg-set-info-hint\{display:none;\}/);
+ assert.match(source,/symbol.addEventListener\('click',event=>toggleSetOverviewDetails\(event,item,set\)\)/);
+ assert.match(fn('toggleSetOverviewDetails'),/event.stopPropagation\(\);[\s\S]*?if\(setOverviewDetailsState\?\.item===item\)\{closeSetOverviewDetails\(\);return;\}/);
 });

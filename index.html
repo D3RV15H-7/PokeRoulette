@@ -5903,7 +5903,7 @@ body:has(#smartSearchOverlay)  #appMusicControls{visibility:hidden;pointer-event
           <h2 id="tcgIllustratorTitle">Illustrator</h2>
           <div id="tcgIllustratorName" aria-live="polite"></div>
           <small id="tcgIllustratorSource" role="status" hidden></small>
-          <button type="button" id="tcgIllustratorBrowse" onclick="openIllustratorBrowser(event)" aria-label="View their other cards" hidden>View their other cards</button>
+          <button type="button" id="tcgIllustratorBrowse" onclick="openIllustratorBrowser(event)" aria-label="View all cards by this illustrator" hidden>View all cards</button>
         </div>
       </section>
       <section id="tcgZoomSetDetails" class="tcg-rarity-guide" aria-labelledby="zoomSetDetailsTitle" hidden>
@@ -18711,6 +18711,7 @@ function getSetSymbolMarkup(set,interactive=false) {
   return `<${tag} class="tcg-set-symbol-slot${interactive?' tcg-set-overview-symbol':''}" ${interactive?'type="button" aria-expanded="false"':''} aria-label="${name} ${interactive?'set details':'set symbol'}" title="${name} ${interactive?'set details':'set symbol'}" hidden>
     <img class="tcg-set-symbol-image" alt="" hidden>
     <span class="tcg-unified-code" hidden></span>
+    ${interactive?'<span class="tcg-set-info-hint" aria-hidden="true">Set info</span>':''}
   </${tag}>`;
 }
 
@@ -31456,6 +31457,15 @@ rarityLogoAssetKey = function(rarity){
 #setsModal:not(.viewing-set) #setsGrid:not(.catalogue-compact) .tcg-set-item>.tcg-set-overview-symbol.has-local-symbol{
   width:34px!important;height:34px!important;padding:4px!important;
 }
+/* Label the existing info button without moving its symbol or changing tile height.
+   The label is a child of the actual button, so both text and icon open info. */
+#setsModal:not(.viewing-set) #setsGrid:not(.catalogue-compact) .tcg-set-item>.tcg-set-overview-symbol{overflow:visible!important;}
+#setsGrid .tcg-set-info-hint{
+  position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  padding:4px 3px 3px;white-space:nowrap;font:650 9px/1.1 system-ui,sans-serif;
+  color:var(--sub);cursor:pointer;pointer-events:auto;
+}
+#setsGrid .tcg-set-overview-symbol[aria-expanded="true"] .tcg-set-info-hint{display:none;}
 #setsGrid .tcg-set-overview-detail-meta{margin-top:1px;color:var(--sub);font-size:10px;line-height:11px;text-align:center;overflow-wrap:anywhere;}
 #setsModal:not(.viewing-set) #setsGrid:not(.catalogue-compact) .tcg-set-item[data-details-open]{
   grid-template-columns:48px minmax(0,1fr) 48px!important;column-gap:5px!important;grid-template-rows:34px minmax(0,1fr)!important;
