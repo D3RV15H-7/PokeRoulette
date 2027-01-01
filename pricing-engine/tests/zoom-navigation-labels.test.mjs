@@ -86,11 +86,25 @@ test('illustrator examples are random distinct other cards and never draw the cu
 });
 
 test('illustrator button stays in the central grid column instead of overlapping the previews',()=>{
- assert.match(source,/#zoomVariantArea>#tcgIllustratorGuide:not\(\[hidden\]\)\{display:grid;grid-template-columns:minmax\(0,min\(24%,78px\)\) minmax\(0,1fr\) minmax\(0,min\(24%,78px\)\)/);
+ assert.match(source,/#zoomVariantArea>#tcgIllustratorGuide:not\(\[hidden\]\)\{display:grid;grid-template-columns:minmax\(0,min\(27%,110px\)\) minmax\(0,1fr\) minmax\(0,min\(27%,110px\)\)/);
  assert.match(source,/#tcgIllustratorExamples\{display:contents/);
- assert.match(source,/\.zoom-illustrator-example\{grid-row:1;grid-column:1/);
- assert.match(source,/\.zoom-illustrator-example:nth-child\(2\)\{grid-column:3/);
+ assert.match(source,/\.zoom-illustrator-fan--left\{grid-column:1/);
+ assert.match(source,/\.zoom-illustrator-fan--right\{grid-column:3/);
+ assert.match(source,/\.zoom-illustrator-fan\{[^}]*overflow:hidden/);
+ assert.match(source,/for\(let slotIndex=0;slotIndex<4;slotIndex\+\+\)/);
+ assert.match(source,/fans\[slotIndex%2\]\.append\(slot\)/);
  assert.match(source,/\.zoom-illustrator-copy\{grid-column:2;grid-row:1;[^}]*min-width:0;max-width:100%/);
  assert.match(source,/#tcgIllustratorBrowse\{max-inline-size:100%;box-sizing:border-box;white-space:normal/);
- assert.match(source,/id="tcgIllustratorBrowse" onclick="openIllustratorBrowser\(event\)" aria-label="View all cards by this illustrator" hidden>View all cards<\/button>/);
+ assert.match(source,/id="tcgIllustratorBrowse" onclick="openIllustratorBrowser\(event\)" aria-label="View all cards by this illustrator" hidden>View all illustrator’s cards<\/button>/);
+});
+
+test('four illustrator previews are assigned across two fans with distinct artworks',()=>{
+ const make=()=>({children:[],className:'',classList:{add(){}},append(el){this.children.push(el)},replaceChildren(...els){this.children=els},contains(el){return this.children.some(x=>x===el||x.contains(el))},remove(){}});
+ const host=make(),current={id:'current'},record={artist:'Jerky'},pool=[1,2,3,4,5].map(id=>({card:{id}})),seen=[];
+ const ctx=vm.createContext({document:{getElementById:()=>host,createElement:make},zoomIllustratorCard:current,zoomIllustratorRecord:record,currentCardsList:[current],currentZoomIndex:0,randomIllustratorExamples:()=>pool,illustratorResultRows:()=>[],illustratorBrowserCatalogueSets:()=>[],setIllustratorTileArtwork(img,card,size,cb){seen.push(card.id);cb('loaded')}});
+ vm.runInContext(fn('renderZoomIllustratorExamples'),ctx);ctx.renderZoomIllustratorExamples(current,record,{});
+ assert.equal(host.children.length,2);
+ assert.deepEqual(host.children.map(f=>f.children.length),[2,2]);
+ assert.deepEqual(seen,[1,2,3,4]);
+ assert.ok(host.children.every(f=>f.children[0].className.endsWith('is-front')&&f.children[1].className.endsWith('is-back')));
 });

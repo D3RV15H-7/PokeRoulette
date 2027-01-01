@@ -5903,7 +5903,7 @@ body:has(#smartSearchOverlay)  #appMusicControls{visibility:hidden;pointer-event
           <h2 id="tcgIllustratorTitle">Illustrator</h2>
           <div id="tcgIllustratorName" aria-live="polite"></div>
           <small id="tcgIllustratorSource" role="status" hidden></small>
-          <button type="button" id="tcgIllustratorBrowse" onclick="openIllustratorBrowser(event)" aria-label="View all cards by this illustrator" hidden>View all cards</button>
+          <button type="button" id="tcgIllustratorBrowse" onclick="openIllustratorBrowser(event)" aria-label="View all cards by this illustrator" hidden>View all illustrator’s cards</button>
         </div>
       </section>
       <section id="tcgZoomSetDetails" class="tcg-rarity-guide" aria-labelledby="zoomSetDetailsTitle" hidden>
@@ -23442,8 +23442,12 @@ function renderZoomIllustratorExamples(card,record,index){
   const credit=record.artist.split(' / ')[0];
   const pool=randomIllustratorExamples(illustratorResultRows(record,index,illustratorBrowserCatalogueSets(index),credit),record,index);
   let cursor=0;
-  for(let side=0;side<2;side++){
-    const slot=document.createElement('span');slot.className='zoom-illustrator-example';host.append(slot);
+  const fans=['left','right'].map(side=>{
+    const fan=document.createElement('div');fan.className='zoom-illustrator-fan zoom-illustrator-fan--'+side;host.append(fan);return fan;
+  });
+  // Fill one card on each side first, then add the two overlapping back cards.
+  for(let slotIndex=0;slotIndex<4;slotIndex++){
+    const slot=document.createElement('span');slot.className='zoom-illustrator-example '+(slotIndex<2?'is-front':'is-back');fans[slotIndex%2].append(slot);
     let attempts=0;
     const next=()=>{
       if(!current()||!host.contains(slot)||cursor>=pool.length||attempts++>=4)return;
@@ -30318,18 +30322,26 @@ async function battleStart(){
 #tcgZoomMeta[aria-expanded="true"]{border-color:#bb9b59!important;background:#352e26!important;}
 #tcgZoomMeta:focus-visible{outline:2px solid #ffcb65;outline-offset:2px;}
 #tcgZoomVariants[data-illustrator-open]{visibility:hidden;}
-#zoomVariantArea>#tcgIllustratorGuide:not([hidden]){display:grid;grid-template-columns:minmax(0,min(24%,78px)) minmax(0,1fr) minmax(0,min(24%,78px));grid-template-rows:minmax(0,1fr);align-items:center;column-gap:6px;text-align:center;isolation:isolate;overflow:hidden;}
+#zoomVariantArea>#tcgIllustratorGuide:not([hidden]){display:grid;grid-template-columns:minmax(0,min(27%,110px)) minmax(0,1fr) minmax(0,min(27%,110px));grid-template-rows:minmax(0,1fr);align-items:center;column-gap:6px;text-align:center;isolation:isolate;overflow:hidden;}
 #tcgIllustratorExamples{display:contents;pointer-events:none;}
-.zoom-illustrator-example{grid-row:1;grid-column:1;display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-width:0;min-height:0;}
-.zoom-illustrator-example:nth-child(2){grid-column:3;}
-.zoom-illustrator-example img{display:block;width:100%;max-height:100%;aspect-ratio:63/88;object-fit:contain;border-radius:7px;opacity:0;transition:opacity .27s ease;}
-.zoom-illustrator-example img.is-ready{opacity:.46;}
+.zoom-illustrator-fan{grid-row:1;position:relative;align-self:stretch;width:calc(100% + 6px);height:calc(100% + 12px);margin-block:-6px;overflow:hidden;min-width:0;min-height:0;opacity:.48;pointer-events:none;}
+.zoom-illustrator-fan--left{grid-column:1;margin-left:-6px;}
+.zoom-illustrator-fan--right{grid-column:3;margin-right:-6px;}
+.zoom-illustrator-example{position:absolute;display:block;width:112%;min-width:0;}
+.zoom-illustrator-example.is-front{z-index:2;top:61%;}
+.zoom-illustrator-example.is-back{z-index:1;top:37%;}
+.zoom-illustrator-fan--left .is-front{left:9%;transform:translateY(-50%) rotate(11deg);}
+.zoom-illustrator-fan--left .is-back{left:-39%;transform:translateY(-50%) rotate(-13deg);}
+.zoom-illustrator-fan--right .is-front{right:9%;transform:translateY(-50%) rotate(-11deg);}
+.zoom-illustrator-fan--right .is-back{right:-39%;transform:translateY(-50%) rotate(13deg);}
+.zoom-illustrator-example img{display:block;width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:7px;opacity:0;transition:opacity .27s ease;box-shadow:0 2px 8px #030711bb;}
+.zoom-illustrator-example img.is-ready{opacity:1;}
 .zoom-illustrator-copy{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;max-width:100%;padding:3px 0;box-sizing:border-box;}
 #tcgIllustratorGuide h2{margin:0;font-size:.76rem;color:var(--sub);}
 #tcgIllustratorName{font-size:clamp(.9rem,4.1vw,1.1rem);font-weight:800;overflow-wrap:anywhere;}
 #tcgIllustratorSource{font-size:.65rem;color:var(--sub);}
 #tcgIllustratorBrowse,#illustratorBrowserMore {border:1px solid #596078;border-radius:7px;background:#252c40;color:#e2e8f0;padding:6px 10px;font:700 .72rem/1.2 system-ui,sans-serif;cursor:pointer;}
-#tcgIllustratorBrowse{max-inline-size:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;padding-inline:clamp(4px,2cqi,10px);}
+#tcgIllustratorBrowse{max-inline-size:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;padding-inline:clamp(4px,2cqi,10px);}
 #illustratorBrowser{position:fixed;inset:0;margin:auto;width:min(94vw,900px);height:min(88dvh,780px);max-height:calc(100dvh - 24px);max-width:calc(100vw - 20px);padding:12px;border:1px solid #465675;border-radius:22px;background:#121b2d;color:#f1f4fc;box-sizing:border-box;overflow:hidden;}
 #illustratorBrowser[open]{display:flex;flex-direction:column;gap:8px;padding-top:22px;transform:translateY(var(--illustrator-pull-y,0px));transition:transform 180ms ease-out;}
 #illustratorBrowser.illustrator-pulling{transition:none;}
