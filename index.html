@@ -21187,7 +21187,8 @@ function resetDexScrollToTop() {
 // v121: follow visible views, including card previews and non-dock shortcuts.
 function updateHubActiveTab() {
   const visible = id => document.getElementById(id)?.style.display === 'flex';
-  const activeId = visible('tcgZoomModal') && openedFromDexModal ? 'dexModal' :
+  const activeId = document.getElementById('raritySetZoomHost')?.open ? 'setsModal' :
+    visible('tcgZoomModal') && openedFromDexModal ? 'dexModal' :
     visible('dexCardsModal') ? 'dexModal' :
     ['setsModal', 'dexModal', 'accountModal', 'infoModal', 'battleModal'].find(visible) || null;
   const hub = document.querySelector('.hub');
@@ -21312,6 +21313,8 @@ dockPageReduceMotion.addEventListener?.('change',finishDockPageSlide);
 function navigateHub(id) {
   if (!HUB_DOCK_MODAL_IDS.has(id)) return;
   document.activeElement?.blur();
+  // A dock selection is explicit navigation, not a return to the nested rarity list.
+  if(document.getElementById('raritySetZoomHost')?.open)closeRaritySetZoomForNavigation();
   const order = [...document.querySelectorAll('.hub [data-hub-modal]')].map(button => button.dataset.hubModal);
   const previousId = order.find(name => document.getElementById(name)?.style.display === 'flex');
   const previous = previousId && document.getElementById(previousId), incoming = document.getElementById(id);
@@ -23786,8 +23789,10 @@ function openRaritySetZoom(gallery,entry,tile){
   if(!host||host.open||!modal?.parentNode||!scroller)return;
   dismissRarityGalleryPicker();stopZoomAutoplay();
   const originalCard=currentCardsList[currentZoomIndex];
+  const dock=document.querySelector('.hub-outer-wrap');
   const state=raritySetZoomState={
     gallery,host,modal,parent:modal.parentNode,next:modal.nextSibling,tile,scroller,scroll:scroller.scrollTop,
+    dock:dock?.parentNode?dock:null,dockParent:dock?.parentNode,dockNext:dock?.nextSibling,dockPlaceholder:null,
     cards:currentCardsList,index:currentZoomIndex,scope:zoomBrowseScope,activeSet:activeTcgSet,
     fromDex:openedFromDexModal,smartReturn:smartSearchReturn,
     variant:window.zoomVariantArtwork?.selectedKeyFor(originalCard),
@@ -23800,7 +23805,18 @@ function openRaritySetZoom(gallery,entry,tile){
   if(String(activeTcgSet?.id)!==String(entry.set.id))activeTcgSet=null;
   smartSearchReturn=false;
   currentCardsList=cards;
-  host.append(modal);host.showModal();
+  host.append(modal);
+  // Native modal dialogs paint above everything in the page, regardless of
+  // z-index. Move the real dock into this top layer, retaining all controls,
+  // listeners and active-tab highlight. Reserve its original standalone row.
+  if(state.dock){
+    const placeholder=state.dockPlaceholder=document.createElement('div');
+    placeholder.id='rarityDockPlaceholder';placeholder.setAttribute('aria-hidden','true');
+    state.dockParent.insertBefore(placeholder,state.dock);
+    host.append(state.dock);
+  }
+  host.showModal();
+  if(typeof syncAppViewportLayout==='function')syncAppViewportLayout();
   openTcgZoom(index,false,tile,indices);
   modal.querySelector('.zoom-preview-close-icon')?.focus({preventScroll:true});
 }
@@ -23813,6 +23829,10 @@ function returnFromRaritySetZoom(){
   // Restore the real parent preview before exposing the gallery again. Its
   // original scroll, search, rendered tiles and scope have never been reset.
   state.parent.insertBefore(state.modal,state.next);
+  if(state.dock){
+    state.dockParent.insertBefore(state.dock,state.dockNext);
+    state.dockPlaceholder?.remove();
+  }
   state.modal.style.display='flex';state.modal.style.zIndex='300';
   updateZoomModalContent();
   const originalCard=currentCardsList[currentZoomIndex];
@@ -23826,6 +23846,8 @@ function returnFromRaritySetZoom(){
   }
   if(activeTcgSet){updateCurrentSetProgress();if(activeTcgSetFilter!=='all')state.gallery.refreshParentSet=activeTcgSet;}
   if(state.host.open)state.host.close();
+  if(typeof syncAppViewportLayout==='function')syncAppViewportLayout();
+  if(typeof updateHubActiveTab==='function')updateHubActiveTab();
   state.scroller.scrollTop=state.scroll;
   state.tile?.focus({preventScroll:true});
   requestAnimationFrame(()=>{if(artistBrowserState===state.gallery&&!raritySetZoomState)state.scroller.scrollTop=state.scroll;});
@@ -23835,7 +23857,10 @@ function returnFromRaritySetZoom(){
 // ordinary X, backdrop, Escape and pull-down only return to the rarity list.
 function closeRaritySetZoomForNavigation(){
   if(!raritySetZoomState)return;
-  closeTcgZoom(true);
+  // A dock tap can arrive during the return animation. Finish it once,
+  // restoring both the dock and the original viewer before changing tabs.
+  if(zoomCardMotion.closing){cancelZoomSharedMotion();finishCloseTcgZoom();}
+  else closeTcgZoom(true);
   closeIllustratorBrowser(true);
 }
 function closeIllustratorPreview(){
@@ -30650,6 +30675,24 @@ async function battleStart(){
 #raritySetZoomHost{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;padding:0;border:0;background:transparent;overflow:visible;color:inherit;}
 #raritySetZoomHost::backdrop{background:transparent;}
 #raritySetZoomHost:not([open]){display:none;}
+/* The dock must be inside the same native top layer as the filtered card. */
+#rarityDockPlaceholder{display:none;pointer-events:none;}
+html.is-standalone #rarityDockPlaceholder{display:block;grid-row:2;grid-column:1;min-height:var(--measured-dock-height,78px);}
+html body #raritySetZoomHost > .hub-outer-wrap{
+  visibility:visible!important;position:fixed!important;z-index:1000!important;
+  inset:var(--dock-viewport-bottom,var(--dock-screen-height,100dvh)) 0 auto 0!important;
+  width:100%!important;height:auto!important;margin:0!important;
+  transform:translateY(-100%)!important;-webkit-transform:translateY(-100%)!important;
+}
+html body #raritySetZoomHost > .hub-outer-wrap .hub{visibility:visible!important;pointer-events:auto!important;}
+@media (orientation:landscape) and (min-width:600px){
+  html body #rarityDockPlaceholder{display:block;grid-row:1;grid-column:2;min-height:0;}
+  html body #raritySetZoomHost > .hub-outer-wrap{
+    inset:var(--app-viewport-top,0px) 0 auto auto!important;
+    width:var(--landscape-dock-width)!important;height:var(--app-visible-height,100dvh)!important;
+    transform:none!important;-webkit-transform:none!important;
+  }
+}
 #illustratorBrowser .illustrator-browser-header{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;}
 #illustratorBrowser .illustrator-browser-header small{color:var(--sub);font-size:.68rem;}
 #illustratorBrowser h2{font-size:1.1rem;margin:1px 0;}

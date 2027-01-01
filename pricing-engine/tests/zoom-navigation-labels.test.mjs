@@ -223,7 +223,9 @@ test('rarity cards use the existing full Sets carousel in a second native dialog
  const parent={insertBefore(el,next){assert.equal(next,'next-sibling');el.parentNode=this;}},modal={parentNode:parent,nextSibling:'next-sibling',style:{display:'flex'},querySelector(){return closeButton}},
    host={open:false,append(el){el.parentNode=this},showModal(){this.open=true},close(){this.open=false}},
    scroller={scrollTop:410},closeButton={focus(){}},tile={focus(){this.focused=true}},calls=[];
- const document={getElementById:id=>({raritySetZoomHost:host,tcgZoomModal:modal})[id],querySelector:()=>scroller};
+ const dockParent={insertBefore(el,next){if(el===dock)assert.equal(next,'dock-next');el.parentNode=this;}},
+  dock={parentNode:dockParent,nextSibling:'dock-next'},placeholder={setAttribute(){},remove(){this.removed=true;}};
+ const document={getElementById:id=>({raritySetZoomHost:host,tcgZoomModal:modal})[id],querySelector:selector=>selector==='.hub-outer-wrap'?dock:scroller,createElement:()=>placeholder};
  const ctx=vm.createContext({artistBrowserState:gallery,raritySetZoomState:null,activeTcgSet:null,currentCardsList:oldCards,currentZoomIndex:1,
   zoomBrowseScope:oldScope,openedFromDexModal:true,smartSearchReturn:true,document,
   window:{zoomVariantArtwork:{selectedKeyFor:()=>null}},zoomRarityKeyCard:null,zoomCardMotion:{source:'original',rect:{left:1},cardId:'other-2'},
@@ -234,7 +236,7 @@ test('rarity cards use the existing full Sets carousel in a second native dialog
  for(const name of ['setZoomBrowseScope','getZoomBrowsePosition','getZoomBrowseLength','getZoomBrowseIndex','getZoomBrowseOffsetIndex','isSetCardPreviewContext','openRaritySetZoom','returnFromRaritySetZoom','openIllustratorPreview'])
   vm.runInContext(fn(name),ctx);
  ctx.openIllustratorPreview(rows[1],tile);
- assert.equal(host.open,true);assert.equal(modal.parentNode,host);
+ assert.equal(host.open,true);assert.equal(modal.parentNode,host);assert.equal(dock.parentNode,host);assert.equal(placeholder.id,'rarityDockPlaceholder');
  assert.equal(ctx.currentCardsList,cards);assert.equal(ctx.currentZoomIndex,2);
  assert.equal(ctx.smartSearchReturn,false);assert.equal(ctx.isSetCardPreviewContext(),true);
  assert.deepEqual(calls[1],['open',2,false,tile,[0,2]]);
@@ -244,7 +246,7 @@ test('rarity cards use the existing full Sets carousel in a second native dialog
  // restores the original gallery position and original preview's context.
  ctx.currentZoomIndex=0;scroller.scrollTop=0;
  assert.equal(ctx.returnFromRaritySetZoom(),true);
- assert.equal(host.open,false);assert.equal(modal.parentNode,parent);assert.equal(modal.style.display,'flex');
+ assert.equal(host.open,false);assert.equal(modal.parentNode,parent);assert.equal(modal.style.display,'flex');assert.equal(dock.parentNode,dockParent);assert.equal(placeholder.removed,true);
  assert.equal(ctx.currentCardsList,oldCards);assert.equal(ctx.currentZoomIndex,1);assert.equal(ctx.zoomBrowseScope,oldScope);
  assert.equal(ctx.smartSearchReturn,true);assert.equal(ctx.openedFromDexModal,true);assert.equal(scroller.scrollTop,410);assert.equal(tile.focused,true);
  assert.equal(ctx.artistBrowserState,gallery);assert.equal(gallery.shown,2);assert.equal(ctx.raritySetZoomState,null);
@@ -261,7 +263,7 @@ test('nested rarity preview retains real variant controls, defers filtered paren
  const parent={insertBefore(el){el.parentNode=this}},modal={parentNode:parent,nextSibling:null,style:{},querySelector:()=>null},
   host={open:false,append(el){el.parentNode=this},showModal(){this.open=true},close(){this.open=false}},
   variants={},row=['Rare','★','ink'],trigger={},calls=[];
- const document={getElementById:id=>({raritySetZoomHost:host,tcgZoomModal:modal,tcgZoomVariants:variants,zoomRarityAction:{querySelector:()=>trigger}})[id],querySelector:()=>scroller};
+ const document={getElementById:id=>({raritySetZoomHost:host,tcgZoomModal:modal,tcgZoomVariants:variants,zoomRarityAction:{querySelector:()=>trigger}})[id],querySelector:selector=>selector==='.hub-outer-wrap'?null:scroller};
  const ctx=vm.createContext({artistBrowserState:gallery,raritySetZoomState:null,activeTcgSet:set,activeTcgSetFilter:'not-owned',
   currentCardsList:cards,currentZoomIndex:0,zoomBrowseScope:null,openedFromDexModal:false,smartSearchReturn:false,
   document,window:{zoomVariantArtwork:{selectedKeyFor:()=> 'reverseHolo'}},globalThis:null,
@@ -286,4 +288,12 @@ test('nested rarity preview retains real variant controls, defers filtered paren
  assert.match(fn('renderZoomSetVariants'),/toggleSetCardVariant\(card,option.dataset.variant\);[\s\S]*raritySetZoomState.gallery.refreshParentSet=activeTcgSet/);
  assert.match(fn('openZoomCardSet'),/closeRaritySetZoomForNavigation\(\)/);
  assert.match(fn('openZoomPokemonCards'),/closeRaritySetZoomForNavigation\(\)/);
+});
+
+test('rarity dock lives in the modal top layer, with fixed portrait and right rail landscape layout',()=>{
+ assert.match(source,/#raritySetZoomHost > \.hub-outer-wrap\{[\s\S]*?position:fixed!important;[\s\S]*?translateY\(-100%\)!important/);
+ assert.match(source,/@media \(orientation:landscape\) and \(min-width:600px\)\{[\s\S]*?#raritySetZoomHost > \.hub-outer-wrap\{[\s\S]*?width:var\(--landscape-dock-width\)!important/);
+ assert.match(fn('navigateHub'),/raritySetZoomHost'\)\?\.open\)closeRaritySetZoomForNavigation\(\)/);
+ assert.match(fn('closeRaritySetZoomForNavigation'),/if\(zoomCardMotion.closing\)\{cancelZoomSharedMotion\(\);finishCloseTcgZoom\(\);\}/);
+ assert.match(fn('updateHubActiveTab'),/raritySetZoomHost'\)\?\.open \? 'setsModal'/);
 });
