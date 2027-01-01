@@ -295,5 +295,23 @@ test('rarity dock lives in the modal top layer, with fixed portrait and right ra
  assert.match(source,/@media \(orientation:landscape\) and \(min-width:600px\)\{[\s\S]*?#raritySetZoomHost > \.hub-outer-wrap\{[\s\S]*?width:var\(--landscape-dock-width\)!important/);
  assert.match(fn('navigateHub'),/raritySetZoomHost'\)\?\.open\)closeRaritySetZoomForNavigation\(\)/);
  assert.match(fn('closeRaritySetZoomForNavigation'),/if\(zoomCardMotion.closing\)\{cancelZoomSharedMotion\(\);finishCloseTcgZoom\(\);\}/);
- assert.match(fn('updateHubActiveTab'),/raritySetZoomHost'\)\?\.open \? 'setsModal'/);
+ assert.match(fn('updateHubActiveTab'),/raritySetZoomHost'\)\?\.open[\s\S]*?\? 'setsModal'/);
+});
+
+test('gallery keeps the single actual dock across nested viewing, then restores it on exit',()=>{
+ const body={insertBefore(el,next){el.parentNode=this}},dock={parentNode:body,nextSibling:'sibling'},placeholder={setAttribute(){},remove(){this.removed=true}},
+ gallery={open:true,append(el){el.parentNode=this},id:'illustratorBrowser'},calls=[];
+ const document={querySelector:s=>s==='.hub-outer-wrap'?dock:null,createElement:()=>placeholder};
+ const ctx=vm.createContext({illustratorBrowserDockState:null,document,syncAppViewportLayout(){calls.push('layout')},updateHubActiveTab(){calls.push('tab')}});
+ for(const n of ['mountIllustratorBrowserDock','restoreIllustratorBrowserDock'])vm.runInContext(fn(n),ctx);
+ ctx.mountIllustratorBrowserDock(gallery);
+ assert.equal(dock.parentNode,gallery);assert.equal(placeholder.id,'rarityDockPlaceholder');assert.equal(ctx.illustratorBrowserDockState.dock,dock);
+ ctx.mountIllustratorBrowserDock(gallery);assert.equal(calls.length,2);
+ assert.match(fn('openRaritySetZoom'),/state.dockParent.id!=='illustratorBrowser'/);
+ assert.match(fn('returnFromRaritySetZoom'),/state.dockParent.insertBefore\(state.dock,state.dockNext\)/);
+ ctx.restoreIllustratorBrowserDock();assert.equal(dock.parentNode,body);assert.equal(placeholder.removed,true);assert.equal(ctx.illustratorBrowserDockState,null);
+ for(const n of ['openIllustratorBrowser','openZoomRarityBrowser'])assert.match(fn(n),/mountIllustratorBrowserDock\(modal\)/);
+ assert.match(fn('finishIllustratorBrowserClose'),/restoreIllustratorBrowserDock\(\)/);
+ assert.match(source,/#illustratorBrowserPanel\{[\s\S]*?max-height:100%/);
+ assert.match(fn('navigateHub'),/illustratorBrowser'\)\?\.open\)closeIllustratorBrowser\(true\)/);
 });

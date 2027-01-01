@@ -41,7 +41,10 @@ test('card viewer contracts to the search tile and never reveals its staging set
  assert.match(underlay,/classList.toggle\('is-card-underlay',active\)/);
  assert.match(underlay,/panel.inert=active/);
  assert.match(html,/#smartSearchOverlay.is-card-underlay\{z-index:299\}/);
- assert.match(html,/body.smart-search-preview-active #setsModal,\s*body.smart-search-preview-active \.hub-outer-wrap\{visibility:hidden!important;pointer-events:none!important\}/);
+ assert.match(html,/body.smart-search-preview-active #setsModal\{visibility:hidden!important;pointer-events:none!important\}/);
+ assert.doesNotMatch(html,/body.smart-search-preview-active \.hub-outer-wrap\{visibility:hidden/);
+ assert.match(html,/#smartSearchOverlay\{[^}]*z-index:900/);
+ assert.match(html,/#smartSearchOverlay\{[^}]*height:var\(--app-content-height/);
  assert.match(html,/<option value="rarity">Rarity \/ Full Art<\/option>/);
  const c={smartSearchReturn:true,smartSearchPreviewState:null,currentZoomIndex:0,document:{getElementById:()=>null},smartSearchReturnPosition:{key:'original'},smartSearchCardNodes:new Map([['original',{querySelector:()=>({id:'search-thumb'})}]]),zoomMotionRect:thumb=>thumb,zoomCardMotion:{rect:null}};
  vm.createContext(c);vm.runInContext(target,c);

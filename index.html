@@ -5256,13 +5256,13 @@ body.has-active #wheelWrap {
 }
 </style>
 <style id="smartSearchStyles">
-#smartSearchOverlay{position:fixed;inset:0;z-index:10000;background:rgba(4,9,20,.88);display:flex;align-items:center;justify-content:center;padding:12px;color:#f2f6ff}
+#smartSearchOverlay{position:fixed;inset:var(--app-viewport-top,0px) 0 auto 0;height:var(--app-content-height,100dvh);z-index:900;background:rgba(4,9,20,.88);display:flex;align-items:center;justify-content:center;padding:12px;color:#f2f6ff;box-sizing:border-box}
+@media(orientation:landscape) and (min-width:600px){#smartSearchOverlay{right:var(--landscape-dock-width);}}
 /* The originating search grid stays painted beneath the full card preview.
    The set is opened only to supply its prices, versions and carousel data. */
 #smartSearchOverlay.is-card-underlay{z-index:299}
-body.smart-search-preview-active #setsModal,
-body.smart-search-preview-active .hub-outer-wrap{visibility:hidden!important;pointer-events:none!important}
-.smart-search-panel{background:#101a32;border:1px solid #465574;border-radius:24px;width:min(680px,100%);height:min(92dvh,850px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 16px 60px #0008}
+body.smart-search-preview-active #setsModal{visibility:hidden!important;pointer-events:none!important}
+.smart-search-panel{background:#101a32;border:1px solid #465574;border-radius:24px;width:min(680px,100%);height:min(92dvh,850px);max-height:100%;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 16px 60px #0008}
 .smart-search-header{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 12px;gap:12px}.smart-search-header strong{display:block;font-size:19px}.smart-search-header small{display:block;color:#a9b7d0;margin-top:5px}.smart-search-header button{border:0;background:#30405b;color:white;border-radius:50%;width:38px;height:38px;font-size:26px;flex-shrink:0}
 .smart-search-filters{display:flex;gap:8px;padding:0 18px 12px}.smart-search-filters button{border:1px solid #566582;border-radius:20px;background:transparent;color:#e2e8f0;padding:8px 15px;font-weight:700}.smart-search-filters button.active{background:#247e67;border-color:#36b58b;color:white}
 #smartSearchStatus{color:#9facc5;font-size:12px;padding:0 18px 12px}#smartSearchResults{overflow:auto;overscroll-behavior:contain;padding:0 12px 18px;flex:1}
@@ -5926,6 +5926,7 @@ body:has(#smartSearchOverlay)  #appMusicControls{visibility:hidden;pointer-event
 </div>
 
 <dialog id="illustratorBrowser" aria-labelledby="illustratorBrowserTitle" onclose="if(!this.open)finishIllustratorBrowserClose()" oncancel="if(artistBrowserState?.previewRows){event.preventDefault();closeIllustratorPreview()}" onkeydown="handleIllustratorPreviewKey(event)">
+  <div id="illustratorBrowserPanel">
   <div id="illustratorPullHandle" aria-hidden="true" title="Pull down to close"></div>
   <div class="illustrator-browser-header"><div><small id="illustratorBrowserSubtitle">Illustrator collection · All sets</small><h2 id="illustratorBrowserTitle"></h2></div><button type="button" id="illustratorBrowserClose" aria-label="Close illustrator collection" onclick="closeIllustratorBrowser()">✕</button></div>
   <div id="illustratorBrowserBody">
@@ -5954,6 +5955,7 @@ body:has(#smartSearchOverlay)  #appMusicControls{visibility:hidden;pointer-event
   </section>
   </div>
   <div id="illustratorBrowserError" role="status"></div>
+  </div><!-- illustratorBrowserPanel -->
 </dialog>
 <dialog id="raritySetZoomHost" aria-labelledby="tcgZoomTitle" oncancel="event.preventDefault();closeTcgZoom()"></dialog>
 <div class="dex-cards-modal" id="dexCardsModal" onclick="closeDexCardsModal()">
@@ -21187,7 +21189,8 @@ function resetDexScrollToTop() {
 // v121: follow visible views, including card previews and non-dock shortcuts.
 function updateHubActiveTab() {
   const visible = id => document.getElementById(id)?.style.display === 'flex';
-  const activeId = document.getElementById('raritySetZoomHost')?.open ? 'setsModal' :
+  const activeId = document.getElementById('raritySetZoomHost')?.open ||
+    (document.getElementById('illustratorBrowser')?.open && typeof artistBrowserState!=='undefined' && artistBrowserState?.mode==='rarity') ? 'setsModal' :
     visible('tcgZoomModal') && openedFromDexModal ? 'dexModal' :
     visible('dexCardsModal') ? 'dexModal' :
     ['setsModal', 'dexModal', 'accountModal', 'infoModal', 'battleModal'].find(visible) || null;
@@ -21315,6 +21318,15 @@ function navigateHub(id) {
   document.activeElement?.blur();
   // A dock selection is explicit navigation, not a return to the nested rarity list.
   if(document.getElementById('raritySetZoomHost')?.open)closeRaritySetZoomForNavigation();
+  else if(document.getElementById('illustratorBrowser')?.open)closeIllustratorBrowser(true);
+  const leftSmartSearch=!!document.getElementById('smartSearchOverlay');
+  if(leftSmartSearch){
+    if(document.getElementById('tcgZoomModal')?.style.display==='flex'){
+      if(zoomCardMotion.closing){cancelZoomSharedMotion();finishCloseTcgZoom();}
+      else closeTcgZoom(true);
+    }
+    smartSearchClose();
+  }
   const order = [...document.querySelectorAll('.hub [data-hub-modal]')].map(button => button.dataset.hubModal);
   const previousId = order.find(name => document.getElementById(name)?.style.display === 'flex');
   const previous = previousId && document.getElementById(previousId), incoming = document.getElementById(id);
@@ -21327,9 +21339,9 @@ function navigateHub(id) {
   const nestedDex = document.getElementById('dexCardsModal')?.style.display === 'flex';
   const fromWheel = !zoomOpen && !Array.from(document.querySelectorAll('.modal, .dex-cards-modal'))
     .some(panel => panel.style.display === 'flex');
-  const isAlreadyOpen = document.getElementById(id)?.style.display === 'flex' ||
+  const isAlreadyOpen = !leftSmartSearch && (document.getElementById(id)?.style.display === 'flex' ||
     (id === 'dexModal' && (document.getElementById('dexCardsModal')?.style.display === 'flex' ||
-      (zoomOpen && openedFromDexModal)));
+      (zoomOpen && openedFromDexModal))));
   // Closing a Dex preview normally returns to its card grid. Dock navigation
   // chooses another destination, so do not reopen that grid during cleanup.
   openedFromDexModal = false;
@@ -21340,7 +21352,7 @@ function navigateHub(id) {
     return;
   }
   const direction = Math.sign(order.indexOf(id) - order.indexOf(previousId));
-  const slide = previous && previousId !== id && direction && !zoomOpen && !nestedDex && !dockPageReduceMotion.matches &&
+  const slide = !leftSmartSearch && previous && previousId !== id && direction && !zoomOpen && !nestedDex && !dockPageReduceMotion.matches &&
     typeof getHubModalPanel(previous)?.animate === 'function' && typeof getHubModalPanel(incoming)?.animate === 'function';
   const wasInert = !!previous?.inert;
   openModal(id, true, slide ? previous : null);
@@ -23395,6 +23407,7 @@ let publishedIllustratorIndex=null, publishedIllustratorRequest=null;
 let zoomIllustratorCard=null, zoomIllustratorRecord=null, artistBrowserState=null;
 // Temporary Sets-viewer scope while a rarity gallery stays open below it.
 let raritySetZoomState=null;
+let illustratorBrowserDockState=null;
 function illustratorNumber(value){
   return String(value??'').trim().replace(/^#+/,'').split('/')[0].toLowerCase().replace(/^([a-z]*)0+(?=\d)/,'$1');
 }
@@ -23585,8 +23598,28 @@ function renderZoomIllustratorExamples(card,record,index){
 function dismissRarityGalleryPicker(){
   if(openSetCardVariantSelector?.closest('#illustratorBrowser'))closeSetCardVariantSelector();
 }
+function mountIllustratorBrowserDock(modal){
+  if(illustratorBrowserDockState)return;
+  const dock=document.querySelector('.hub-outer-wrap');
+  if(!modal?.open||!dock?.parentNode)return;
+  const state=illustratorBrowserDockState={dock,parent:dock.parentNode,next:dock.nextSibling,placeholder:document.createElement('div')};
+  state.placeholder.id='rarityDockPlaceholder';
+  state.placeholder.setAttribute('aria-hidden','true');
+  state.parent.insertBefore(state.placeholder,dock);
+  modal.append(dock);
+  if(typeof syncAppViewportLayout==='function')syncAppViewportLayout();
+  if(typeof updateHubActiveTab==='function')updateHubActiveTab();
+}
+function restoreIllustratorBrowserDock(){
+  const state=illustratorBrowserDockState;if(!state)return;
+  illustratorBrowserDockState=null;
+  state.parent.insertBefore(state.dock,state.next);
+  state.placeholder.remove();
+  if(typeof syncAppViewportLayout==='function')syncAppViewportLayout();
+}
 function finishIllustratorBrowserClose(){
   const state=artistBrowserState;
+  if(typeof restoreIllustratorBrowserDock==='function')restoreIllustratorBrowserDock();
   dismissRarityGalleryPicker();
   artistBrowserState=null;
   if(state?.refreshParentSet&&activeTcgSet===state.refreshParentSet)renderCurrentSetCards();
@@ -23599,6 +23632,7 @@ function closeIllustratorBrowser(force=false){
   document.getElementById('illustratorPreviewArt')?.replaceChildren();
   finishIllustratorBrowserClose();
   if(modal?.open)modal.close();
+  if(typeof updateHubActiveTab==='function')updateHubActiveTab();
 }
 // Match the other pull-down sheets without intercepting gallery scrolling or
 // horizontal swipes on the full-size artwork. The handle works at any scroll.
@@ -23665,7 +23699,7 @@ function closeIllustratorBrowser(force=false){
     suppressClickUntil=0;
     gesture=null;
     if(!dialog.open||event.touches.length!==1||!atTop()||
-       event.target.closest('#illustratorPullHandle,#illustratorBrowserClose,#illustratorPreviewBack,#illustratorPreviewGoToSet,#illustratorPreviewPrevious,#illustratorPreviewNext,.tcg-collection-dots,.tcg-variant-selector,input,select,textarea,a,[contenteditable]'))return;
+       event.target.closest('.hub-outer-wrap,#illustratorPullHandle,#illustratorBrowserClose,#illustratorPreviewBack,#illustratorPreviewGoToSet,#illustratorPreviewPrevious,#illustratorPreviewNext,.tcg-collection-dots,.tcg-variant-selector,input,select,textarea,a,[contenteditable]'))return;
     const touch=event.touches[0];
     gesture={id:touch.identifier,x:touch.clientX,y:touch.clientY,dragging:false,preview:pane.hidden};
   },{passive:true});
@@ -23706,6 +23740,7 @@ function closeIllustratorBrowser(force=false){
   },{passive:true});
   dialog.addEventListener('touchcancel',cancel,{passive:true});
   dialog.addEventListener('click',event=>{
+    if(event.target.closest('.hub-outer-wrap'))return;
     if(closingTimer!==null||dialog.dataset?.previewClosing||Date.now()<suppressClickUntil){
       event.preventDefault();event.stopImmediatePropagation();
       suppressClickUntil=0;
@@ -23810,9 +23845,11 @@ function openRaritySetZoom(gallery,entry,tile){
   // z-index. Move the real dock into this top layer, retaining all controls,
   // listeners and active-tab highlight. Reserve its original standalone row.
   if(state.dock){
-    const placeholder=state.dockPlaceholder=document.createElement('div');
-    placeholder.id='rarityDockPlaceholder';placeholder.setAttribute('aria-hidden','true');
-    state.dockParent.insertBefore(placeholder,state.dock);
+    if(state.dockParent.id!=='illustratorBrowser'){
+      const placeholder=state.dockPlaceholder=document.createElement('div');
+      placeholder.id='rarityDockPlaceholder';placeholder.setAttribute('aria-hidden','true');
+      state.dockParent.insertBefore(placeholder,state.dock);
+    }
     host.append(state.dock);
   }
   host.showModal();
@@ -23940,7 +23977,7 @@ function moveIllustratorPreview(direction){
   state.previewIndex=next;renderIllustratorPreview();
 }
 function handleIllustratorPreviewKey(event){
-  if(!artistBrowserState?.previewRows)return;
+  if(event.target?.closest?.('.hub-outer-wrap')||!artistBrowserState?.previewRows)return;
   if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
     event.preventDefault();event.stopPropagation();moveIllustratorPreview(event.key==='ArrowLeft'?-1:1);
   }
@@ -24070,7 +24107,9 @@ async function openIllustratorBrowser(event){
   preview.hidden=true;preview.inert=false;pane.hidden=false;pane.inert=false;pane.removeAttribute('aria-hidden');
   delete modal.dataset.previewClosing;modal.style.removeProperty('--illustrator-preview-pull-y');
   document.getElementById('illustratorBrowserClose').setAttribute('aria-label','Close illustrator collection');
-  if(!modal.open)modal.showModal();renderIllustratorBrowser(true);
+  if(!modal.open)modal.showModal();
+  if(typeof mountIllustratorBrowserDock==='function')mountIllustratorBrowserDock(modal);
+  renderIllustratorBrowser(true);
 }
 // Browse the same verified rarities used by the key, limited to the
 // actual English binder checklist rather than a search of the whole catalogue.
@@ -24106,7 +24145,9 @@ async function openZoomRarityBrowser(card,row){
   preview.hidden=true;preview.inert=false;pane.hidden=false;pane.inert=false;pane.removeAttribute('aria-hidden');
   delete modal.dataset.previewClosing;modal.style.removeProperty('--illustrator-preview-pull-y');
   document.getElementById('illustratorBrowserClose').setAttribute('aria-label','Close rarity collection');
-  if(!modal.open)modal.showModal();renderIllustratorBrowser(true);
+  if(!modal.open)modal.showModal();
+  if(typeof mountIllustratorBrowserDock==='function')mountIllustratorBrowserDock(modal);
+  renderIllustratorBrowser(true);
   try{
     if(!publishedRarityIndex)await loadPublishedCardRarities();
     const cards=await fetchCardsForSet(set.id);
@@ -30665,12 +30706,17 @@ async function battleStart(){
 #tcgIllustratorSource{font-size:.65rem;color:var(--sub);}
 #tcgIllustratorBrowse,#illustratorBrowserMore {border:1px solid #596078;border-radius:7px;background:#252c40;color:#e2e8f0;padding:6px 10px;font:700 .72rem/1.2 system-ui,sans-serif;cursor:pointer;}
 #tcgIllustratorBrowse{max-inline-size:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;padding-inline:clamp(4px,2cqi,10px);}
-#illustratorBrowser{position:fixed;inset:0;margin:auto;width:min(94vw,900px);height:min(88dvh,780px);max-height:calc(100dvh - 24px);max-width:calc(100vw - 20px);padding:12px;border:1px solid #465675;border-radius:22px;background:#121b2d;color:#f1f4fc;box-sizing:border-box;overflow:hidden;}
-#illustratorBrowser[open]{display:flex;flex-direction:column;gap:8px;padding-top:22px;transform:translateY(var(--illustrator-pull-y,0px));transition:transform 180ms ease-out;}
-#illustratorBrowser.illustrator-pulling{transition:none;}
+#illustratorBrowser{position:fixed;inset:0;margin:0;width:100%;height:100%;max-height:none;max-width:none;padding:0;border:0;background:transparent;color:#f1f4fc;box-sizing:border-box;overflow:visible;}
+#illustratorBrowser[open]{display:flex;align-items:center;justify-content:center;
+  padding:calc(var(--app-viewport-top,0px) + 12px) 10px calc(var(--measured-dock-height,78px) + 12px);}
+#illustratorBrowserPanel{position:relative;width:min(94vw,900px);height:min(88dvh,780px);max-height:100%;max-width:100%;min-height:0;flex:none;display:flex;flex-direction:column;gap:8px;padding:22px 12px 12px;border:1px solid #465675;border-radius:22px;background:#121b2d;box-sizing:border-box;overflow:hidden;transform:translateY(var(--illustrator-pull-y,0px));transition:transform 180ms ease-out;}
+#illustratorBrowser.illustrator-pulling #illustratorBrowserPanel{transition:none;}
+@media(orientation:landscape) and (min-width:600px){
+ #illustratorBrowser[open]{padding:calc(var(--app-viewport-top,0px) + 12px) calc(var(--landscape-dock-width) + 10px) 12px 10px;}
+}
 #illustratorPullHandle{position:absolute;top:0;left:50%;transform:translateX(-50%);width:112px;height:21px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;z-index:2;}
 #illustratorPullHandle::before{content:"";width:40px;height:4px;border-radius:99px;background:rgba(148,163,184,.35);pointer-events:none;}
-@media(prefers-reduced-motion:reduce){#illustratorBrowser[open]{transition:none;}}
+@media(prefers-reduced-motion:reduce){#illustratorBrowserPanel{transition:none;}}
 #illustratorBrowser::backdrop{background:rgba(5,10,19,.75);backdrop-filter:blur(5px);}
 #raritySetZoomHost{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;padding:0;border:0;background:transparent;overflow:visible;color:inherit;}
 #raritySetZoomHost::backdrop{background:transparent;}
@@ -30678,16 +30724,16 @@ async function battleStart(){
 /* The dock must be inside the same native top layer as the filtered card. */
 #rarityDockPlaceholder{display:none;pointer-events:none;}
 html.is-standalone #rarityDockPlaceholder{display:block;grid-row:2;grid-column:1;min-height:var(--measured-dock-height,78px);}
-html body #raritySetZoomHost > .hub-outer-wrap{
+html body #illustratorBrowser > .hub-outer-wrap,html body #raritySetZoomHost > .hub-outer-wrap{
   visibility:visible!important;position:fixed!important;z-index:1000!important;
   inset:var(--dock-viewport-bottom,var(--dock-screen-height,100dvh)) 0 auto 0!important;
   width:100%!important;height:auto!important;margin:0!important;
   transform:translateY(-100%)!important;-webkit-transform:translateY(-100%)!important;
 }
-html body #raritySetZoomHost > .hub-outer-wrap .hub{visibility:visible!important;pointer-events:auto!important;}
+html body #illustratorBrowser > .hub-outer-wrap .hub,html body #raritySetZoomHost > .hub-outer-wrap .hub{visibility:visible!important;pointer-events:auto!important;}
 @media (orientation:landscape) and (min-width:600px){
   html body #rarityDockPlaceholder{display:block;grid-row:1;grid-column:2;min-height:0;}
-  html body #raritySetZoomHost > .hub-outer-wrap{
+  html body #illustratorBrowser > .hub-outer-wrap,html body #raritySetZoomHost > .hub-outer-wrap{
     inset:var(--app-viewport-top,0px) 0 auto auto!important;
     width:var(--landscape-dock-width)!important;height:var(--app-visible-height,100dvh)!important;
     transform:none!important;-webkit-transform:none!important;
