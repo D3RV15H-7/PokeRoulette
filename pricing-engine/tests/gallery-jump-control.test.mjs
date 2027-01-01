@@ -19,7 +19,7 @@ function fixture(reduce=false){
 test('rarity and illustrator gallery use one shared floating Sets-style control, outside scroller',()=>{
   assert.match(source,/<button type="button" id="illustratorBrowserJump" class="tcg-set-back-top"[^>]*hidden>/);
   assert.equal((source.match(/id="illustratorBrowserJump"/g)||[]).length,1);
-  assert.match(source,/#illustratorBrowser #illustratorBrowserJump\{[\s\S]*?bottom:var\(--illustrator-dock-clearance,12px\)/);
+  assert.match(source,/#illustratorBrowser #illustratorBrowserJump\{[\s\S]*?bottom:calc\(var\(--app-visible-height,100dvh\) - var\(--app-content-height,[^;]+ \+ 10px\)/);
   assert.match(source,/#illustratorPreviewNext,#illustratorBrowserJump,\.tcg-collection-dots/);
   assert.match(source,/function openZoomRarityBrowser\(card,row\)[\s\S]*?getElementById\('illustratorBrowser'\)/);
   assert.match(source,/function openIllustratorBrowser\(event\)[\s\S]*?getElementById\('illustratorBrowser'\)/);

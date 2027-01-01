@@ -30869,7 +30869,10 @@ html body #illustratorBrowser > .hub-outer-wrap .hub,html body #raritySetZoomHos
 /* Native rarity/illustrator dialog: the shortcut floats above the dock, not inside the scroller. */
 #illustratorBrowser #illustratorBrowserJump{
   left:max(16px,calc(50% - 216px),env(safe-area-inset-left,0px));right:auto;
-  bottom:var(--illustrator-dock-clearance,12px);z-index:3;
+  /* Match the Dex jump shortcut: 10px above the actual floating dock.
+     The gallery's larger scroll padding is for cards, not button placement. */
+  bottom:calc(var(--app-visible-height,100dvh) - var(--app-content-height,calc(var(--app-visible-height,100dvh) - var(--measured-dock-height,78px))) + 10px);
+  z-index:3;
 }
 @media(orientation:landscape) and (min-width:600px){
   #illustratorBrowser #illustratorBrowserJump{left:auto!important;right:14px!important;bottom:14px!important;}
