@@ -1,0 +1,38 @@
+[
+  {
+    "code": "M23",
+    "setId": "mcd23",
+    "card": "Sprigatito",
+    "number": "001/015",
+    "source": "https://tcgplayer-cdn.tcgplayer.com/product/516512_in_1000x1000.jpg",
+    "sourceDimensions": [
+      720,
+      1000
+    ],
+    "crop": [
+      64,
+      931,
+      112,
+      961
+    ],
+    "asset": "assets/set-symbols/printed-m23-en.png"
+  },
+  {
+    "code": "M24",
+    "setId": "mcd24",
+    "card": "Charizard",
+    "number": "001/015",
+    "source": "https://tcgplayer-cdn.tcgplayer.com/product/614370_in_1000x1000.jpg",
+    "sourceDimensions": [
+      711,
+      1000
+    ],
+    "crop": [
+      50,
+      939,
+      97,
+      967
+    ],
+    "asset": "assets/set-symbols/printed-m24-en.png"
+  }
+]

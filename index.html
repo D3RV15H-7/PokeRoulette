@@ -18389,7 +18389,7 @@ function createTcgSeriesSection(group, index) {
   heading.className = 'tcg-series-heading';
   heading.id = `tcgSeriesHeading${index}`;
   heading.innerHTML = '<span class="tcg-series-title"></span><span class="tcg-series-count"></span><span class="tcg-series-owned-count">0</span><svg class="tcg-series-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-  heading.querySelector('.tcg-series-title').textContent = `${group.name} Series`;
+  heading.querySelector('.tcg-series-title').textContent = group.name==='McDonalds'?"McDonald's Series":`${group.name} Series`;
   heading.querySelector('.tcg-series-count').textContent = `${group.sets.length} ${group.sets.length === 1 ? 'set' : 'sets'}`;
   const list = document.createElement('div');
   list.className = 'tcg-series-sets';
@@ -18483,7 +18483,7 @@ function buildSavedSetProgressIndex() {
 function savedSetCardCount(set, index) {
   if (!set || !index) return 0;
   const clean = name => String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-  const names = [set.name, resolveSetName(set), getMcDonaldsSetInfo(set.id)?.name];
+  const names = [set.name, set._sourceDisplayName, resolveSetName(set), getMcDonaldsSetInfo(set.id)?.name].filter(Boolean);
   const owned = new Set();
   const bw = typeof isBwPromoSetId === 'function' && isBwPromoSetId(set.id);
   const remember = number => {
@@ -18608,12 +18608,14 @@ function getSetCompletionBadgeCode(set) {
 // Local user-supplied expansion-symbol collection (all-symbols.pdf).
 // Keep names independent from release codes and the existing card catalogue.
 const LOCAL_SET_SYMBOL_FILES = {"deltareign":"delta-reign.png","30thcelebration":"30th-celebration.png","30thcelebrationclassiccollection":"30th-celebration-classic-collection.png","pitchblack":"pitch-black.png","chaosrising":"chaos-rising.png","perfectorder":"perfect-order.png","ascendedheroes":"ascended-heroes.png","phantasmalflames":"phantasmal-flames.png","megaevolution":"mega-evolution.png","whiteflare":"white-flare.png","blackbolt":"black-bolt.png","destinedrivals":"destined-rivals.png","journeytogether":"journey-together.png","prismaticevolutions":"prismatic-evolutions.png","mcdonaldscollection2024":"mcdonald-s-collection-2024.png","surgingsparks":"surging-sparks.png","stellarcrown":"stellar-crown.png","shroudedfable":"shrouded-fable.png","twilightmasquerade":"twilight-masquerade.png","temporalforces":"temporal-forces.png","paldeanfates":"paldean-fates.png","pokemontradingcardgameclassicblastoise":"pokemon-trading-card-game-classic-blastoise.png","pokemontradingcardgameclassiccharizard":"pokemon-trading-card-game-classic-charizard.png","pokemontradingcardgameclassicvenusaur":"pokemon-trading-card-game-classic-venusaur.png","paradoxrift":"paradox-rift.png","151":"151.png","obsidianflames":"obsidian-flames.png","mcdonaldscollection2023":"mcdonald-s-collection-2023.png","paldeaevolved":"paldea-evolved.png","scarletviolet":"scarlet-violet.png","scarletvioletenergies":"scarlet-violet-energies.png","crownzenith":"crown-zenith.png","crownzenithgalariangallery":"crown-zenith-galarian-gallery.png","scarletvioletblackstarpromos":"scarlet-violet-black-star-promos.png","silvertempest":"silver-tempest.png","silvertempesttrainergallery":"silver-tempest-trainer-gallery.png","lostorigin":"lost-origin.png","lostorigintrainergallery":"lost-origin-trainer-gallery.png","mcdonaldscollection2022":"mcdonald-s-collection-2022.png","pokemongo":"pokemon-go.png","astralradiance":"astral-radiance.png","astralradiancetrainergallery":"astral-radiance-trainer-gallery.png","brilliantstars":"brilliant-stars.png","brilliantstarstrainergallery":"brilliant-stars-trainer-gallery.png","fusionstrike":"fusion-strike.png","celebrations":"celebrations.png","celebrationsclassiccollection":"celebrations-classic-collection.png","evolvingskies":"evolving-skies.png","chillingreign":"chilling-reign.png","battlestyles":"battle-styles.png","shiningfates":"shining-fates.png","shiningfatesshinyvault":"shining-fates-shiny-vault.png","mcdonaldscollection2021":"mcdonald-s-collection-2021.png","vividvoltage":"vivid-voltage.png","championspath":"champion-s-path.png","pokemonfutsalcollection":"pokemon-futsal-collection.png","darknessablaze":"darkness-ablaze.png","rebelclash":"rebel-clash.png","swordshield":"sword-shield.png","swshblackstarpromos":"swsh-black-star-promos.png","cosmiceclipse":"cosmic-eclipse.png","mcdonaldscollection2019":"mcdonald-s-collection-2019.png","hiddenfates":"hidden-fates.png","hiddenfatesshinyvault":"hidden-fates-shiny-vault.png","unifiedminds":"unified-minds.png","unbrokenbonds":"unbroken-bonds.png","detectivepikachu":"detective-pikachu.png","teamup":"team-up.png","lostthunder":"lost-thunder.png","mcdonaldscollection2018":"mcdonald-s-collection-2018.png","dragonmajesty":"dragon-majesty.png","celestialstorm":"celestial-storm.png","forbiddenlight":"forbidden-light.png","ultraprism":"ultra-prism.png","mcdonaldscollection2017":"mcdonald-s-collection-2017.png","crimsoninvasion":"crimson-invasion.png","shininglegends":"shining-legends.png","burningshadows":"burning-shadows.png","guardiansrising":"guardians-rising.png","sunmoontrainerkitlycanroc":"sun-moon-trainer-kit-lycanroc.png","sunmoontrainerkitalolanraichu":"sun-moon-trainer-kit-alolan-raichu.png","sunmoon":"sun-moon.png","smblackstarpromos":"sm-black-star-promos.png","evolutions":"evolutions.png","mcdonaldscollection2016":"mcdonald-s-collection-2016.png","steamsiege":"steam-siege.png","fatescollide":"fates-collide.png","xytrainerkitpikachulibre":"xy-trainer-kit-pikachu-libre.png","xytrainerkitsuicune":"xy-trainer-kit-suicune.png","generations":"generations.png","breakpoint":"breakpoint.png","mcdonaldscollection2015":"mcdonald-s-collection-2015.png","breakthrough":"breakthrough.png","ancientorigins":"ancient-origins.png","roaringskies":"roaring-skies.png","xytrainerkitlatias":"xy-trainer-kit-latias.png","xytrainerkitlatios":"xy-trainer-kit-latios.png","doublecrisis":"double-crisis.png","primalclash":"primal-clash.png","xytrainerkitbisharp":"xy-trainer-kit-bisharp.png","xytrainerkitwigglytuff":"xy-trainer-kit-wigglytuff.png","phantomforces":"phantom-forces.png","furiousfists":"furious-fists.png","mcdonaldscollection2014":"mcdonald-s-collection-2014.png","flashfire":"flashfire.png","xytrainerkitsylveon":"xy-trainer-kit-sylveon.png","xytrainerkitnoivern":"xy-trainer-kit-noivern.png","xy":"xy.png","kalosstarterset":"kalos-starter-set.png","legendarytreasures":"legendary-treasures.png","xyblackstarpromos":"xy-black-star-promos.png","plasmablast":"plasma-blast.png","plasmafreeze":"plasma-freeze.png","plasmastorm":"plasma-storm.png","boundariescrossed":"boundaries-crossed.png","dragonvault":"dragon-vault.png","dragonsexalted":"dragons-exalted.png","mcdonaldscollection2012":"mcdonald-s-collection-2012.png","darkexplorers":"dark-explorers.png","nextdestinies":"next-destinies.png","noblevictories":"noble-victories.png","blackwhitetrainerkitexcadrill":"black-white-trainer-kit-excadrill.png","blackwhitetrainerkitzoroark":"black-white-trainer-kit-zoroark.png","emergingpowers":"emerging-powers.png","mcdonaldscollection2011":"mcdonald-s-collection-2011.png","blackwhite":"black-white.png","bwblackstarpromos":"bw-black-star-promos.png","calloflegends":"call-of-legends.png","hstriumphant":"hs-triumphant.png","hsundaunted":"hs-undaunted.png","hsunleashed":"hs-unleashed.png","hstrainerkitgyarados":"hs-trainer-kit-gyarados.png","hstrainerkitraichu":"hs-trainer-kit-raichu.png","heartgoldsoulsilver":"heartgold-soulsilver.png","hgssblackstarpromos":"hgss-black-star-promos.png","pokemonrumble":"pokemon-rumble.png","arceus":"arceus.png","supremevictors":"supreme-victors.png","risingrivals":"rising-rivals.png","popseries9":"pop-series-9.png","platinum":"platinum.png","stormfront":"stormfront.png","popseries8":"pop-series-8.png","legendsawakened":"legends-awakened.png","majesticdawn":"majestic-dawn.png","popseries7":"pop-series-7.png","greatencounters":"great-encounters.png","secretwonders":"secret-wonders.png","diamondpearltrainerkitmanaphy":"diamond-pearl-trainer-kit-manaphy.png","diamondpearltrainerkitlucario":"diamond-pearl-trainer-kit-lucario.png","popseries6":"pop-series-6.png","mysterioustreasures":"mysterious-treasures.png","diamondpearl":"diamond-pearl.png","dpblackstarpromos":"dp-black-star-promos.png","popseries5":"pop-series-5.png","powerkeepers":"power-keepers.png","dragonfrontiers":"dragon-frontiers.png","crystalguardians":"crystal-guardians.png","popseries4":"pop-series-4.png","holonphantoms":"holon-phantoms.png","popseries3":"pop-series-3.png","extrainerkit2plusle":"ex-trainer-kit-2-plusle.png","extrainerkit2minun":"ex-trainer-kit-2-minun.png","legendmaker":"legend-maker.png","deltaspecies":"delta-species.png","unseenforces":"unseen-forces.png","popseries2":"pop-series-2.png","emerald":"emerald.png","deoxys":"deoxys.png","teamrocketreturns":"team-rocket-returns.png","fireredleafgreen":"firered-leafgreen.png","popseries1":"pop-series-1.png","hiddenlegends":"hidden-legends.png","extrainerkitlatias":"ex-trainer-kit-latias.png","extrainerkitlatios":"ex-trainer-kit-latios.png","teammagmavsteamaqua":"team-magma-vs-team-aqua.png","dragon":"dragon.png","nintendoblackstarpromos":"nintendo-black-star-promos.png","sandstorm":"sandstorm.png","rubysapphire":"ruby-sapphire.png","skyridge":"skyridge.png","aquapolis":"aquapolis.png","bestofgame":"best-of-game.png","expeditionbaseset":"expedition-base-set.png","legendarycollection":"legendary-collection.png","neodestiny":"neo-destiny.png","neorevelation":"neo-revelation.png","southernislands":"southern-islands.png","neodiscovery":"neo-discovery.png","neogenesis":"neo-genesis.png","gymchallenge":"gym-challenge.png","gymheroes":"gym-heroes.png","teamrocket":"team-rocket.png","baseset2":"base-set-2.png","fossil":"fossil.png","wizardsblackstarpromos":"wizards-black-star-promos.png","jungle":"jungle.png","base":"base.png"};
-const LOCAL_SET_SYMBOL_ALIASES = {"scarletviolet151":"151","pokemon151":"151","megaevolutions":"megaevolution","megas":"megaevolution","blackwhite":"blackwhite","exrubyandsapphire":"rubysapphire","exsandstorm":"sandstorm","exdragon":"dragon","exteamagmavsteamaqua":"teammagmavsteamaqua","exteammagmavsteamaqua":"teammagmavsteamaqua","exhiddenlegends":"hiddenlegends","exfireredleafgreen":"fireredleafgreen","exteamrocketreturns":"teamrocketreturns","exdeoxys":"deoxys","exemerald":"emerald","exunseenforces":"unseenforces","exdeltaspecies":"deltaspecies","exlegendmaker":"legendmaker","exholonphantoms":"holonphantoms","excrystalguardians":"crystalguardians","exdragonfrontiers":"dragonfrontiers","expowerkeepers":"powerkeepers","base set":"base","base set 2":"baseset2","classiccollection":"celebrationsclassiccollection","30thcelebrationclassic":"30thcelebrationclassiccollection","mcdonaldscollection2024":"mcdonaldscollection2024","triumphant":"hstriumphant","undaunted":"hsundaunted","unleashed":"hsunleashed","pokemonfutsal2020":"pokemonfutsalcollection"};
-const LOCAL_SET_SYMBOL_IDS = {"xy1":"xy.png","mep":"mep-en.png","mee":"mee-en.png","me01":"mega-evolution.png","me02":"phantasmal-flames.png","me02.5":"ascended-heroes.png","me03":"perfect-order.png","me04":"chaos-rising.png","me05":"pitch-black.png","me06":"delta-reign.png","30th":"30th-celebration.png","30th-c":"30th-celebration-classic-collection.png","cel25":"celebrations.png","cel25cc":"celebrations-classic-collection.png","sve":"scarlet-violet-energies.png","svp":"scarlet-violet-black-star-promos.png","hgss2":"hs-unleashed.png","hgss3":"hs-undaunted.png","hgss4":"hs-triumphant.png","fut2020":"pokemon-futsal-collection.png","fut20":"pokemon-futsal-collection.png","swsh4.5sv":"shining-fates-shiny-vault.png","base1":"base.png","tk-bw-e":"black-white-trainer-kit-excadrill.png","tk-bw-z":"black-white-trainer-kit-zoroark.png","tk-dp-l":"diamond-pearl-trainer-kit-lucario.png","tk-dp-m":"diamond-pearl-trainer-kit-manaphy.png","tk-sm-l":"sun-moon-trainer-kit-lycanroc.png","tk-sm-r":"sun-moon-trainer-kit-alolan-raichu.png"};
+const LOCAL_SET_SYMBOL_ALIASES = {"scarletviolet151":"151","pokemon151":"151","megaevolutions":"megaevolution","megas":"megaevolution","blackwhite":"blackwhite","exrubyandsapphire":"rubysapphire","exrubysapphire":"rubysapphire","exsandstorm":"sandstorm","exdragon":"dragon","exteamagmavsteamaqua":"teammagmavsteamaqua","exteammagmavsteamaqua":"teammagmavsteamaqua","exhiddenlegends":"hiddenlegends","exfireredleafgreen":"fireredleafgreen","exteamrocketreturns":"teamrocketreturns","exdeoxys":"deoxys","exemerald":"emerald","exunseenforces":"unseenforces","exdeltaspecies":"deltaspecies","exlegendmaker":"legendmaker","exholonphantoms":"holonphantoms","excrystalguardians":"crystalguardians","exdragonfrontiers":"dragonfrontiers","expowerkeepers":"powerkeepers","base set":"base","base set 2":"baseset2","classiccollection":"celebrationsclassiccollection","30thcelebrationclassic":"30thcelebrationclassiccollection","mcdonaldscollection2024":"mcdonaldscollection2024","triumphant":"hstriumphant","undaunted":"hsundaunted","unleashed":"hsunleashed","pokemonfutsal2020":"pokemonfutsalcollection"};
+const LOCAL_SET_SYMBOL_IDS = {"ex1":"ruby-sapphire.png","xy1":"xy.png","mep":"mep-en.png","mee":"mee-en.png","me01":"mega-evolution.png","me02":"phantasmal-flames.png","me02.5":"ascended-heroes.png","me03":"perfect-order.png","me04":"chaos-rising.png","me05":"pitch-black.png","me06":"delta-reign.png","30th":"30th-celebration.png","30th-c":"30th-celebration-classic-collection.png","cel25":"celebrations.png","cel25cc":"celebrations-classic-collection.png","sve":"scarlet-violet-energies.png","svp":"scarlet-violet-black-star-promos.png","hgss2":"hs-unleashed.png","hgss3":"hs-undaunted.png","hgss4":"hs-triumphant.png","fut2020":"pokemon-futsal-collection.png","fut20":"pokemon-futsal-collection.png","swsh4.5sv":"shining-fates-shiny-vault.png","base1":"base.png","tk-bw-e":"black-white-trainer-kit-excadrill.png","tk-bw-z":"black-white-trainer-kit-zoroark.png","tk-dp-l":"diamond-pearl-trainer-kit-lucario.png","tk-dp-m":"diamond-pearl-trainer-kit-manaphy.png","tk-sm-l":"sun-moon-trainer-kit-lycanroc.png","tk-sm-r":"sun-moon-trainer-kit-alolan-raichu.png"};
 const SAMPLE_EREADER_EXTRACTED_SYMBOL = 'assets/embedded_images/233d2d32e569988c.png';
 // Exact English code marks cropped from verified English card fronts.
 const PRINTED_ENGLISH_SET_CODES = new Set(["SVI","PAL","OBF","MEW","PAR","PAF","TEF","TWM","SFA","SCR","SSP","PRE","JTG","DRI","BLK","WHT","SVP","SVE","MEG","PFL","ASC","POR","CRI","PBL","DLR","30C","MEP","MEE"]);
 function printedEnglishSetSymbolSource(code) {
+  if(code==='M26')return 'assets/set-symbols/mcdonald-s-collection-2026.png';
+  if(code==='M23'||code==='M24')return 'assets/set-symbols/printed-'+code.toLowerCase()+'-en.png';
   return PRINTED_ENGLISH_SET_CODES.has(code) ? 'assets/set-symbols/printed-'+code.toLowerCase()+'-en.png' : '';
 }
 function localSetSymbolSource(set) {
@@ -18721,9 +18723,12 @@ function unifiedLetterSetCode(set) {
   };
   const name = String(set?.name || '').trim().toLowerCase();
   if (names[name]) return names[name];
-  // McDonald's collections have their own official graphical set marks.
-  // Never replace these with generated MYY text badges.
-  return '';
+  // Modern McDonald's cards print a rectangular MYY EN code. Earlier
+  // collections retain their graphical marks; never replace those with text.
+  const mcdCode=/^(?:mcd(23|24|26)|20(23|24)sv|m(26))$/.exec(id);
+  if(mcdCode)return 'M'+(mcdCode[1]||mcdCode[2]||mcdCode[3]);
+  const mcdName=/^mcdonald['’]?s (?:collection|match battle|promos) 20(23|24|26)$/i.exec(setName);
+  return mcdName?'M'+mcdName[1]:'';
 }
 
 function getSetSymbolMarkup(set,interactive=false) {
@@ -18971,6 +18976,10 @@ function verifiedCatalogueDisplayName(id,name) {
   // Some cached cards carry the CardCorpus title but not the provider set ID.
   // This is a display alias only; never rewrite source or ownership identity.
   const canonical=verifiedCatalogueSetIdentity(id);
+  const mcdYear=/^(?:mcd(11|12|14|15|16|17|18|19|21|22|23|24|26)|20(11|12)bw|20(14|15|16)xy|20(17|18|19)sm|20(21|22)swsh|20(23|24)sv|m(26))$/.exec(String(id||'').trim().toLowerCase());
+  if(mcdYear)return "McDonald's Collection 20"+mcdYear.slice(1).find(Boolean);
+  const mcdTitle=/^mcdonald['’]?s (?:collection|black & white|xy|sun & moon|25th anniversary|match battle|dragon discovery|promos) (20(?:11|12|14|15|16|17|18|19|21|22|23|24|26))$/i.exec(String(name||'').trim());
+  if(mcdTitle)return "McDonald's Collection "+mcdTitle[1];
   if(canonical==='xy1'||/^xy base(?: set)?$/i.test(String(name||'').trim()))return 'XY';
   const legacyName=/^mega evolution base set$/i.test(String(name||'').trim());
   return canonical==='me01'||legacyName?'Mega Evolution':name;
@@ -18996,7 +19005,7 @@ function dedupeVerifiedSetOverview(sets) {
     if (!canonical) { result.push(set); continue; }
     const key = canonical;
     const displayName=verifiedCatalogueDisplayName(set.id,set.name);
-    if(displayName!==set.name) set={...set,name:displayName};
+    if(displayName!==set.name) set={...set,_sourceDisplayName:set._sourceDisplayName||set.name,name:displayName};
     if (!positions.has(key)) {
       positions.set(key, result.length);
       result.push(set);
@@ -19242,7 +19251,7 @@ async function renderTcgSets(forceRefresh = false, fromDock = false) {
   item.className = 'tcg-set-item';
   if (['mcd22','2022swsh','mcd23','2023sv'].includes(String(set.id).toLowerCase())) item.dataset.mcdLogoYear = /23/.test(String(set.id)) ? '2023' : '2022';
   // Index the exact same printed letter code used by the set symbol.
-  item.dataset.searchText = `${set.name} ${set.id} ${group.name} Series ${unifiedLetterSetCode(set)} ${set.id==='mcd26'?'M26':''}`.trim().toLowerCase();
+  item.dataset.searchText = `${set.name} ${set._sourceDisplayName||''} ${set.id} ${group.name} Series ${unifiedLetterSetCode(set)} ${set.id==='mcd26'?'M26':''}`.trim().toLowerCase();
   // Ownership is known even before card records are loaded on this device.
   const { total: totalCount, collected: collectedCount, completionLevel } =
     calculateOverviewSetProgress(set, savedProgressIndex);
@@ -20776,7 +20785,7 @@ function calculateProfileStats(sets) {
   const prefixes = [];
   const clean = value => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   for (const set of sets) {
-    const names = [set.name, resolveSetName(set), getMcDonaldsSetInfo(set.id)?.name];
+    const names = [set.name, set._sourceDisplayName, resolveSetName(set), getMcDonaldsSetInfo(set.id)?.name].filter(Boolean);
     for (const name of names.filter(Boolean)) prefixes.push({ prefix: 'fp_' + clean(name) + '_', set });
   }
   prefixes.sort((a, b) => b.prefix.length - a.prefix.length);
@@ -24309,7 +24318,7 @@ function renderDexCardsGrid(cardsList) {
         ${card.priceGBP ? `<div class="tcg-card-price-badge">£${Number(card.priceGBP).toFixed(2)}</div>` : ''}
       </div>
       <div class="dex-cell-name"></div>
-      <div class="dex-cell-set" title="${card.setName}">${card.setName}</div>
+      <div class="dex-cell-set" title="${escapeSetVariantHtml(verifiedCatalogueDisplayName(card.setId||card.set?.id,card.setName))}">${escapeSetVariantHtml(verifiedCatalogueDisplayName(card.setId||card.set?.id,card.setName))}</div>
       <div class="dex-cell-num tcg-small-card-meta">#${escapeSetVariantHtml(getCardDisplayNumber(card))}</div>
     `;
     const dexCardImg = cell.querySelector('.tcg-card-thumb');
@@ -24318,7 +24327,7 @@ function renderDexCardsGrid(cardsList) {
     renderCardName(cell.querySelector('.dex-cell-name'), getCardDisplayTitle(card));
     const displayName = getCardDisplayTitle(card);
     cell.querySelector('.dex-cell-name').title = displayName;
-    cell.setAttribute('aria-label', `${displayName}, ${card.setName}, number ${getCardDisplayNumber(card)}`);
+    cell.setAttribute('aria-label', `${displayName}, ${verifiedCatalogueDisplayName(card.setId||card.set?.id,card.setName)}, number ${getCardDisplayNumber(card)}`);
     const checkCircle = cell.querySelector('.tcg-collection-dots');
     const owner = activeDexModalPoke?.id;
     bindDexCollectionPicker(checkCircle,cell.querySelector('.dex-variant-selector'),card,cardsList,()=>owner);
@@ -25249,7 +25258,7 @@ function renderTcgCards(cards) {
           ${card.priceGBP ? `<div class="tcg-card-price-badge">£${Number(card.priceGBP).toFixed(2)}</div>` : ''}
         </div>
         <div class="tcg-card-name"></div>
-        <div class="tcg-card-set" title="${card.setName}">${card.setName}</div>
+        <div class="tcg-card-set" title="${escapeSetVariantHtml(verifiedCatalogueDisplayName(card.setId||card.set?.id,card.setName))}">${escapeSetVariantHtml(verifiedCatalogueDisplayName(card.setId||card.set?.id,card.setName))}</div>
         <div class="tcg-card-num tcg-small-card-meta">#${escapeSetVariantHtml(getCardDisplayNumber(card))}</div>
       `;
       const stripCardImg = node.querySelector('.tcg-card-thumb');
@@ -25260,7 +25269,7 @@ function renderTcgCards(cards) {
       renderCardName(node.querySelector('.tcg-card-name'), getCardDisplayTitle(card));
       const displayName = getCardDisplayTitle(card);
       node.querySelector('.tcg-card-name').title = displayName;
-      node.setAttribute('aria-label', `${displayName}, ${card.setName}, number ${getCardDisplayNumber(card)}`);
+      node.setAttribute('aria-label', `${displayName}, ${verifiedCatalogueDisplayName(card.setId||card.set?.id,card.setName)}, number ${getCardDisplayNumber(card)}`);
       const checkCircle = node.querySelector('.tcg-collection-dots');
       const owner=curId;
       bindDexCollectionPicker(checkCircle,node.querySelector('.dex-variant-selector'),card,cards,()=>owner);
