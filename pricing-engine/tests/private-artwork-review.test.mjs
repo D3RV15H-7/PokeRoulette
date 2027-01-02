@@ -73,3 +73,11 @@ test('old Reverse wording survives the label-only update without matching a diff
  assert.equal(f.api.allowIssue({...issue,variantKey:'wrong'}),false);
  assert.equal(f.api.allowIssue({...issue,category:'alternate'}),false);
 });
+
+test('owner without candidate sees base and clearly labelled empty suggested printing, never simulated art',async()=>{
+ const f=fixture();await f.setUser('fixture-owner');f.api.report({issues:[issue]});
+ await f.import({...raw,records:[{...rec,candidates:[]}]});
+ const row=new Node('article');f.api.mount(row,issue);const toggle=row.children[0].children[0];assert.equal(toggle.textContent,'View base artwork');
+ toggle.click();assert.equal(count(row,'img'),1);assert.equal(f.api.allowIssue(issue),true);
+ f.by('privateReviewOnly').checked=true;assert.equal(f.api.allowIssue(issue),false);
+});

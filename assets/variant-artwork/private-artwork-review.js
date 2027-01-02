@@ -71,7 +71,7 @@
   const n=matches.length;
   by('privateReviewStatus').textContent=dataset?
     withCandidates.toLocaleString('en-GB')+' with candidate images · '+(n-withCandidates).toLocaleString('en-GB')+' no candidate yet':
-    'Import your private review file once on this device.';
+    'Import the saved artwork review JSON in this dashboard. A separate home-screen shortcut may need its own import.';
   by('privateReviewRemove').hidden=!dataset;
   by('privateReviewOnlyWrap').hidden=!dataset;
   by('privateReviewImport').textContent=dataset?'Update review file':'Import review file';
@@ -100,7 +100,12 @@
  }
  function comparison(panel,r,i){
   panel.replaceChildren();
-  if(!authorized()||!r.candidates.length)return;
+  if(!authorized())return;
+  if(!r.candidates.length){
+   const row=el('div','private-review-pair'),missing=el('figure','private-review-figure');
+   missing.append(el('figcaption','private-review-caption','Suggested printing'),el('div','private-review-no-candidate','No matching reference found yet'));
+   row.append(picture(r.base,'Current base · #'+r.number),missing);panel.append(row,el('small','private-review-warning','No candidate has been confirmed. You can still add your own image.'));return;
+  }
   const index=Math.min(r.candidates.length-1,inlineChoice.get(r.id)||0),c=r.candidates[index];
   const row=el('div','private-review-pair');
   row.append(picture(r.base,'Current base · #'+r.number),picture(c.img,'Candidate · '+c.source));
@@ -118,11 +123,11 @@
   panel.append(el('small','private-review-warning','Review reference only · not added to PokéRoulette or counted as recovered artwork.'));
  }
  function mount(article,i){
-  const r=exact(i);if(!r||!r.candidates.length)return;
+  const r=exact(i);if(!r)return;
   const box=el('div','private-review-row'),toggle=el('button','private-review-toggle'),panel=el('div','private-review-expanded');
   toggle.type='button';const show=opened.has(r.id);
   function setOpen(value){
-   panel.hidden=!value;toggle.textContent=value?'Hide comparison':'Compare artwork ('+r.candidates.length+')';
+   panel.hidden=!value;toggle.textContent=value?'Hide comparison':r.candidates.length?'Compare artwork ('+r.candidates.length+')':'View base artwork';
    toggle.setAttribute('aria-expanded',String(value));
    if(value){opened.add(r.id);comparison(panel,r,i)}else{opened.delete(r.id);panel.replaceChildren()}
   }
@@ -165,7 +170,7 @@
    if(seq===generation&&authorized()&&saved)apply(validate(saved));
   }catch(_){/* The private controls stay closed if owner verification fails. */}
  }
- window.PokePrivateReview={mount,report,allowIssue};
+ window.PokePrivateReview={mount,report,allowIssue,retryAccess:()=>{if(!authorized())checkAccount(window.firebase?.auth()?.currentUser);}};
  try{if(typeof data!=='undefined'&&data)report(data);}catch(_){}
  by('privateReviewImport').addEventListener('click',()=>{if(authorized()){by('privateReviewMessage').textContent='';by('privateReviewFile').click();}});
  by('privateReviewFile').addEventListener('change',importFile);

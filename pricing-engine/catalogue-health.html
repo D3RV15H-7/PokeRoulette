@@ -130,6 +130,14 @@ footer{font-size:11px;color:var(--sub);margin:18px 0;text-align:center}
 .artwork-actions button:last-child{background:#176c4c;border-color:#298c63;color:#f1fff7}
 .artwork-actions button:disabled{opacity:.45}
 
+/* The standalone home-screen app may have a separate auth session. */
+.artwork-access{border:1px solid #3b6463;background:#122d31;border-radius:11px;padding:12px;margin:0 0 12px}
+.artwork-access h3{color:#b4f5db;margin:0 0 5px}.artwork-access-status{margin:6px 0;line-height:1.4}
+.artwork-access-form{display:grid;gap:8px;margin-top:10px}.artwork-access-form .control>span{font-size:12px}
+.artwork-access-form input{font-size:16px;min-height:44px}.artwork-access-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}
+.artwork-access-form button{justify-self:start;background:#176c4c;border-color:#298c63;min-height:44px}
+.artwork-access-actions button{min-height:36px;font-size:12px}.artwork-access button:disabled{opacity:.55}
+.private-review-no-candidate{display:grid;place-items:center;aspect-ratio:63/88;text-align:center;color:var(--sub);font-size:12px;padding:8px;border:1px dashed var(--border);border-radius:8px;background:#0d1423}
 /* Owner-only local reference comparison; no public artwork changes. */
 .private-review-controls{border:1px solid #3b6463;background:#122d31;border-radius:11px;padding:11px;margin:0 0 12px}
 .private-review-controls h3{color:#b4f5db}.private-review-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
@@ -192,10 +200,21 @@ footer{font-size:11px;color:var(--sub);margin:18px 0;text-align:center}
 <section class="section" id="catalogue-issues" aria-labelledby="issue-title">
 <div class="section-heading"><div><h2 id="issue-title">Card issues &amp; changes</h2><p class="sub">Find the exact set, number and version.</p></div></div>
 <div class="legend"><b>Confirmed:</b> measurable gap in this report. <b>Review:</b> candidate that needs verification. Neither automatically alters the catalogue.</div>
+<section class="artwork-access" id="artworkAccess" aria-labelledby="artworkAccessTitle">
+<h3 id="artworkAccessTitle">Artwork manager</h3>
+<p id="artworkAccessStatus" class="sub artwork-access-status" role="status" aria-live="polite">Checking sign-in… If this is a separate home-screen shortcut, you may need to sign in here.</p>
+<form class="artwork-access-form" id="artworkAccessForm" hidden>
+<label class="control"><span>PokéRoulette account email</span><input id="artworkAccessEmail" type="email" autocomplete="username" inputmode="email" required></label>
+<label class="control"><span>Password</span><input id="artworkAccessPassword" type="password" autocomplete="current-password" required></label>
+<button type="submit" id="artworkAccessSignIn">Sign in</button>
+</form>
+<div class="artwork-access-actions"><button type="button" id="artworkAccessRetry" hidden>Retry access</button><button type="button" id="artworkAccessSignOut" hidden>Sign out</button></div>
+<noscript><p class="sub">Enable JavaScript to sign in and manage artwork.</p></noscript>
+</section>
 <div class="private-review-controls" id="privateReviewControls" hidden>
 <h3>Private artwork review</h3>
-<p id="privateReviewStatus" class="sub" role="status">Import your private review file once on this device.</p>
-<p class="sub">Reference only, never published. Open a comparison to see the current and candidate card fronts side by side.</p>
+<p id="privateReviewStatus" class="sub" role="status">Import your private review file once in this dashboard.</p>
+<p class="sub">Reference only, never published. Import your saved review JSON here to see the current base and suggested printing side by side. Add Artwork uploads only your own chosen image.</p>
 <div class="private-review-actions"><button id="privateReviewImport" type="button">Import review file</button><button id="privateReviewRemove" type="button" hidden>Remove from this device</button></div>
 <input id="privateReviewFile" type="file" accept=".json,application/json" hidden>
 <label id="privateReviewOnlyWrap" class="private-review-only" hidden><input id="privateReviewOnly" type="checkbox"> Only show issues with candidate images</label>
@@ -444,8 +463,8 @@ $("refresh").addEventListener("click",load);load();
 <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
 <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-<script defer src="./assets/variant-artwork/artwork-upload-trial.js?v=5"></script>
-<script defer src="./assets/variant-artwork/private-artwork-review.js?v=2"></script>
+<script defer src="./assets/variant-artwork/artwork-upload-trial.js?v=6"></script>
+<script defer src="./assets/variant-artwork/private-artwork-review.js?v=3"></script>
 </body>
 </html>
 

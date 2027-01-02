@@ -205,20 +205,50 @@ const FIREBASE_CONFIG = {
   }
   window.PokeArtworkTrial={mount};
   wire();
+  // Signing in inside a separately installed iOS web app is necessary when
+  // Safari has isolated its storage. Keep the same Firebase owner ACL and
+  // Firestore rules, never loosen access just to display the controls.
+  function accessState(kind,message){
+    const status=byId('artworkAccessStatus'),form=byId('artworkAccessForm'),
+      retry=byId('artworkAccessRetry'),out=byId('artworkAccessSignOut');
+    if(!status||!form||!retry||!out)return;
+    status.textContent=message;
+    form.hidden=kind!=='signed-out';
+    retry.hidden=kind!=='retry';
+    out.hidden=!['checking','ready','restricted','retry'].includes(kind);
+  }
+  function signInError(e){
+    const code=e?.code||'';
+    if(code==='auth/network-request-failed')return 'Could not reach sign-in. Check your connection and try again.';
+    if(code==='auth/too-many-requests')return 'Too many sign-in attempts. Wait a little and try again.';
+    return 'Sign-in failed. Check your PokéRoulette email and password and try again.';
+  }
   try{
-    if(typeof firebase==='undefined')return;
+    if(typeof firebase==='undefined'){
+      accessState('unavailable','Sign-in could not load. Refresh this dashboard to try again.');return;
+    }
     if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);
     const auth=firebase.auth();db=firebase.firestore();
+    let signingIn=false;
     async function checkAccount(user){
       const seq=++accountGeneration;
       owner=null;config=null;uploads=new Map();if(byId("artworkTrialDialog").open)close();updateBanner();
-      if(!user)return;
+      if(!user){
+        if(!signingIn)accessState('signed-out','Sign in with your existing PokéRoulette account to compare artwork and upload your own images.');
+        return;
+      }
+      accessState('checking','Checking owner permissions…');
       try{
         const c=await db.collection('artworkUploadTrial').doc('config').get({source:'server'});
-        const conf=c.data();if(!c.exists||conf?.schemaVersion!==1||conf?.enabled!==true||conf?.queueEnabled!==true||conf?.ownerUid!==user.uid)return;
+        if(seq!==accountGeneration||auth.currentUser?.uid!==user.uid)return;
+        const conf=c.data();
+        if(!c.exists||conf?.schemaVersion!==1||conf?.ownerUid!==user.uid){
+          accessState('restricted','This account is not authorised to manage artwork. Sign out and use the owner account.');return;
+        }
+        if(conf?.enabled!==true||conf?.queueEnabled!==true){
+          accessState('retry','Owner verified. The artwork upload queue is not enabled right now; private comparisons may still be available.');return;
+        }
         const queue=db.collection(QUEUE);
-        // Keep active rows even if a large number have previously published.
-        // Terminal records no longer store image data, so recent history is lightweight.
         const [recent,waiting]=await Promise.all([
           queue.orderBy('createdAt','desc').limit(RECENT_LIMIT).get({source:'server'}),
           queue.where('status','in',['pending','processing']).limit(ACTIVE_LIMIT+1).get({source:'server'})
@@ -228,9 +258,33 @@ const FIREBASE_CONFIG = {
           const sub=snap.data();if(sub.ownerUid===user.uid)uploads.set(issueKey(sub),sub);
         }
         owner=user;config=conf;updateBanner();
-      }catch(_){/* fail closed; other dashboard features remain read-only */}
+        accessState('ready','Owner signed in. Compare suggested artwork below, or tap Add Artwork beside any confirmed missing printing.');
+      }catch(_){
+        if(seq!==accountGeneration||auth.currentUser?.uid!==user.uid)return;
+        accessState('retry','Could not verify owner access or connect to the artwork queue. Tap Retry access; your existing collection is unchanged.');
+      }
     }
-    auth.onAuthStateChanged(checkAccount);
-    byId('refresh')?.addEventListener('click',()=>checkAccount(auth.currentUser));
-  }catch(_){/* signed-out browsers and unavailable services show no upload control */}
+    const form=byId('artworkAccessForm'),email=byId('artworkAccessEmail'),password=byId('artworkAccessPassword'),signIn=byId('artworkAccessSignIn'),signOut=byId('artworkAccessSignOut'),retry=byId('artworkAccessRetry');
+    form?.addEventListener('submit',async e=>{
+      e.preventDefault();if(signingIn||!email?.value.trim()||!password?.value)return;
+      signingIn=true;signIn.disabled=true;byId('artworkAccessStatus').textContent='Signing in securely…';
+      try{
+        // LOCAL is the normal Firebase persistence; an isolated home-screen
+        // app must establish its own session. If unavailable, auth still uses
+        // the SDK's supported fallback. Do not store credentials ourselves.
+        try{await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);}catch(_){}
+        await auth.signInWithEmailAndPassword(email.value.trim(),password.value);
+        email.value='';
+      }catch(e){accessState('signed-out',signInError(e));}
+      finally{signingIn=false;password.value='';signIn.disabled=false;}
+    });
+    signOut?.addEventListener('click',async()=>{
+      signOut.disabled=true;try{await auth.signOut();}catch(_){byId('artworkAccessStatus').textContent='Could not sign out. Try again.';}finally{signOut.disabled=false;}
+    });
+    const retryAccess=()=>{checkAccount(auth.currentUser);window.PokePrivateReview?.retryAccess?.();};
+    retry?.addEventListener('click',retryAccess);
+    auth.onAuthStateChanged(checkAccount,()=>accessState('unavailable','Sign-in could not load. Refresh this dashboard to try again.'));
+    byId('refresh')?.addEventListener('click',retryAccess);
+  }catch(_){accessState('unavailable','Sign-in could not load. Refresh this dashboard to try again.');}
+
 })();
