@@ -60,7 +60,7 @@ test('preview is display-only and never contaminates physical sets/cache or set 
 test('FLO letter mark uses the same printed PNG format as other Mega Evolution symbols',()=>{
  const preview=ctx.withFlowingFistsPreviewSet(base,prior).at(-1);
  assert.equal(preview.symbol,'assets/set-symbols/printed-flo-en.png');
- const file=readFileSync(preview.symbol);
+ const file=readFileSync(existsSync('../'+preview.symbol)?'../'+preview.symbol:preview.symbol);
  assert.equal(file.toString('hex',0,8),'89504e470d0a1a0a');
  assert.equal(file.readUInt32BE(16),220);assert.equal(file.readUInt32BE(20),128);
  assert.equal(actual.symbolAsset,preview.symbol);
