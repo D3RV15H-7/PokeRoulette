@@ -6,7 +6,7 @@
   "officialRelease": "https://press.pokemon.com/en/MEDIA-ALERT-Z-Mega-Evolution-Pokemon-to-Debut-in-New-Pokemon-Trading-C",
   "previewSource": "https://billsarchive.com/flowing-fists.html",
   "symbolSource": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-058_mega-lucario-z-ex.webp",
-  "symbolRendering": "Crisp display-normalized vector based on verified printed FLO EN mark; not a fabricated printing.",
+  "symbolRendering": "Actual printed English badge cropped from Mega Lucario Z ex #058/080, following the other lettered symbol assets: grayscale, rounded transparent corners, 220×128 canvas.",
   "cards": [
     {
       "number": "014/080",
@@ -122,5 +122,16 @@
       "rarity": "Special Illustration Rare",
       "verifiedEnglishFront": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-113_crasher-wakes-fervor-sir.webp"
     }
+  ],
+  "symbolAsset": "assets/set-symbols/printed-flo-en.png",
+  "symbolCrop": [
+    54,
+    733,
+    90,
+    754
+  ],
+  "symbolSourceDimensions": [
+    560,
+    782
   ]
 }

@@ -8,6 +8,7 @@ assert(start>=0&&end>start);
 const ctx=vm.createContext({isBwPromoArtworkReference:()=>false,isFrenchOnlyDpPromo:()=>false,AUDITED_ARTWORK_SET_ALIASES:{},isRetiredWStampSet:()=>false,isRedundant30thClassicCollectionSet:()=>false,isRemovedMcDonalds2013Set:()=>false,isDigitalOnlySet:()=>false,isExcludedDeckProductSet:()=>false,isDigitalOnlyCard:()=>false,isJumboOnlyCard:()=>false});
 const fn=name=>{const i=html.indexOf('function '+name+'(');assert(i>=0);return html.slice(i,html.indexOf('\n}',i)+2);};
 vm.runInContext(html.slice(start,end),ctx);
+vm.runInContext(html.match(/const PRINTED_ENGLISH_SET_CODES = [^\n]+;/)[0],ctx);
 for(const name of ['isUnreleasedEnglishPromo','getSetCardVariantKey','getOwnedSetCardVariants','getAvailableSetCardVariants','isCardCollected','isSetCardCollected','isExcludedCollectorSet','isExcludedCollectorCard','getCardArtworkSources','unifiedLetterSetCode','printedEnglishSetSymbolSource'])vm.runInContext(fn(name),ctx);
 const base=[{id:'me06',name:'Delta Reign',total:141}];
 const prior=Date.parse('2027-01-02T00:00:00Z'),release=Date.parse('2027-02-06T00:00:00Z');
@@ -55,4 +56,18 @@ test('preview is display-only and never contaminates physical sets/cache or set 
  assert.match(html,/set\._flowingFistsPreview\?\{total:0,collected:0,completionLevel:0\}/);
  assert.match(html,/if\(item\._progressSet\?\._flowingFistsPreview\)\{/);
  assert.match(html,/revealed cards/);
+});
+test('FLO letter mark uses the same printed PNG format as other Mega Evolution symbols',()=>{
+ const preview=ctx.withFlowingFistsPreviewSet(base,prior).at(-1);
+ assert.equal(preview.symbol,'assets/set-symbols/printed-flo-en.png');
+ const file=readFileSync(preview.symbol);
+ assert.equal(file.toString('hex',0,8),'89504e470d0a1a0a');
+ assert.equal(file.readUInt32BE(16),220);assert.equal(file.readUInt32BE(20),128);
+ assert.equal(actual.symbolAsset,preview.symbol);
+});
+test('the card name and flipped action use one fixed shared footprint independent of text length',()=>{
+ assert.match(html,/\.zoom-centre-controls\{[^}]*grid-template-columns:minmax\(0,1fr\);grid-template-rows:minmax\(0,1fr\);width:100%;height:36px;/);
+ assert.match(html,/\.zoom-centre-controls>#zoomOpenSetBtn,\.zoom-centre-controls>#zoomPokemonTooltip\{grid-area:1\/1;min-width:0;max-width:100%;width:100%;align-self:stretch;justify-self:stretch;/);
+ assert.match(html,/\.zoom-centre-controls>#zoomOpenSetBtn\{min-height:0;height:100%;/);
+ assert.match(html,/#zoomViewAllCardsBtn\{width:100%;height:100%;min-height:0;/);
 });

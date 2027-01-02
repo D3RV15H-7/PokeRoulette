@@ -17003,7 +17003,7 @@ function withFlowingFistsPreviewSet(sets,now=Date.now()){
   if(rows.some(set=>isReleasedFlowingFistsSet(set,now)))return rows.filter(set=>!set._flowingFistsPreview&&(!isFlowingFistsSet(set)||isReleasedFlowingFistsSet(set,now)));
   return [...rows.filter(set=>!isFlowingFistsSet(set)),{
     id:'me07',name:'Flowing Fists',series:'Mega Evolution',releaseDate:'2027/02/06',total:0,printedTotal:0,
-    logo:'assets/set-symbols/flowing-fists-main-logo.png',symbol:'assets/set-symbols/flowing-fists-en.svg',
+    logo:'assets/set-symbols/flowing-fists-main-logo.png',symbol:'assets/set-symbols/printed-flo-en.png',
     _flowingFistsPreview:true,previewCount:FLOWING_FISTS_PREVIEW_SPECS.length
   }];
 }
@@ -18654,11 +18654,10 @@ const LOCAL_SET_SYMBOL_ALIASES = {"scarletviolet151":"151","pokemon151":"151","m
 const LOCAL_SET_SYMBOL_IDS = {"ex1":"ruby-sapphire.png","xy1":"xy.png","mep":"mep-en.png","mee":"mee-en.png","me01":"mega-evolution.png","me02":"phantasmal-flames.png","me02.5":"ascended-heroes.png","me03":"perfect-order.png","me04":"chaos-rising.png","me05":"pitch-black.png","me06":"delta-reign.png","30th":"30th-celebration.png","30th-c":"30th-celebration-classic-collection.png","cel25":"celebrations.png","cel25cc":"celebrations-classic-collection.png","sve":"scarlet-violet-energies.png","svp":"scarlet-violet-black-star-promos.png","hgss2":"hs-unleashed.png","hgss3":"hs-undaunted.png","hgss4":"hs-triumphant.png","fut2020":"pokemon-futsal-collection.png","fut20":"pokemon-futsal-collection.png","swsh4.5sv":"shining-fates-shiny-vault.png","base1":"base.png","tk-bw-e":"black-white-trainer-kit-excadrill.png","tk-bw-z":"black-white-trainer-kit-zoroark.png","tk-dp-l":"diamond-pearl-trainer-kit-lucario.png","tk-dp-m":"diamond-pearl-trainer-kit-manaphy.png","tk-sm-l":"sun-moon-trainer-kit-lycanroc.png","tk-sm-r":"sun-moon-trainer-kit-alolan-raichu.png"};
 const SAMPLE_EREADER_EXTRACTED_SYMBOL = 'assets/embedded_images/233d2d32e569988c.png';
 // Exact English code marks cropped from verified English card fronts.
-const PRINTED_ENGLISH_SET_CODES = new Set(["SVI","PAL","OBF","MEW","PAR","PAF","TEF","TWM","SFA","SCR","SSP","PRE","JTG","DRI","BLK","WHT","SVP","SVE","MEG","PFL","ASC","POR","CRI","PBL","DLR","30C","MEP","MEE"]);
+const PRINTED_ENGLISH_SET_CODES = new Set(["SVI","PAL","OBF","MEW","PAR","PAF","TEF","TWM","SFA","SCR","SSP","PRE","JTG","DRI","BLK","WHT","SVP","SVE","MEG","PFL","ASC","POR","CRI","PBL","DLR","30C","MEP","MEE","FLO"]);
 function printedEnglishSetSymbolSource(code) {
   // Use one display-normalized vector design for the three verified MYY EN
   // badges. The underlying card-front reference scans remain unchanged.
-  if(code==='FLO')return 'assets/set-symbols/flowing-fists-en.svg';
   if(['M23','M24','M26'].includes(code))return 'assets/set-symbols/mcdonalds-'+code.toLowerCase()+'-en.svg';
   return PRINTED_ENGLISH_SET_CODES.has(code) ? 'assets/set-symbols/printed-'+code.toLowerCase()+'-en.png' : '';
 }
@@ -25819,6 +25818,7 @@ function renderZoomSetShortcut(button, card) {
   document.getElementById('zoomSetSymbol')?.setAttribute('aria-label',displayName+'; show set details and View set');
   const target=getZoomPokemonTarget(card);
   button.textContent = target.name;
+  button.title = target.name;
   button.setAttribute('aria-label', target.name + '; view all cards');
   const all=document.getElementById('zoomViewAllCardsBtn');
   if(all){
@@ -31024,13 +31024,13 @@ html body #illustratorBrowser > .hub-outer-wrap .hub,html body #raritySetZoomHos
 
 /* The two faces share one measured rectangular footprint. Hidden faces
    stay in the grid for sizing/animation, but are inert and not clickable. */
-.zoom-centre-controls{grid-area:1/2;display:grid;grid-template-columns:minmax(0,max-content);justify-content:center;align-content:center;min-width:0;position:relative;z-index:15;perspective:650px;}
+.zoom-centre-controls{grid-area:1/2;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);width:100%;height:36px;justify-content:stretch;align-content:stretch;min-width:0;position:relative;z-index:15;perspective:650px;}
 .zoom-centre-controls>#zoomOpenSetBtn,.zoom-centre-controls>#zoomPokemonTooltip{grid-area:1/1;min-width:0;max-width:100%;width:100%;align-self:stretch;justify-self:stretch;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform-origin:50% 50%;transition:transform .34s cubic-bezier(.25,.75,.25,1),visibility 0s;}
-.zoom-centre-controls>#zoomOpenSetBtn{min-height:32px;height:100%;white-space:normal;overflow-wrap:anywhere;border-radius:6px;transform:rotateX(0);visibility:visible;}
+.zoom-centre-controls>#zoomOpenSetBtn{min-height:0;height:100%;white-space:normal;overflow-wrap:anywhere;overflow:hidden;padding:3px 5px;line-height:1.1;border-radius:6px;transform:rotateX(0);visibility:visible;}
 .zoom-centre-controls>#zoomOpenSetBtn[aria-expanded="true"]{transform:rotateX(-180deg);visibility:hidden;pointer-events:none;transition:transform .34s cubic-bezier(.25,.75,.25,1),visibility 0s .17s;}
 #zoomPokemonTooltip{display:grid!important;position:relative;transform:rotateX(0);visibility:visible;white-space:normal;pointer-events:auto;}
 #zoomPokemonTooltip[hidden]{display:grid!important;transform:rotateX(180deg);visibility:hidden;pointer-events:none;transition:transform .34s cubic-bezier(.25,.75,.25,1),visibility 0s .17s;}
-#zoomViewAllCardsBtn{width:100%;height:100%;min-height:32px;padding:4px 6px;white-space:normal;overflow-wrap:anywhere;font-size:clamp(.60rem,1.4dvh,.75rem);font-weight:700;line-height:1.12;box-sizing:border-box;}
+#zoomViewAllCardsBtn{width:100%;height:100%;min-height:0;padding:2px 4px;white-space:normal;overflow-wrap:anywhere;overflow:hidden;font-size:clamp(.56rem,1.35dvh,.73rem);font-weight:700;line-height:1.05;box-sizing:border-box;}
 /* Reveal a rectangular tab from behind the set badge. The clip keeps it
    on the left throughout the slide, without moving the three badges. */
 .zoom-set-symbol-wrap{position:relative;display:flex;flex:0 0 48px;width:48px;height:32px;align-items:center;justify-content:center;overflow:visible;z-index:17;}
