@@ -6497,7 +6497,7 @@ function isDexPrintingOwned(card, key, options) {
   return getOwnedDexPrintingKeys(card, options).includes(key);
 }
 function isCardCollected(card) {
-  if (!card) return false;
+  if (!card || card._flowingFistsPreview===true) return false;
   return isDexPokemonActiveForCard(card) && getCardOwnershipKeys(card).some(key => memCardCol.has(key));
 }
 
@@ -6752,10 +6752,10 @@ function isFrenchOnlyDpPromo(card) {
     [card.number,card.localId,card.printedNumber].some(n=>/^(?:dp[ -]?)?0*5[45]$/i.test(String(n||'')));
 }
 function isUnreleasedEnglishPromo(card) {
-  return card?._mepUpcomingPreview===true || card?._sharedPriceMissingReason === 'unreleased_english_promo' || isBwPromoArtworkReference(card) || isFrenchOnlyDpPromo(card);
+  return card?._flowingFistsPreview===true || card?._mepUpcomingPreview===true || card?._sharedPriceMissingReason === 'unreleased_english_promo' || isBwPromoArtworkReference(card) || isFrenchOnlyDpPromo(card);
 }
 function getSetCardVariantKey(card, variant) {
-  if (!card || card._mepUpcomingPreview===true || !variant || (typeof isBwPromoArtworkReference === 'function' && isBwPromoArtworkReference(card)) || (typeof isFrenchOnlyDpPromo==='function'&&isFrenchOnlyDpPromo(card))) return '';
+  if (!card || card._flowingFistsPreview===true || card._mepUpcomingPreview===true || !variant || (typeof isBwPromoArtworkReference === 'function' && isBwPromoArtworkReference(card)) || (typeof isFrenchOnlyDpPromo==='function'&&isFrenchOnlyDpPromo(card))) return '';
   const fingerprint = getCardFingerprint(card);
   if (!fingerprint) return '';
   return `${fingerprint}__${variant}`;
@@ -6781,7 +6781,7 @@ function isStoredSetVariantName(value) {
   return !!printing && !isMissingExpansionSymbolPrinting(printing);
 }
 function getOwnedSetCardVariants(card) {
-  if (card?._mepUpcomingPreview===true) return [];
+  if (card?._flowingFistsPreview===true || card?._mepUpcomingPreview===true) return [];
   if (typeof isBwPromoArtworkReference === 'function' && isBwPromoArtworkReference(card)) return [];
   const fingerprint = getCardFingerprint(card);
   if (!fingerprint) return [];
@@ -10002,7 +10002,7 @@ function isExcludedJumboVariantOption(option) {
     /(?:^|[\s·_-])(?:jumbo|oversize|oversized)(?:$|[\s·_-])/i.test(String(option?.label || option?.key || ''));
 }
 function getAvailableSetCardVariants(card, ownedVariants = null) {
-  if (card?._mepUpcomingPreview===true) return [];
+  if (card?._flowingFistsPreview===true || card?._mepUpcomingPreview===true) return [];
   const m26=typeof getMcDonalds2026Variant==='function'&&getMcDonalds2026Variant(card);if(m26)return m26;
   const bog=typeof reviewedBestOfGameOptions==='function'&&reviewedBestOfGameOptions(card);if(bog)return bog;
   const lusamine=typeof reviewedLusaminePlacementOptions==='function'&&reviewedLusaminePlacementOptions(card);if(lusamine)return lusamine;
@@ -10673,7 +10673,7 @@ function getSetVariantOptionsMarkup(card, zoom = false, options = getAvailableSe
     mepAceTrainerWaitingNotice(card,zoomDisplayedPrintingPrice(card,'standard',options.length));
   if(waiting)return '<span class="zoom-variant-notice">'+waiting+'</span>';
   if (isUnreleasedEnglishPromo(card)) {
-    const notice = card._mepUpcomingPreview===true ? card._mepUpcomingNotice + (card.number==='127'?' · Pokémon Center variant also confirmed':'') : isBwPromoArtworkReference(card) ? 'Artwork only · Unreleased' : 'Artwork only · No physical English release';
+    const notice = card._flowingFistsPreview===true ? 'Flowing Fists · Releases 6 Feb 2027' : card._mepUpcomingPreview===true ? card._mepUpcomingNotice + (card.number==='127'?' · Pokémon Center variant also confirmed':'') : isBwPromoArtworkReference(card) ? 'Artwork only · Unreleased' : 'Artwork only · No physical English release';
     return '<span class="zoom-variant-notice">' + notice + '</span>';
   }
   const optionClass = zoom ? 'tcg-zoom-variant-option' : 'tcg-variant-option';
@@ -10836,7 +10836,7 @@ function migrateLegacySetCardOwnership(cards) {
 }
 
 function isSetCardCollected(card) {
-  if (!card || card._mepUpcomingPreview===true || (typeof isBwPromoArtworkReference === 'function' && isBwPromoArtworkReference(card))) return false;
+  if (!card || card._flowingFistsPreview===true || card._mepUpcomingPreview===true || (typeof isBwPromoArtworkReference === 'function' && isBwPromoArtworkReference(card))) return false;
   // New Sets ownership: any owned variant means the numbered card is owned.
   if (hasAnySetCardVariant(card)) return true;
   // Temporary legacy fallback until a cached/opened set has been migrated.
@@ -10992,7 +10992,7 @@ function toggleCardCollection(cardId, pokemonId = null, variant = null, preserve
 }
 
 function toggleSetCardVariant(card, variant) {
-  if (!card || card._mepUpcomingPreview===true || !variant || (typeof isBwPromoArtworkReference === 'function' && isBwPromoArtworkReference(card)) ||
+  if (!card || card._flowingFistsPreview===true || card._mepUpcomingPreview===true || !variant || (typeof isBwPromoArtworkReference === 'function' && isBwPromoArtworkReference(card)) ||
       isMissingSymbolSetVariant({key:variant})) return;
   migrateReprintSetCardVariants([card]);
   initAudio();
@@ -11264,6 +11264,7 @@ function isExcludedCollectorSet(set) {
   const name = String(set?.name || '').trim();
   const id = String(set?.id || '').trim().toLowerCase();
   const series = String(set?.series || '').trim();
+  if(typeof isFlowingFistsSet==='function'&&isFlowingFistsSet(set)&&!set?._flowingFistsPreview&&!isReleasedFlowingFistsSet(set))return true;
   return isRetiredWStampSet(set) || isRedundant30thClassicCollectionSet(set) ||
     isRemovedMcDonalds2013Set(set) || isDigitalOnlySet(set) || isExcludedDeckProductSet(set) ||
     /^(?:jumbo(?:\s+cards?)?|oversized(?:\s+cards?)?|oversize(?:\s+cards?)?)$/i.test(name) ||
@@ -11301,6 +11302,8 @@ function isUnreleasedMepNumberedRecord(card, now=Date.now()) {
   return ids.some(id=>/^mep-0*(?:119|12[89]|130)$/.test(id)) && /^(?:|unknown|unannounced|currently unannounced|tba|tbd|\?)$/i.test(String(card?.name||'').trim());
 }
 function isExcludedCollectorCard(card) {
+  if(card?._flowingFistsPreview===true)return true;
+  if(typeof isFlowingFistsSet==='function'&&Date.now()<Date.parse('2027-02-06T00:00:00Z')&&isFlowingFistsSet({id:card?.setId||card?.set?.id||String(card?.id||'').split('-')[0],name:card?.setName||card?.set?.name}))return true;
   if(card?.language&&!/^en(?:glish|[-_]|$)/i.test(card.language))return true;
   if(Array.isArray(card?.languages)&&card.languages.length&&!card.languages.some(l=>/^en(?:glish|[-_]|$)/i.test(l)))return true;
   // Lt. Yoshida 025 belongs to the Japanese movie pack only.
@@ -12212,6 +12215,7 @@ function getSetLogoSources(set) {
   const promoId = String(set?.id || '').toLowerCase().trim();
   const promoName = String(set?.name || '').trim();
   if(promoId==='mcd26')return [getMcDonaldsSetInfo('mcd26').logo];
+  if(/^(?:me0?7|flo)$/.test(promoId)||/^flowing fists$/i.test(promoName))return ['assets/set-symbols/flowing-fists-main-logo.png'];
   const holidayYear = promoId.match(/^hc(22|23|24|25)$/)?.[1] || promoName.match(/^Holiday Calendar 20(22|23|24|25)$/i)?.[1];
   if (holidayYear) return [`assets/embedded_images/Holiday-Calendar-20${holidayYear}.png`];
   const v418McDonaldsLogo = getV418McDonaldsLogo(set);
@@ -13377,6 +13381,7 @@ function getOwnerUploadedDefaultArtwork(card,defaultKey=null) {
   return images.length===1?images[0]:'';
 }
 function getCardArtworkSources(card) {
+  if(card?._flowingFistsPreview===true)return {small:[card.smallImg],large:[card.largeImg||card.smallImg]};
   const uploaded=typeof getOwnerUploadedDefaultArtwork==='function'?getOwnerUploadedDefaultArtwork(card):'';
   if(uploaded)return {small:[uploaded],large:[uploaded]};
   if(card?._mepUpcomingPreview===true)return {small:[...new Set([card.smallImg,card._mepUpcomingFallback].filter(Boolean))],large:[...new Set([card.largeImg,card._mepUpcomingFallback].filter(Boolean))]};
@@ -14428,7 +14433,7 @@ function shouldRefreshVisibleCardPricing(card) {
     (getNumericPrice(card.priceGBP) == null && now - card._priceCheckedAt >= 300000);
 }
 function queueVisibleCardDetails(card) {
-  if(card?._mepUpcomingPreview===true)return;
+  if(card?._flowingFistsPreview===true||card?._mepUpcomingPreview===true)return;
   ensureTcgFxRates();
   if (card) { applySharedCardPrice(card); rememberVerifiedLocalQuote(card); }
   if(card&&!sharedPriceDocument&&!sharedPriceRequest)loadSharedPrices().then(()=>{if(applySharedCardPrice(card))paintVisibleCardDetails(card);}).catch(()=>{});
@@ -15313,7 +15318,7 @@ function getDisplayedSetCardTotal(set, cards = null) {
   // A loaded checklist reflects this app's collector filtering (for example,
   // alternate printings moved to Yellow A). Otherwise use the catalogue's
   // full total, including secrets, rather than the printed denominator.
-  if (Array.isArray(cards) && cards.length) return cards.filter(c=>!c?._mepUpcomingPreview&&!(typeof isUnreleasedMepNumberedRecord==='function'&&isUnreleasedMepNumberedRecord(c))).length;
+  if (Array.isArray(cards) && cards.length) return cards.filter(c=>!c?._mepUpcomingPreview&&!c?._flowingFistsPreview&&!(typeof isUnreleasedMepNumberedRecord==='function'&&isUnreleasedMepNumberedRecord(c))).length;
   return Math.max(Number(set?.total) || 0, Number(set?.printedTotal) || 0);
 }
 
@@ -16981,6 +16986,35 @@ function updateSetsRefreshButton() {
 
 let setCatalogueReturnView = null;
 
+// Flowing Fists is an upcoming, display-only English release. Add only real
+// revealed FLO EN fronts with their printed collector numbers and rarity.
+// Source: Pokémon's release announcement, 28 December prerelease article,
+// and the 19 English revealed fronts at https://billsarchive.com/flowing-fists.html
+const FLOWING_FISTS_PREVIEW_SPECS=Object.freeze([["014","Squirtle","Common","Kariya","Water","https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-014_squirtle.webp"],["015","Wartortle","Common","yeinART","Water","https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-015_wartortle.webp"],["016","Blastoise","Rare","Tonji Matsuno","Water","https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-016_blastoise.webp"],["021","Cryogonal","Common","Keisin","Water","https://billsarchive.com/assets/flowing-fists/cards/small/flo-021_cryogonal.webp"],["030","Medicham","Uncommon","Nisota Niso","Psychic","https://billsarchive.com/assets/flowing-fists/cards/small/flo-030_medicham.webp"],["031","Mega Absol Z ex","Double Rare","5ban Graphics","Psychic","https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-031_mega-absol-z-ex.webp"],["032","Sigilyph ex","Double Rare","takuyoa","Psychic","https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-032_sigilyph-ex.webp"],["038","Machop","Common","svlt","Fighting","https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-038_machop.webp"],["039","Machoke","Common","Tomoki Sone","Fighting","https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-039_machoke.webp"],["040","Machamp","Uncommon","Kazumasa Yasukuni","Fighting","https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-040_machamp.webp"],["045","Riolu","Common","SENZAKI MAKOTO","Fighting","https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-045_riolu.webp"],["047","Hawlucha","Uncommon","Krgc","Fighting","https://billsarchive.com/assets/flowing-fists/cards/small/flo-047_hawlucha.webp"],["055","Mega Glimmora ex","Double Rare","5ban Graphics","Darkness","https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-055_mega-glimmora-ex.webp"],["058","Mega Lucario Z ex","Double Rare","takuyoa","Metal","https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-058_mega-lucario-z-ex.webp"],["068","Mega Garchomp Z ex","Double Rare","aky CG Works","Dragon","https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-068_mega-garchomp-z-ex.webp"],["070","Meowth","Common","Whisker","Colorless","https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-070_meowth.webp"],["071","Persian","Uncommon","buchi","Colorless","https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-071_persian.webp"],["077","Fighting Arena","Uncommon","AYUMI ODASHIMA","Trainer","https://billsarchive.com/assets/flowing-fists/cards/small/flo-077_fighting-arena.webp"],["113","Crasher Wake's Fervor","Special Illustration Rare","Tetsuo Hara","Trainer","https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-113_crasher-wakes-fervor-sir.webp"]]);
+const FLOWING_FISTS_RELEASE=Date.parse('2027-02-06T00:00:00Z');
+function isFlowingFistsSet(set) {
+  return /^(?:me0?7|flo)$/i.test(String(set?.id||'')) || /^(?:mega evolution[ —-]+)?flowing fists$/i.test(String(set?.name||'').trim());
+}
+function isReleasedFlowingFistsSet(set,now=Date.now()){
+  return isFlowingFistsSet(set)&&!set._flowingFistsPreview&&now>=FLOWING_FISTS_RELEASE&&Math.max(Number(set.total)||0,Number(set.printedTotal)||0)>110;
+}
+function withFlowingFistsPreviewSet(sets,now=Date.now()){
+  const rows=Array.isArray(sets)?sets:[];
+  if(rows.some(set=>isReleasedFlowingFistsSet(set,now)))return rows.filter(set=>!set._flowingFistsPreview&&(!isFlowingFistsSet(set)||isReleasedFlowingFistsSet(set,now)));
+  return [...rows.filter(set=>!isFlowingFistsSet(set)),{
+    id:'me07',name:'Flowing Fists',series:'Mega Evolution',releaseDate:'2027/02/06',total:0,printedTotal:0,
+    logo:'assets/set-symbols/flowing-fists-main-logo.png',symbol:'assets/set-symbols/flowing-fists-en.svg',
+    _flowingFistsPreview:true,previewCount:FLOWING_FISTS_PREVIEW_SPECS.length
+  }];
+}
+function getFlowingFistsPreviewCards(set){
+  return FLOWING_FISTS_PREVIEW_SPECS.map(([number,name,rarity,artist,type,front])=>({
+    id:'me07-preview-'+number,number,localId:number,printedNumber:number+'/080',name,setName:'Flowing Fists',setId:'me07',set:{id:'me07',name:'Flowing Fists',series:'Mega Evolution',releaseDate:'2027/02/06',printedTotal:80},
+    language:'en',rarity,artist,supertype:type==='Trainer'?'Trainer':'Pokemon',types:type==='Trainer'?[]:[type],
+    smallImg:front,largeImg:front,_flowingFistsPreview:true
+  }));
+}
+
 // Display-only upcoming MEP slots. Real provider records automatically
 // replace previews by collector number. Never persist these as physical cards.
 function withMepUpcomingPreviews(set, cards, now=Date.now()) {
@@ -17061,7 +17095,8 @@ async function openTcgSet(set, preserveFilters = false) {
   grid.after(loading);
   loading.style.display = 'block';
   loading.textContent = `Loading ${set.name}...`;
-  const cards = await fetchCardsForSet(set.id);
+  const preview=!!set._flowingFistsPreview;
+  const cards = preview ? getFlowingFistsPreviewCards(set) : await fetchCardsForSet(set.id);
   // The user may have returned to the list while this request was in flight.
   if (requestId !== setsViewRequestId || activeTcgSet !== set) return;
   loading.style.display = 'none';
@@ -17084,11 +17119,13 @@ async function openTcgSet(set, preserveFilters = false) {
     `;
     return;
   }
-  currentCardsList = orderThirtiethMainRgbMews(set.id, orderMergedCollectorCards(set.id, cards));
-  setOverviewDetailCards.set(String(set.id), currentCardsList);
-  // Convert any ownership saved by the old Sets checkbox into Standard variants.
-  migrateLegacySetCardOwnership(currentCardsList);
-const totalCount = getDisplayedSetCardTotal(set, currentCardsList);
+  currentCardsList = preview?cards:orderThirtiethMainRgbMews(set.id, orderMergedCollectorCards(set.id, cards));
+  if(!preview){
+    setOverviewDetailCards.set(String(set.id), currentCardsList);
+    // Convert any ownership saved by the old Sets checkbox into Standard variants.
+    migrateLegacySetCardOwnership(currentCardsList);
+  }
+  const totalCount = preview?cards.length:getDisplayedSetCardTotal(set, currentCardsList);
   currentCardsList=withMepUpcomingPreviews(set,currentCardsList);
   grid.innerHTML = `
     <div class="tcg-set-detail-head">
@@ -17121,7 +17158,7 @@ const totalCount = getDisplayedSetCardTotal(set, currentCardsList);
       <div class="tcg-set-identity">
         <div class="tcg-set-identity-text">
           <div class="tcg-set-detail-title">${verifiedCatalogueDisplayName(set.id,set.name)}</div>
-          <div class="tcg-set-detail-meta">${formatTcgSetDisplayDate(set.releaseDate, set.id)} · ${totalCount} cards</div>
+          <div class="tcg-set-detail-meta">${formatTcgSetDisplayDate(set.releaseDate, set.id)} · ${totalCount} ${preview?'revealed cards':'cards'}</div>
         </div>
         ${getSetBinderControlsMarkup()}
       </div>
@@ -17197,6 +17234,10 @@ const totalCount = getDisplayedSetCardTotal(set, currentCardsList);
       toggleCurrentSetSearch(false);
     }
   });
+  if(preview){
+    activeTcgSetFilter='all';activeSetOwnedVersion='all';
+    for(const selector of ['.tcg-set-version-progress','.tcg-set-filter','.tcg-set-owned-version-filter'])grid.querySelector(selector)?.style.setProperty('display','none','important');
+  }
   updateCurrentSetSearchControls();
   renderCurrentSetCards();
 }
@@ -17882,7 +17923,7 @@ function confirmSetCardBulkRemoval() {
   closeSetAddAllOptions();
   closeSetCardBulkConfirmation();
   pendingSetCardBulkAction = {
-    set: activeTcgSet, cards: currentCardsList.filter(c=>!c._mepUpcomingPreview), uid: activeUid,
+    set: activeTcgSet, cards: currentCardsList.filter(c=>!c._mepUpcomingPreview&&!c._flowingFistsPreview), uid: activeUid,
     userUid: currentUser?.uid || null, requestId: setsViewRequestId
   };
   document.getElementById('setBulkConfirmMessage').textContent =
@@ -18562,6 +18603,7 @@ function getSetCompletionBadgeCode(set) {
     'me04': 'CHR',
     'me05': 'PBL',
     'me06': 'DRE',
+    'me07': 'FLO',
     '30th': '30TH',
     '30th-c': 'CC',
     'cel25': 'CEL',
@@ -18616,6 +18658,7 @@ const PRINTED_ENGLISH_SET_CODES = new Set(["SVI","PAL","OBF","MEW","PAR","PAF","
 function printedEnglishSetSymbolSource(code) {
   // Use one display-normalized vector design for the three verified MYY EN
   // badges. The underlying card-front reference scans remain unchanged.
+  if(code==='FLO')return 'assets/set-symbols/flowing-fists-en.svg';
   if(['M23','M24','M26'].includes(code))return 'assets/set-symbols/mcdonalds-'+code.toLowerCase()+'-en.svg';
   return PRINTED_ENGLISH_SET_CODES.has(code) ? 'assets/set-symbols/printed-'+code.toLowerCase()+'-en.png' : '';
 }
@@ -18695,7 +18738,7 @@ function unifiedLetterSetCode(set) {
   // Explicitly curated letter-only symbols. Never replace an official graphic mark.
   const codes = {
     svp:'SVP', 'sv-p':'SVP', mep:'MEP', mee:'MEE', me01:'MEG', me02:'PFL', 'me02.5':'ASC',
-    me03:'POR', me04:'CRI', me05:'PBL', me06:'DLR',
+    me03:'POR', me04:'CRI', me05:'PBL', me06:'DLR', me07:'FLO', me7:'FLO', flo:'FLO',
     '30th':'30C', '30th-c':'30C', sve:'SVE',
     sv01:'SVI', sv02:'PAL', sv03:'OBF', sv03pt5:'MEW', 'sv03.5':'MEW',
     sv04:'PAR', sv04pt5:'PAF', 'sv04.5':'PAF', sv05:'TEF',
@@ -18716,7 +18759,7 @@ function unifiedLetterSetCode(set) {
     'twilight masquerade':'TWM', 'temporal forces':'TEF',
     'paldean fates':'PAF', 'paradox rift':'PAR', '151':'MEW',
     'obsidian flames':'OBF', 'paldea evolved':'PAL', 'scarlet & violet':'SVI',
-    'scarlet and violet':'SVI', 'delta reign':'DLR',
+    'scarlet and violet':'SVI', 'delta reign':'DLR', 'flowing fists':'FLO',
     'pitch black':'PBL', 'perfect order':'POR', 'chaos rising':'CRI',
     'ascended heroes':'ASC', 'phantasmal flames':'PFL',
     'mega evolution':'MEG', 'mega evolution energies':'MEE',
@@ -18889,6 +18932,7 @@ function refreshVisibleSetOverviewProgress() {
   for (const item of grid.querySelectorAll('.tcg-set-item')) {
     const set = item._progressSet;
     if (!set) continue;
+    if(set._flowingFistsPreview){updateCatalogueGridProgress(item,0,0,{percentage:0,stamp:'',completionLevel:0});continue;}
     const { total, collected, completionLevel, versionTotals } = calculateOverviewSetProgress(set, index);
     const progress = getSetOverviewProgress(collected, total, completionLevel);
     if(completionLevel>0) queueOverviewCompletionCheck(set);
@@ -19223,7 +19267,7 @@ async function renderTcgSets(forceRefresh = false, fromDock = false) {
   loading.textContent = 'Loading card sets...';
   grid.innerHTML = '';
   updateTcgSeriesToggleAll();
-  const sets = await fetchPhysicalTcgSets(forceRefresh);
+  const sets = withFlowingFistsPreviewSet(await fetchPhysicalTcgSets(forceRefresh));
   if (requestId !== setsViewRequestId || activeTcgSet) return;
   if (!sets.length) {
     loading.textContent = 'Unable to load card sets. Tap Refresh Sets to retry.';
@@ -19255,7 +19299,7 @@ async function renderTcgSets(forceRefresh = false, fromDock = false) {
   item.dataset.searchText = `${set.name} ${set._sourceDisplayName||''} ${set.id} ${group.name} Series ${unifiedLetterSetCode(set)} ${set.id==='mcd26'?'M26':''}`.trim().toLowerCase();
   // Ownership is known even before card records are loaded on this device.
   const { total: totalCount, collected: collectedCount, completionLevel } =
-    calculateOverviewSetProgress(set, savedProgressIndex);
+    set._flowingFistsPreview?{total:0,collected:0,completionLevel:0}:calculateOverviewSetProgress(set, savedProgressIndex);
   const progress = getSetOverviewProgress(collectedCount, totalCount, completionLevel);
   item._progressSet = set;
   if (set.id === 'mep') { set.total = totalCount; set.printedTotal = totalCount; }
@@ -19273,7 +19317,7 @@ async function renderTcgSets(forceRefresh = false, fromDock = false) {
       <div class="tcg-set-meta">
         ${formatTcgSetDisplayDate(set.releaseDate, set.id)}
         ·
-        ${totalCount ? `${totalCount} cards` : 'Card checklist pending'}
+        ${set._flowingFistsPreview?set.previewCount+' revealed cards':totalCount ? `${totalCount} cards` : 'Card checklist pending'}
       </div>
 
       <div class="tcg-set-overview-detail-meta" hidden>${escapeSetVariantHtml([set.series&&set.series!==set.name?set.series:'',formatTcgSetDisplayDate(set.releaseDate,set.id)].filter(Boolean).join(' · '))}</div>
@@ -19667,7 +19711,7 @@ function rememberProfileValueCards(cards){
 }
 function getProfileValueSnapshots(){
   const cards=[];
-  const add=list=>{if(Array.isArray(list))cards.push(...list.filter(card=>card&&typeof card==='object'&&card.id&&!card._mepUpcomingPreview));};
+  const add=list=>{if(Array.isArray(list))cards.push(...list.filter(card=>card&&typeof card==='object'&&card.id&&!card._mepUpcomingPreview&&!card._flowingFistsPreview));};
   add(readProfileValueCards());
   // Read only card-list caches, never account/auth storage or raw detail blobs.
   try{
@@ -19716,7 +19760,7 @@ function hasAnyDexCardsForPokemon(id){
 }
 // Resolve ownership aliases before counting: one physical card contributes once.
 function selectedSetPriceKeys(card,aliases=[]){
-  if(card?._mepUpcomingPreview===true)return [];
+  if(card?._flowingFistsPreview===true||card?._mepUpcomingPreview===true)return [];
   if(typeof holidayCalendarLegacyOwnershipKeys==='function'&&holidayCalendarLegacyOwnershipKeys(card,'standard').length)return ['standard'];
   const verifiedDelta = typeof getVerifiedDeltaReignVariantDefinitions === 'function'
     ? getVerifiedDeltaReignVariantDefinitions(card) : null;
@@ -20299,6 +20343,7 @@ function applyVerifiedLocalQuote(card){
   return true;
 }
 function applySharedCardPrice(card){
+  if(card?._flowingFistsPreview)return false;
   if(applyPriceIdentityPolicy(card))return true;
   const match=sharedPriceRecordForCard(card);
   if(match?.record.rejectCachedQuote)return false;
@@ -21902,6 +21947,12 @@ async function refreshSetsView() {
   // =====================================
   // INSIDE A SPECIFIC SET
   // =====================================
+  if(activeTcgSet?._flowingFistsPreview){
+    const set=activeTcgSet,requestId=++setsViewRequestId;
+    const releases=await fetchPhysicalTcgSets(true);
+    if(requestId!==setsViewRequestId||activeTcgSet!==set)return;
+    return openTcgSet(releases.find(s=>isReleasedFlowingFistsSet(s))||set,true);
+  }
   if (activeTcgSet) {
     const requestId = ++setsViewRequestId;
     disposeSetThumbnails();
@@ -22993,6 +23044,9 @@ function resolveZoomReviewedCollectionRarity(card,proof=findZoomReviewedCollecti
   return [proof[2],proof[3],proof[4],'reviewed-collection:'+proof[5]];
 }
 function resolveZoomRarityGuideRow(card){
+  if(card?._flowingFistsPreview===true){
+    return ZOOM_RARITY_GUIDE_ROWS.find(row=>row[3]===String(card.rarity||'').toLowerCase())||null;
+  }
   const reviewed=findZoomReviewedCollectionRarity(card);
   if(reviewed)return resolveZoomReviewedCollectionRarity(card,reviewed);
   // Only exact catalogue identities are trusted for printed rarity marks.
@@ -23282,6 +23336,10 @@ function combineZoomRarityRows(entries){
   }).sort((a,b)=>zoomRarityOrder(a)-zoomRarityOrder(b)||a[0].localeCompare(b[0]));
 }
 function getZoomSetRarityRows(card,activeRow){
+  if(card?._flowingFistsPreview===true){
+    const rarities=new Set(FLOWING_FISTS_PREVIEW_SPECS.map(row=>row[2].toLowerCase()));
+    return ZOOM_RARITY_GUIDE_ROWS.filter(row=>rarities.has(row[3]));
+  }
   if(activeRow?.[3]==='classic collection')return [ZOOM_CLASSIC_COLLECTION_ROW];
   if(activeRow?.[3]?.startsWith('reviewed-collection:')){
     const group=activeRow[3].slice('reviewed-collection:'.length);
@@ -23433,6 +23491,7 @@ function toggleZoomRarityGuide(activeRow,card,trigger){
       item.setAttribute('aria-current','true');
     }
     item.append(createZoomRarityGuideSymbol(row),label);
+    if(card._flowingFistsPreview)return item;
     item.setAttribute('role','button');
     item.tabIndex=0;
     item.setAttribute('aria-label','View '+row[0]+' cards in this set');
@@ -23551,7 +23610,7 @@ async function toggleZoomIllustratorGuide(event){
   stopZoomAutoplay();closeZoomRarityGuide();closeZoomSetTooltip();closeZoomSetDetails();
   zoomIllustratorCard=card;
   variants.setAttribute('data-illustrator-open','');variants.setAttribute('inert','');
-  const knownPreview=typeof isMep118Preview==='function'&&isMep118Preview(card)
+  const knownPreview=card._flowingFistsPreview&&card.artist?{id:card.id,setId:'me07',number:card.number,name:card.name,artist:card.artist,source:'verified-expansion-preview'}:typeof isMep118Preview==='function'&&isMep118Preview(card)
     ? {id:'mep-118',setId:'mep',number:'118',name:'Mega Rayquaza ex',artist:'5ban Graphics',source:'verified-promo-preview'}
     : isKnownMepPreview(card) ? {id:'mep-'+card.number,setId:'mep',number:card.number,name:card.name,artist:card._mepUpcomingArtist,source:'verified-promo-preview'} : null;
   document.getElementById('tcgIllustratorExamples')?.replaceChildren();
@@ -24260,7 +24319,7 @@ function renderZoomCardMeta(container,card,rarityAction){
   if(!container)return;
   const number=document.createElement('span');
   number.className='tcg-zoom-meta-number';
-  const unreleased=isUnreleasedEnglishPromo(card)&&!(typeof isKnownMepPreview==='function'&&isKnownMepPreview(card));
+  const unreleased=isUnreleasedEnglishPromo(card)&&!card._flowingFistsPreview&&!(typeof isKnownMepPreview==='function'&&isKnownMepPreview(card));
   number.textContent=`#${getCardDisplayNumber(card)}${unreleased?' · Unreleased':''}`;
   container.replaceChildren(number);
   if(typeof zoomIllustratorCard!=='undefined'&&zoomIllustratorCard&&zoomIllustratorCard!==card)closeZoomIllustratorGuide();
@@ -25550,6 +25609,7 @@ document.addEventListener('keydown',event=>{
 function findSetForPreviewCard(card, sets) {
   // v340: Resolve gallery/collection cards against the visible parent set.
   // Their original printing IDs remain unchanged for artwork, ownership and pricing.
+  if(card?._flowingFistsPreview&&typeof activeTcgSet!=='undefined'&&activeTcgSet?._flowingFistsPreview)return activeTcgSet;
   const list = Array.isArray(sets) ? sets : [];
   const rawId = String(card?.setId || card?.set?.id || '').toLowerCase();
   const cardId = String(card?.id || '').toLowerCase();
@@ -25628,6 +25688,11 @@ function paintZoomSetDetails(state,summary,partial=false){
   const counts=document.getElementById('zoomSetDetailsCounts'),values=document.getElementById('zoomSetDetailsValues'),status=document.getElementById('zoomSetDetailsStatus');
   paintSetDetailsContent(counts,values,status,summary,partial);
 }
+function paintFlowingFistsPreviewDetails(counts,values,status){
+  counts.innerHTML='<span><small>Revealed</small><strong>'+FLOWING_FISTS_PREVIEW_SPECS.length+'</strong></span><span><small>Expansion</small><strong>110+</strong></span>';
+  values.innerHTML='';
+  status.textContent='Upcoming · Releases 6 February 2027';
+}
 function paintSetDetailsContent(counts,values,status,summary,partial=false){
   const count=(label,value)=>'<span><small>'+label+'</small><strong>'+value+'</strong></span>';
   counts.innerHTML=count('Base',summary?summary.base.total:'–')+count('Reverse',summary?summary.reverse.total:'–')+
@@ -25654,6 +25719,10 @@ async function toggleZoomSetDetails(event){
   document.getElementById('zoomSetDetailsRelease').textContent=[series,formatTcgSetDisplayDate(set.releaseDate,set.id)].filter(Boolean).join(' · ')||'Release date unavailable';
   attachSetLogo(document.getElementById('zoomSetDetailsLogo'),set,true);
   attachSetSymbol(document.getElementById('zoomSetDetailsSymbol'),set);
+  if(card._flowingFistsPreview){
+    paintFlowingFistsPreviewDetails(document.getElementById('zoomSetDetailsCounts'),document.getElementById('zoomSetDetailsValues'),document.getElementById('zoomSetDetailsStatus'));
+    return;
+  }
   paintZoomSetDetails(state,null);
   const current=()=>zoomSetDetailsState===state&&currentCardsList[currentZoomIndex]===card;
   try{
@@ -25720,6 +25789,7 @@ async function toggleSetOverviewDetails(event,item,set){
   const state=setOverviewDetailsState={item,symbol,panel};
   const current=()=>setOverviewDetailsState===state&&item.isConnected&&!activeTcgSet;
   const counts=panel.querySelector('.zoom-set-details-counts'),values=panel.querySelector('.zoom-set-details-values'),status=panel.querySelector('.tcg-set-overview-status');
+  if(set._flowingFistsPreview){paintFlowingFistsPreviewDetails(counts,values,status);fitSetOverviewTitles(item.parentElement);return;}
   paintSetDetailsContent(counts,values,status,null);
   fitSetOverviewTitles(item.parentElement);
   try{
@@ -25790,6 +25860,7 @@ async function openZoomCardSet(event) {
   if (zoomSetNavigation.pending) return;
   const card = currentCardsList[currentZoomIndex];
   if (!card || zoomSetTooltipCard !== card.id || document.getElementById('tcgZoomModal')?.style.display !== 'flex') return;
+  if(card._flowingFistsPreview&&activeTcgSet?._flowingFistsPreview){closeZoomSetTooltip();closeTcgZoom();return;}
   closeZoomSetTooltip();
   const requestId = ++zoomSetNavigation.requestId;
   zoomSetNavigation.pending = true;
@@ -31539,6 +31610,16 @@ rarityLogoAssetKey = function(rarity){
 </style>
 <script>
 function updateCatalogueGridProgress(item,total,collected,progress){
+ if(item._progressSet?._flowingFistsPreview){
+   const set=item._progressSet;
+   item.querySelector('.tcg-compact-percent').textContent='Preview';
+   const ring=item.querySelector('.tcg-compact-ring');if(ring)ring.style.visibility='hidden';
+   const labels=item.querySelector('.tcg-set-progress-info');if(labels)labels.innerHTML='<span>Upcoming set preview</span>';
+   const bar=item.querySelector('.tcg-set-progress-bar');if(bar)bar.style.display='none';
+   item.querySelector('.tcg-set-open-button')?.setAttribute('aria-label','Open Flowing Fists, '+set.previewCount+' confirmed cards');
+   item.title='Flowing Fists · Upcoming set preview';
+   return;
+ }
  const {percentage,stamp}=progress;
  const ring=item.querySelector('.tcg-compact-ring'); if(!ring)return;
  const exact=total>0?Math.max(0,Math.min(100,collected/total*100)):0;

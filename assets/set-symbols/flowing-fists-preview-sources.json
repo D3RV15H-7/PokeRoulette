@@ -1,0 +1,126 @@
+{
+  "set": "Flowing Fists",
+  "setCode": "FLO EN",
+  "release": "2027-02-06",
+  "logoSource": "https://imguscdn.gamespress.com/cdn/files/PokemonAmerica/2026/11/181530-6bb97bc9/Pokemon_TCG_Mega_Evolution%E2%80%94Flowing_Fists_Logo.png?w=240&mode=max&otf=y&quality=90&format=png&bgcolor=transparent&sky=220268b47a9ba14410a85bcdc4a25b2d9c6f2c2a75916a386fc6e64ed7a3bf24",
+  "officialRelease": "https://press.pokemon.com/en/MEDIA-ALERT-Z-Mega-Evolution-Pokemon-to-Debut-in-New-Pokemon-Trading-C",
+  "previewSource": "https://billsarchive.com/flowing-fists.html",
+  "symbolSource": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-058_mega-lucario-z-ex.webp",
+  "symbolRendering": "Crisp display-normalized vector based on verified printed FLO EN mark; not a fabricated printing.",
+  "cards": [
+    {
+      "number": "014/080",
+      "name": "Squirtle",
+      "rarity": "Common",
+      "verifiedEnglishFront": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-014_squirtle.webp"
+    },
+    {
+      "number": "015/080",
+      "name": "Wartortle",
+      "rarity": "Common",
+      "verifiedEnglishFront": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-015_wartortle.webp"
+    },
+    {
+      "number": "016/080",
+      "name": "Blastoise",
+      "rarity": "Rare",
+      "verifiedEnglishFront": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-016_blastoise.webp"
+    },
+    {
+      "number": "021/080",
+      "name": "Cryogonal",
+      "rarity": "Common",
+      "verifiedEnglishFront": "https://billsarchive.com/assets/flowing-fists/cards/small/flo-021_cryogonal.webp"
+    },
+    {
+      "number": "030/080",
+      "name": "Medicham",
+      "rarity": "Uncommon",
+      "verifiedEnglishFront": "https://billsarchive.com/assets/flowing-fists/cards/small/flo-030_medicham.webp"
+    },
+    {
+      "number": "031/080",
+      "name": "Mega Absol Z ex",
+      "rarity": "Double Rare",
+      "verifiedEnglishFront": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-031_mega-absol-z-ex.webp"
+    },
+    {
+      "number": "032/080",
+      "name": "Sigilyph ex",
+      "rarity": "Double Rare",
+      "verifiedEnglishFront": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-032_sigilyph-ex.webp"
+    },
+    {
+      "number": "038/080",
+      "name": "Machop",
+      "rarity": "Common",
+      "verifiedEnglishFront": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-038_machop.webp"
+    },
+    {
+      "number": "039/080",
+      "name": "Machoke",
+      "rarity": "Common",
+      "verifiedEnglishFront": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-039_machoke.webp"
+    },
+    {
+      "number": "040/080",
+      "name": "Machamp",
+      "rarity": "Uncommon",
+      "verifiedEnglishFront": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-040_machamp.webp"
+    },
+    {
+      "number": "045/080",
+      "name": "Riolu",
+      "rarity": "Common",
+      "verifiedEnglishFront": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-045_riolu.webp"
+    },
+    {
+      "number": "047/080",
+      "name": "Hawlucha",
+      "rarity": "Uncommon",
+      "verifiedEnglishFront": "https://billsarchive.com/assets/flowing-fists/cards/small/flo-047_hawlucha.webp"
+    },
+    {
+      "number": "055/080",
+      "name": "Mega Glimmora ex",
+      "rarity": "Double Rare",
+      "verifiedEnglishFront": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-055_mega-glimmora-ex.webp"
+    },
+    {
+      "number": "058/080",
+      "name": "Mega Lucario Z ex",
+      "rarity": "Double Rare",
+      "verifiedEnglishFront": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-058_mega-lucario-z-ex.webp"
+    },
+    {
+      "number": "068/080",
+      "name": "Mega Garchomp Z ex",
+      "rarity": "Double Rare",
+      "verifiedEnglishFront": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-068_mega-garchomp-z-ex.webp"
+    },
+    {
+      "number": "070/080",
+      "name": "Meowth",
+      "rarity": "Common",
+      "verifiedEnglishFront": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-070_meowth.webp"
+    },
+    {
+      "number": "071/080",
+      "name": "Persian",
+      "rarity": "Uncommon",
+      "verifiedEnglishFront": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-071_persian.webp"
+    },
+    {
+      "number": "077/080",
+      "name": "Fighting Arena",
+      "rarity": "Uncommon",
+      "verifiedEnglishFront": "https://billsarchive.com/assets/flowing-fists/cards/small/flo-077_fighting-arena.webp"
+    },
+    {
+      "number": "113/080",
+      "name": "Crasher Wake's Fervor",
+      "rarity": "Special Illustration Rare",
+      "verifiedEnglishFront": "https://bills-archive.nyc3.cdn.digitaloceanspaces.com/assets/flowing-fists/cards/small/flo-113_crasher-wakes-fervor-sir.webp"
+    }
+  ]
+}
