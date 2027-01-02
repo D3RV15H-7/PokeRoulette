@@ -12575,6 +12575,22 @@
       "cardId": "xy7-50",
       "variantKey": "reverseHolo",
       "uploadSha256": "753750c2adbacae1305c295183373b23f325ba7009a7b8dbf03f8b7d7072d777"
+    },
+    "xy7-67:reverseHolo": {
+      "image": "assets/variant-artwork/scans/manual_xy7-67_c8dd7719eaee2a20654c3a86.webp",
+      "reference": "Owner-submitted card front (permission confirmed)",
+      "manualUpload": true,
+      "cardId": "xy7-67",
+      "variantKey": "reverseHolo",
+      "uploadSha256": "5db2fe221072c110676c6fdd1d36d835f72bccb7c80edfe8d48a834c50c30167"
+    },
+    "pl4-1:reverseHolo": {
+      "image": "assets/variant-artwork/scans/manual_pl4-1_91776affe495dbd86e9be71d.webp",
+      "reference": "Owner-submitted card front (permission confirmed)",
+      "manualUpload": true,
+      "cardId": "pl4-1",
+      "variantKey": "reverseHolo",
+      "uploadSha256": "c353bad110fe46c663a5338ee4957438f1854bbfd68045bb000767948b4c700d"
     }
   }
 }
