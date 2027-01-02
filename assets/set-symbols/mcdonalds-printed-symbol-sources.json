@@ -15,7 +15,9 @@
       112,
       961
     ],
-    "asset": "assets/set-symbols/printed-m23-en.png"
+    "asset": "assets/set-symbols/printed-m23-en.png",
+    "displayAsset": "assets/set-symbols/mcdonalds-m23-en.svg",
+    "displayMethod": "Display-normalized vector badge using verified English code, shared M26 frame and matching condensed glyphs. Original scan crop retained separately."
   },
   {
     "code": "M24",
@@ -33,6 +35,16 @@
       97,
       967
     ],
-    "asset": "assets/set-symbols/printed-m24-en.png"
+    "asset": "assets/set-symbols/printed-m24-en.png",
+    "displayAsset": "assets/set-symbols/mcdonalds-m24-en.svg",
+    "displayMethod": "Display-normalized vector badge using verified English code, shared M26 frame and matching condensed glyphs. Original scan crop retained separately."
+  },
+  {
+    "code": "M26",
+    "setId": "mcd26",
+    "source": "https://pokemon.cardcorpus.com/v1/sets/english/mcdonald-s-collection-2026.json",
+    "asset": "assets/set-symbols/mcdonald-s-collection-2026.png",
+    "displayAsset": "assets/set-symbols/mcdonalds-m26-en.svg",
+    "displayMethod": "Display-normalized vector badge based on verified M26 EN set symbol. Original source asset retained separately."
   }
 ]

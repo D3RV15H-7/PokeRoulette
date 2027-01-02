@@ -18614,8 +18614,9 @@ const SAMPLE_EREADER_EXTRACTED_SYMBOL = 'assets/embedded_images/233d2d32e569988c
 // Exact English code marks cropped from verified English card fronts.
 const PRINTED_ENGLISH_SET_CODES = new Set(["SVI","PAL","OBF","MEW","PAR","PAF","TEF","TWM","SFA","SCR","SSP","PRE","JTG","DRI","BLK","WHT","SVP","SVE","MEG","PFL","ASC","POR","CRI","PBL","DLR","30C","MEP","MEE"]);
 function printedEnglishSetSymbolSource(code) {
-  if(code==='M26')return 'assets/set-symbols/mcdonald-s-collection-2026.png';
-  if(code==='M23'||code==='M24')return 'assets/set-symbols/printed-'+code.toLowerCase()+'-en.png';
+  // Use one display-normalized vector design for the three verified MYY EN
+  // badges. The underlying card-front reference scans remain unchanged.
+  if(['M23','M24','M26'].includes(code))return 'assets/set-symbols/mcdonalds-'+code.toLowerCase()+'-en.svg';
   return PRINTED_ENGLISH_SET_CODES.has(code) ? 'assets/set-symbols/printed-'+code.toLowerCase()+'-en.png' : '';
 }
 function localSetSymbolSource(set) {

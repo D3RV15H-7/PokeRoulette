@@ -30,17 +30,23 @@ test('EX1 gets original verified set emblem for either spelling',()=>{
  for(const name of ['EX Ruby & Sapphire','EX Ruby and Sapphire','Ruby & Sapphire'])assert.equal(ctx.localSetSymbolSource({id:'ex1',name}),'assets/set-symbols/ruby-sapphire.png');
  assert.equal(ctx.localSetSymbolSource({id:'',name:'EX Ruby & Sapphire'}),'assets/set-symbols/ruby-sapphire.png');
 });
-test('M23 and M24 actual EN scan assets match M26 size and work for both catalogue sources',()=>{
+test('all three English badges use one crisp vector template and work for both catalogue sources',()=>{
  const manifest=JSON.parse(readFileSync(assetPath('assets/set-symbols/mcdonalds-printed-symbol-sources.json'),'utf8'));
+ let frameAndLetters;
  for(const record of manifest){
   const info=ctx.getMcDonaldsSetInfo(record.setId);
   for(const id of [record.setId,info.dexId]){
-   const set={id,name:info.name};assert.equal(ctx.unifiedLetterSetCode(set),record.code);assert.equal(ctx.localSetSymbolSource(set),record.asset);
+   const set={id,name:info.name};assert.equal(ctx.unifiedLetterSetCode(set),record.code);assert.equal(ctx.localSetSymbolSource(set),record.displayAsset);
   }
-  assert.match(record.source,/tcgplayer-cdn/);
+  assert.match(record.source,/tcgplayer-cdn|cardcorpus/);
+  const svg=readFileSync(assetPath(record.displayAsset),'utf8');
+  assert.match(svg,/width="220" height="128" viewBox="0 0 220 128"/);
+  assert.match(svg,/<rect width="220" height="128" rx="18" fill="#000" mask="url\(#cut\)"\/>/);
+  const comparable=svg.split('<path d=')[0]+svg.split('<path d=').slice(1,5).join('<path d=');
+  if(frameAndLetters)assert.equal(comparable,frameAndLetters);else frameAndLetters=comparable;
   const png=readFileSync(assetPath(record.asset));assert.equal(png.readUInt32BE(16),220);assert.equal(png.readUInt32BE(20),128);
  }
- assert.equal(ctx.localSetSymbolSource({id:'mcd26',name:"McDonald's Collection 2026"}),'assets/set-symbols/mcdonald-s-collection-2026.png');
+ assert.equal(ctx.localSetSymbolSource({id:'mcd26',name:"McDonald's Collection 2026"}),'assets/set-symbols/mcdonalds-m26-en.svg');
  for(const set of catalogue.filter(s=>Number(s.name.slice(-4))<2023))assert.equal(ctx.unifiedLetterSetCode(set),'');
 });
 test('overview display retains original source name and ownership counts for old names',()=>{
